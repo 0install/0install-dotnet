@@ -4,6 +4,7 @@
 using NanoByte.Common.Native;
 using NanoByte.Common.Net;
 using ZeroInstall.Commands.Properties;
+using ZeroInstall.DesktopIntegration;
 using ZeroInstall.Services.Fetchers;
 using ZeroInstall.Services.Server;
 using ZeroInstall.Store.Feeds;
@@ -198,6 +199,27 @@ public class StoreManTest
             RunAndAssert([
                 new OwnedImplementationNode(_implDir2, _impl2, new FeedNode(_feedFile2, _feed2))
             ], ExitCode.OK, _feed2.Uri!.ToStringRfc());
+        }
+
+        [Fact]
+        public void TestFilteredNamedApp()
+        {
+            new AppList
+            {
+                Entries =
+                {
+                    new()
+                    {
+                        InterfaceUri = FeedUri.FromPetName("test"),
+                        Requirements = new(_feed2.Uri!),
+                        Name = "Test"
+                    }
+                }
+            }.SaveXml(AppList.GetDefaultPath());
+
+            RunAndAssert([
+                new OwnedImplementationNode(_implDir2, _impl2, new FeedNode(_feedFile2, _feed2))
+            ], ExitCode.OK, "test");
         }
     }
 

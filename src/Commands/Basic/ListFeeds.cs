@@ -19,7 +19,7 @@ public class ListFeeds(ICommandHandler handler) : CliCommand(handler)
     /// <inheritdoc/>
     public override ExitCode Execute()
     {
-        var interfaceUri = GetCanonicalUri(AdditionalArgs[0]);
+        var interfaceUri = GetCanonicalInterfaceUri(AdditionalArgs[0]);
         var preferences = InterfacePreferences.LoadFor(interfaceUri);
 
         Handler.Output(

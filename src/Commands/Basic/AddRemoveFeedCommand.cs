@@ -34,13 +34,13 @@ public abstract class AddRemoveFeedCommand : CliCommand
         switch (AdditionalArgs)
         {
             case [var interfaceArg, var feedArg]: // Main interface for feed specified explicitly
-                interfaces = [GetCanonicalUri(interfaceArg)];
-                feedUri = GetCanonicalUri(feedArg);
+                interfaces = [GetCanonicalInterfaceUri(interfaceArg)];
+                feedUri = GetCanonicalInterfaceUri(feedArg);
                 suggestedStabilityPolicy = Stability.Unset;
                 break;
 
             case [var feedArg]: // Determine interfaces from feed content (<feed-for> tags)
-                feedUri = GetCanonicalUri(feedArg);
+                feedUri = GetCanonicalInterfaceUri(feedArg);
 
                 var feed = FeedManager.GetFresh(feedUri);
                 interfaces = feed.FeedFor.Select(reference => reference.Target).WhereNotNull().ToList();

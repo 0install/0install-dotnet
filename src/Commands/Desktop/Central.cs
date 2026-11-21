@@ -33,7 +33,7 @@ public class Central : CliCommand
         var startInfo = ProcessUtils.Assembly(
             "ZeroInstall",
             AdditionalArgs is [var uri]
-                ? [GetCanonicalUri(uri).ToStringRfc()]
+                ? [GetCanonicalInterfaceUri(uri).ToStringRfc()]
                 : _machineWide
                     ? ["--machine"]
                     : []);
