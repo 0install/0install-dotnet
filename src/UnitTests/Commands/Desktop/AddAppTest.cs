@@ -51,6 +51,19 @@ public class AddAppTest : CliCommandTestBase<AddApp>
     }
 
     [Fact]
+    public void NamedAppAsTarget()
+    {
+        Sut.Parse(["foo", "petname:bar"]);
+        ExceptionUtils.Retry<UnauthorizedAccessException>(() =>
+        {
+            var exception = Record.Exception(() => Sut.Execute());
+            // Other processes might be competing for IntegrationManager mutex
+            if (exception is UnauthorizedAccessException) throw exception;
+            exception.Should().BeOfType<UriFormatException>();
+        });
+    }
+
+    [Fact]
     public void KioskModeOK()
     {
         Sut.Config.KioskMode = true;
