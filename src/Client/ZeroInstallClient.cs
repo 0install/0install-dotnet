@@ -116,7 +116,7 @@ public class ZeroInstallClient(IProcessLauncher launcher, IProcessLauncher? guiL
         args.Add(arguments);
 
         GetLauncher(needsTerminal)
-           .Run(args.ToArray());
+           .Start(args.ToArray());
     }
 
     /// <inheritdoc/>

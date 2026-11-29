@@ -67,26 +67,22 @@ public interface IZeroInstallClient
     Task<bool> UpdateAsync(Requirements requirements);
 
     /// <summary>
-    /// Runs a program via Zero Install. Does not wait for the program to exit.
+    /// Runs a program via Zero Install.
+    /// Fire and forget. Does not wait for process to succeed or the program to exit.
     /// </summary>
+    /// <remarks>Zero Install may ask the user follow-up questions using its own UI.</remarks>
     /// <param name="requirements">The requirements describing the program.</param>
     /// <param name="refresh">Fetch fresh copies of all used feeds.</param>
     /// <param name="needsTerminal">Indicates that the program requires a terminal in order to run.</param>
     /// <param name="arguments">Additional arguments to pass to the program.</param>
-    /// <exception cref="IOException">0install could not be launched or reported a problem accessing the filesystem.</exception>
-    /// <exception cref="UnauthorizedAccessException">0install reported that access to a resource was denied.</exception>
-    /// <exception cref="WebException">0install reported a problem downloading a file.</exception>
-    /// <exception cref="InvalidDataException">0install reported a problem parsing a file, an invalid signature or digest mismatch.</exception>
-    /// <exception cref="InvalidOperationException">0install reported a solver or executor error.</exception>
-    /// <exception cref="OperationCanceledException">The user canceled the operation.</exception>
-    /// <exception cref="TemporarilyUnavailableException">0install is temporarily unavailable. Try again in a few seconds.</exception>
-    /// <exception cref="ExitCodeException">0install or the target program returned an error.</exception>
+    /// <exception cref="IOException">0install could not be launched.</exception>
     void Run(Requirements requirements, bool refresh = false, bool needsTerminal = false, params string[] arguments);
 
     /// <summary>
     /// Provides a <see cref="ProcessStartInfo"/> for running a program via Zero Install.
     /// This allows you to wait for the program to exit and/or to capture its output.
     /// </summary>
+    /// <remarks>Zero Install will not ask the user follow-up questions using its own UI.</remarks>
     /// <param name="requirements">The requirements describing the program.</param>
     /// <param name="refresh">Fetch fresh copies of all used feeds.</param>
     /// <param name="needsTerminal">Indicates that the program requires a terminal in order to run.</param>

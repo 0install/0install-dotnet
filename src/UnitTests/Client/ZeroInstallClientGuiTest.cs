@@ -39,7 +39,8 @@ public class ZeroInstallClientGuiTest : TestWithMocks
     [Fact]
     public void Run()
     {
-        _guiLauncherMock.Setup(x => x.Run("run", "--no-wait", FeedTest.Test1Uri.ToStringRfc(), "--arg"));
+        _guiLauncherMock.Setup(x => x.Start("run", "--no-wait", FeedTest.Test1Uri.ToStringRfc(), "--arg"))
+                        .Returns((Process)null!);
 
         _client.Run(FeedTest.Test1Uri, arguments: "--arg");
     }
