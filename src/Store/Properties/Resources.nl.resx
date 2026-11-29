@@ -202,7 +202,7 @@ Als u een FAT-geformatteerde schijf gebruikt, converteer deze dan naar NTFS.</va
     <comment>Manually overriden.</comment>
   </data>
   <data name="InvalidSymlinkTarget" xml:space="preserve">
-    <value>Het is niet mogelijk om '{0}' om te zetten in een symbolische koppeling, omdat deze geen geldig koppelingsdoel bevat.</value>
+    <value>Het is niet mogelijk om '{0}' om te zetten in een symbolische koppeling omdat deze geen geldig koppelingsdoel bevat.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="MustBeAdminToOptimise" xml:space="preserve">

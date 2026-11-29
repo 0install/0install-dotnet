@@ -70,6 +70,10 @@
     <value>El punto de acceso existente {0} entra en conflicto con el nuevo punto de acceso {1}.</value>
     <comment>Automatically translated.</comment>
   </data>
+  <data name="AliasFileNotOwned" xml:space="preserve">
+    <value>El archivo «{0} » no ha sido creado por Zero Install. Elimínalo manualmente.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="AppAlreadyInList" xml:space="preserve">
     <value>La aplicación «{0} » ya figura en la lista de aplicaciones.</value>
     <comment>Automatically translated.</comment>
@@ -93,6 +97,14 @@
   <data name="NameInvalidChars" xml:space="preserve">
     <value>El nombre «{0}» contiene caracteres no válidos.</value>
     <comment>Manually overriden.</comment>
+  </data>
+  <data name="NameReserved" xml:space="preserve">
+    <value>El nombre «{0} » está reservado y no se puede utilizar.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PathAddedToProfile" xml:space="preserve">
+    <value>Se ha añadido «{0} » a la ruta de búsqueda en «{1} ». Cierra la sesión y vuelve a iniciarla para que los cambios surtan efecto.</value>
+    <comment>Automatically translated.</comment>
   </data>
   <data name="PleaseConfigSync" xml:space="preserve">
     <value>Utiliza «0install central» o «0install config» para configurar Sync.</value>

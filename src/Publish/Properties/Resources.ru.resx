@@ -120,7 +120,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="MultipleLocalImplementations" xml:space="preserve">
-    <value>Реализация с идентификатором «{0} » отсутствует, а на выбор предлагается несколько локальных реализаций.</value>
+    <value>Реализация с идентификатором «{0} » отсутствует, но имеется несколько локальных реализаций на выбор.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="MultipleRegisteredAppsDetected" xml:space="preserve">
@@ -144,7 +144,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="NoImplementations" xml:space="preserve">
-    <value>В этом фиде нет реализаций.</value>
+    <value>В фиде нет реализаций.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoImplementationWithVersion" xml:space="preserve">

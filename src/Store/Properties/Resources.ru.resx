@@ -243,7 +243,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionLockedByPolicy" xml:space="preserve">
-    <value>Этот параметр управляется групповой политикой и поэтому не может быть изменен.</value>
+    <value>Эта настройка управляется групповой политикой и поэтому не может быть изменена.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="PathCaseCollision" xml:space="preserve">

@@ -70,6 +70,10 @@
     <value>Der bestehende Access Point {0} steht im Konflikt mit dem neuen Access Point {1}.</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="AliasFileNotOwned" xml:space="preserve">
+    <value>Die Datei "{0}"“ wurde nicht von Zero Install erstellt. Bitte löschen Sie diese manuell.</value>
+    <comment>Manually overriden.</comment>
+  </data>
   <data name="AppAlreadyInList" xml:space="preserve">
     <value>Die Anwendung '{0}' ist bereits in der Anwendungsliste enthalten.</value>
     <comment>Manually overriden.</comment>
@@ -92,6 +96,14 @@
   </data>
   <data name="NameInvalidChars" xml:space="preserve">
     <value>Der Name '{0}' enthält ungültige Zeichen.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="NameReserved" xml:space="preserve">
+    <value>Der Name "{0}" ist reserviert und kann nicht verwendet werden.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="PathAddedToProfile" xml:space="preserve">
+    <value>"{0}" wurde dem Suchpfad in "{1}" hinzugefügt. Melden Sie sich ab und wieder an, damit diese Änderung wirksam wird.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="PleaseConfigSync" xml:space="preserve">

@@ -91,7 +91,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="InvalidFeedUri" xml:space="preserve">
-    <value>„{0} ” nie jest prawidłowym adresem URI typu „http(s):” ani prawidłową ścieżką lokalną.</value>
+    <value>„{0} ” nie jest prawidłowym adresem URI w formacie „http(s):” ani prawidłową ścieżką lokalną.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="InvalidXmlAttributeOnTag" xml:space="preserve">

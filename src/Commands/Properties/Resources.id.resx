@@ -83,6 +83,11 @@
 Anda dapat menggunakan skrip impor atau Bootstrap yang dapat dieksekusi di '{1}' untuk mengimpor berkas-berkas ini di komputer lain.</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="AllComponentsMaterialized" xml:space="preserve">
+    <value>Semua komponen yang diperlukan untuk menjalankan {0} telah disalin ke '{1}'.
+Anda dapat menjalankan '{2}' untuk memulai program tanpa Zero Install, bahkan setelah memindahkan direktori tersebut.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="AlreadyInImplDirs" xml:space="preserve">
     <value>'{0}' sudah ada dalam daftar cache implementasi khusus.</value>
     <comment>Automatically translated.</comment>
@@ -186,7 +191,7 @@ Pilih seluruh baris dengan mengklik kolom pertama, lalu tekan tombol DEL pada ke
   </data>
   <data name="DataGridDefaultAccessPointHelp" xml:space="preserve">
     <value>Centang kotak centang untuk menjadikan suatu kemampuan sebagai penangan default yang Anda inginkan.
-Hapus centang kotak centang untuk menghapus status default suatu kemampuan (kemampuan tersebut tetap tersedia).</value>
+Hapus centang pada kotak centang untuk menghapus status default suatu kemampuan (kemampuan tersebut tetap tersedia).</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DeleteCheckedEntries" xml:space="preserve">
@@ -307,6 +312,11 @@ Berkas tersebut harus memiliki tanda tangan digital yang tepercaya, sama seperti
   </data>
   <data name="DescriptionMaintenanceRemove" xml:space="preserve">
     <value>Menghapus instance Zero Install yang sedang berjalan dari sistem.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="DescriptionMaterialize" xml:space="preserve">
+    <value>Menyalin program yang ditentukan oleh URI beserta semua dependensinya ke dalam DIRECTORY, bersama dengan skrip peluncur yang menjalankan program tanpa menggunakan Zero Install.
+Menjalankan perintah ini lagi dengan DIRECTORY yang sama akan memperbarui isinya.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionRemoveAllApps" xml:space="preserve">
@@ -578,12 +588,16 @@ Anda dapat menyebarluaskan salinan program ini di bawah persyaratan GNU Lesser G
     <value>Jalur lokal dari {0}</value>
     <comment>Automatically translated.</comment>
   </data>
+  <data name="MaterializeComplete" xml:space="preserve">
+    <value>Penerapan telah selesai.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="MissingArguments" xml:space="preserve">
     <value>Argumen tidak lengkap.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="MissingFeedFor" xml:space="preserve">
-    <value>Elemen &lt;feed-for&gt; hilang di '{0}'; elemen ini tidak dapat digunakan sebagai feed untuk antarmuka lainnya.</value>
+    <value>Elemen &lt;feed-for&gt; hilang di '{0}'; elemen ini tidak dapat digunakan sebagai feed untuk antarmuka lain mana pun.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="MissingOptionValue" xml:space="preserve">
@@ -624,7 +638,7 @@ Anda dapat melakukannya dengan menggunakan perintah '{0}'. Hal ini akan sepenuhn
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoMachineWideIntegrationFromPerUser" xml:space="preserve">
-    <value>Zero Install berjalan dari direktori khusus pengguna. Untuk memastikan integrasi desktop di seluruh sistem berfungsi, Zero Install perlu ditempatkan di direktori yang dapat diakses oleh semua pengguna.</value>
+    <value>Zero Install berjalan dari direktori khusus pengguna. Untuk memastikan integrasi desktop di seluruh mesin berfungsi, Zero Install perlu ditempatkan di direktori yang dapat diakses oleh semua pengguna.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoRunWithEmptyCommand" xml:space="preserve">
@@ -632,7 +646,7 @@ Anda dapat melakukannya dengan menggunakan perintah '{0}'. Hal ini akan sepenuhn
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoSelectionsDocumentUpdate" xml:space="preserve">
-    <value>Hanya dapat diperbarui melalui URI Feed, bukan melalui dokumen pilihan.</value>
+    <value>Hanya dapat memperbarui menggunakan URI Feed, bukan dengan dokumen pilihan.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NotAvailableInPortableMode" xml:space="preserve">
@@ -676,7 +690,7 @@ Anda dapat melakukannya dengan menggunakan perintah '{0}'. Hal ini akan sepenuhn
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionBefore" xml:space="preserve">
-    <value>Memerlukan versi program utama yang lebih lama dari {VERSION}, yaitu memaksa penggunaan versi lama dari program tersebut.</value>
+    <value>Memerlukan versi program utama yang lebih lama dari {VERSION}. Artinya, memaksa penggunaan versi lama dari program tersebut.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionCatalogAddSkipVerify" xml:space="preserve">
@@ -757,6 +771,11 @@ Anda dapat menggunakan opsi ini beberapa kali untuk menentukan beberapa bahasa y
     <value>Pasang Zero Install sebagai pustaka untuk digunakan oleh aplikasi lain tanpa integrasi desktop tersendiri.</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="OptionLink" xml:space="preserve">
+    <value>Buat tautan ke komponen-komponen di cache implementasi alih-alih menyalinnya.
+Cara ini lebih cepat dan menghemat ruang disk, tetapi program akan berhenti berfungsi jika komponen-komponen tersebut dihapus dari cache.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="OptionMachine" xml:space="preserve">
     <value>Terapkan konfigurasi tersebut ke seluruh sistem (untuk seluruh komputer), bukan hanya untuk pengguna saat ini.</value>
     <comment>Automatically translated.</comment>
@@ -770,12 +789,20 @@ Tidak boleh mengandung argumen baris perintah! Spasi kosong tidak perlu di-escap
     <value>Menampilkan manifes itu sendiri (satu baris untuk setiap berkas atau direktori).</value>
     <comment>Automatically translated.</comment>
   </data>
+  <data name="OptionMaterializeClean" xml:space="preserve">
+    <value>Hapus implementasi dari proses sebelumnya yang tidak lagi diperlukan.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="OptionMessage" xml:space="preserve">
     <value>Pesan yang ditampilkan saat berinteraksi dengan pengguna.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionNoDownload" xml:space="preserve">
     <value>Jangan unduh aplikasi itu sendiri dulu. Aplikasi tersebut akan diunduh secara otomatis saat pertama kali digunakan.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="OptionNoPackages" xml:space="preserve">
+    <value>Jangan pilih paket bawaan apa pun (implementasi yang disediakan oleh pengelola paket sistem operasi).</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionNotBefore" xml:space="preserve">
@@ -975,8 +1002,8 @@ Jalankan perintah '0install config self_update_uri default' untuk mengaktifkanny
     <comment>Automatically translated.</comment>
   </data>
   <data name="SyncCryptoKeyDescription" xml:space="preserve">
-    <value>Kunci enkripsi ini digunakan untuk mengenkripsi data Anda secara lokal sebelum mengirimkannya ke server.
-Jaga kerahasiaan kunci ini dan gunakan kata sandi yang berbeda. Dengan cara ini, tidak ada yang dapat mengakses data Anda, bahkan jika server tersebut diretas.</value>
+    <value>Kunci enkripsi ini digunakan untuk mengenkripsi data Anda secara lokal sebelum dikirim ke server.
+Jaga kerahasiaan kunci ini dan gunakan kata sandi yang berbeda. Dengan cara ini, tidak ada yang dapat mengakses data Anda, bahkan jika server diretas.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="TooManyArguments" xml:space="preserve">

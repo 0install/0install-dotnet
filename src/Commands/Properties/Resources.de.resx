@@ -83,6 +83,11 @@
 Sie können das Importskript oder die ausführbare Bootstrap-Datei in '{1}' verwenden, um diese Dateien auf einem anderen Computer zu importieren.</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="AllComponentsMaterialized" xml:space="preserve">
+    <value>Alle Komponenten, die erforderlich sind um {0} zu starten, wurden in den Ordner '{1}' kopiert.
+Sie können '{2}' ausführen, um das Programm ohne Zero Install zu starten, auch nachdem Sie den Ordner verschoben haben.</value>
+    <comment>Manually overriden.</comment>
+  </data>
   <data name="AlreadyInImplDirs" xml:space="preserve">
     <value>'{0}' ist bereits in der Liste der benutzerdefinierten Implementierungs-Caches enthalten.</value>
     <comment>Manually overriden.</comment>
@@ -307,6 +312,11 @@ Die Datei muss eine vertrauenswürdige digitale Signatur haben, genauso wie beim
   </data>
   <data name="DescriptionMaintenanceRemove" xml:space="preserve">
     <value>Entfernt die aktuelle Zero-Install-Instanz vom System.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="DescriptionMaterialize" xml:space="preserve">
+    <value>Kopiert das durch eine URI angegebene Programm und alle seine Abhängigkeiten in ein DIRECTORY, zusammen mit einem Startskript, das das Programm ohne Zero Install startet.
+Wenn Sie diesen Befehl erneut mit demselben DIRECTORY ausführen, wird dessen Inhalt aktualisiert.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionRemoveAllApps" xml:space="preserve">
@@ -578,6 +588,10 @@ Sie dürfen unter den Bedingungen der GNU Lesser General Public License Kopien d
     <value>Lokaler Pfad von {0}</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="MaterializeComplete" xml:space="preserve">
+    <value>Die Materialisierung ist abgeschlossen.</value>
+    <comment>Manually overriden.</comment>
+  </data>
   <data name="MissingArguments" xml:space="preserve">
     <value>Fehlende Argumente.</value>
     <comment>Manually overriden.</comment>
@@ -757,6 +771,11 @@ Sie können diese Option mehrfach verwenden, um mehrere mögliche Sprachen anzug
     <value>Legt Zero Install als Bibliothek zur Verwendung durch andere Anwendungen ohne eigene Desktopintegration ab.</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="OptionLink" xml:space="preserve">
+    <value>Erstellt Links zu den Komponenten im Implementierungscache, anstatt diese zu kopieren.
+Dies ist schneller und spart Speicherplatz, allerdings funktioniert das Programm nicht mehr, wenn die Komponenten aus dem Cache entfernt werden.</value>
+    <comment>Manually overriden.</comment>
+  </data>
   <data name="OptionMachine" xml:space="preserve">
     <value>Wendet die Konfiguration maschinenweit (für den gesamten Computer) und nicht nur für den aktuellen Benutzer an.</value>
     <comment>Manually overriden.</comment>
@@ -770,12 +789,20 @@ Darf keine Befehlszeilenargumente enthalten! Leerzeichen müssen nicht escaped w
     <value>Zeigt das Manifest selbst an (eine Zeile für jede Datei und jedes Verzeichnis).</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="OptionMaterializeClean" xml:space="preserve">
+    <value>Entfernt Implementierungen aus früheren Durchläufen, die nicht mehr benötigt werden.</value>
+    <comment>Manually overriden.</comment>
+  </data>
   <data name="OptionMessage" xml:space="preserve">
     <value>Nachricht, die bei Interaktionen mit dem Benutzer angezeigt werden soll.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionNoDownload" xml:space="preserve">
     <value>Lädt die Anwendung selbst noch nicht herunter. Sie wird stattdessen bei der ersten Verwendung automatisch heruntergeladen.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="OptionNoPackages" xml:space="preserve">
+    <value>Wählt keine nativen Pakete aus (Implementierungen, die vom Paketmanager des Betriebssystems bereitgestellt werden).</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionNotBefore" xml:space="preserve">

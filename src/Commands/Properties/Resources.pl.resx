@@ -83,6 +83,11 @@
 Aby zaimportować te pliki na inny komputer, możesz użyć skryptu importu albo pliku wykonywalnego Bootstrap znajdującego się w „{1}”.</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="AllComponentsMaterialized" xml:space="preserve">
+    <value>Wszystkie elementy niezbędne do działania programu „ {0} ” zostały skopiowane do katalogu „{1} ”.
+Możesz uruchomić plik „{2} ”, aby uruchomić program bez korzystania z Zero Install, również po przeniesieniu katalogu.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="AlreadyInImplDirs" xml:space="preserve">
     <value>„{0} ” znajduje się już na liście niestandardowych pamięci podręcznych implementacji.</value>
     <comment>Automatically translated.</comment>
@@ -278,11 +283,11 @@ Zwraca kod zakończenia 0, jeśli wybrano odpowiedni zestaw wersji, a wszystkie 
   </data>
   <data name="DescriptionImport" xml:space="preserve">
     <value>Importuje kanał z pliku lokalnego tak, jakby został pobrany z sieci. Jest to przydatne podczas testowania pliku kanału, aby uniknąć przesyłania go na serwer zdalny w celu ponownego pobrania.
-Plik musi posiadać zaufany podpis cyfrowy, tak jak w przypadku pobierania z sieci.</value>
+Plik musi posiadać zaufany podpis cyfrowy, tak samo jak w przypadku pobierania z sieci.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionImportApps" xml:space="preserve">
-    <value>Importuje zestaw aplikacji i integracji z pulpitem z istniejącego pliku app-list.xml.</value>
+    <value>Importuje zestaw aplikacji i integracji pulpitu z istniejącego pliku app-list.xml.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionIntegrateApp" xml:space="preserve">
@@ -307,6 +312,11 @@ Plik musi posiadać zaufany podpis cyfrowy, tak jak w przypadku pobierania z sie
   </data>
   <data name="DescriptionMaintenanceRemove" xml:space="preserve">
     <value>Usuwa bieżącą instancję programu Zero Install z systemu.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="DescriptionMaterialize" xml:space="preserve">
+    <value>Kopiuje program wskazany przez adres URI wraz ze wszystkimi jego zależnościami do katalogu DIRECTORY, wraz ze skryptem uruchamiającym, który uruchamia program bez korzystania z Zero Install.
+Ponowne uruchomienie tego polecenia z tym samym katalogiem DIRECTORY powoduje aktualizację jego zawartości.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionRemoveAllApps" xml:space="preserve">
@@ -400,7 +410,7 @@ Dodatkowe argumenty określają niestandardowe lokalizacje pamięci podręcznej.
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionStoreServe" xml:space="preserve">
-    <value>Udostępnia implementacje z pamięci podręcznej w postaci archiwów za pośrednictwem protokołu HTTP.</value>
+    <value>Udostępnia implementacje z pamięci podręcznej jako archiwa za pośrednictwem protokołu HTTP.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionStoreVerify" xml:space="preserve">
@@ -578,6 +588,10 @@ Możesz rozpowszechniać kopie tego programu na warunkach określonych w licencj
     <value>Lokalna ścieżka do {0}</value>
     <comment>Automatically translated.</comment>
   </data>
+  <data name="MaterializeComplete" xml:space="preserve">
+    <value>Realizacja zakończona.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="MissingArguments" xml:space="preserve">
     <value>Brakujące argumenty.</value>
     <comment>Automatically translated.</comment>
@@ -591,7 +605,7 @@ Możesz rozpowszechniać kopie tego programu na warunkach określonych w licencj
     <comment>Automatically translated.</comment>
   </data>
   <data name="MustBeAdminForMachineWide" xml:space="preserve">
-    <value>Aby wykonywać operacje obejmujące cały komputer, musisz mieć uprawnienia administratora.</value>
+    <value>Aby wykonywać operacje dotyczące całego komputera, musisz mieć uprawnienia administratora.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="MutexWait" xml:space="preserve">
@@ -603,7 +617,7 @@ Możesz rozpowszechniać kopie tego programu na warunkach określonych w licencj
     <comment>Automatically translated.</comment>
   </data>
   <data name="NeedsGui" xml:space="preserve">
-    <value>Aby skorzystać z tej funkcji, należy użyć wersji Zero Install z interfejsem graficznym.</value>
+    <value>Aby skorzystać z tej funkcji, należy użyć wersji Zero Install z graficznym interfejsem użytkownika.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoAddCommandWithoutAlias" xml:space="preserve">
@@ -672,7 +686,7 @@ Można to zrobić za pomocą polecenia „{0} ”. Będzie to całkowicie niezal
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionBatch" xml:space="preserve">
-    <value>W miarę możliwości automatycznie odpowiada na pytania, stosując wartości domyślne, oraz upraszcza wyświetlanie wyników w konsoli (bez tabel i pasków postępu).</value>
+    <value>W miarę możliwości automatycznie odpowiada na pytania, stosując wartości domyślne, oraz upraszcza wyjście konsoli (bez tabel i pasków postępu).</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionBefore" xml:space="preserve">
@@ -757,6 +771,11 @@ Z tej opcji można skorzystać wielokrotnie, aby określić wiele dopuszczalnych
     <value>Wdróż Zero Install jako bibliotekę do wykorzystania przez inne aplikacje, bez własnej integracji z pulpitem.</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="OptionLink" xml:space="preserve">
+    <value>Tworzy odnośniki do komponentów w pamięci podręcznej implementacji zamiast ich kopiowania.
+Jest to szybsze i pozwala zaoszczędzić miejsce na dysku, ale program przestaje działać, gdy komponenty zostaną usunięte z pamięci podręcznej.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="OptionMachine" xml:space="preserve">
     <value>Zastosuj konfigurację w całym systemie (dla całego komputera), a nie tylko dla bieżącego użytkownika.</value>
     <comment>Automatically translated.</comment>
@@ -770,12 +789,20 @@ Nie może zawierać argumentów wiersza poleceń! Spacje nie wymagają znaków e
     <value>Wyświetla sam manifest (jedna linia dla każdego pliku lub katalogu).</value>
     <comment>Automatically translated.</comment>
   </data>
+  <data name="OptionMaterializeClean" xml:space="preserve">
+    <value>Usuwa implementacje z poprzednich uruchomień, które nie są już potrzebne.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="OptionMessage" xml:space="preserve">
     <value>Komunikat wyświetlany podczas interakcji z użytkownikiem.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionNoDownload" xml:space="preserve">
     <value>Nie pobieraj jeszcze samej aplikacji. Zostanie ona automatycznie pobrana przy pierwszym uruchomieniu.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="OptionNoPackages" xml:space="preserve">
+    <value>Nie wybieraj żadnych pakietów natywnych (implementacji dostarczanych przez menedżera pakietów systemu operacyjnego).</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionNotBefore" xml:space="preserve">
@@ -816,7 +843,7 @@ W trybie offline interfejsy nie są odświeżane, nawet jeśli są nieaktualne, 
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionShow" xml:space="preserve">
-    <value>Wskazuje, gdzie na dysku przechowywane są wybrane komponenty.</value>
+    <value>Pokaż, gdzie na dysku są zapisane wybrane komponenty.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionSource" xml:space="preserve">
@@ -847,7 +874,7 @@ Pojedynczy numer wersji może być użyty zamiast zakresu, aby dopasować tylko 
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionVersionRangeFor" xml:space="preserve">
-    <value>Dla każdej biblioteki lub podkomponentu z podanym {0:URI} określa wersję {1:RANGE} (tak jak w przypadku opcji --version).</value>
+    <value>Dla każdej biblioteki lub podkomponentu z podanym parametrem {0:URI} określa wersję {1:RANGE} (tak jak w przypadku opcji --version).</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionWithStore" xml:space="preserve">

@@ -83,6 +83,11 @@
 インポートスクリプトまたは「{1}」にあるBootstrap実行ファイルを使用して、これらのファイルを別のコンピュータにインポートすることができます。</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="AllComponentsMaterialized" xml:space="preserve">
+    <value>{0} の実行に必要なすべてのコンポーネントが「{1} 」にコピーされました。
+ディレクトリを移動した後も、「{2} 」を実行することで、Zero Installを使用せずにプログラムを起動できます。</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="AlreadyInImplDirs" xml:space="preserve">
     <value>「{0} 」は、カスタム実装キャッシュのリストにすでに含まれています。</value>
     <comment>Automatically translated.</comment>
@@ -112,7 +117,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="AskTryNow" xml:space="preserve">
-    <value>今すぐ試してみますか？</value>
+    <value>今すぐ試してみませんか？</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="AskUpdateCapabilities" xml:space="preserve">
@@ -273,7 +278,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionExport" xml:space="preserve">
-    <value>URIで指定されたプログラムを起動するために必要なすべてのフィードおよび実装を、ディレクトリにエクスポートします。</value>
+    <value>URIで指定されたプログラムを起動するために必要なすべてのフィードおよび実装を、指定されたディレクトリにエクスポートします。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionImport" xml:space="preserve">
@@ -290,7 +295,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionList" xml:space="preserve">
-    <value>ローカルに認識されているすべてのフィードURIを一覧表示します。検索語句が指定された場合、その文字列を含むURIのみが表示されます（大文字小文字は区別されません）。</value>
+    <value>ローカルに認識されているすべてのフィードURIを一覧表示します。検索語が指定された場合、その文字列を含むURIのみが表示されます（大文字小文字は区別されません）。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionListApps" xml:space="preserve">
@@ -307,6 +312,11 @@
   </data>
   <data name="DescriptionMaintenanceRemove" xml:space="preserve">
     <value>システムからZero Installの現在のインスタンスを削除します。</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="DescriptionMaterialize" xml:space="preserve">
+    <value>URIで指定されたプログラムとそのすべての依存関係を、Zero Installを使用せずにプログラムを起動するランチャースクリプトとともに、指定されたディレクトリにコピーします。
+同じディレクトリに対してこのコマンドを再度実行すると、その内容が更新されます。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionRemoveAllApps" xml:space="preserve">
@@ -327,7 +337,7 @@
   </data>
   <data name="DescriptionRun" xml:space="preserve">
     <value>「0install download」と同様の動作をしますが、キャッシュにプログラムが格納されていることを確認した上で、そのプログラムを実行するという点が異なります。
-ダウンロード工程が失敗した場合は、終了ステータス1を返します。それ以外の場合は、実行中のプログラムの終了ステータスが返されます。</value>
+ダウンロード工程で失敗した場合は、終了ステータス1を返します。それ以外の場合は、実行中のプログラムの終了ステータスが返されます。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionSearch" xml:space="preserve">
@@ -353,7 +363,7 @@
   </data>
   <data name="DescriptionStoreAudit" xml:space="preserve">
     <value>キャッシュ内のすべての実装に破損がないことを確認します。
-追加の引数で、カスタムキャッシュの保存場所を指定できます。</value>
+追加の引数により、カスタムキャッシュの保存場所を指定できます。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionStoreCopy" xml:space="preserve">
@@ -578,6 +588,10 @@
     <value>{0}のローカルパス</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="MaterializeComplete" xml:space="preserve">
+    <value>実装完了。</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="MissingArguments" xml:space="preserve">
     <value>引数が不足しています。</value>
     <comment>Automatically translated.</comment>
@@ -676,7 +690,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionBefore" xml:space="preserve">
-    <value>{VERSION} より以前のメインプログラムのバージョンを必要とする。つまり、プログラムの古いバージョンの使用を強制する。</value>
+    <value>{VERSION} より前のバージョンのメインプログラムを必要とする。つまり、プログラムの古いバージョンの使用を強制する。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionCatalogAddSkipVerify" xml:space="preserve">
@@ -757,17 +771,26 @@
     <value>Zero Installをライブラリとして展開し、独自のデスクトップ統合機能を持たない他のアプリケーションから利用できるようにする。</value>
     <comment>Automatically translated.</comment>
   </data>
+  <data name="OptionLink" xml:space="preserve">
+    <value>コンポーネントをコピーする代わりに、実装キャッシュ内のコンポーネントへのリンクを作成します。
+これにより処理が高速化され、ディスク容量も節約できますが、コンポーネントがキャッシュから削除されると、プログラムは動作しなくなります。</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="OptionMachine" xml:space="preserve">
     <value>設定を現在のユーザーだけでなく、マシン全体（コンピュータ全体）に適用します。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionMain" xml:space="preserve">
     <value>デフォルトの代わりに、指定された実行ファイル `{MAIN} ` を実行します。ファイル名が「/」または「\」で始まる場合、そのパスは実装の最上位ディレクトリを基準とした相対パスとなります。それ以外の場合は、デフォルトのメインプログラムが含まれるディレクトリを基準とした相対パスとなります。
-コマンドライン引数を含めてはいけません！ 空白文字はエスケープする必要はありません。</value>
+コマンドライン引数を含めてはいけません！空白文字はエスケープする必要はありません。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionManifest" xml:space="preserve">
     <value>マニフェスト自体を表示する（ファイルまたはディレクトリごとに1行ずつ）。</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="OptionMaterializeClean" xml:space="preserve">
+    <value>以前の実行で生成された、もはや不要な実装を削除します。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionMessage" xml:space="preserve">
@@ -777,6 +800,10 @@
   <data name="OptionNoDownload" xml:space="preserve">
     <value>アプリケーション本体はまだダウンロードしません。代わりに初回使用時に自動的にダウンロードされます。</value>
     <comment>Manually overriden.</comment>
+  </data>
+  <data name="OptionNoPackages" xml:space="preserve">
+    <value>ネイティブパッケージ（オペレーティングシステムのパッケージマネージャーが提供する実装）は選択しないでください。</value>
+    <comment>Automatically translated.</comment>
   </data>
   <data name="OptionNotBefore" xml:space="preserve">
     <value>{VERSION} 以降のバージョンのメイン・プログラムが必要。例えば、バージョン 2.0 以降を実行したい場合は、--not-before=2.0 を使用する。</value>
@@ -843,11 +870,11 @@
     <value>指定された{RANGE} の範囲内のメインプログラムのバージョンを必要とします。
 範囲はパイプ（|）で区切られます。
 各範囲は「START..!END」という形式です。この範囲は、START &lt;= VERSION &lt; END を満たすバージョンに一致します。START または END は省略可能です。
-範囲の代わりに単一のバージョン番号を指定すると、そのバージョンのみに一致させることができます。また、!VERSIONを指定すると、そのバージョンを除くすべてに一致させることができます。</value>
+範囲の代わりに単一のバージョン番号を指定すると、そのバージョンのみに一致し、!VERSIONを指定すると、そのバージョンを除くすべてに一致します。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionVersionRangeFor" xml:space="preserve">
-    <value>指定された{0:URI} を持つライブラリやサブコンポーネントについては、{1:RANGE} のバージョンを指定します（--versionと同様）。</value>
+    <value>指定された{0:URI} を持つライブラリやサブコンポーネントについては、バージョン{1:RANGE} を指定します（--versionの場合と同様）。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionWithStore" xml:space="preserve">
@@ -980,7 +1007,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="TooManyArguments" xml:space="preserve">
-    <value>引数が多すぎます、または不明なオプションが指定されました。</value>
+    <value>引数が多すぎます、または不明なオプションが指定されています。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="TrustedForDomains" xml:space="preserve">

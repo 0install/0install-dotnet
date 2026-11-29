@@ -83,6 +83,12 @@
 Bu dosyaları başka bir bilgisayara aktarmak için '{1}' konumundaki içe aktarma betiğini ya da Ön yükleyici yürütülebilir dosyasını kullanabilirsiniz.</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="AllComponentsMaterialized" xml:space="preserve">
+    <value>{0} çalıştırmak için gereken tüm bileşenler '{1}' içine kopyalandı.
+
+Programı klasörü taşıdıktan sonra da Zero Install olmadan başlatmak için '{2}' komutunu yürütebilirsiniz.</value>
+    <comment>Manually overriden.</comment>
+  </data>
   <data name="AlreadyInImplDirs" xml:space="preserve">
     <value>'{0}' zaten özel uyarlama ön bellekleri listesinde var.</value>
     <comment>Manually overriden.</comment>
@@ -186,7 +192,7 @@ Tüm satırı seçmek için ilk sütuna tıklayın ve sonra bir kaydı silmek i�
   </data>
   <data name="DataGridDefaultAccessPointHelp" xml:space="preserve">
     <value>Bir özelliği varsayılan olarak ayarlamak için ilgili onay kutusunu işaretleyin.
-Bir özelliğin varsayılan durumunu kaldırmak için ilgili onay kutusunun işaretini kaldırın (özellik kullanılabilir olmaya devam eder).</value>
+Bir özelliğin varsayılan durumunu kaldırmak için ilgili onay kutusunun işaretini kaldırın (özellik kullanılabilir olmayı sürdürür).</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DeleteCheckedEntries" xml:space="preserve">
@@ -307,6 +313,12 @@ Ağdan alınırken olduğu gibi, dosya güvenilen bir sayısal imza ile imzalanm
   </data>
   <data name="DescriptionMaintenanceRemove" xml:space="preserve">
     <value>Zero Install uygulamasının geçerli kopyasını sisteminizden kaldırır.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="DescriptionMaterialize" xml:space="preserve">
+    <value>Bir adres ile belirtilen programı ve tüm bağımlılıklarını, programı Zero Install olmadan başlatan bir başlatıcı betiği ile bir KLASÖRE kopyalar.
+
+Bu komutu aynı KLASÖRDEN yeniden yürütmek içeriğini günceller.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionRemoveAllApps" xml:space="preserve">
@@ -578,6 +590,10 @@ Bu yazılımın kopyaları GNU Kısıtlı Genel Kamu Lisansı koşullarına bağ
     <value>{0} için yerel yol</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="MaterializeComplete" xml:space="preserve">
+    <value>Gerçekleştirme tamamlandı.</value>
+    <comment>Manually overriden.</comment>
+  </data>
   <data name="MissingArguments" xml:space="preserve">
     <value>Değişkenler eksik.</value>
     <comment>Manually overriden.</comment>
@@ -632,7 +648,7 @@ Bunu '{0}' kullanarak yapabilirsiniz. Bu, taşınabilir kopyanızdan tamamen ba�
     <comment>Manually overriden.</comment>
   </data>
   <data name="NoSelectionsDocumentUpdate" xml:space="preserve">
-    <value>Seçim belgeleri ile değil, yalnızca akış adresleri ile güncellenebilir.</value>
+    <value>Seçimin belgeleri ile değil, yalnızca akış adresleri ile güncellenebilir.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="NotAvailableInPortableMode" xml:space="preserve">
@@ -757,6 +773,12 @@ Birden çok dil için bu seçenek birden çok kez kullanılabilir.</value>
     <value>Zero Install uygulamasını, kendi masaüstü bütünleştirmesi olmadan diğer uygulamalar tarafından kullanılmak üzere bir kitaplık olarak dağıtır.</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="OptionLink" xml:space="preserve">
+    <value>Uygulama ön belleğindeki bileşenleri kopyalamak yerine bağlantılar oluşturun.
+
+Bu daha hızlıdır ve disk alanından kazandırır. Ancak bileşenler ön bellekten kaldırıldığında program çalışmayı durdurur.</value>
+    <comment>Manually overriden.</comment>
+  </data>
   <data name="OptionMachine" xml:space="preserve">
     <value>Yapılandırmayı geçerli kullanıcı yerine bilgisayar geneline (tüm bilgisayar için) uygular.</value>
     <comment>Manually overriden.</comment>
@@ -770,12 +792,20 @@ Komut satırı değişkenleri içeremez! Boşlukların tırnak ve bölü simgele
     <value>Öge listesini görüntüler (her bir dosya ya da klasör bir satırda).</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="OptionMaterializeClean" xml:space="preserve">
+    <value>Artık gerekli olmayan önceki çalışmalardan gelen uyarlamaları siler.</value>
+    <comment>Manually overriden.</comment>
+  </data>
   <data name="OptionMessage" xml:space="preserve">
     <value>Kullanıcı ile etkileşim sırasında görüntülenecek ileti.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionNoDownload" xml:space="preserve">
     <value>Uygulama hemen indirilmez. İndirmek için ilk kez kullanılması beklenir.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="OptionNoPackages" xml:space="preserve">
+    <value>Herhangi bir doğal paket seçmeyin (işletim sisteminin paket yöneticisi tarafından sağlanan uygulamalar).</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionNotBefore" xml:space="preserve">
