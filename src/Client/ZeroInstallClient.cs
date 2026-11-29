@@ -109,7 +109,8 @@ public class ZeroInstallClient(IProcessLauncher launcher, IProcessLauncher? guiL
     /// <inheritdoc/>
     public void Run(Requirements requirements, bool refresh = false, bool needsTerminal = false, params string[] arguments)
     {
-        var args = new List<string> { "run", "--no-wait" };
+        var args = new List<string> { "run" };
+        if (WindowsUtils.IsWindows) args.Add("--no-wait");
         if (refresh) args.Add("--refresh");
         args.Add(requirements.ToCommandLineArgs());
         args.Add(arguments);
