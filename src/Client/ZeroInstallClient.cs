@@ -179,7 +179,12 @@ public class ZeroInstallClient(IProcessLauncher launcher, IProcessLauncher? guiL
         AddToArgs("--add", add);
         AddToArgs("--remove", remove);
 
-        await Task.Run(() => launcher.RunAndCapture(args.ToArray()));
+        try
+        {
+            await Task.Run(() => launcher.RunAndCapture(args.ToArray()));
+        }
+        catch (NoChangesException)
+        {}
     }
 
     /// <inheritdoc/>
@@ -188,7 +193,12 @@ public class ZeroInstallClient(IProcessLauncher launcher, IProcessLauncher? guiL
         var args = new List<string> { "remove", "--batch", uri.ToStringRfc() };
         if (machineWide) args.Add("--machine");
 
-        launcher.RunAndCapture(args.ToArray());
+        try
+        {
+            launcher.RunAndCapture(args.ToArray());
+        }
+        catch (NoChangesException)
+        {}
     }
 
     /// <inheritdoc/>

@@ -105,10 +105,28 @@ public class ZeroInstallClientTest : TestWithMocks
     }
 
     [Fact]
+    public async Task IntegrateNoChanges()
+    {
+        _launcherMock.Setup(x => x.RunAndCapture(null, "integrate", "--batch", FeedTest.Test1Uri.ToStringRfc(), "--remove", "auto-start"))
+                     .Throws<NoChangesException>();
+
+        await _client.IntegrateAsync(FeedTest.Test1Uri, remove: ["auto-start"]);
+    }
+
+    [Fact]
     public void Remove()
     {
         _launcherMock.Setup(x => x.RunAndCapture(null, "remove", "--batch", FeedTest.Test1Uri.ToStringRfc()))
                      .Returns("");
+
+        _client.Remove(FeedTest.Test1Uri);
+    }
+
+    [Fact]
+    public void RemoveNoChanges()
+    {
+        _launcherMock.Setup(x => x.RunAndCapture(null, "remove", "--batch", FeedTest.Test1Uri.ToStringRfc()))
+                     .Throws<NoChangesException>();
 
         _client.Remove(FeedTest.Test1Uri);
     }
