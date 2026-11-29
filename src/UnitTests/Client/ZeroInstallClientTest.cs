@@ -58,8 +58,10 @@ public class ZeroInstallClientTest : TestWithMocks
     [Fact]
     public void Run()
     {
-        _launcherMock.Setup(x => x.Start("run", "--no-wait", FeedTest.Test1Uri.ToStringRfc(), "--arg"))
-                     .Returns((Process)null!);
+        (WindowsUtils.IsWindows
+                ? _launcherMock.Setup(x => x.Start("run", "--no-wait", FeedTest.Test1Uri.ToStringRfc(), "--arg"))
+                : _launcherMock.Setup(x => x.Start("run", FeedTest.Test1Uri.ToStringRfc(), "--arg")))
+           .Returns((Process)null!);
 
         _client.Run(FeedTest.Test1Uri, arguments: "--arg");
     }
@@ -84,7 +86,9 @@ public class ZeroInstallClientTest : TestWithMocks
                      .Returns(appList.ToXmlString());
 
         var result = _client.GetIntegration(FeedTest.Test1Uri);
-        result.Should().Contain("alias", "auto-start", "capability-registration");
+        result.Should().Contain("alias");
+        result.Should().Contain("auto-start");
+        result.Should().Contain("capability-registration");
     }
 
     [Fact]
