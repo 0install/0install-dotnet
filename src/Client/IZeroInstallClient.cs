@@ -76,6 +76,7 @@ public interface IZeroInstallClient
     /// <param name="needsTerminal">Indicates that the program requires a terminal in order to run.</param>
     /// <param name="arguments">Additional arguments to pass to the program.</param>
     /// <exception cref="IOException">0install could not be launched.</exception>
+    /// <exception cref="TemporarilyUnavailableException">0install is temporarily unavailable. Try again in a few seconds.</exception>
     void Run(Requirements requirements, bool refresh = false, bool needsTerminal = false, params string[] arguments);
 
     /// <summary>
@@ -87,6 +88,7 @@ public interface IZeroInstallClient
     /// <param name="refresh">Fetch fresh copies of all used feeds.</param>
     /// <param name="needsTerminal">Indicates that the program requires a terminal in order to run.</param>
     /// <param name="arguments">Additional arguments to pass to the program.</param>
+    /// <exception cref="TemporarilyUnavailableException">0install is temporarily unavailable. Try again in a few seconds.</exception>
     ProcessStartInfo GetRunStartInfo(Requirements requirements, bool refresh = false, bool needsTerminal = false, params string[] arguments);
 
     /// <summary>
@@ -109,7 +111,6 @@ public interface IZeroInstallClient
     /// <param name="add">The access point categories to add. See <see cref="IntegrationCategories"/> for well-known values.</param>
     /// <param name="remove">The access point categories to remove. See <see cref="IntegrationCategories"/> for well-known values.</param>
     /// <param name="machineWide">Apply the operation machine-wide instead of just for the current user.</param>
-    /// <exception cref="NotAdminException"><paramref name="machineWide"/> was set but the current process is not running with admin rights.</exception>
     /// <exception cref="IOException">0install could not be launched or reported a problem accessing the filesystem.</exception>
     /// <exception cref="UnauthorizedAccessException">0install reported that access to a resource was denied.</exception>
     /// <exception cref="WebException">0install reported a problem downloading a file.</exception>
@@ -125,7 +126,6 @@ public interface IZeroInstallClient
     /// </summary>
     /// <param name="uri">The feed URI of the application.</param>
     /// <param name="machineWide">Apply the operation machine-wide instead of just for the current user.</param>
-    /// <exception cref="NotAdminException"><paramref name="machineWide"/> was set but the current process is not running with admin rights.</exception>
     /// <exception cref="IOException">0install could not be launched or reported a problem accessing the filesystem.</exception>
     /// <exception cref="UnauthorizedAccessException">0install reported that access to a resource was denied.</exception>
     /// <exception cref="OperationCanceledException">The user canceled the operation.</exception>
