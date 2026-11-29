@@ -70,6 +70,10 @@
     <value>现有桌面集成入口 {0} 与新桌面集成入口 {1} 冲突。</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="AliasFileNotOwned" xml:space="preserve">
+    <value>文件“{0} ”并非由 Zero Install 创建。请手动将其删除。</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="AppAlreadyInList" xml:space="preserve">
     <value>应用程序“{0} ”已出现在应用程序列表中。</value>
     <comment>Automatically translated.</comment>
@@ -93,6 +97,14 @@
   <data name="NameInvalidChars" xml:space="preserve">
     <value>名称'{0}'包含无效字符。</value>
     <comment>Manually overriden.</comment>
+  </data>
+  <data name="NameReserved" xml:space="preserve">
+    <value>名称“{0} ”已被保留，不可使用。</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PathAddedToProfile" xml:space="preserve">
+    <value>在“{1} ”文件中，将“{0} ”添加到搜索路径中。请注销并重新登录以使更改生效。</value>
+    <comment>Automatically translated.</comment>
   </data>
   <data name="PleaseConfigSync" xml:space="preserve">
     <value>请使用“0install central”或“0install config”来设置同步功能。</value>

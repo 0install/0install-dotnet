@@ -83,7 +83,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="FoundInstead" xml:space="preserve">
-    <value>Βρέθηκε αντ' αυτού:</value>
+    <value>Αντί αυτού βρέθηκε:</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="ImplementationNotInSelection" xml:space="preserve">

@@ -124,7 +124,7 @@ Intenta especificarlo manualmente.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="MultipleRegisteredAppsDetected" xml:space="preserve">
-    <value>Se han detectado varios registros de nuevas aplicaciones en el Registro. Se selecciona la primera de forma predeterminada.</value>
+    <value>Se han detectado varios registros de nuevas aplicaciones en el Registro. Se selecciona la primera por defecto.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="MultipleTestingVersions" xml:space="preserve">

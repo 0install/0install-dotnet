@@ -83,6 +83,11 @@
 K importu těchto souborů do jiného počítače můžete použít importní skript nebo spouštěcí soubor Bootstrap v {1}.</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="AllComponentsMaterialized" xml:space="preserve">
+    <value>Všechny součásti potřebné ke spuštění programu „ {0} “ byly zkopírovány do adresáře „{1} “.
+Program můžete spustit pomocí souboru „{2} “ i bez použití Zero Install, a to i po přesunutí adresáře.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="AlreadyInImplDirs" xml:space="preserve">
     <value>„{0} “ je již v seznamu vlastních implementačních mezipamětí.</value>
     <comment>Automatically translated.</comment>
@@ -199,7 +204,7 @@ Odškrtnutím políčka zrušíte výchozí nastavení dané funkce (ta však z�
   </data>
   <data name="DeployedPortable" xml:space="preserve">
     <value>Přenosná verze Zero Install byla nasazena na adresu „{0} “.
-Můžete ji spustit pomocí souboru ZeroInstall.exe v daném adresáři.</value>
+Můžete ji spustit spuštěním souboru ZeroInstall.exe v tomto adresáři.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DeployMissingTargetForPortable" xml:space="preserve">
@@ -251,7 +256,7 @@ Můžete ji spustit pomocí souboru ZeroInstall.exe v daném adresáři.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionCatalogSearch" xml:space="preserve">
-    <value>Prohledává registrované katalogy a vyhledává aplikace, které odpovídají zadanému dotazu. Pokud není zadán žádný dotaz, zobrazí se seznam všech aplikací v katalozích.</value>
+    <value>Prohledává registrované katalogy a hledá aplikace, které odpovídají zadanému dotazu. Pokud není zadán žádný dotaz, zobrazí se seznam všech aplikací v katalozích.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionCentral" xml:space="preserve">
@@ -290,7 +295,7 @@ Soubor musí mít důvěryhodný digitální podpis, stejně jako při stahován
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionList" xml:space="preserve">
-    <value>Zobrazuje seznam všech lokálně známých URI kanálů. Pokud je zadán vyhledávací výraz, zobrazí se pouze URI obsahující tento řetězec (bez rozlišování velkých a malých písmen).</value>
+    <value>Zobrazuje seznam všech lokálně známých adres URI kanálů. Pokud je zadán vyhledávací výraz, zobrazí se pouze adresy URI obsahující tento řetězec (bez rozlišování velkých a malých písmen).</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionListApps" xml:space="preserve">
@@ -307,6 +312,11 @@ Soubor musí mít důvěryhodný digitální podpis, stejně jako při stahován
   </data>
   <data name="DescriptionMaintenanceRemove" xml:space="preserve">
     <value>Odstraní aktuální instanci Zero Install ze systému.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="DescriptionMaterialize" xml:space="preserve">
+    <value>Zkopíruje program určený pomocí URI a všechny jeho závislosti do adresáře DIRECTORY spolu se spouštěcím skriptem, který program spustí bez použití Zero Install.
+Opětovné spuštění tohoto příkazu se stejným adresářem DIRECTORY aktualizuje jeho obsah.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionRemoveAllApps" xml:space="preserve">
@@ -387,7 +397,7 @@ Další argumenty určují vlastní umístění mezipaměti.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionStorePurge" xml:space="preserve">
-    <value>Odstraní všechny implementace z mezipaměti. Tento příkaz použijte k vyčištění systému před odstraněním Zero Install. Ruční smazání adresářů mezipaměti může být obtížné kvůli seznamům přístupových práv (ACL) systému NTFS, které chrání implementace před úpravami.
+    <value>Odstraní všechny implementace z mezipaměti. Tento příkaz použijte k vyčištění systému před odinstalací Zero Install. Ruční odstranění adresářů mezipaměti může být obtížné kvůli seznamům přístupových práv (ACL) systému NTFS, které chrání implementace před úpravami.
 Další argumenty určují vlastní umístění mezipaměti.</value>
     <comment>Automatically translated.</comment>
   </data>
@@ -578,6 +588,10 @@ Kopie tohoto programu můžete šířit v souladu s podmínkami licence GNU Less
     <value>Místní cesta k {0}</value>
     <comment>Automatically translated.</comment>
   </data>
+  <data name="MaterializeComplete" xml:space="preserve">
+    <value>Realizace dokončena.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="MissingArguments" xml:space="preserve">
     <value>Chybějící argumenty.</value>
     <comment>Automatically translated.</comment>
@@ -624,7 +638,7 @@ To můžete provést pomocí příkazu „{0} “. Tato instalace bude zcela nez
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoMachineWideIntegrationFromPerUser" xml:space="preserve">
-    <value>Zero Install běží z adresáře specifického pro daného uživatele. Aby fungovala integrace na pracovní plochu v rámci celého počítače, je třeba jej nasadit do adresáře přístupného všem uživatelům.</value>
+    <value>Zero Install běží z adresáře specifického pro daného uživatele. Aby fungovala integrace na úrovni celého počítače, je třeba jej nasadit do adresáře přístupného všem uživatelům.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoRunWithEmptyCommand" xml:space="preserve">
@@ -757,17 +771,26 @@ Tuto možnost můžete použít vícekrát a určit tak více přijatelných jaz
     <value>Nasadí Zero Install jako knihovnu pro použití jinými aplikacemi, bez vlastní integrace do pracovní plochy.</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="OptionLink" xml:space="preserve">
+    <value>Vytváří odkazy na komponenty v implementační mezipaměti namísto jejich kopírování.
+Toto řešení je rychlejší a šetří místo na disku, ale program přestane fungovat, jakmile jsou komponenty z mezipaměti odstraněny.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="OptionMachine" xml:space="preserve">
     <value>Použije konfiguraci pro celý počítač, nikoli pouze pro aktuálního uživatele.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionMain" xml:space="preserve">
-    <value>Spustí zadaný spustitelný soubor {MAIN} namísto výchozího. Pokud začíná znakem '/' nebo '\', je cesta relativní k nejvyššímu adresáři implementace, v opačném případě je relativní k adresáři obsahujícímu výchozí hlavní program.
-Nesmí obsahovat argumenty příkazového řádku! Mezery není třeba escapovat.</value>
+    <value>Spustí zadaný spustitelný soubor {MAIN} namísto výchozího. Pokud název začíná znakem '/' nebo '\', je cesta relativní k nejvyššímu adresáři dané implementace, v opačném případě je relativní k adresáři obsahujícímu výchozí hlavní program.
+Nesmí obsahovat argumenty příkazového řádku! Mezery není nutné escapovat.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionManifest" xml:space="preserve">
     <value>Zobrazí samotný manifest (jeden řádek pro každý soubor nebo adresář).</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="OptionMaterializeClean" xml:space="preserve">
+    <value>Odstraňuje implementace z předchozích spuštění, které již nejsou potřebné.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionMessage" xml:space="preserve">
@@ -777,6 +800,10 @@ Nesmí obsahovat argumenty příkazového řádku! Mezery není třeba escapovat
   <data name="OptionNoDownload" xml:space="preserve">
     <value>Samotnou aplikaci zatím nestáhne. Ta se místo toho automaticky stáhne při prvním použití.</value>
     <comment>Manually overriden.</comment>
+  </data>
+  <data name="OptionNoPackages" xml:space="preserve">
+    <value>Nevybírejte žádné nativní balíčky (implementace poskytované správcem balíčků operačního systému).</value>
+    <comment>Automatically translated.</comment>
   </data>
   <data name="OptionNotBefore" xml:space="preserve">
     <value>Vyžaduje verzi hlavního programu nejméně {VERSION}. Např. pokud chcete spustit verzi 2.0 nebo novější, použijte --not-before=2.0.</value>
@@ -847,7 +874,7 @@ Místo rozsahu lze použít jedno číslo verze, aby se vyhledala pouze tato ver
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionVersionRangeFor" xml:space="preserve">
-    <value>Pro libovolnou knihovnu nebo podkomponentu s daným {0:URI} určuje verzi {1:RANGE} (stejně jako u --version).</value>
+    <value>Pro jakoukoli knihovnu nebo podkomponentu s daným {0:URI} určuje verzi {1:RANGE} (stejně jako u --version).</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionWithStore" xml:space="preserve">

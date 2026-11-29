@@ -83,6 +83,11 @@
 Puteți utiliza scriptul de import sau fișierul executabil Bootstrap din „{1} ” pentru a importa aceste fișiere pe un alt computer.</value>
     <comment>Automatically translated.</comment>
   </data>
+  <data name="AllComponentsMaterialized" xml:space="preserve">
+    <value>Toate componentele necesare pentru rularea programului „ {0} ” au fost copiate în „{1} ”.
+Puteți rula „{2} ” pentru a porni programul fără Zero Install, chiar și după mutarea directorului.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="AlreadyInImplDirs" xml:space="preserve">
     <value>„{0} ” se află deja în lista cache-urilor de implementare personalizate.</value>
     <comment>Automatically translated.</comment>
@@ -185,7 +190,7 @@ Selectați o linie întreagă făcând clic în prima coloană, apoi apăsați t
     <comment>Automatically translated.</comment>
   </data>
   <data name="DataGridDefaultAccessPointHelp" xml:space="preserve">
-    <value>Bifați o casetă de selectare pentru a seta o funcționalitate ca handler implicit dorit.
+    <value>Bifați o casetă de selectare pentru a seta o funcționalitate ca gestionar implicit dorit.
 Debifați o casetă de selectare pentru a elimina statutul implicit al unei funcționalități (aceasta rămâne totuși disponibilă).</value>
     <comment>Automatically translated.</comment>
   </data>
@@ -286,7 +291,7 @@ Fișierul trebuie să aibă o semnătură digitală de încredere, la fel ca în
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionIntegrateApp" xml:space="preserve">
-    <value>Adaugă o aplicație la lista de aplicații (dacă nu există) și o integrează în mediul desktop.</value>
+    <value>Adaugă o aplicație la lista de aplicații (dacă nu există) și o integrează în mediul de lucru al desktopului.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionList" xml:space="preserve">
@@ -307,6 +312,11 @@ Fișierul trebuie să aibă o semnătură digitală de încredere, la fel ca în
   </data>
   <data name="DescriptionMaintenanceRemove" xml:space="preserve">
     <value>Elimină instanța curentă a Zero Install din sistem.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="DescriptionMaterialize" xml:space="preserve">
+    <value>Copiază programul specificat printr-un URI și toate dependențele sale într-un DIRECTORY, împreună cu un script de lansare care pornește programul fără Zero Install.
+Rularea din nou a acestei comenzi cu același DIRECTORY actualizează conținutul acestuia.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionRemoveAllApps" xml:space="preserve">
@@ -370,7 +380,7 @@ Un argument suplimentar specifică o locație personalizată pentru cache-ul de 
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionStoreList" xml:space="preserve">
-    <value>Afișează toate directoarele cache de implementare.</value>
+    <value>Afișează toate directoarele de cache de implementare.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionStoreListImplementations" xml:space="preserve">
@@ -433,7 +443,7 @@ Aceasta este similară cu comanda „0install download --refresh”, cu excepți
     <comment>Automatically translated.</comment>
   </data>
   <data name="DesktopIntegration" xml:space="preserve">
-    <value>Integrare cu desktopul</value>
+    <value>Integrare în desktop</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DesktopIntegrationApply" xml:space="preserve">
@@ -578,6 +588,10 @@ Puteți redistribui copii ale acestui program în conformitate cu termenii Licen
     <value>Calea locală către {0}</value>
     <comment>Automatically translated.</comment>
   </data>
+  <data name="MaterializeComplete" xml:space="preserve">
+    <value>Materializare finalizată.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="MissingArguments" xml:space="preserve">
     <value>Argumente lipsă.</value>
     <comment>Automatically translated.</comment>
@@ -676,7 +690,7 @@ Puteți face acest lucru folosind comanda „{0} ”. Aceasta va fi complet inde
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionBefore" xml:space="preserve">
-    <value>Necesită o versiune a programului principal mai veche decât {VERSION}, adică impune utilizarea unei versiuni mai vechi a programului.</value>
+    <value>Necesită o versiune a programului principal anterioară versiunii {VERSION}, adică impune utilizarea unei versiuni mai vechi a programului.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionCatalogAddSkipVerify" xml:space="preserve">
@@ -688,7 +702,7 @@ Puteți face acest lucru folosind comanda „{0} ”. Aceasta va fi complet inde
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionCommand" xml:space="preserve">
-    <value>În loc să executați comanda implicită, utilizați {COMMAND}. Numele de comenzi valide sunt specificate în feed-ul programului.
+    <value>În loc să executați comanda implicită, utilizați {COMMAND}. Numele comenzilor valide sunt specificate în feed-ul programului.
 Setați la gol („”) pentru a ignora comanda în timpul selecției.</value>
     <comment>Automatically translated.</comment>
   </data>
@@ -713,7 +727,7 @@ Setați la gol („”) pentru a ignora comanda în timpul selecției.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionExportIncludeZeroInstall" xml:space="preserve">
-    <value>Include chiar și Zero Install în export, alături de aplicație.</value>
+    <value>Include chiar Zero Install în export, alături de aplicație.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionExportNoImplementations" xml:space="preserve">
@@ -757,6 +771,11 @@ Puteți utiliza această opțiune de mai multe ori pentru a specifica mai multe 
     <value>Implementați Zero Install ca bibliotecă pentru a fi utilizată de alte aplicații fără propria integrare în desktop.</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="OptionLink" xml:space="preserve">
+    <value>Creează legături către componentele din cache-ul de implementare, în loc să le copieze.
+Această metodă este mai rapidă și economisește spațiu pe disc, dar programul încetează să funcționeze atunci când componentele sunt eliminate din cache.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="OptionMachine" xml:space="preserve">
     <value>Aplică configurația la nivel de sistem (pentru întregul computer), nu doar pentru utilizatorul curent.</value>
     <comment>Automatically translated.</comment>
@@ -770,12 +789,20 @@ Nu poate conține argumente de linie de comandă! Spațiile nu trebuie să fie e
     <value>Afișează manifestul propriu-zis (o linie pentru fiecare fișier sau director).</value>
     <comment>Automatically translated.</comment>
   </data>
+  <data name="OptionMaterializeClean" xml:space="preserve">
+    <value>Elimină implementările din rulările anterioare care nu mai sunt necesare.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="OptionMessage" xml:space="preserve">
     <value>Mesaj care se afișează în timpul interacțiunii cu utilizatorul.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionNoDownload" xml:space="preserve">
     <value>Nu descărcați încă aplicația propriu-zisă. Aceasta va fi descărcată automat la prima utilizare.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="OptionNoPackages" xml:space="preserve">
+    <value>Nu selectați niciun pachet nativ (implementări furnizate de managerul de pachete al sistemului de operare).</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionNotBefore" xml:space="preserve">
@@ -840,7 +867,7 @@ Nu poate conține argumente de linie de comandă! Spațiile nu trebuie să fie e
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionVersionRange" xml:space="preserve">
-    <value>Este necesară o versiune a programului principal din intervalul dat {RANGE}.
+    <value>Este necesară o versiune a programului principal din intervalul {RANGE}.
 Intervalele sunt separate prin bare verticale (|).
 Fiecare interval are forma „START..!END”. Intervalul corespunde versiunilor în care START &lt;= VERSION &lt; END. Valoarea de început sau de sfârșit poate fi omisă.
 Se poate utiliza un singur număr de versiune în locul unui interval pentru a corespunde doar acelei versiuni, sau !VERSION pentru a corespunde tuturor versiunilor, cu excepția acelei versiuni.</value>
@@ -894,7 +921,7 @@ Poate conține argumente de linie de comandă. Spațiile trebuie să fie escapat
     <comment>Automatically translated.</comment>
   </data>
   <data name="ReopenTerminal" xml:space="preserve">
-    <value>Este posibil să fie necesar să închideți și să redeschideți terminalul pentru ca această modificare să aibă efect.</value>
+    <value>Este posibil să fie necesar să închideți și să redeschideți terminalul pentru ca această modificare să intre în vigoare.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="ResetList" xml:space="preserve">

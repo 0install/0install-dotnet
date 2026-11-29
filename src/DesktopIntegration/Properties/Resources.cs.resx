@@ -70,6 +70,10 @@
     <value>Stávající přístupový bod {0} je v konfliktu s novým přístupovým bodem {1}.</value>
     <comment>Automatically translated.</comment>
   </data>
+  <data name="AliasFileNotOwned" xml:space="preserve">
+    <value>Soubor „{0} “ nebyl vytvořen programem Zero Install. Odstraňte jej prosím ručně.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="AppAlreadyInList" xml:space="preserve">
     <value>Aplikace „{0} “ je již v seznamu aplikací.</value>
     <comment>Automatically translated.</comment>
@@ -93,6 +97,14 @@
   <data name="NameInvalidChars" xml:space="preserve">
     <value>Název ‚‚{0}‘‘ obsahuje neplatné znaky.</value>
     <comment>Manually overriden.</comment>
+  </data>
+  <data name="NameReserved" xml:space="preserve">
+    <value>Název „{0} “ je vyhrazen a nelze jej použít.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PathAddedToProfile" xml:space="preserve">
+    <value>Do vyhledávací cesty (PATH) v souboru „{1} “ bylo přidáno „{0} “. Aby se tato změna projevila, je třeba se odhlásit a znovu přihlásit.</value>
+    <comment>Automatically translated.</comment>
   </data>
   <data name="PleaseConfigSync" xml:space="preserve">
     <value>K nastavení synchronizace použijte prosím příkazy „0install central“ nebo „0install config“.</value>
@@ -125,7 +137,7 @@
   </data>
   <data name="SyncServerDataDamaged" xml:space="preserve">
     <value>Data aktuálně uložená na serveru Sync jsou poškozená.
-Data uložená na serveru můžete nahradit spuštěním průvodce řešením problémů (k němu se dostanete kliknutím pravým tlačítkem myši na tlačítko „Sync“) nebo provedením příkazu „0install sync --reset=server“.</value>
+Data uložená na serveru můžete nahradit spuštěním průvodce řešením problémů (k němu se dostanete kliknutím pravým tlačítkem myši na tlačítko „Sync“) nebo spuštěním příkazu „0install sync --reset=server“.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="SyncUploading" xml:space="preserve">

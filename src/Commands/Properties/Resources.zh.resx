@@ -83,6 +83,11 @@
 你可以使用{1} 中的导入脚本或 Bootstrap 可执行文件，将这些文件导入另一台计算机。</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="AllComponentsMaterialized" xml:space="preserve">
+    <value>运行{0} 所需的所有组件已复制到 '{1}' 目录中。
+您可运行 '{2}' 来启动该程序，无需通过 Zero Install，即使在移动该目录后亦可。</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="AlreadyInImplDirs" xml:space="preserve">
     <value>'{0}' 已列入自定义实现缓存列表。</value>
     <comment>Manually overriden.</comment>
@@ -116,7 +121,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="AskUpdateCapabilities" xml:space="preserve">
-    <value>您是否希望更新任何现有的桌面集成以反映此变更？
+    <value>您是否希望更新任何现有的桌面集成以反映这一变化？
 如果您选择“是”，则可能会移除存在兼容性问题的集成。
 如果您选择“否”，Zero Install 将继续使用旧版功能。</value>
     <comment>Automatically translated.</comment>
@@ -260,7 +265,7 @@
   </data>
   <data name="DescriptionConfig" xml:space="preserve">
     <value>查看或修改配置设置。
-若不带参数，则显示所有设置及其当前值。若带一个参数，则显示指定设置的当前值。若带两个参数，则将该设置设为给定值；若给定值为“{0} ”，则将其重置为默认值。</value>
+若不带参数，则显示所有设置及其当前值。若带一个参数，则显示指定设置的当前值。若带两个参数，则将该设置设为给定的值；若给定值为“{0} ”，则将其重置为默认值。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionDigest" xml:space="preserve">
@@ -309,6 +314,11 @@
     <value>从系统中移除当前运行的 Zero Install 实例。</value>
     <comment>Automatically translated.</comment>
   </data>
+  <data name="DescriptionMaterialize" xml:space="preserve">
+    <value>将由 URI 指定的程序及其所有依赖项复制到一个目录中，并附带一个启动脚本，该脚本可在不使用 Zero Install 的情况下启动该程序。
+再次使用该命令并指定相同的目录，即可更新该目录的内容。</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="DescriptionRemoveAllApps" xml:space="preserve">
     <value>从应用程序列表中移除所有应用程序，并撤销任何桌面环境集成。在卸载 Zero Install 之前，请使用此命令清理系统。</value>
     <comment>Automatically translated.</comment>
@@ -335,8 +345,8 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionSelect" xml:space="preserve">
-    <value>根据 URI 选择程序版本，并选择其所有依赖项的兼容版本。
-如果成功选定了一组版本，则返回退出状态 0；如果无法找到一致的版本集，则返回状态 1。</value>
+    <value>根据 URI 选择程序的某个版本，以及所有依赖项的兼容版本。
+如果成功选定了一组版本，则返回退出状态 0；如果无法找到一致的版本组合，则返回状态 1。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionSelfUpdate" xml:space="preserve">
@@ -353,7 +363,7 @@
   </data>
   <data name="DescriptionStoreAudit" xml:space="preserve">
     <value>检查缓存中的所有实现是否完好无损。
-通过附加参数可指定自定义缓存位置。</value>
+通过附加参数指定自定义缓存位置。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionStoreCopy" xml:space="preserve">
@@ -571,12 +581,16 @@
   </data>
   <data name="LicenseInfo" xml:space="preserve">
     <value>在法律允许的范围内，本程序不提供任何形式的保证。
-您可以根据 GNU 较宽松通用公共许可证的条款，重新分发本程序的副本。</value>
+您可以根据 GNU 较少通用公共许可证的条款，重新分发本程序的副本。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="LocalPathOf" xml:space="preserve">
     <value>{0} 的本地路径</value>
     <comment>Manually overriden.</comment>
+  </data>
+  <data name="MaterializeComplete" xml:space="preserve">
+    <value>实现完成。</value>
+    <comment>Automatically translated.</comment>
   </data>
   <data name="MissingArguments" xml:space="preserve">
     <value>缺少参数。</value>
@@ -603,7 +617,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="NeedsGui" xml:space="preserve">
-    <value>如需使用此功能，请使用 Zero Install 的图形界面版本。</value>
+    <value>请使用 Zero Install 的图形界面（GUI）版本来实现此功能。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoAddCommandWithoutAlias" xml:space="preserve">
@@ -619,12 +633,12 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoIntegrationFromPortable" xml:space="preserve">
-    <value>Zero Install 目前处于便携模式。若要实现桌面集成，需将其部署到永久位置。
-您可以通过执行“{0} ”来完成此操作。这样部署的版本将与您的便携版完全独立。</value>
+    <value>Zero Install 目前处于便携模式。若要实现桌面集成，需要将其部署到永久位置。
+您可以使用 '{0}' 命令完成此操作。这样部署的版本将与您的便携版完全独立。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoMachineWideIntegrationFromPerUser" xml:space="preserve">
-    <value>Zero Install 当前运行于用户专属目录中。为实现全机桌面集成，需将其部署到所有用户均可访问的目录中。</value>
+    <value>Zero Install 当前运行于用户专属目录中。为实现全机范围的桌面集成，需将其部署到所有用户均可访问的目录中。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoRunWithEmptyCommand" xml:space="preserve">
@@ -757,6 +771,11 @@
     <value>将 Zero Install 作为库进行部署，供其他应用程序使用，而无需其自身的桌面集成功能。</value>
     <comment>Automatically translated.</comment>
   </data>
+  <data name="OptionLink" xml:space="preserve">
+    <value>创建指向实现缓存中组件的链接，而不是复制这些组件。
+这样速度更快且节省磁盘空间，但当组件从缓存中移除时，程序将停止运行。</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="OptionMachine" xml:space="preserve">
     <value>将配置应用于整台计算机（而非仅当前用户）。</value>
     <comment>Automatically translated.</comment>
@@ -770,12 +789,20 @@
     <value>显示清单文件本身（每个文件或目录占一行）。</value>
     <comment>Automatically translated.</comment>
   </data>
+  <data name="OptionMaterializeClean" xml:space="preserve">
+    <value>删除先前运行中不再需要的实现。</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="OptionMessage" xml:space="preserve">
     <value>与用户交互时显示的消息。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionNoDownload" xml:space="preserve">
     <value>暂不下载应用程序本身。该应用程序将在首次使用时自动下载。</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="OptionNoPackages" xml:space="preserve">
+    <value>请勿选择任何原生软件包（即由操作系统包管理器提供的实现）。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionNotBefore" xml:space="preserve">
@@ -832,7 +859,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionVerbose" xml:space="preserve">
-    <value>显示更详细的输出信息。若需显示更详细的输出信息，请连续使用两次。</value>
+    <value>显示更详细的输出信息。若需显示更详细的输出信息，请重复执行两次。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionVersion" xml:space="preserve">
@@ -841,7 +868,7 @@
   </data>
   <data name="OptionVersionRange" xml:space="preserve">
     <value>要求主程序的版本号在给定的{RANGE} 范围内。
-范围之间用竖线 (|) 分隔。
+范围用竖线 (|) 分隔。
 每个范围的格式为“START..!END”。该范围匹配满足 START &lt;= VERSION &lt; END 的版本。起始值或结束值可以省略。
 可以使用单个版本号代替范围，以仅匹配该版本；或者使用 !VERSION 来匹配除该版本以外的所有版本。</value>
     <comment>Automatically translated.</comment>

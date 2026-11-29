@@ -63,19 +63,19 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="CopyFiles" xml:space="preserve">
-    <value>Copierea fișierelor</value>
-    <comment>Automatically translated.</comment>
+    <value>Se copiază fișierele</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DeleteInfoFileContent" xml:space="preserve">
-    <value>Acest director este un cache de implementare. Fișierele de aici sunt setate ca fiind numai pentru citire prin permisiunile sistemului de fișiere. Acest lucru împiedică ștergerea lor în mod normal.
+    <value>Acest director este un cache de implementare. Fișierele de aici sunt setate ca fiind numai pentru citire prin intermediul permisiunilor sistemului de fișiere. Acest lucru împiedică ștergerea lor în mod normal.
 
-Dacă doriți să ștergeți o singură implementare, puteți utiliza această linie de comandă:
+Dacă doriți să ștergeți o singură implementare, puteți utiliza următoarea comandă:
 {0}
 
-Dacă doriți să ștergeți întregul director, puteți utiliza această linie de comandă:
+Dacă doriți să ștergeți întregul director, puteți utiliza următoarea comandă:
 {1}
 
-Dacă doriți să ștergeți întregul director fără a utiliza Zero Install, puteți utiliza această linie de comandă:
+Dacă doriți să ștergeți întregul director fără a utiliza Zero Install, puteți utiliza următoarea comandă:
 {2}</value>
     <comment>Automatically translated.</comment>
   </data>
@@ -294,7 +294,7 @@ Puteți șterge fișierul „{1} ” pentru a remedia problema. Este posibil ca 
     <comment>Automatically translated.</comment>
   </data>
   <data name="WrongPassphrase" xml:space="preserve">
-    <value>Fraza de acces introdusă este incorectă.</value>
+    <value>Frază de acces introdusă este incorectă.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="XmlSignatureInvalidEnd" xml:space="preserve">

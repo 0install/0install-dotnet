@@ -83,6 +83,11 @@
 Vous pouvez utiliser le script d'importation ou le fichier Bootstrap exécutable situé dans '{1}' pour importer ces fichiers sur un autre ordinateur.</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="AllComponentsMaterialized" xml:space="preserve">
+    <value>Tous les composants nécessaires au fonctionnement de {0} ont été copiés dans «{1} ».
+Vous pouvez exécuter «{2} » pour lancer le programme sans Zero Install, même après avoir déplacé le répertoire.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="AlreadyInImplDirs" xml:space="preserve">
     <value>'{0}' figure déjà dans la liste des caches d'implémentation personnalisés.</value>
     <comment>Manually overriden.</comment>
@@ -286,7 +291,7 @@ Le fichier doit posséder une signature digitale de confiance, comme s'il était
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionIntegrateApp" xml:space="preserve">
-    <value>Ajoute une application à la liste des applications (si elle n'y figure pas) et l'intègre à l'environnement de bureau.</value>
+    <value>Ajoute une application à la liste des applications (si elle n'y figure pas) et l'intègre dans l'environnement de bureau.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionList" xml:space="preserve">
@@ -307,6 +312,11 @@ Le fichier doit posséder une signature digitale de confiance, comme s'il était
   </data>
   <data name="DescriptionMaintenanceRemove" xml:space="preserve">
     <value>Supprime l'instance actuelle de Zero Install du système.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="DescriptionMaterialize" xml:space="preserve">
+    <value>Copie le programme spécifié par une URI et toutes ses dépendances dans un RÉPERTOIRE, ainsi qu'un script de lancement qui démarre le programme sans passer par Zero Install.
+L'exécution de cette commande à nouveau avec le même RÉPERTOIRE met à jour son contenu.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionRemoveAllApps" xml:space="preserve">
@@ -424,8 +434,8 @@ Des arguments supplémentaires permettent de spécifier des emplacements de cach
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionUpdate" xml:space="preserve">
-    <value>Vérifie la présence de mises à jour du programme et les télécharge si nécessaire.
-Ce fonctionnement est similaire à la commande « 0install download --refresh », à la différence près qu'il affiche des informations indiquant si des modifications ont été détectées.</value>
+    <value>Vérifie la présence de mises à jour du programme et les télécharge le cas échéant.
+Ce fonctionnement est similaire à la commande « 0install download --refresh », à la différence qu'il affiche des informations indiquant si des modifications ont été détectées.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionUpdateApps" xml:space="preserve">
@@ -562,7 +572,7 @@ Une balise &lt;feed-for&gt; indique la compatibilité du flux.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="KioskModeNotInCatalog" xml:space="preserve">
-    <value>Le mode kiosque est activé et « {0} » n'apparaît pas dans le catalogue.</value>
+    <value>Le mode kiosque est activé et « {0} » ne figure pas dans le catalogue.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="LaterVersionNotSelected" xml:space="preserve">
@@ -578,6 +588,10 @@ Vous pouvez redistribuer des copies de ce programme suivant les termes de la “
     <value>Chemin d'accès local de {0}</value>
     <comment>Automatically translated.</comment>
   </data>
+  <data name="MaterializeComplete" xml:space="preserve">
+    <value>Matérialisation terminée.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="MissingArguments" xml:space="preserve">
     <value>Arguments manquants.</value>
     <comment>Manually overriden.</comment>
@@ -591,7 +605,7 @@ Vous pouvez redistribuer des copies de ce programme suivant les termes de la “
     <comment>Manually overriden.</comment>
   </data>
   <data name="MustBeAdminForMachineWide" xml:space="preserve">
-    <value>Vous devez disposer des droits d'administrateur pour effectuer des opérations à l'échelle de l'ordinateur.</value>
+    <value>Vous devez disposer des droits d'administrateur pour effectuer des opérations à l'échelle de la machine.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="MutexWait" xml:space="preserve">
@@ -757,6 +771,11 @@ Vous pouvez utiliser cette option plusieurs fois pour spécifier plusieurs langu
     <value>Déploie Zero Install en tant que bibliothèque pouvant être utilisée par d'autres applications, sans intégration propre au bureau.</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="OptionLink" xml:space="preserve">
+    <value>Crée des liens vers les composants dans le cache d'implémentation au lieu de les copier.
+Cette méthode est plus rapide et permet d'économiser de l'espace disque, mais le programme cesse de fonctionner lorsque les composants sont supprimés du cache.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="OptionMachine" xml:space="preserve">
     <value>Applique la configuration au niveau de la machine (pour tout le monde) au lieu d'uniquement au niveau de l'utilisateur courant.</value>
     <comment>Manually overriden.</comment>
@@ -770,6 +789,10 @@ Ne doit pas contenir d'arguments de ligne de commande ! Les espaces n'ont pas be
     <value>Affiche le manifeste (une ligne pour chaque fichier ou répertoire).</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="OptionMaterializeClean" xml:space="preserve">
+    <value>Supprime les implémentations issues d'exécutions précédentes qui ne sont plus nécessaires.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="OptionMessage" xml:space="preserve">
     <value>Message à afficher lors des interactions avec l'utilisateur.</value>
     <comment>Automatically translated.</comment>
@@ -777,6 +800,10 @@ Ne doit pas contenir d'arguments de ligne de commande ! Les espaces n'ont pas be
   <data name="OptionNoDownload" xml:space="preserve">
     <value>Ne télécharge pas encore l'application elle-même. Elle sera téléchargée automatiquement lors de la première utilisation.</value>
     <comment>Manually overriden.</comment>
+  </data>
+  <data name="OptionNoPackages" xml:space="preserve">
+    <value>Ne sélectionnez aucun paquet natif (implémentations fournies par le gestionnaire de paquets du système d'exploitation).</value>
+    <comment>Automatically translated.</comment>
   </data>
   <data name="OptionNotBefore" xml:space="preserve">
     <value>Requiert une version du programme principal non antérieure à {VERSION}. Par exemple, si vous souhaitez lancer la version 2.0 ou ultérieure, utilisez --not-before=2.0.</value>
@@ -856,7 +883,7 @@ Toutefois, les nouveaux téléchargements ne seront pas enregistrés dans ce ré
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionWrapper" xml:space="preserve">
-    <value>Au lieu d'exécuter directement le programme choisi, exécutez {COMMAND} PROGRAM ARGS. Cela est utile pour exécuter des débogueurs et des outils de traçage sur le programme (plutôt que sur Zero Install !).
+    <value>Au lieu d'exécuter directement le programme choisi, utilisez la commande {COMMAND} PROGRAMME ARGUMENTS. Cela est utile pour exécuter des débogueurs et des outils de traçage sur le programme (plutôt que sur Zero Install !).
 Notez que le wrapper est exécuté dans l’environnement sélectionné par le programme ; par conséquent, ce mécanisme ne peut pas être utilisé pour le sandboxing.
 Peut contenir des arguments de ligne de commande. Les espaces doivent être échappés !</value>
     <comment>Automatically translated.</comment>
@@ -894,7 +921,7 @@ Peut contenir des arguments de ligne de commande. Les espaces doivent être éch
     <comment>Manually overriden.</comment>
   </data>
   <data name="ReopenTerminal" xml:space="preserve">
-    <value>Vous devrez peut-être fermer puis rouvrir votre terminal pour que cela prenne effet.</value>
+    <value>Il se peut que vous deviez fermer puis rouvrir votre terminal pour que cela prenne effet.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="ResetList" xml:space="preserve">

@@ -234,7 +234,7 @@ Nouvelle date : {2}</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="UnknownPackageID" xml:space="preserve">
-    <value>«{0} » n'est pas un identifiant reconnu dans le gestionnaire de paquets {1}.</value>
+    <value>«{0} » n'est pas un identifiant reconnu par le gestionnaire de paquets {1}.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="UntrustedKeys" xml:space="preserve">

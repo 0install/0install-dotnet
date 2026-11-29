@@ -83,6 +83,11 @@
 Для импорта этих файлов на другой компьютер можно использовать скрипт импорта или исполняемый файл Bootstrap в '{1}'.</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="AllComponentsMaterialized" xml:space="preserve">
+    <value>Все компоненты, необходимые для работы {0}, были скопированы в папку «{1} ».
+Вы можете запустить файл «{2} », чтобы запустить программу без использования Zero Install, в том числе после перемещения каталога.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="AlreadyInImplDirs" xml:space="preserve">
     <value>«{0} » уже находится в списке пользовательских кэшей реализации.</value>
     <comment>Automatically translated.</comment>
@@ -251,7 +256,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionCatalogSearch" xml:space="preserve">
-    <value>Выполняет поиск в зарегистрированных каталогах приложений, соответствующих указанному запросу. Если запрос не указан, отображается список всех приложений из каталогов.</value>
+    <value>Выполняет поиск в зарегистрированных каталогах приложений, соответствующих заданному запросу. Если запрос не указан, отображается список всех приложений из каталогов.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionCentral" xml:space="preserve">
@@ -286,7 +291,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionIntegrateApp" xml:space="preserve">
-    <value>Добавляет приложение в список приложений (если оно отсутствует) и интегрирует его в рабочий стол.</value>
+    <value>Добавляет приложение в список приложений (если его нет) и интегрирует его в рабочий стол.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionList" xml:space="preserve">
@@ -307,6 +312,11 @@
   </data>
   <data name="DescriptionMaintenanceRemove" xml:space="preserve">
     <value>Удаляет текущий экземпляр Zero Install из системы.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="DescriptionMaterialize" xml:space="preserve">
+    <value>Копирует программу, указанную URI, и все её зависимости в DIRECTORY вместе со скриптом запуска, который запускает программу без использования Zero Install.
+Повторный запуск этой команды с тем же DIRECTORY обновляет его содержимое.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionRemoveAllApps" xml:space="preserve">
@@ -578,6 +588,10 @@
     <value>Локальный путь к {0}</value>
     <comment>Automatically translated.</comment>
   </data>
+  <data name="MaterializeComplete" xml:space="preserve">
+    <value>Реализация завершена.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="MissingArguments" xml:space="preserve">
     <value>Отсутствуют аргументы.</value>
     <comment>Automatically translated.</comment>
@@ -721,7 +735,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionForceSelfUpdate" xml:space="preserve">
-    <value>Выполняет обновление, даже если установленная версия совпадает с текущей или является более новой.</value>
+    <value>Выполняет обновление, даже если установленная в данный момент версия такая же или более новая.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionHelp" xml:space="preserve">
@@ -757,17 +771,26 @@
     <value>Развёртывает Zero Install в качестве библиотеки для использования другими приложениями, без собственной интеграции с рабочим столом.</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="OptionLink" xml:space="preserve">
+    <value>Создавайте ссылки на компоненты в кэше реализации вместо их копирования.
+Это быстрее и экономит место на диске, но программа перестает работать, когда компоненты удаляются из кэша.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="OptionMachine" xml:space="preserve">
     <value>Применить настройки ко всему компьютеру, а не только к текущему пользователю.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionMain" xml:space="preserve">
-    <value>Запускает указанный исполняемый файл {MAIN} вместо файла по умолчанию. Если путь начинается с символа «/» или «\», то он является относительным по отношению к корневому каталогу реализации, в противном случае — по отношению к каталогу, содержащему основную программу по умолчанию.
+    <value>Запускает указанный исполняемый файл {MAIN} вместо файла по умолчанию. Если путь начинается с символа «/» или «\», то он относится к корневому каталогу реализации, в противном случае — к каталогу, содержащему основную программу по умолчанию.
 Не может содержать аргументов командной строки! Пробелы не требуют экранирования.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionManifest" xml:space="preserve">
     <value>Отображение самого манифеста (по одной строке для каждого файла или каталога).</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="OptionMaterializeClean" xml:space="preserve">
+    <value>Удаляет реализации из предыдущих запусков, которые больше не требуются.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionMessage" xml:space="preserve">
@@ -777,6 +800,10 @@
   <data name="OptionNoDownload" xml:space="preserve">
     <value>Не загружать само приложение сейчас. Вместо этого оно будет автоматически загружено при первом использовании.</value>
     <comment>Manually overriden.</comment>
+  </data>
+  <data name="OptionNoPackages" xml:space="preserve">
+    <value>Не выбирайте никаких нативных пакетов (реализации, предоставляемые менеджером пакетов операционной системы).</value>
+    <comment>Automatically translated.</comment>
   </data>
   <data name="OptionNotBefore" xml:space="preserve">
     <value>Требуется версия основной программы не ниже {VERSION}. Например, если вы хотите запустить версию 2.0 или более позднюю, используйте опцию --not-before=2.0.</value>
@@ -788,7 +815,7 @@
   </data>
   <data name="OptionOffline" xml:space="preserve">
     <value>Работает в автономном режиме, отменяя настройки по умолчанию.
-В автономном режиме интерфейсы не обновляются, даже если они устарели, и более новые версии программ не будут загружаться, даже если инжектор уже знает о них (например, из предыдущего обновления).</value>
+В автономном режиме интерфейсы не обновляются, даже если они устарели, и более новые версии программ не загружаются, даже если инжектор уже знает о них (например, из предыдущего обновления).</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionOS" xml:space="preserve">
@@ -847,7 +874,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionVersionRangeFor" xml:space="preserve">
-    <value>Для любой библиотеки или подкомпонента с заданным параметром {0:URI} указывает версию {1:RANGE} (так же, как и при использовании опции --version).</value>
+    <value>Для любой библиотеки или подкомпонента с заданным параметром {0:URI} указывает версию {1:RANGE} (так же, как и при использовании параметра --version).</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionWithStore" xml:space="preserve">

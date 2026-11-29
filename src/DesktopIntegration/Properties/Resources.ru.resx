@@ -70,6 +70,10 @@
     <value>Существующий элемент интеграции {0} конфликтует с новым элементом интеграции {1}.</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="AliasFileNotOwned" xml:space="preserve">
+    <value>Файл «{0} » не был создан Zero Install. Пожалуйста, удалите его вручную.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="AppAlreadyInList" xml:space="preserve">
     <value>Приложение «{0} » уже находится в списке приложений.</value>
     <comment>Automatically translated.</comment>
@@ -94,6 +98,14 @@
     <value>Имя '{0}' содержит недопустимые символы.</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="NameReserved" xml:space="preserve">
+    <value>Название «{0} » зарезервировано и не может использоваться.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PathAddedToProfile" xml:space="preserve">
+    <value>Добавьте «{0} » в путь поиска в файле «{1} ». Чтобы изменения вступили в силу, выйдите из системы и войдите в неё заново.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="PleaseConfigSync" xml:space="preserve">
     <value>Для настройки Sync используйте команды «0install central» или «0install config».</value>
     <comment>Automatically translated.</comment>
@@ -116,7 +128,7 @@
   </data>
   <data name="SyncCryptoKeyInvalid" xml:space="preserve">
     <value>Введенный вами криптографический ключ для синхронизации неверный. Пожалуйста, проверьте настройки синхронизации.
-Вы можете изменить криптографический ключ, используемый на сервере, запустив мастер устранения неполадок (щелкните правой кнопкой мыши по кнопке «Синхронизация», чтобы перейти к нему) или выполнив команду «0install sync --reset=server».</value>
+Вы можете изменить криптографический ключ, используемый на сервере, запустив мастер устранения неполадок (щелкните правой кнопкой мыши по кнопке «Синхронизация», чтобы открыть его) или выполнив команду «0install sync --reset=server».</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="SyncDownloading" xml:space="preserve">
@@ -125,7 +137,7 @@
   </data>
   <data name="SyncServerDataDamaged" xml:space="preserve">
     <value>Данные, хранящиеся в настоящее время на сервере Sync, повреждены.
-Вы можете заменить данные, хранящиеся на сервере, запустив мастер устранения неполадок (щелкните правой кнопкой мыши по кнопке «Sync», чтобы перейти к нему) или выполнив команду «0install sync --reset=server».</value>
+Вы можете заменить данные, хранящиеся на сервере, запустив мастер устранения неполадок (щелкните правой кнопкой мыши по кнопке «Sync», чтобы открыть его) или выполнив команду «0install sync --reset=server».</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="SyncUploading" xml:space="preserve">

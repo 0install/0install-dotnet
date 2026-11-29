@@ -120,7 +120,7 @@ Zkuste jej zadat ručně.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="MultipleLocalImplementations" xml:space="preserve">
-    <value>Neexistuje žádná implementace s ID „{0} “ a je možné si vybrat z několika lokálních implementací.</value>
+    <value>Neexistuje žádná implementace s ID „{0} “ a je k dispozici několik lokálních implementací, ze kterých lze vybírat.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="MultipleRegisteredAppsDetected" xml:space="preserve">

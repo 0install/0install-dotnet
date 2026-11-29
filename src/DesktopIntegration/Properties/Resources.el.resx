@@ -70,6 +70,10 @@
     <value>Το υπάρχον σημείο πρόσβασης {0} είναι σε σύγκρουση με το νέο σημείο πρόσβασης {1}.</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="AliasFileNotOwned" xml:space="preserve">
+    <value>Το αρχείο «{0} » δεν δημιουργήθηκε από το Zero Install. Παρακαλώ διαγράψτε το χειροκίνητα.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="AppAlreadyInList" xml:space="preserve">
     <value>Η εφαρμογή '{0}' είναι ήδη στη λίστα εφαρμογών.</value>
     <comment>Manually overriden.</comment>
@@ -93,6 +97,14 @@
   <data name="NameInvalidChars" xml:space="preserve">
     <value>Το όνομα '{0}' περιέχει μη έγκυρους χαρακτήρες.</value>
     <comment>Manually overriden.</comment>
+  </data>
+  <data name="NameReserved" xml:space="preserve">
+    <value>Το όνομα «{0} » είναι κατοχυρωμένο και δεν μπορεί να χρησιμοποιηθεί.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PathAddedToProfile" xml:space="preserve">
+    <value>Προστέθηκε η διαδρομή «{0} » στη διαδρομή αναζήτησης (PATH) στο αρχείο «{1} ». Αποσυνδεθείτε και συνδεθείτε ξανά για να εφαρμοστούν οι αλλαγές.</value>
+    <comment>Automatically translated.</comment>
   </data>
   <data name="PleaseConfigSync" xml:space="preserve">
     <value>Παρακαλούμε χρησιμοποιήστε «0install central» ή «0install config» για να ρυθμίσετε τον Συγχρονισμό.</value>

@@ -70,6 +70,10 @@
     <value>Jalur akses yang ada saat ini {0} bertentangan dengan jalur akses yang baru {1}.</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="AliasFileNotOwned" xml:space="preserve">
+    <value>Berkas '{0}' tidak dibuat oleh Zero Install. Silakan hapus berkas tersebut secara manual.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="AppAlreadyInList" xml:space="preserve">
     <value>Aplikasi '{0}' sudah ada dalam daftar aplikasi.</value>
     <comment>Manually overriden.</comment>
@@ -93,6 +97,14 @@
   <data name="NameInvalidChars" xml:space="preserve">
     <value>Nama '{0}' mengandung karakter yang tidak valid.</value>
     <comment>Manually overriden.</comment>
+  </data>
+  <data name="NameReserved" xml:space="preserve">
+    <value>Nama '{0}' telah dipesan dan tidak dapat digunakan.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PathAddedToProfile" xml:space="preserve">
+    <value>Tambahkan '{0}' ke jalur pencarian (PATH) di '{1}'. Keluar dan masuk kembali agar perubahan ini berlaku.</value>
+    <comment>Automatically translated.</comment>
   </data>
   <data name="PleaseConfigSync" xml:space="preserve">
     <value>Gunakan '0install central' atau '0install config' untuk mengatur Sinkronisasi.</value>

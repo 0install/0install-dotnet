@@ -83,6 +83,11 @@
 Μπορείτε να χρησιμοποιήσετε το σενάριο εισαγωγής ή το εκτελέσιμο αρχείο Bootstrap που βρίσκεται στο φάκελο «{1} » για να εισαγάγετε αυτά τα αρχεία σε έναν άλλο υπολογιστή.</value>
     <comment>Automatically translated.</comment>
   </data>
+  <data name="AllComponentsMaterialized" xml:space="preserve">
+    <value>Όλα τα στοιχεία που απαιτούνται για την εκτέλεση του {0} έχουν αντιγραφεί στο '{1}'.
+Μπορείτε να εκτελέσετε το '{2}' για να ξεκινήσετε το πρόγραμμα χωρίς το Zero Install, ακόμη και μετά τη μετακίνηση του καταλόγου.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="AlreadyInImplDirs" xml:space="preserve">
     <value>Το «{0}» βρίσκεται ήδη στη λίστα των προσαρμοσμένων προσωρινών αποθηκευτικών χώρων υλοποίησης.</value>
     <comment>Manually overriden.</comment>
@@ -171,7 +176,7 @@
   </data>
   <data name="ConfirmPurge" xml:space="preserve">
     <value>Θέλετε να διαγράψετε όλα τα αρχεία εφαρμογών από την προσωρινή μνήμη του Zero Install;
-Αυτά τα αρχεία μπορούν να κατεβαστούν ξανά, αν χρειαστεί.</value>
+Αυτά τα αρχεία μπορούν να ξανακατεβαστούν αν χρειαστεί.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="ConfirmRemoveAll" xml:space="preserve">
@@ -307,6 +312,11 @@
   </data>
   <data name="DescriptionMaintenanceRemove" xml:space="preserve">
     <value>Αφαιρεί την τρέχουσα παρουσία του Zero Install από το σύστημα.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="DescriptionMaterialize" xml:space="preserve">
+    <value>Αντιγράφει το πρόγραμμα που καθορίζεται από ένα URI και όλες τις εξαρτήσεις του σε έναν DIRECTORY, μαζί με ένα σενάριο εκκίνησης που ξεκινά το πρόγραμμα χωρίς το Zero Install.
+Η εκ νέου εκτέλεση αυτής της εντολής με τον ίδιο DIRECTORY ενημερώνει το περιεχόμενό του.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionRemoveAllApps" xml:space="preserve">
@@ -578,6 +588,10 @@
     <value>Τοπική διαδρομή του {0}</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="MaterializeComplete" xml:space="preserve">
+    <value>Η υλοποίηση ολοκληρώθηκε.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="MissingArguments" xml:space="preserve">
     <value>Λείπουν ορίσματα.</value>
     <comment>Manually overriden.</comment>
@@ -757,6 +771,11 @@
     <value>Εγκαταστήστε το Zero Install ως βιβλιοθήκη για χρήση από άλλες εφαρμογές χωρίς δική του ενσωμάτωση στην επιφάνεια εργασίας.</value>
     <comment>Automatically translated.</comment>
   </data>
+  <data name="OptionLink" xml:space="preserve">
+    <value>Δημιουργεί συνδέσμους προς τα στοιχεία στην προσωρινή μνήμη υλοποίησης αντί να τα αντιγράφει.
+Αυτό είναι ταχύτερο και εξοικονομεί χώρο στο δίσκο, αλλά το πρόγραμμα σταματά να λειτουργεί όταν τα στοιχεία αφαιρεθούν από την προσωρινή μνήμη.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="OptionMachine" xml:space="preserve">
     <value>Εφαρμογή της διαμόρφωσης σε επίπεδο συστήματος (για ολόκληρο τον υπολογιστή) αντί μόνο για τον τρέχοντα χρήστη.</value>
     <comment>Manually overriden.</comment>
@@ -770,6 +789,10 @@
     <value>Εμφάνιση του ίδιου του manifest (μία γραμμή για κάθε αρχείο ή κατάλογο).</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="OptionMaterializeClean" xml:space="preserve">
+    <value>Αφαίρεση υλοποιήσεων από προηγούμενες εκτελέσεις που δεν απαιτούνται πλέον.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="OptionMessage" xml:space="preserve">
     <value>Μήνυμα που εμφανίζεται κατά την αλληλεπίδραση με τον χρήστη.</value>
     <comment>Automatically translated.</comment>
@@ -777,6 +800,10 @@
   <data name="OptionNoDownload" xml:space="preserve">
     <value>Μην κάνετε λήψη της εφαρμογής ακόμη. Θα μεταφορτωθεί αυτόματα κατά την πρώτη χρήση αντ 'αυτού.</value>
     <comment>Manually overriden.</comment>
+  </data>
+  <data name="OptionNoPackages" xml:space="preserve">
+    <value>Μην επιλέξετε κανένα εγγενές πακέτο (υλοποιήσεις που παρέχονται από τον διαχειριστή πακέτων του λειτουργικού συστήματος).</value>
+    <comment>Automatically translated.</comment>
   </data>
   <data name="OptionNotBefore" xml:space="preserve">
     <value>Απαιτείται μια έκδοση του κύριου προγράμματος, οχι νωρίτερα απο {VERSION}. Π.χ., αν θέλετε να εκτελέσετε την έκδοση 2.0 ή νεότερη έκδοση, χρησιμοποιήστε  --not-before=2.0.</value>

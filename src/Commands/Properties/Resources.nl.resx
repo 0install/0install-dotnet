@@ -63,7 +63,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="AliasCreated" xml:space="preserve">
-    <value>Er is een alias met de naam '{0}' voor '{1}' aangemaakt.</value>
+    <value>Er is een alias met de naam '{0}' aangemaakt voor '{1}'.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="AliasNotFound" xml:space="preserve">
@@ -82,6 +82,11 @@
     <value>Alle onderdelen die nodig zijn voor de uitvoering van {0}, zijn geëxporteerd naar "{1}".
 U kunt het importscript of het Bootstrap-bestand in "{1}" gebruiken om deze bestanden op een andere computer te importeren.</value>
     <comment>Manually overriden.</comment>
+  </data>
+  <data name="AllComponentsMaterialized" xml:space="preserve">
+    <value>Alle componenten die nodig zijn om {0} uit te voeren, zijn gekopieerd naar '{1}'.
+U kunt '{2}' uitvoeren om het programma zonder Zero Install te starten, ook nadat u de map hebt verplaatst.</value>
+    <comment>Automatically translated.</comment>
   </data>
   <data name="AlreadyInImplDirs" xml:space="preserve">
     <value>'{0}' staat al in de lijst met aangepaste implementatiecaches.</value>
@@ -122,7 +127,7 @@ Als u 'Nee' selecteert, blijft Zero Install de oude mogelijkheden gebruiken.</va
     <comment>Automatically translated.</comment>
   </data>
   <data name="CachedImplementations" xml:space="preserve">
-    <value>Implementaties in de cache</value>
+    <value>In de cache opgeslagen implementaties</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="Cancel" xml:space="preserve">
@@ -142,7 +147,7 @@ Als u 'Nee' selecteert, blijft Zero Install de oude mogelijkheden gebruiken.</va
     <comment>Automatically translated.</comment>
   </data>
   <data name="CatalogSources" xml:space="preserve">
-    <value>Bronnen van de catalogus</value>
+    <value>Bronnen catalogus</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="Change" xml:space="preserve">
@@ -273,12 +278,12 @@ Geeft een exitstatus van 0 terug als er een geschikte set versies is geselecteer
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionExport" xml:space="preserve">
-    <value>Exporteert alle feeds en implementaties die nodig zijn om het door een URI gespecificeerde programma te starten naar een DIRECTORY.</value>
+    <value>Exporteert alle feeds en implementaties die nodig zijn om het via een URI opgegeven programma te starten naar een DIRECTORY.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionImport" xml:space="preserve">
-    <value>Importeert een feed vanuit een lokaal bestand, alsof deze via het netwerk is gedownload. Dit is handig bij het testen van een feedbestand, om te voorkomen dat het naar een externe server moet worden geüpload om het vervolgens opnieuw te downloaden.
-Het bestand moet een betrouwbare digitale handtekening hebben, net als bij het ophalen via het netwerk.</value>
+    <value>Importeert een feed vanuit een lokaal bestand, alsof deze van het netwerk is gedownload. Dit is handig bij het testen van een feedbestand, om te voorkomen dat het naar een externe server moet worden geüpload om het vervolgens opnieuw te downloaden.
+Het bestand moet een betrouwbare digitale handtekening hebben, net als bij het ophalen vanaf het netwerk.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionImportApps" xml:space="preserve">
@@ -309,6 +314,11 @@ Het bestand moet een betrouwbare digitale handtekening hebben, net als bij het o
     <value>Verwijdert de huidige instantie van Zero Install uit het systeem.</value>
     <comment>Automatically translated.</comment>
   </data>
+  <data name="DescriptionMaterialize" xml:space="preserve">
+    <value>Kopieert het programma dat door een URI wordt gespecificeerd en alle bijbehorende afhankelijkheden naar een DIRECTORY, samen met een opstartscript dat het programma start zonder Zero Install.
+Als je dit commando nogmaals uitvoert met dezelfde DIRECTORY, wordt de inhoud ervan bijgewerkt.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="DescriptionRemoveAllApps" xml:space="preserve">
     <value>Verwijdert alle applicaties uit de applicatielijst en maakt eventuele integratie met de desktopomgeving ongedaan. Gebruik deze opdracht om het systeem op te schonen voordat u Zero Install verwijdert.</value>
     <comment>Automatically translated.</comment>
@@ -336,7 +346,7 @@ Geeft een exitstatus van 1 terug als de downloadstap is mislukt. Anders is de ex
   </data>
   <data name="DescriptionSelect" xml:space="preserve">
     <value>Selecteert een versie van het programma die wordt geïdentificeerd door een URI, en compatibele versies van alle bijbehorende afhankelijkheden.
-Geeft een exitstatus van 0 terug als er een set versies is geselecteerd, en een status van 1 als er geen consistente set kon worden gevonden.</value>
+Geeft een afsluitstatus van 0 terug als er een set versies is geselecteerd, en een status van 1 als er geen consistente set kon worden gevonden.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionSelfUpdate" xml:space="preserve">
@@ -578,6 +588,10 @@ Je mag kopieën van dit programma verspreiden onder de voorwaarden van de GNU Le
     <value>Lokaal pad van {0}</value>
     <comment>Automatically translated.</comment>
   </data>
+  <data name="MaterializeComplete" xml:space="preserve">
+    <value>Realisatie voltooid.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="MissingArguments" xml:space="preserve">
     <value>Ontbrekende argumenten.</value>
     <comment>Automatically translated.</comment>
@@ -757,6 +771,11 @@ U kunt deze optie meerdere keren gebruiken om meerdere toegestane talen op te ge
     <value>Installeer Zero Install als bibliotheek voor gebruik door andere applicaties zonder eigen desktopintegratie.</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="OptionLink" xml:space="preserve">
+    <value>Maak koppelingen naar de componenten in de implementatiecache in plaats van ze te kopiëren.
+Dit gaat sneller en bespaart schijfruimte, maar het programma werkt niet meer wanneer de componenten uit de cache worden verwijderd.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="OptionMachine" xml:space="preserve">
     <value>Pas de configuratie toe op de hele computer in plaats van alleen voor de huidige gebruiker.</value>
     <comment>Automatically translated.</comment>
@@ -770,12 +789,20 @@ Mag geen opdrachtregelargumenten bevatten! Spaties hoeven niet te worden geësca
     <value>Geef het manifest zelf weer (één regel per bestand of map).</value>
     <comment>Automatically translated.</comment>
   </data>
+  <data name="OptionMaterializeClean" xml:space="preserve">
+    <value>Verwijder implementaties van eerdere uitvoeringen die niet langer nodig zijn.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="OptionMessage" xml:space="preserve">
     <value>Bericht dat wordt weergegeven bij interactie met de gebruiker.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionNoDownload" xml:space="preserve">
     <value>Download de applicatie zelf nog niet. Deze wordt in plaats daarvan automatisch gedownload bij het eerste gebruik.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="OptionNoPackages" xml:space="preserve">
+    <value>Selecteer geen native pakketten (implementaties die worden aangeboden door de pakketbeheerder van het besturingssysteem).</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionNotBefore" xml:space="preserve">
@@ -832,7 +859,7 @@ In de offline-modus worden interfaces niet vernieuwd, zelfs niet als ze verouder
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionVerbose" xml:space="preserve">
-    <value>Uitgebreidere uitvoer. Gebruik deze optie twee keer voor een nog uitgebreidere uitvoer.</value>
+    <value>Uitgebreidere uitvoer. Gebruik deze optie twee keer voor nog uitgebreidere uitvoer.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionVersion" xml:space="preserve">

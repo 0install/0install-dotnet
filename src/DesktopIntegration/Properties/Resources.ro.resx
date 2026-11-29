@@ -70,6 +70,10 @@
     <value>Punctul de acces existent {0} este în conflict cu noul punct de acces {1}.</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="AliasFileNotOwned" xml:space="preserve">
+    <value>Fișierul „{0} ” nu a fost creat de Zero Install. Vă rugăm să îl ștergeți manual.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="AppAlreadyInList" xml:space="preserve">
     <value>Aplicația '{0}' se află deja în lista de aplicații.</value>
     <comment>Manually overriden.</comment>
@@ -93,6 +97,14 @@
   <data name="NameInvalidChars" xml:space="preserve">
     <value>Numele '{0}' conține caractere invalide.</value>
     <comment>Manually overriden.</comment>
+  </data>
+  <data name="NameReserved" xml:space="preserve">
+    <value>Numele „{0} ” este rezervat și nu poate fi utilizat.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PathAddedToProfile" xml:space="preserve">
+    <value>S-a adăugat „{0} ” la calea de căutare din „{1} ”. Deconectați-vă și reconectați-vă pentru ca această modificare să aibă efect.</value>
+    <comment>Automatically translated.</comment>
   </data>
   <data name="PleaseConfigSync" xml:space="preserve">
     <value>Vă rugăm să utilizați "0install central" sau "0install config" pentru a configura Sync.</value>

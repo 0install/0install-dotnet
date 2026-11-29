@@ -83,6 +83,11 @@
 Você pode usar o script de importação ou o arquivo executável do Bootstrap em "{1}" para importar esses arquivos em outro computador.</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="AllComponentsMaterialized" xml:space="preserve">
+    <value>Todos os componentes necessários para executar o {0} foram copiados para '{1}'.
+Você pode executar '{2}' para iniciar o programa sem o Zero Install, mesmo após ter movido o diretório.</value>
+    <comment>Manually overriden.</comment>
+  </data>
   <data name="AlreadyInImplDirs" xml:space="preserve">
     <value>'{0}' já está na lista de caches de implementação personalizados.</value>
     <comment>Manually overriden.</comment>
@@ -307,6 +312,11 @@ O arquivo deve ter uma assinatura digital confiável, como ao buscar na rede.</v
   </data>
   <data name="DescriptionMaintenanceRemove" xml:space="preserve">
     <value>Remove a instância atual do Zero Install do sistema.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="DescriptionMaterialize" xml:space="preserve">
+    <value>Copia o programa especificado por um URI e todas as suas dependências para um DIRETÓRIO, juntamente com um script de inicialização que inicia o programa sem o Zero Install.
+Executar este comando novamente com o mesmo DIRETÓRIO atualiza seu conteúdo.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionRemoveAllApps" xml:space="preserve">
@@ -578,6 +588,10 @@ Você pode redistribuir cópias deste programa sob os termos da GNU Lesser Gener
     <value>Caminho local do {0}</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="MaterializeComplete" xml:space="preserve">
+    <value>A materialização foi concluída.</value>
+    <comment>Manually overriden.</comment>
+  </data>
   <data name="MissingArguments" xml:space="preserve">
     <value>Argumentos faltando.</value>
     <comment>Manually overriden.</comment>
@@ -757,6 +771,11 @@ Você pode usar essa opção várias vezes para especificar vários idiomas acei
     <value>Implante o Zero Install como uma biblioteca para uso por outros aplicativos sem sua própria integração da área de trabalho.</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="OptionLink" xml:space="preserve">
+    <value>Crie links para os componentes no cache de implementação, em vez de copiá-los.
+Isso é mais rápido e economiza espaço em disco, mas o programa deixa de funcionar quando os componentes são removidos do cache.</value>
+    <comment>Manually overriden.</comment>
+  </data>
   <data name="OptionMachine" xml:space="preserve">
     <value>Aplique a configuração em toda a máquina (para todo o computador) em vez de apenas para o usuário atual.</value>
     <comment>Manually overriden.</comment>
@@ -770,12 +789,20 @@ Não pode conter argumentos de linha de comando! Os espaços em branco não prec
     <value>Exiba o próprio manifesto (uma linha para cada arquivo ou pasta).</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="OptionMaterializeClean" xml:space="preserve">
+    <value>Remova as implementações de execuções anteriores que não sejam mais necessárias.</value>
+    <comment>Manually overriden.</comment>
+  </data>
   <data name="OptionMessage" xml:space="preserve">
     <value>Mensagem a ser exibida durante as interações com o usuário.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionNoDownload" xml:space="preserve">
     <value>Não baixa o aplicativo em si ainda. Será baixado automaticamente no primeiro uso.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="OptionNoPackages" xml:space="preserve">
+    <value>Não selecione nenhum pacote nativo (implementações fornecidas pelo gerenciador de pacotes do sistema operacional).</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionNotBefore" xml:space="preserve">

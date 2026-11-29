@@ -70,6 +70,10 @@
     <value>Istniejący punkt dostępu {0} jest w konflikcie z nowym punktem dostępu {1}.</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="AliasFileNotOwned" xml:space="preserve">
+    <value>Plik „{0} ” nie został utworzony przez Zero Install. Proszę usunąć go ręcznie.</value>
+    <comment>Automatically translated.</comment>
+  </data>
   <data name="AppAlreadyInList" xml:space="preserve">
     <value>Aplikacja '{0}' znajduje się już na liście aplikacji.</value>
     <comment>Manually overriden.</comment>
@@ -93,6 +97,14 @@
   <data name="NameInvalidChars" xml:space="preserve">
     <value>Nazwa „{0}” zawiera nieprawidłowe znaki.</value>
     <comment>Manually overriden.</comment>
+  </data>
+  <data name="NameReserved" xml:space="preserve">
+    <value>Nazwa „{0} ” jest zastrzeżona i nie można jej używać.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PathAddedToProfile" xml:space="preserve">
+    <value>Dodano „{0} ” do ścieżki wyszukiwania w pliku „{1} ”. Aby zmiany zaczęły obowiązywać, należy się wylogować i ponownie zalogować.</value>
+    <comment>Automatically translated.</comment>
   </data>
   <data name="PleaseConfigSync" xml:space="preserve">
     <value>Użyj "0install central" lub "0install config", aby skonfigurować Sync.</value>

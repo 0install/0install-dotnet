@@ -70,6 +70,10 @@
     <value>Var olan {0} erişim noktası yeni {1} erişim noktası ile çakışıyor.</value>
     <comment>Manually overriden.</comment>
   </data>
+  <data name="AliasFileNotOwned" xml:space="preserve">
+    <value>'{0}' dosyası Zero Install tarafından oluşturulmamış. Lütfen el ile silin.</value>
+    <comment>Manually overriden.</comment>
+  </data>
   <data name="AppAlreadyInList" xml:space="preserve">
     <value>'{0}' uygulaması zaten uygulama listesinde var.</value>
     <comment>Manually overriden.</comment>
@@ -92,6 +96,14 @@
   </data>
   <data name="NameInvalidChars" xml:space="preserve">
     <value>'{0}' adında geçersiz karakterler var.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="NameReserved" xml:space="preserve">
+    <value>'{0}' adı ayrılmıştır ve kullanılamaz.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="PathAddedToProfile" xml:space="preserve">
+    <value>'{0}', '{1}' içinde arama PATH değişkenine eklendi. Bunun etkili olması için oturumunuzu kapatıp yeniden açın.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="PleaseConfigSync" xml:space="preserve">
