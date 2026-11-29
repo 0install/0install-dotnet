@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Client library | Zero Install .NET API </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Client library | Zero Install .NET API ">
+      
+      
+      <link rel="icon" href="favicon.ico">
+      <link rel="stylesheet" href="public/docfx.min.css">
+      <link rel="stylesheet" href="public/main.css">
+      <meta name="docfx:navrel" content="toc.html">
+      <meta name="docfx:tocrel" content="docs/toc.html">
+      
+      <meta name="docfx:rel" content="">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/0install/0install-dotnet/blob/2.30.1/doc/client.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="index.html">
+            <img id="logo" class="svg" src="logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="client-library">
+<h1 id="client-library">Client library</h1>
+
+<p>The <a class="xref" href="api/ZeroInstall.Client.html">ZeroInstall.Client</a> namespace allows you to invoke Zero Install commands from within other applications.</p>
+<h2 id="setup">Setup</h2>
+<p>Use <a class="xref" href="api/ZeroInstall.Client.ZeroInstallClient.html#ZeroInstall_Client_ZeroInstallClient_Detect">Detect</a> to find the Zero Install instance on the current system. This gives you an instance of <a class="xref" href="api/ZeroInstall.Client.IZeroInstallClient.html">IZeroInstallClient</a>, which enables easy programmatic access to a subset of the <a class="xref" href="cli.html">Command-line interface</a>.</p>
+<pre><code class="lang-csharp">var zeroInstall = ZeroInstallClient.Detect;
+</code></pre>
+<p>Most methods take <a class="xref" href="api/ZeroInstall.Model.Requirements.html">Requirements</a> describing the program. A <a class="xref" href="api/ZeroInstall.Model.FeedUri.html">FeedUri</a> converts to <code>Requirements</code> implicitly. Create <code>Requirements</code> explicitly for more control, e.g., to run a specific command or restrict the versions:</p>
+<pre><code class="lang-csharp">var requirements = new Requirements(feedUri, command: &quot;test&quot;)
+{
+    Versions = new VersionRange(&quot;..!2&quot;) // Stay on 1.x
+};
+</code></pre>
+<h3 id="getting-your-own-feed-uri">Getting your own feed URI</h3>
+<p>When your app was launched by Zero Install, <a class="xref" href="api/ZeroInstall.Model.ZeroInstallEnvironment.html#ZeroInstall_Model_ZeroInstallEnvironment_FeedUri">FeedUri</a> tells you the feed URI it was launched from. It is <code>null</code> otherwise.</p>
+<pre><code class="lang-csharp">if (ZeroInstallEnvironment.FeedUri is {} feedUri)
+    EnableUpdateMenu(feedUri);
+</code></pre>
+<h2 id="checking-for-updates">Checking for updates</h2>
+<p><a class="xref" href="api/ZeroInstall.Client.IZeroInstallClient.html#ZeroInstall_Client_IZeroInstallClient_UpdateAsync_">UpdateAsync</a> checks for updates and downloads them if found. It returns <code>true</code> if an update was downloaded:</p>
+<pre><code class="lang-csharp">if (await zeroInstall.UpdateAsync(feedUri))
+    NotifyUpdateDownloaded();
+</code></pre>
+<p>To check for updates without downloading them (e.g., to ask the user first) compare the version currently in the cache with the latest version available online:</p>
+<pre><code class="lang-csharp">var current = await zeroInstall.SelectAsync(feedUri, offline: true);
+var latest = await zeroInstall.SelectAsync(feedUri, refresh: true);
+if (latest.MainImplementation.Version &gt; current.MainImplementation.Version)
+    NotifyUpdateAvailable(latest.MainImplementation.Version);
+</code></pre>
+<p><code>offline: true</code> selects the newest version that is already in the cache. This is not necessarily the version that is running: if an update was already downloaded but your app has not been restarted yet, <code>current</code> is the new version and no update is reported. Compare <code>latest</code> with your app's own version instead if this matters.</p>
+<h2 id="updating-and-restarting">Updating and restarting</h2>
+<p>Combine <a class="xref" href="api/ZeroInstall.Client.IZeroInstallClient.html#ZeroInstall_Client_IZeroInstallClient_SelectAsync_">SelectAsync</a>, <a class="xref" href="api/ZeroInstall.Client.IZeroInstallClient.html#ZeroInstall_Client_IZeroInstallClient_DownloadAsync_">DownloadAsync</a> and <a class="xref" href="api/ZeroInstall.Client.IZeroInstallClient.html#ZeroInstall_Client_IZeroInstallClient_Run_">Run</a> to let the user decide whether to install an update and then restart the app:</p>
+<pre><code class="lang-csharp">var current = await zeroInstall.SelectAsync(feedUri, offline: true);
+var latest = await zeroInstall.SelectAsync(feedUri, refresh: true);
+if (latest.MainImplementation.Version &gt; current.MainImplementation.Version
+ &amp;&amp; AskUserToUpdate(latest.MainImplementation.Version))
+{
+    await zeroInstall.DownloadAsync(feedUri);
+    zeroInstall.Run(feedUri);
+    Environment.Exit(0);
+}
+</code></pre>
+<p>Downloading before calling <code>Run()</code> makes the restart instant and lets your code handle download errors.<br>
+If a GUI is available, <code>DownloadAsync()</code> and <code>UpdateAsync()</code> show their progress in the system tray. Otherwise they run silently.</p>
+<p><code>DownloadAsync()</code> selects versions again rather than reusing the result of <code>SelectAsync()</code>. In rare cases, e.g., if a new version is published in the meantime, it may download a different version than the one you showed to the user.</p>
+<h2 id="running-programs">Running programs</h2>
+<p>There are two ways to run a program via Zero Install:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><a class="xref" href="api/ZeroInstall.Client.IZeroInstallClient.html#ZeroInstall_Client_IZeroInstallClient_Run_">Run</a></th>
+<th><a class="xref" href="api/ZeroInstall.Client.IZeroInstallClient.html#ZeroInstall_Client_IZeroInstallClient_GetRunStartInfo_">GetRunStartInfo</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Waits</td>
+<td>No. Fire-and-forget.</td>
+<td>You start the process yourself and can wait for it to exit and read its exit code and output.</td>
+</tr>
+<tr>
+<td>UI</td>
+<td>Zero Install may show its own UI, e.g., download progress or questions for the user.</td>
+<td>Zero Install does not ask the user any questions.</td>
+</tr>
+<tr>
+<td>Use to</td>
+<td>Restart your own app or open another app for the user.</td>
+<td>Run a helper tool and capture its output.</td>
+</tr>
+</tbody>
+</table>
+<p>Open another app for the user:</p>
+<pre><code class="lang-csharp">zeroInstall.Run(new FeedUri(&quot;https://apps.0install.net/gui/vlc.xml&quot;), arguments: [filePath]);
+</code></pre>
+<p>Run a command-line tool and capture its output:</p>
+<pre><code class="lang-csharp">var toolFeed = new FeedUri(&quot;https://example.com/tool.xml&quot;);
+
+await zeroInstall.DownloadAsync(toolFeed);
+
+var startInfo = zeroInstall.GetRunStartInfo(toolFeed, needsTerminal: true, arguments: [&quot;--version&quot;]);
+startInfo.RedirectStandardOutput = true;
+using var process = Process.Start(startInfo)!;
+string output = await process.StandardOutput.ReadToEndAsync();
+process.WaitForExit();
+</code></pre>
+<p>Pass <code>needsTerminal: true</code> for console tools. This uses <code>0install</code> instead of <code>0install-win</code>.<br>
+Downloading first lets your code handle download errors. Otherwise the tool is downloaded silently when the process starts, and a failed download only shows up as a non-zero exit code.<br>
+A non-zero exit code may come from either Zero Install or the tool itself.</p>
+<h2 id="desktop-integration">Desktop integration</h2>
+<p>Toggle the app's auto start <a href="https://docs.0install.net/details/desktop-integration/">desktop integration</a>:</p>
+<pre><code class="lang-csharp">string[] categories = [IntegrationCategories.AutoStart];
+if (zeroInstall.GetIntegration(feedUri).Contains(IntegrationCategories.AutoStart))
+    await zeroInstall.IntegrateAsync(feedUri, remove: categories);
+else
+    await zeroInstall.IntegrateAsync(feedUri, add: categories);
+</code></pre>
+<p>Integrate the app the same way a regular installer would (start menu entry, file types, etc.):</p>
+<pre><code class="lang-csharp">await zeroInstall.IntegrateAsync(feedUri, add: IntegrationCategories.Standard);
+</code></pre>
+<p>Passing <code>machineWide: true</code> applies the integration for all users. This requires admin rights. On Windows, Zero Install asks the user to elevate via UAC if your process is not running as admin.</p>
+<h2 id="error-handling">Error handling</h2>
+<p>The client library maps <code>0install</code>'s exit codes to exceptions. Your code should be ready to catch:</p>
+<ul>
+<li><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a>: <code>0install</code> could not be launched or there was a problem accessing the filesystem.</li>
+<li><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.unauthorizedaccessexception">UnauthorizedAccessException</a>: Access to a resource was denied.</li>
+<li><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.net.webexception">WebException</a>: There was a problem downloading a file.</li>
+<li><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.invaliddataexception">InvalidDataException</a>: There was a problem parsing a file, an invalid signature or a digest mismatch.</li>
+<li><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a>: No compatible set of versions could be selected or there was a conflict with existing desktop integration.</li>
+<li><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a>: The operation is not supported on this system.</li>
+<li><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a>: The user canceled the operation.</li>
+<li><a class="xref" href="api/ZeroInstall.Client.TemporarilyUnavailableException.html">TemporarilyUnavailableException</a>: Zero Install is currently updating itself. Try again in a few seconds.</li>
+<li><a class="xref" href="https://common.nano-byte.net/api/NanoByte.Common.ExitCodeException.html">ExitCodeException</a>: Any other kind of error.</li>
+</ul>
+<p>Operations that complete without changing anything are not errors. For example, <code>UpdateAsync()</code> returns <code>false</code> if there are no updates and <code>Remove()</code> does nothing if the app is not integrated.</p>
+<p>A background update check, for example, should usually just log errors instead of showing them:</p>
+<pre><code class="lang-csharp">try
+{
+    if (await zeroInstall.UpdateAsync(feedUri))
+        NotifyUpdateDownloaded();
+}
+catch (TemporarilyUnavailableException)
+{
+    // Try again later
+}
+catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or WebException
+                              or InvalidDataException or InvalidOperationException or NotSupportedException
+                              or OperationCanceledException or ExitCodeException)
+{
+    Log.Warn(&quot;Update check failed&quot;, ex);
+}
+</code></pre>
+<p><a class="xref" href="api/ZeroInstall.Client.IZeroInstallClient.html#ZeroInstall_Client_IZeroInstallClient_Run_">Run</a> and <a class="xref" href="api/ZeroInstall.Client.IZeroInstallClient.html#ZeroInstall_Client_IZeroInstallClient_GetRunStartInfo_">GetRunStartInfo</a> do not map exit codes to exceptions:</p>
+<ul>
+<li><code>Run()</code> does not wait for Zero Install to exit. It only throws <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a> if <code>0install</code> could not be launched.</li>
+<li>With <code>GetRunStartInfo()</code> you start the process and read its exit code yourself. It may come from either Zero Install or the application that it launched.</li>
+</ul>
+<p>Both throw <a class="xref" href="api/ZeroInstall.Client.TemporarilyUnavailableException.html">TemporarilyUnavailableException</a> while Zero Install is updating itself.</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/0install/0install-dotnet/blob/2.30.1/doc/client.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright Bastian Eicher et al
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
