@@ -99,8 +99,11 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
     }
 
     /// <summary>
-    /// Returns the IDs of all valid signing subkeys in an ASCII-armored public key ring.
+    /// Returns the IDs of all signing subkeys in an ASCII-armored public key ring that are bound to the primary key and not revoked.
     /// </summary>
+    /// <remarks>
+    /// Expired subkeys are included because they may have been used to sign feeds while they were still valid.
+    /// </remarks>
     /// <returns>The subkey IDs; empty if <paramref name="armoredKey"/> could not be parsed.</returns>
     internal static IEnumerable<long> GetSigningKeyIDs(string armoredKey)
     {
@@ -121,14 +124,12 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
     }
 
     /// <summary>
-    /// Determines whether <paramref name="subkey"/> is bound to <paramref name="primaryKey"/> for signing data and neither the subkey nor the primary key is currently revoked or expired.
+    /// Determines whether <paramref name="subkey"/> is bound to <paramref name="primaryKey"/> for signing data and neither the subkey nor the primary key is revoked. Ignores expiration.
     /// </summary>
     private static bool IsValidSigningSubkey(PgpPublicKey primaryKey, PgpPublicKey subkey)
     {
-        // A revoked or expired primary key invalidates all of its subkeys
+        // A revoked primary key invalidates all of its subkeys
         if (primaryKey.HasRevocation()) return false;
-        long primaryValidSeconds = primaryKey.GetValidSeconds();
-        if (primaryValidSeconds != 0 && primaryKey.CreationTime.AddSeconds(primaryValidSeconds) < DateTime.UtcNow) return false;
 
         if (subkey.HasRevocation()) return false;
 
@@ -148,11 +149,7 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
             return false;
         }
 
-        var subpackets = binding.GetHashedSubPackets();
-        if ((subpackets.GetKeyFlags() & KeyFlags.SignData) == 0) return false;
-
-        long validSeconds = subpackets.GetKeyExpirationTime();
-        return validSeconds == 0 || subkey.CreationTime.AddSeconds(validSeconds) > DateTime.UtcNow;
+        return (binding.GetHashedSubPackets().GetKeyFlags() & KeyFlags.SignData) != 0;
     }
 
     /// <inheritdoc/>
