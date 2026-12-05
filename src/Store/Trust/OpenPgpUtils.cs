@@ -94,7 +94,8 @@ public static class OpenPgpUtils
     /// <exception cref="IOException">The specified <paramref name="keyID"/> could not be found on the system.</exception>
     /// <remarks>
     /// The key file is named after <paramref name="keyID"/>.
-    /// Copies are written for each signing subkey as well, since clients download key files using the key ID found in the signature.
+    /// Copies are written for each signing subkey as well (including expired ones), since clients download key files using the key ID found in the signature.
+    /// Existing key files for subkeys that are no longer in the keyring are left untouched, so signatures made by rotated-out subkeys remain verifiable.
     /// </remarks>
     public static void DeployPublicKey(this IOpenPgp openPgp, IKeyIDContainer keyID, string path)
     {
