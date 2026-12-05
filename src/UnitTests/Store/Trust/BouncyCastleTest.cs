@@ -140,14 +140,44 @@ public class BouncyCastleTest : OpenPgpTest, IDisposable
         File.Exists(Path.Combine(deployDir, $"{subkeyID:X16}.gpg")).Should().BeTrue();
     }
 
+    [Fact]
+    public void DeployPublicKeyForExpiredSubkeys()
+    {
+        var (primaryKeyID, subkeyID) = GenerateKeyRing(KeyFlags.SignData, subkeyValidSeconds: 30);
+        var openPgp = new BouncyCastle(_homeDir);
+
+        using var deployDir = new TemporaryDirectory("0install-unit-test");
+        openPgp.DeployPublicKey(openPgp.ListSecretKeys().Single(), deployDir);
+
+        File.Exists(Path.Combine(deployDir, $"{primaryKeyID:X16}.gpg")).Should().BeTrue();
+        File.Exists(Path.Combine(deployDir, $"{subkeyID:X16}.gpg")).Should().BeTrue("expired subkeys may have signed older feeds");
+    }
+
+    [Fact]
+    public void DeployPublicKeyRetainsFilesOfRotatedSubkeys()
+    {
+        var (_, oldSubkeyID) = GenerateKeyRing(KeyFlags.SignData);
+        var openPgp = new BouncyCastle(_homeDir);
+        using var deployDir = new TemporaryDirectory("0install-unit-test");
+        openPgp.DeployPublicKey(openPgp.ListSecretKeys().Single(), deployDir);
+
+        var (_, newSubkeyID) = GenerateKeyRing(KeyFlags.SignData);
+        openPgp = new BouncyCastle(_homeDir);
+        openPgp.DeployPublicKey(openPgp.ListSecretKeys().Single(), deployDir);
+
+        File.Exists(Path.Combine(deployDir, $"{oldSubkeyID:X16}.gpg")).Should().BeTrue("files of rotated subkeys should be retained");
+        File.Exists(Path.Combine(deployDir, $"{newSubkeyID:X16}.gpg")).Should().BeTrue();
+    }
+
     /// <summary>
     /// Generates a secret key ring with an RSA primary key and one RSA subkey and stores it in <see cref="_homeDir"/>.
     /// </summary>
     /// <param name="subkeyFlags">The key flags for the subkey.</param>
     /// <param name="backSignature">Add a primary key binding signature (back signature) made by the subkey.</param>
     /// <param name="primaryKeyValidSeconds">The number of seconds after creation (one minute ago) until the primary key expires; 0 for never.</param>
+    /// <param name="subkeyValidSeconds">The number of seconds after creation (one minute ago) until the subkey expires; 0 for never.</param>
     /// <param name="revokeSubkeyInPublicKeyring">Store a public keyring containing a revocation of the subkey. Like with GnuPG 1.x, the secret keyring does not contain the revocation.</param>
-    private (long primaryKeyID, long subkeyID) GenerateKeyRing(int subkeyFlags, bool backSignature = true, long primaryKeyValidSeconds = 0, bool revokeSubkeyInPublicKeyring = false)
+    private (long primaryKeyID, long subkeyID) GenerateKeyRing(int subkeyFlags, bool backSignature = true, long primaryKeyValidSeconds = 0, long subkeyValidSeconds = 0, bool revokeSubkeyInPublicKeyring = false)
     {
         var random = new SecureRandom();
         var generator = new RsaKeyPairGenerator();
@@ -162,6 +192,8 @@ public class BouncyCastleTest : OpenPgpTest, IDisposable
             primaryFlags.SetKeyExpirationTime(false, primaryKeyValidSeconds);
         var subFlags = new PgpSignatureSubpacketGenerator();
         subFlags.SetKeyFlags(false, subkeyFlags);
+        if (subkeyValidSeconds != 0)
+            subFlags.SetKeyExpirationTime(false, subkeyValidSeconds);
 
         var ringGenerator = new PgpKeyRingGenerator(
             PgpSignature.PositiveCertification, primaryKey, "Test User <test@0install.de>",
