@@ -11,11 +11,16 @@ public closed record OpenPgpSignature(long KeyID) : IKeyIDContainer;
 /// <summary>
 /// Represents a valid signature.
 /// </summary>
-/// <param name="KeyID">The key ID of the key used to create this signature.</param>
-/// <param name="Fingerprint">The fingerprint of the key used to create this signature.</param>
+/// <param name="KeyID">The key ID of the primary key used to create this signature (directly or via a subkey).</param>
+/// <param name="Fingerprint">The fingerprint of the primary key used to create this signature (directly or via a subkey).</param>
 /// <param name="Timestamp">The point in time when the signature was created in UTC.</param>
 public sealed record ValidSignature(long KeyID, OpenPgpFingerprint Fingerprint, DateTime Timestamp) : OpenPgpSignature(KeyID), IFingerprintContainer
 {
+    /// <summary>
+    /// The fingerprint of the subkey that actually created this signature; <c>null</c> if it was created by the primary key itself.
+    /// </summary>
+    public OpenPgpFingerprint? SubkeyFingerprint { get; init; }
+
     /// <summary>
     /// Returns the signature information in the form "ValidSignature: Fingerprint (Timestamp)". Not safe for parsing!
     /// </summary>

@@ -41,21 +41,34 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
 
     private OpenPgpSignature Verify(ArraySegment<byte> data, PgpSignature signature)
     {
-        if (PublicBundle.GetPublicKey(signature.KeyId) is {} key)
-        {
-            signature.InitVerify(key);
-            signature.Update(data.Array, data.Offset, data.Count);
+        if (FindPublicKeyRing(signature.KeyId) is not {} ring)
+            return new MissingKeySignature(signature.KeyId);
 
-            if (signature.Verify())
-                return new ValidSignature(key.KeyId, new OpenPgpFingerprint(key.GetFingerprint()), signature.CreationTime);
-            else
-            {
-                var badSig = new BadSignature(signature.KeyId);
-                Log.Warn(badSig.ToString());
-                return badSig;
-            }
+        var key = ring.GetPublicKey(signature.KeyId);
+        signature.InitVerify(key);
+        signature.Update(data.Array, data.Offset, data.Count);
+        if (!signature.Verify())
+        {
+            var badSig = new BadSignature(signature.KeyId);
+            Log.Warn(badSig.ToString());
+            return badSig;
         }
-        else return new MissingKeySignature(signature.KeyId);
+
+        var primaryKey = ring.GetPublicKey();
+        if (key.IsMasterKey)
+            return new ValidSignature(key.KeyId, new OpenPgpFingerprint(key.GetFingerprint()), signature.CreationTime);
+
+        // Subkeys are only accepted if properly bound to the primary key, which is the identity users trust
+        if (!IsValidSigningSubkey(primaryKey, key, signature.CreationTime))
+        {
+            var errorSig = new ErrorSignature(signature.KeyId);
+            Log.Warn($"{errorSig}: Subkey is not validly bound to primary key {primaryKey.KeyId:X16} for signing");
+            return errorSig;
+        }
+        return new ValidSignature(primaryKey.KeyId, new OpenPgpFingerprint(primaryKey.GetFingerprint()), signature.CreationTime)
+        {
+            SubkeyFingerprint = new(key.GetFingerprint())
+        };
     }
 
     /// <inheritdoc/>
@@ -140,8 +153,30 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
     }
 
     /// <summary>
+    /// Determines whether <paramref name="subkey"/> is bound to <paramref name="primaryKey"/> for signing data and neither the subkey nor the primary key was revoked or expired at a specific point in time.
+    /// </summary>
+    private static bool IsValidSigningSubkey(PgpPublicKey primaryKey, PgpPublicKey subkey, DateTime time)
+    {
+        // A revoked or expired primary key invalidates all of its subkeys
+        if (primaryKey.HasRevocation()) return false;
+        long primaryValidSeconds = primaryKey.GetValidSeconds();
+        if (primaryValidSeconds != 0 && primaryKey.CreationTime.AddSeconds(primaryValidSeconds) < time) return false;
+
+        if (subkey.HasRevocation()) return false;
+
+        if (GetSigningSubkeyBinding(primaryKey, subkey) is not {} binding) return false;
+        long validSeconds = binding.GetHashedSubPackets().GetKeyExpirationTime();
+        return validSeconds == 0 || subkey.CreationTime.AddSeconds(validSeconds) >= time;
+    }
+
+    /// <summary>
     /// Returns the signature that binds <paramref name="subkey"/> to <paramref name="primaryKey"/> for signing data. Ignores revocation and expiration.
     /// </summary>
+    /// <remarks>
+    /// Requires a valid subkey binding signature by <paramref name="primaryKey"/> with the "sign data" key flag
+    /// and an embedded primary key binding signature (back signature) by <paramref name="subkey"/>,
+    /// so that nobody can claim somebody else's subkey (and its signatures) as their own.
+    /// </remarks>
     /// <returns>The binding signature; <c>null</c> if the subkey is not validly bound for signing data.</returns>
     private static PgpSignature? GetSigningSubkeyBinding(PgpPublicKey primaryKey, PgpPublicKey subkey)
     {
@@ -156,6 +191,7 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
             binding.InitVerify(primaryKey);
             return binding.VerifyCertification(primaryKey, subkey)
                 && (binding.GetHashedSubPackets().GetKeyFlags() & KeyFlags.SignData) != 0
+                && HasValidBackSignature(binding, primaryKey, subkey)
                 ? binding
                 : null;
         }
@@ -163,6 +199,27 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
         {
             return null;
         }
+    }
+
+    /// <summary>
+    /// Determines whether a subkey binding signature contains a valid embedded primary key binding signature made by <paramref name="subkey"/>.
+    /// </summary>
+    private static bool HasValidBackSignature(PgpSignature binding, PgpPublicKey primaryKey, PgpPublicKey subkey)
+    {
+        IEnumerable<PgpSignature> EmbeddedSignatures(PgpSignatureSubpacketVector? subpackets)
+        {
+            if (subpackets?.GetEmbeddedSignatures() is not {} list) yield break;
+            for (int i = 0; i < list.Count; i++)
+                yield return list[i];
+        }
+
+        foreach (var backSig in EmbeddedSignatures(binding.GetHashedSubPackets()).Concat(EmbeddedSignatures(binding.GetUnhashedSubPackets())))
+        {
+            if (backSig.SignatureType != PgpSignature.PrimaryKeyBinding || backSig.KeyId != subkey.KeyId) continue;
+            backSig.InitVerify(subkey);
+            if (backSig.VerifyCertification(primaryKey, subkey)) return true;
+        }
+        return false;
     }
 
     /// <inheritdoc/>
