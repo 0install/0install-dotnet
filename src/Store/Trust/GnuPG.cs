@@ -54,7 +54,7 @@ public partial class GnuPG(string homeDir) : IOpenPgp
     /// <exception cref="FormatException"><paramref name="line"/> contains incorrectly formatted signature information.</exception>
     private static OpenPgpSignature? ParseSignatureLine(string line)
     {
-        const int signatureTypeIndex = 1, fingerprintIndex = 2, timestampIndex = 4, keyIDIndex = 2, errorCodeIndex = 7;
+        const int signatureTypeIndex = 1, fingerprintIndex = 2, timestampIndex = 4, primaryFingerprintIndex = 11, keyIDIndex = 2, errorCodeIndex = 7;
 
         var signatureParts = line.Split(' ');
         if (signatureParts.Length < signatureTypeIndex + 1) return null;
@@ -62,11 +62,16 @@ public partial class GnuPG(string homeDir) : IOpenPgp
         {
             case "VALIDSIG":
                 if (signatureParts.Length != 12) throw new FormatException("Incorrect number of columns in VALIDSIG line.");
+                // GnuPG has already checked that subkeys are validly bound to the primary key
                 var fingerprint = OpenPgpUtils.ParseFingerprint(signatureParts[fingerprintIndex]);
+                var primaryFingerprint = OpenPgpUtils.ParseFingerprint(signatureParts[primaryFingerprintIndex]);
                 return new ValidSignature(
-                    OpenPgpUtils.FingerprintToKeyID(fingerprint),
-                    fingerprint,
-                    Timestamp: new UnixTime(long.Parse(signatureParts[timestampIndex])));
+                    OpenPgpUtils.FingerprintToKeyID(primaryFingerprint),
+                    primaryFingerprint,
+                    Timestamp: new UnixTime(long.Parse(signatureParts[timestampIndex])))
+                {
+                    SubkeyFingerprint = fingerprint.Equals(primaryFingerprint) ? null : fingerprint
+                };
 
             case "BADSIG":
                 if (signatureParts.Length < 3) throw new FormatException("Incorrect number of columns in BADSIG line.");

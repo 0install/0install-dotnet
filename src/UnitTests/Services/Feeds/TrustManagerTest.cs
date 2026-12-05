@@ -67,6 +67,18 @@ public class TrustManagerTest : TestWithMocks
     }
 
     [Fact]
+    public void PreviouslyTrustedSubkey()
+    {
+        var subkeyFingerprint = OpenPgpUtils.ParseFingerprint("0123456789ABCDEF0123456789ABCDEF01234567");
+        var signature = OpenPgpUtilsTest.TestSignature with {SubkeyFingerprint = subkeyFingerprint};
+        _openPgpMock.Setup(x => x.Verify(_feedBytes, _signatureBytes)).Returns([signature]);
+        _trustDB.TrustKey("0123456789ABCDEF0123456789ABCDEF01234567", new Domain("localhost"));
+
+        _trustManager.CheckTrust(_combinedBytes, new("http://localhost/test.xml"))
+                     .Should().Be(signature, because: "trust recorded for the subkey fingerprint by older versions should still be honored");
+    }
+
+    [Fact]
     public void BadSignature()
     {
         _openPgpMock.Setup(x => x.Verify(_feedBytes, _signatureBytes)).Returns([new BadSignature(KeyID: 123)]);

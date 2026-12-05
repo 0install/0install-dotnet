@@ -41,6 +41,11 @@ public class TrustManager(TrustDB trustDB, Config config, IOpenPgp openPgp, IFee
             {
                 if (trustDB.IsTrusted(signature.FormatFingerprint(), domain))
                     return signature;
+
+                // Older versions recorded trust for the fingerprint of the subkey that made the signature instead of the primary key
+                if (signature.SubkeyFingerprint is {} subkeyFingerprint
+                 && trustDB.IsTrusted((signature with {Fingerprint = subkeyFingerprint}).FormatFingerprint(), domain))
+                    return signature;
             }
 
             foreach (var signature in signatures.OfType<ValidSignature>())
