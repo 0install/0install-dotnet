@@ -47,4 +47,11 @@ public interface IOpenPgp
     /// Returns a list of secret keys in the keyring.
     /// </summary>
     IEnumerable<OpenPgpSecretKey> ListSecretKeys();
+
+    /// <summary>
+    /// Returns the ID of the primary secret key that a key with the specified <paramref name="keyID"/> belongs to.
+    /// </summary>
+    /// <param name="keyID">The ID of a primary key or of one of its subkeys.</param>
+    /// <returns>The ID of the primary key; <c>null</c> if no secret key with the specified ID is in the keyring.</returns>
+    long? GetPrimaryKeyID(long keyID);
 }

@@ -18,7 +18,7 @@ public static class OpenPgpExtensions
         /// <exception cref="KeyNotFoundException">The specified key could not be found on the system.</exception>
         public OpenPgpSecretKey GetSecretKey(IKeyIDContainer keyIDContainer)
         {
-            long keyID = (openPgp as BouncyCastle)?.GetPrimaryKeyID(keyIDContainer.KeyID) ?? keyIDContainer.KeyID;
+            long keyID = openPgp.GetPrimaryKeyID(keyIDContainer.KeyID) ?? keyIDContainer.KeyID;
             return openPgp.ListSecretKeys().FirstOrDefault(x => x.KeyID == keyID)
                 ?? throw new KeyNotFoundException(Resources.UnableToFindSecretKey);
         }
