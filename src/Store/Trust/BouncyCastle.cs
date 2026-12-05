@@ -169,7 +169,7 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
     }
 
     /// <summary>
-    /// Determines whether <paramref name="subkey"/> is bound to <paramref name="primaryKey"/> for signing data and was neither revoked nor expired at a specific point in time.
+    /// Determines whether <paramref name="subkey"/> is bound to <paramref name="primaryKey"/> for signing data and neither the subkey nor the primary key was revoked or expired at a specific point in time.
     /// </summary>
     /// <remarks>
     /// Requires a valid subkey binding signature by <paramref name="primaryKey"/> with the "sign data" key flag
@@ -178,6 +178,11 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
     /// </remarks>
     private static bool IsValidSigningSubkey(PgpPublicKey primaryKey, PgpPublicKey subkey, DateTime time)
     {
+        // A revoked or expired primary key invalidates all of its subkeys
+        if (primaryKey.HasRevocation()) return false;
+        long primaryValidSeconds = primaryKey.GetValidSeconds();
+        if (primaryValidSeconds != 0 && primaryKey.CreationTime.AddSeconds(primaryValidSeconds) < time) return false;
+
         if (subkey.HasRevocation()) return false;
 
         var binding = subkey.GetSignaturesOfType(PgpSignature.SubkeyBinding)
