@@ -231,11 +231,8 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
         return false;
     }
 
-    /// <summary>
-    /// Returns the ID of the primary key that the key with the specified <paramref name="keyID"/> belongs to.
-    /// </summary>
-    /// <returns>The primary key ID; <c>null</c> if no secret key with the specified ID is on the system.</returns>
-    internal long? GetPrimaryKeyID(long keyID)
+    /// <inheritdoc/>
+    public long? GetPrimaryKeyID(long keyID)
         => SecretBundle.GetSecretKeyRing(keyID)?.GetSecretKey().KeyId;
 
     private static PgpPrivateKey GetPrivateKey(PgpSecretKey secretKey, string? passphrase)

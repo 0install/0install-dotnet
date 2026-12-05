@@ -118,5 +118,14 @@ public abstract class OpenPgpTest
         Assert.Throws<KeyNotFoundException>(() => OpenPgp.GetSecretKey("unknown@user.com"));
     }
 
+    [Fact]
+    public void GetPrimaryKeyID()
+    {
+        DeployKeyRings();
+
+        OpenPgp.GetPrimaryKeyID(_secretKey.KeyID).Should().Be(_secretKey.KeyID);
+        OpenPgp.GetPrimaryKeyID(0x1234567890ABCDEF).Should().BeNull();
+    }
+
     protected abstract void DeployKeyRings();
 }

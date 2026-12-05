@@ -154,6 +154,30 @@ public partial class GnuPG(string homeDir) : IOpenPgp
             yield return ParseSecretKey(sec, fpr, uid);
     }
 
+    /// <inheritdoc/>
+    public long? GetPrimaryKeyID(long keyID)
+    {
+        string result = _gpg.RunAndCapture("--list-secret-keys", "--with-colons", "--fixed-list-mode");
+
+        long? primaryKeyID = null;
+        foreach (string line in result.SplitMultilineText())
+        {
+            var parts = line.Split(':');
+            if (parts.Length < 5) continue;
+            switch (parts[0])
+            {
+                case "sec":
+                    primaryKeyID = OpenPgpUtils.ParseKeyID(parts[4]);
+                    if (primaryKeyID == keyID) return primaryKeyID;
+                    break;
+
+                case "ssb" when primaryKeyID != null && OpenPgpUtils.ParseKeyID(parts[4]) == keyID:
+                    return primaryKeyID;
+            }
+        }
+        return null;
+    }
+
     private static OpenPgpSecretKey ParseSecretKey(string[] sec, string[] fpr, string[] uid)
         => new(
             OpenPgpUtils.ParseKeyID(sec[4]),
