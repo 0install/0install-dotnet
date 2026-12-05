@@ -86,20 +86,46 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
         if (secretKey == null) throw new ArgumentNullException(nameof(secretKey));
         #endregion
 
-        var pgpSecretKey = SecretBundle.GetSecretKey(secretKey.KeyID)
-                        ?? throw new KeyNotFoundException("Specified OpenPGP key not found on system");
-
-        // Use public key data from the public keyring as well, since it may contain revocations missing from the secret keyring
-        var primaryKey = GetPublicKeyRing(secretKey.KeyID)!.GetPublicKey();
-        if (pgpSecretKey.IsPrivateKeyEmpty || !IsValidPrimaryKey(primaryKey, DateTime.UtcNow))
-            throw new KeyNotFoundException("Specified OpenPGP key is not usable for signing (revoked, expired or secret key unavailable)");
-
+        var pgpSecretKey = SelectSigningKey(secretKey.KeyID);
         var pgpPrivateKey = GetPrivateKey(pgpSecretKey, passphrase);
 
         var signatureGenerator = new PgpSignatureGenerator(pgpSecretKey.PublicKey.Algorithm, HashAlgorithmTag.Sha256);
         signatureGenerator.InitSign(PgpSignature.BinaryDocument, pgpPrivateKey);
         signatureGenerator.Update(data.Array, data.Offset, data.Count);
         return signatureGenerator.Generate().GetEncoded();
+    }
+
+    /// <summary>
+    /// Selects the key to create signatures with.
+    /// </summary>
+    /// <param name="keyID">The ID of a primary key or of a specific subkey.</param>
+    /// <returns>
+    /// The subkey identified by <paramref name="keyID"/> if it is one.
+    /// Otherwise, the primary key itself. Signing subkeys are not selected automatically, because older clients do not attribute their signatures to the primary key.
+    /// </returns>
+    /// <exception cref="KeyNotFoundException">The specified key could not be found on the system or is not usable for signing (e.g., revoked or expired).</exception>
+    private PgpSecretKey SelectSigningKey(long keyID)
+    {
+        var secretRing = SecretBundle.GetSecretKeyRing(keyID)
+                      ?? throw new KeyNotFoundException("Specified OpenPGP key not found on system");
+
+        // Use public key data from the public keyring as well, since it may contain revocations missing from the secret keyring
+        var publicRing = GetPublicKeyRing(keyID)!;
+        var primaryKey = publicRing.GetPublicKey();
+        var now = DateTime.UtcNow;
+
+        if (primaryKey.KeyId != keyID)
+        { // Caller explicitly asked for a subkey
+            var subkey = secretRing.GetSecretKey(keyID);
+            return !subkey.IsPrivateKeyEmpty && IsValidSigningSubkey(primaryKey, publicRing.GetPublicKey(keyID), now)
+                ? subkey
+                : throw new KeyNotFoundException("Specified OpenPGP subkey is not usable for signing (not bound to the primary key for signing, revoked, expired or secret key unavailable)");
+        }
+
+        var primarySecretKey = secretRing.GetSecretKey();
+        return !primarySecretKey.IsPrivateKeyEmpty && IsValidPrimaryKey(primaryKey, now)
+            ? primarySecretKey
+            : throw new KeyNotFoundException("Specified OpenPGP key is not usable for signing (revoked, expired or secret key unavailable)");
     }
 
     /// <summary>

@@ -57,6 +57,28 @@ public class BouncyCastleTest : OpenPgpTest, IDisposable
     }
 
     [Fact]
+    public void SignUsesExplicitSubkey()
+    {
+        var (primaryKeyID, subkeyID) = GenerateKeyRing(KeyFlags.SignData);
+        var openPgp = new BouncyCastle(_homeDir);
+        var secretKey = openPgp.ListSecretKeys().Single();
+        secretKey.KeyID.Should().Be(primaryKeyID);
+
+        var signatureData = openPgp.Sign(_data, secretKey with {KeyID = subkeyID}, "passphrase");
+
+        using var verifyDir = new TemporaryDirectory("0install-unit-test");
+        var verifier = new BouncyCastle(verifyDir);
+        verifier.ImportKey(new ArraySegment<byte>(Encoding.ASCII.GetBytes(openPgp.ExportKey(secretKey))));
+        var signature = (ValidSignature)verifier.Verify(_data, signatureData).Single();
+        signature.KeyID.Should().Be(primaryKeyID, because: "subkey signatures should be attributed to the primary key");
+        signature.Fingerprint.Should().Be(secretKey.Fingerprint);
+        signature.SubkeyFingerprint.Should().NotBeNull();
+        OpenPgpUtils.FingerprintToKeyID(signature.SubkeyFingerprint!).Should().Be(subkeyID);
+
+        openPgp.GetSecretKey(signature).Should().Be(secretKey);
+    }
+
+    [Fact]
     public void SignUsesPrimaryKeyByDefault()
     {
         var (primaryKeyID, _) = GenerateKeyRing(KeyFlags.SignData);
@@ -68,6 +90,54 @@ public class BouncyCastleTest : OpenPgpTest, IDisposable
         var signature = (ValidSignature)openPgp.Verify(_data, signatureData).Single();
         signature.KeyID.Should().Be(primaryKeyID);
         signature.SubkeyFingerprint.Should().BeNull();
+    }
+
+    [Fact]
+    public void SignRejectsExplicitSubkeyNotUsableForSigning()
+    {
+        var (_, subkeyID) = GenerateKeyRing(KeyFlags.EncryptComms | KeyFlags.EncryptStorage);
+        var openPgp = new BouncyCastle(_homeDir);
+
+        Assert.Throws<KeyNotFoundException>(() => openPgp.Sign(_data, openPgp.ListSecretKeys().Single() with {KeyID = subkeyID}, "passphrase"));
+    }
+
+    [Fact]
+    public void SignRejectsExplicitSubkeyWithoutBackSignature()
+    {
+        var (_, subkeyID) = GenerateKeyRing(KeyFlags.SignData, backSignature: false);
+        var openPgp = new BouncyCastle(_homeDir);
+
+        Assert.Throws<KeyNotFoundException>(() => openPgp.Sign(_data, openPgp.ListSecretKeys().Single() with {KeyID = subkeyID}, "passphrase"));
+    }
+
+    [Fact]
+    public void SignRejectsExplicitSubkeyOfExpiredPrimaryKey()
+    {
+        var (_, subkeyID) = GenerateKeyRing(KeyFlags.SignData, primaryKeyValidSeconds: 30);
+        var openPgp = new BouncyCastle(_homeDir);
+
+        Assert.Throws<KeyNotFoundException>(() => openPgp.Sign(_data, openPgp.ListSecretKeys().Single() with {KeyID = subkeyID}, "passphrase"));
+    }
+
+    [Fact]
+    public void SignRejectsExplicitSubkeyRevokedInPublicKeyring()
+    {
+        var (_, subkeyID) = GenerateKeyRing(KeyFlags.SignData, revokeSubkeyInPublicKeyring: true);
+        var openPgp = new BouncyCastle(_homeDir);
+
+        Assert.Throws<KeyNotFoundException>(() => openPgp.Sign(_data, openPgp.ListSecretKeys().Single() with {KeyID = subkeyID}, "passphrase"));
+    }
+
+    [Fact]
+    public void SignRejectsExplicitSubkeyMissingFromPublicKeyringWithRevokedPrimaryKey()
+    {
+        PgpKeyPair primaryKey = GenerateKeyPair(), subkey = GenerateKeyPair();
+        using (var stream = File.Create(Path.Combine(_homeDir, "secring.gpg")))
+            GetRingGenerator(primaryKey, subkey).GenerateSecretKeyRing().Encode(stream);
+        var openPgp = new BouncyCastle(_homeDir);
+        ImportRing(openPgp, RevokePrimaryKey(GeneratePublicRing(primaryKey), revokeWith: primaryKey));
+
+        Assert.Throws<KeyNotFoundException>(() => openPgp.Sign(_data, openPgp.ListSecretKeys().Single() with {KeyID = subkey.KeyId}, "passphrase"));
     }
 
     [Fact]
