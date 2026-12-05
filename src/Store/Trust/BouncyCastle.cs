@@ -147,8 +147,11 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
     }
 
     /// <summary>
-    /// Returns the IDs of all valid signing subkeys in an ASCII-armored public key ring.
+    /// Returns the IDs of all signing subkeys in an ASCII-armored public key ring that are bound to the primary key and not revoked.
     /// </summary>
+    /// <remarks>
+    /// Expired subkeys are included because they may have been used to sign feeds while they were still valid.
+    /// </remarks>
     /// <returns>The subkey IDs; empty if <paramref name="armoredKey"/> could not be parsed.</returns>
     internal static IEnumerable<long> GetSigningKeyIDs(string armoredKey)
     {
@@ -157,7 +160,7 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
             var ring = ParseObject<PgpPublicKeyRing>(PgpUtilities.GetDecoderStream(new MemoryStream(Encoding.ASCII.GetBytes(armoredKey))));
             var primaryKey = ring.GetPublicKey();
             return ring.GetPublicKeys()
-                       .Where(x => !x.IsMasterKey && IsValidSigningSubkey(primaryKey, x, DateTime.UtcNow))
+                       .Where(x => !x.IsMasterKey && IsValidSigningSubkey(primaryKey, x, time: null))
                        .Select(x => x.KeyId)
                        .ToList();
         }
@@ -171,17 +174,20 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
     /// <summary>
     /// Determines whether <paramref name="subkey"/> is bound to <paramref name="primaryKey"/> for signing data and neither the subkey nor the primary key was revoked or expired at a specific point in time.
     /// </summary>
+    /// <param name="primaryKey">The primary key.</param>
+    /// <param name="subkey">The subkey to check.</param>
+    /// <param name="time">The point in time to check validity for; <c>null</c> to ignore expiration.</param>
     /// <remarks>
     /// Requires a valid subkey binding signature by <paramref name="primaryKey"/> with the "sign data" key flag
     /// and an embedded primary key binding signature (back signature) by <paramref name="subkey"/>,
     /// so that nobody can claim somebody else's subkey (and its signatures) as their own.
     /// </remarks>
-    private static bool IsValidSigningSubkey(PgpPublicKey primaryKey, PgpPublicKey subkey, DateTime time)
+    private static bool IsValidSigningSubkey(PgpPublicKey primaryKey, PgpPublicKey subkey, DateTime? time)
     {
         // A revoked or expired primary key invalidates all of its subkeys
         if (primaryKey.HasRevocation()) return false;
         long primaryValidSeconds = primaryKey.GetValidSeconds();
-        if (primaryValidSeconds != 0 && primaryKey.CreationTime.AddSeconds(primaryValidSeconds) < time) return false;
+        if (time != null && primaryValidSeconds != 0 && primaryKey.CreationTime.AddSeconds(primaryValidSeconds) < time) return false;
 
         if (subkey.HasRevocation()) return false;
 
@@ -200,7 +206,7 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
             if ((subpackets.GetKeyFlags() & KeyFlags.SignData) == 0) return false;
 
             long validSeconds = subpackets.GetKeyExpirationTime();
-            if (validSeconds != 0 && subkey.CreationTime.AddSeconds(validSeconds) < time) return false;
+            if (time != null && validSeconds != 0 && subkey.CreationTime.AddSeconds(validSeconds) < time) return false;
 
             return HasValidBackSignature(binding, primaryKey, subkey);
         }
