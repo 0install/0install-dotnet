@@ -92,6 +92,10 @@ public static class OpenPgpUtils
     /// <exception cref="UnauthorizedAccessException">The file could not be read or written.</exception>
     /// <exception cref="UnauthorizedAccessException">Write access to the directory is not permitted.</exception>
     /// <exception cref="IOException">The specified <paramref name="keyID"/> could not be found on the system.</exception>
+    /// <remarks>
+    /// The key file is named after <paramref name="keyID"/>.
+    /// Copies are written for each signing subkey as well, since clients download key files using the key ID found in the signature.
+    /// </remarks>
     public static void DeployPublicKey(this IOpenPgp openPgp, IKeyIDContainer keyID, string path)
     {
         #region Sanity checks
@@ -100,9 +104,13 @@ public static class OpenPgpUtils
         if (string.IsNullOrEmpty(path)) throw new ArgumentNullException(nameof(path));
         #endregion
 
-        File.WriteAllText(
-            path: Paths.Combine(path, $"{keyID.FormatKeyID()}.gpg"),
-            contents: openPgp.ExportKey(keyID),
-            encoding: Encoding.ASCII);
+        string key = openPgp.ExportKey(keyID);
+        foreach (long id in BouncyCastle.GetSigningKeyIDs(key).Prepend(keyID.KeyID).Distinct())
+        {
+            File.WriteAllText(
+                path: Paths.Combine(path, $"{id.ToString("x16").ToUpperInvariant()}.gpg"),
+                contents: key,
+                encoding: Encoding.ASCII);
+        }
     }
 }
