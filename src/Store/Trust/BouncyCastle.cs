@@ -5,6 +5,7 @@ using System.Text;
 using NanoByte.Common.Streams;
 using Org.BouncyCastle.Bcpg;
 using Org.BouncyCastle.Bcpg.OpenPgp;
+using Org.BouncyCastle.Bcpg.Sig;
 using Org.BouncyCastle.Security;
 
 namespace ZeroInstall.Store.Trust;
@@ -64,15 +65,131 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
         if (secretKey == null) throw new ArgumentNullException(nameof(secretKey));
         #endregion
 
-        var pgpSecretKey = SecretBundle.GetSecretKey(secretKey.KeyID)
-                        ?? throw new KeyNotFoundException("Specified OpenPGP key not found on system");
+        var pgpSecretKey = SelectSigningKey(secretKey.KeyID);
         var pgpPrivateKey = GetPrivateKey(pgpSecretKey, passphrase);
 
-        var signatureGenerator = new PgpSignatureGenerator(pgpSecretKey.PublicKey.Algorithm, HashAlgorithmTag.Sha1);
+        var signatureGenerator = new PgpSignatureGenerator(pgpSecretKey.PublicKey.Algorithm, HashAlgorithmTag.Sha256);
         signatureGenerator.InitSign(PgpSignature.BinaryDocument, pgpPrivateKey);
         signatureGenerator.Update(data.Array, data.Offset, data.Count);
         return signatureGenerator.Generate().GetEncoded();
     }
+
+    /// <summary>
+    /// Selects the key to create signatures with.
+    /// </summary>
+    /// <param name="keyID">The ID of a primary key or of a specific subkey.</param>
+    /// <returns>
+    /// The subkey identified by <paramref name="keyID"/> if it is one.
+    /// Otherwise, the newest valid signing subkey of the primary key, or the primary key itself if there is none.
+    /// </returns>
+    /// <exception cref="KeyNotFoundException">The specified key could not be found on the system or is not usable for signing (e.g., revoked or expired).</exception>
+    private PgpSecretKey SelectSigningKey(long keyID)
+    {
+        var secretRing = SecretBundle.GetSecretKeyRing(keyID)
+                      ?? throw new KeyNotFoundException("Specified OpenPGP key not found on system");
+
+        // Use public key data from the public keyring as well, since it may contain revocations missing from the secret keyring
+        var publicRing = GetPublicKeyRing(keyID)!;
+        var primaryKey = publicRing.GetPublicKey();
+        bool IsUsable(PgpSecretKey subkey)
+            => !subkey.IsPrivateKeyEmpty && IsValidSigningSubkey(primaryKey, publicRing.GetPublicKey(subkey.KeyId));
+
+        if (primaryKey.KeyId != keyID)
+        { // Caller explicitly asked for a subkey
+            var subkey = secretRing.GetSecretKey(keyID);
+            return IsUsable(subkey)
+                ? subkey
+                : throw new KeyNotFoundException("Specified OpenPGP subkey is not usable for signing (not bound to the primary key for signing, revoked or expired)");
+        }
+
+        return secretRing.GetSecretKeys()
+                         .Where(x => !x.IsMasterKey && IsUsable(x))
+                         .OrderByDescending(x => x.PublicKey.CreationTime)
+                         .FirstOrDefault()
+            ?? secretRing.GetSecretKey();
+    }
+
+    /// <summary>
+    /// Returns the public key ring containing a specific key, combining data from the public and secret keyrings.
+    /// </summary>
+    /// <remarks>
+    /// The public keyring takes precedence, since it may contain additional signatures such as revocations.
+    /// Keys only present in the secret keyring (e.g., if the public keyring is missing or outdated) are added.
+    /// </remarks>
+    /// <param name="keyID">The ID of a primary key or of a subkey.</param>
+    /// <returns>The public key ring; <c>null</c> if the key was found in neither keyring.</returns>
+    private PgpPublicKeyRing? GetPublicKeyRing(long keyID)
+    {
+        var result = PublicBundle.GetPublicKeyRing(keyID);
+        if (SecretBundle.GetSecretKeyRing(keyID) is {} secretRing)
+        {
+            foreach (var key in secretRing.GetPublicKeys())
+            {
+                if (result == null) result = new PgpPublicKeyRing(key.GetEncoded()); // Primary key comes first
+                else if (result.GetPublicKey(key.KeyId) == null) result = PgpPublicKeyRing.InsertPublicKey(result, key);
+            }
+        }
+        return result;
+    }
+
+    /// <summary>
+    /// Returns the IDs of all valid signing subkeys in an ASCII-armored public key ring.
+    /// </summary>
+    /// <returns>The subkey IDs; empty if <paramref name="armoredKey"/> could not be parsed.</returns>
+    internal static IEnumerable<long> GetSigningKeyIDs(string armoredKey)
+    {
+        try
+        {
+            var ring = ParseObject<PgpPublicKeyRing>(PgpUtilities.GetDecoderStream(new MemoryStream(Encoding.ASCII.GetBytes(armoredKey))));
+            var primaryKey = ring.GetPublicKey();
+            return ring.GetPublicKeys()
+                       .Where(x => !x.IsMasterKey && IsValidSigningSubkey(primaryKey, x))
+                       .Select(x => x.KeyId)
+                       .ToList();
+        }
+        catch (Exception ex) when (ex is InvalidDataException or IOException or PgpException)
+        {
+            Log.Debug("Unable to determine signing subkeys of exported key", ex);
+            return [];
+        }
+    }
+
+    /// <summary>
+    /// Determines whether <paramref name="subkey"/> is bound to <paramref name="primaryKey"/> for signing data and is currently neither revoked nor expired.
+    /// </summary>
+    private static bool IsValidSigningSubkey(PgpPublicKey primaryKey, PgpPublicKey subkey)
+    {
+        if (subkey.HasRevocation()) return false;
+
+        var binding = subkey.GetSignaturesOfType(PgpSignature.SubkeyBinding)
+                            .Where(x => x.KeyId == primaryKey.KeyId)
+                            .OrderByDescending(x => x.CreationTime)
+                            .FirstOrDefault();
+        if (binding == null) return false;
+
+        try
+        {
+            binding.InitVerify(primaryKey);
+            if (!binding.VerifyCertification(primaryKey, subkey)) return false;
+        }
+        catch (PgpException)
+        {
+            return false;
+        }
+
+        var subpackets = binding.GetHashedSubPackets();
+        if ((subpackets.GetKeyFlags() & KeyFlags.SignData) == 0) return false;
+
+        long validSeconds = subpackets.GetKeyExpirationTime();
+        return validSeconds == 0 || subkey.CreationTime.AddSeconds(validSeconds) > DateTime.UtcNow;
+    }
+
+    /// <summary>
+    /// Returns the ID of the primary key that the key with the specified <paramref name="keyID"/> belongs to.
+    /// </summary>
+    /// <returns>The primary key ID; <c>null</c> if no secret key with the specified ID is on the system.</returns>
+    internal long? GetPrimaryKeyID(long keyID)
+        => SecretBundle.GetSecretKeyRing(keyID)?.GetSecretKey().KeyId;
 
     private static PgpPrivateKey GetPrivateKey(PgpSecretKey secretKey, string? passphrase)
     {
@@ -107,13 +224,13 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
         if (keyIDContainer == null) throw new ArgumentNullException(nameof(keyIDContainer));
         #endregion
 
-        var publicKey = SecretBundle.GetSecretKey(keyIDContainer.KeyID)?.PublicKey
-                     ?? PublicBundle.GetPublicKey(keyIDContainer.KeyID)
-                     ?? throw new KeyNotFoundException("Specified OpenPGP key not found on system");
+        // Export the entire ring (primary key plus subkeys, including revocations) so clients can verify signatures made by subkeys
+        var ring = GetPublicKeyRing(keyIDContainer.KeyID)
+                ?? throw new KeyNotFoundException("Specified OpenPGP key not found on system");
 
         var output = new MemoryStream();
         using (var armored = new ArmoredOutputStream(output))
-            publicKey.Encode(armored);
+            ring.Encode(armored);
         return output.ReadToString(Encoding.ASCII).ToUnixNewLine();
     }
 
