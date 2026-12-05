@@ -40,7 +40,7 @@
     },
     {
       "matchPackagePatterns": ["docfx", "SourceLink"],
-      "matchPackageNames": ["NanoByte.CloneGenerator", "SharpZipLib", "SharpCompress", "ZstdSharp.Port", "ELFSharp"],
+      "matchPackageNames": ["NanoByte.CloneGenerator", "BouncyCastle.Cryptography", "SharpZipLib", "SharpCompress", "ZstdSharp.Port", "ELFSharp"],
       "automerge": true,
       "automergeType": "branch"
     },
