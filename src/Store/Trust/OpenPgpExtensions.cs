@@ -14,12 +14,14 @@ public static class OpenPgpExtensions
         /// <summary>
         /// Returns a specific secret key in the keyring.
         /// </summary>
-        /// <param name="keyIDContainer">An object containing the key ID that identifies the keypair.</param>
+        /// <param name="keyIDContainer">An object containing the key ID that identifies the keypair. May be the ID of a subkey, in which case its primary key is returned.</param>
         /// <exception cref="KeyNotFoundException">The specified key could not be found on the system.</exception>
         public OpenPgpSecretKey GetSecretKey(IKeyIDContainer keyIDContainer)
-            => openPgp.ListSecretKeys()
-                      .FirstOrDefault(x => x.KeyID == keyIDContainer.KeyID)
-            ?? throw new KeyNotFoundException(Resources.UnableToFindSecretKey);
+        {
+            long keyID = (openPgp as BouncyCastle)?.GetPrimaryKeyID(keyIDContainer.KeyID) ?? keyIDContainer.KeyID;
+            return openPgp.ListSecretKeys().FirstOrDefault(x => x.KeyID == keyID)
+                ?? throw new KeyNotFoundException(Resources.UnableToFindSecretKey);
+        }
 
         /// <summary>
         /// Returns a specific secret key in the keyring.
