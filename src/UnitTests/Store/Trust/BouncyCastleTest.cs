@@ -42,6 +42,21 @@ public class BouncyCastleTest : OpenPgpTest, IDisposable
     }
 
     [Fact]
+    public void SubkeySignatureIsAttributedToPrimaryKey()
+    {
+        var (primaryKeyID, subkeyID) = GenerateKeyRing(KeyFlags.SignData);
+        var openPgp = new BouncyCastle(_homeDir);
+        var secretKey = openPgp.ListSecretKeys().Single();
+        openPgp.ImportKey(new ArraySegment<byte>(Encoding.ASCII.GetBytes(openPgp.ExportKey(secretKey))));
+
+        var signature = (ValidSignature)openPgp.Verify(_data, SignDirectly(subkeyID)).Single();
+        signature.KeyID.Should().Be(primaryKeyID);
+        signature.Fingerprint.Should().Be(secretKey.Fingerprint);
+        signature.SubkeyFingerprint.Should().NotBeNull();
+        OpenPgpUtils.FingerprintToKeyID(signature.SubkeyFingerprint!).Should().Be(subkeyID);
+    }
+
+    [Fact]
     public void SignUsesPrimaryKeyByDefault()
     {
         var (primaryKeyID, _) = GenerateKeyRing(KeyFlags.SignData);
@@ -50,7 +65,31 @@ public class BouncyCastleTest : OpenPgpTest, IDisposable
         var signatureData = openPgp.Sign(_data, openPgp.ListSecretKeys().Single(), "passphrase");
 
         openPgp.ImportKey(new ArraySegment<byte>(Encoding.ASCII.GetBytes(openPgp.ExportKey(openPgp.ListSecretKeys().Single()))));
-        openPgp.Verify(_data, signatureData).Single().KeyID.Should().Be(primaryKeyID);
+        var signature = (ValidSignature)openPgp.Verify(_data, signatureData).Single();
+        signature.KeyID.Should().Be(primaryKeyID);
+        signature.SubkeyFingerprint.Should().BeNull();
+    }
+
+    [Fact]
+    public void SigningSubkeyWithoutBackSignatureIsRejected()
+    {
+        var (_, subkeyID) = GenerateKeyRing(KeyFlags.SignData, backSignature: false);
+        var openPgp = new BouncyCastle(_homeDir);
+        var secretKey = openPgp.ListSecretKeys().Single();
+        openPgp.ImportKey(new ArraySegment<byte>(Encoding.ASCII.GetBytes(openPgp.ExportKey(secretKey))));
+
+        openPgp.Verify(_data, SignDirectly(subkeyID)).Single().Should().Be(new ErrorSignature(subkeyID));
+    }
+
+    [Fact]
+    public void SubkeySignatureOfExpiredPrimaryKeyIsRejected()
+    {
+        var (_, subkeyID) = GenerateKeyRing(KeyFlags.SignData, primaryKeyValidSeconds: 30);
+        var openPgp = new BouncyCastle(_homeDir);
+        var secretKey = openPgp.ListSecretKeys().Single();
+        openPgp.ImportKey(new ArraySegment<byte>(Encoding.ASCII.GetBytes(openPgp.ExportKey(secretKey))));
+
+        openPgp.Verify(_data, SignDirectly(subkeyID)).Single().Should().Be(new ErrorSignature(subkeyID));
     }
 
     [Fact]
@@ -65,7 +104,10 @@ public class BouncyCastleTest : OpenPgpTest, IDisposable
         using var verifyDir = new TemporaryDirectory("0install-unit-test");
         var verifier = new BouncyCastle(verifyDir);
         verifier.ImportKey(new ArraySegment<byte>(Encoding.ASCII.GetBytes(openPgp.ExportKey(secretKey))));
-        verifier.Verify(_data, signatureData).Single().KeyID.Should().Be(primaryKeyID);
+        var signature = (ValidSignature)verifier.Verify(_data, signatureData).Single();
+        signature.KeyID.Should().Be(primaryKeyID);
+        signature.SubkeyFingerprint.Should().BeNull();
+        verifier.Verify(_data, SignDirectly(subkeyID)).Single().Should().Be(new ErrorSignature(subkeyID), because: "the exported key should include the revocation");
 
         using var deployDir = new TemporaryDirectory("0install-unit-test");
         openPgp.DeployPublicKey(secretKey, deployDir);
@@ -162,6 +204,20 @@ public class BouncyCastleTest : OpenPgpTest, IDisposable
         openPgp.ExportKey(keyID).Should().Be(ownerOnly.ExportKey(keyID));
     }
 
+    [Theory, InlineData(false), InlineData(true)]
+    public void ForeignRingClaimingKeyDoesNotAffectOwner(bool claimPrimaryKey)
+    {
+        PgpKeyPair primaryKey = GenerateKeyPair(), subkey = GenerateKeyPair();
+        var claimedKey = claimPrimaryKey ? primaryKey : subkey;
+        var openPgp = new BouncyCastle(_homeDir);
+        ImportRing(openPgp, GeneratePublicRing(GenerateKeyPair(), claimedKey, backSignature: false));
+        openPgp.Verify(_data, SignWith(claimedKey)).Single().Should().Be(new ErrorSignature(claimedKey.KeyId));
+
+        ImportRing(openPgp, GeneratePublicRing(primaryKey, subkey));
+        openPgp.Verify(_data, SignWith(claimedKey)).Single().Should().BeOfType<ValidSignature>()
+               .Which.KeyID.Should().Be(primaryKey.KeyId);
+    }
+
     private static PgpKeyPair GenerateKeyPair()
     {
         var generator = new RsaKeyPairGenerator();
@@ -216,14 +272,22 @@ public class BouncyCastleTest : OpenPgpTest, IDisposable
     private static void ImportRing(IOpenPgp openPgp, PgpPublicKeyRing ring)
         => openPgp.ImportKey(new(ring.GetEncoded()));
 
+    private static byte[] SignWith(PgpKeyPair key)
+    {
+        var generator = new PgpSignatureGenerator(PublicKeyAlgorithmTag.RsaGeneral, HashAlgorithmTag.Sha256);
+        generator.InitSign(PgpSignature.BinaryDocument, key.PrivateKey);
+        generator.Update(_data.Array!, _data.Offset, _data.Count);
+        return generator.Generate().GetEncoded();
+    }
     /// <summary>
     /// Generates a secret key ring with an RSA primary key and one RSA subkey and stores it in <see cref="_homeDir"/>.
     /// </summary>
     /// <param name="subkeyFlags">The key flags for the subkey.</param>
+    /// <param name="backSignature">Add a primary key binding signature (back signature) made by the subkey.</param>
     /// <param name="primaryKeyValidSeconds">The number of seconds after creation (one minute ago) until the primary key expires; 0 for never.</param>
     /// <param name="subkeyValidSeconds">The number of seconds after creation (one minute ago) until the subkey expires; 0 for never.</param>
     /// <param name="revokeSubkeyInPublicKeyring">Store a public keyring containing a revocation of the subkey. Like with GnuPG 1.x, the secret keyring does not contain the revocation.</param>
-    private (long primaryKeyID, long subkeyID) GenerateKeyRing(int subkeyFlags, long primaryKeyValidSeconds = 0, long subkeyValidSeconds = 0, bool revokeSubkeyInPublicKeyring = false)
+    private (long primaryKeyID, long subkeyID) GenerateKeyRing(int subkeyFlags, bool backSignature = true, long primaryKeyValidSeconds = 0, long subkeyValidSeconds = 0, bool revokeSubkeyInPublicKeyring = false)
     {
         var random = new SecureRandom();
         var generator = new RsaKeyPairGenerator();
@@ -245,7 +309,10 @@ public class BouncyCastleTest : OpenPgpTest, IDisposable
             PgpSignature.PositiveCertification, primaryKey, "Test User <test@0install.de>",
             SymmetricKeyAlgorithmTag.Aes256, "passphrase".ToCharArray(), true,
             primaryFlags.Generate(), null, random);
-        ringGenerator.AddSubKey(subkey, subFlags.Generate(), null);
+        if (backSignature)
+            ringGenerator.AddSubKey(subkey, subFlags.Generate(), null, HashAlgorithmTag.Sha256, HashAlgorithmTag.Sha256);
+        else
+            ringGenerator.AddSubKey(subkey, subFlags.Generate(), null, HashAlgorithmTag.Sha256);
 
         using (var stream = File.Create(Path.Combine(_homeDir, "secring.gpg")))
             ringGenerator.GenerateSecretKeyRing().Encode(stream);
@@ -263,5 +330,29 @@ public class BouncyCastleTest : OpenPgpTest, IDisposable
         }
 
         return (primaryKey.KeyId, subkey.KeyId);
+    }
+
+    /// <summary>
+    /// Signs <see cref="_data"/> with a specific key from the secret keyring in <see cref="_homeDir"/>, bypassing the key selection and validation of <see cref="BouncyCastle.Sign"/>.
+    /// </summary>
+    /// <param name="keyID">The ID of the primary key or subkey to sign with.</param>
+    /// <param name="time">The creation time to put into the signature; <c>null</c> for now.</param>
+    private byte[] SignDirectly(long keyID, DateTime? time = null)
+    {
+        PgpSecretKeyRingBundle bundle;
+        using (var stream = File.OpenRead(Path.Combine(_homeDir, "secring.gpg")))
+            bundle = new(stream);
+        var secretKey = bundle.GetSecretKey(keyID);
+
+        var generator = new PgpSignatureGenerator(secretKey.PublicKey.Algorithm, HashAlgorithmTag.Sha256);
+        generator.InitSign(PgpSignature.BinaryDocument, secretKey.ExtractPrivateKey("passphrase".ToCharArray()));
+        if (time != null)
+        {
+            var subpackets = new PgpSignatureSubpacketGenerator();
+            subpackets.SetSignatureCreationTime(false, time.Value);
+            generator.SetHashedSubpackets(subpackets.Generate());
+        }
+        generator.Update(_data.Array!, _data.Offset, _data.Count);
+        return generator.Generate().GetEncoded();
     }
 }
