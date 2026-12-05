@@ -93,6 +93,18 @@ public class BouncyCastleTest : OpenPgpTest, IDisposable
     }
 
     [Fact]
+    public void SubkeySignatureOfExpiredPrimaryKeyIsRejected()
+    {
+        var (_, subkeyID) = GenerateKeyRing(KeyFlags.SignData, primaryKeyValidSeconds: 30);
+        var openPgp = new BouncyCastle(_homeDir);
+        var secretKey = openPgp.ListSecretKeys().Single();
+        openPgp.ImportKey(new ArraySegment<byte>(Encoding.ASCII.GetBytes(openPgp.ExportKey(secretKey))));
+
+        Assert.Throws<KeyNotFoundException>(() => openPgp.Sign(_data, secretKey with {KeyID = subkeyID}, "passphrase"));
+        openPgp.Verify(_data, SignDirectly(subkeyID)).Single().Should().Be(new ErrorSignature(subkeyID));
+    }
+
+    [Fact]
     public void SignSkipsSubkeyRevokedInPublicKeyring()
     {
         var (primaryKeyID, subkeyID) = GenerateKeyRing(KeyFlags.SignData, revokeSubkeyInPublicKeyring: true);
@@ -133,8 +145,9 @@ public class BouncyCastleTest : OpenPgpTest, IDisposable
     /// </summary>
     /// <param name="subkeyFlags">The key flags for the subkey.</param>
     /// <param name="backSignature">Add a primary key binding signature (back signature) made by the subkey.</param>
+    /// <param name="primaryKeyValidSeconds">The number of seconds after creation (one minute ago) until the primary key expires; 0 for never.</param>
     /// <param name="revokeSubkeyInPublicKeyring">Store a public keyring containing a revocation of the subkey. Like with GnuPG 1.x, the secret keyring does not contain the revocation.</param>
-    private (long primaryKeyID, long subkeyID) GenerateKeyRing(int subkeyFlags, bool backSignature = true, bool revokeSubkeyInPublicKeyring = false)
+    private (long primaryKeyID, long subkeyID) GenerateKeyRing(int subkeyFlags, bool backSignature = true, long primaryKeyValidSeconds = 0, bool revokeSubkeyInPublicKeyring = false)
     {
         var random = new SecureRandom();
         var generator = new RsaKeyPairGenerator();
@@ -145,6 +158,8 @@ public class BouncyCastleTest : OpenPgpTest, IDisposable
 
         var primaryFlags = new PgpSignatureSubpacketGenerator();
         primaryFlags.SetKeyFlags(false, KeyFlags.CertifyOther | KeyFlags.SignData);
+        if (primaryKeyValidSeconds != 0)
+            primaryFlags.SetKeyExpirationTime(false, primaryKeyValidSeconds);
         var subFlags = new PgpSignatureSubpacketGenerator();
         subFlags.SetKeyFlags(false, subkeyFlags);
 
