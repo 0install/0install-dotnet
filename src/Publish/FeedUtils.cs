@@ -138,9 +138,9 @@ public static class FeedUtils
 
         try
         {
-            var signature = StoreFeedUtils.GetSignatures(openPgp, File.ReadAllBytes(path))
-                                          .OfType<ValidSignature>()
-                                          .FirstOrDefault();
+            var signatures = StoreFeedUtils.GetSignatures(openPgp, File.ReadAllBytes(path)).ToList();
+            var signature = signatures.OfType<ValidSignature>().FirstOrDefault()
+                         ?? (OpenPgpSignature?)signatures.OfType<ErrorSignature>().FirstOrDefault(); // e.g., made by a subkey that has since been revoked
             if (signature == null) return null;
 
             return openPgp.GetSecretKey(signature);

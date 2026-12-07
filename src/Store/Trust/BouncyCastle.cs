@@ -56,7 +56,15 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
 
         var primaryKey = ring.GetPublicKey();
         if (key.IsMasterKey)
+        {
+            if (!IsValidPrimaryKey(key, signature.CreationTime))
+            {
+                var errorSig = new ErrorSignature(signature.KeyId);
+                Log.Warn($"{errorSig}: Primary key is revoked or was expired when the signature was created");
+                return errorSig;
+            }
             return new ValidSignature(key.KeyId, new OpenPgpFingerprint(key.GetFingerprint()), signature.CreationTime);
+        }
 
         // Subkeys are only accepted if properly bound to the primary key, which is the identity users trust
         if (!IsValidSigningSubkey(primaryKey, key, signature.CreationTime))
@@ -80,6 +88,12 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
 
         var pgpSecretKey = SecretBundle.GetSecretKey(secretKey.KeyID)
                         ?? throw new KeyNotFoundException("Specified OpenPGP key not found on system");
+
+        // Use public key data from the public keyring as well, since it may contain revocations missing from the secret keyring
+        var primaryKey = GetPublicKeyRing(secretKey.KeyID)!.GetPublicKey();
+        if (pgpSecretKey.IsPrivateKeyEmpty || !IsValidPrimaryKey(primaryKey, DateTime.UtcNow))
+            throw new KeyNotFoundException("Specified OpenPGP key is not usable for signing (revoked, expired or secret key unavailable)");
+
         var pgpPrivateKey = GetPrivateKey(pgpSecretKey, passphrase);
 
         var signatureGenerator = new PgpSignatureGenerator(pgpSecretKey.PublicKey.Algorithm, HashAlgorithmTag.Sha256);
@@ -112,7 +126,7 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
     /// <returns>The public key ring; <c>null</c> if the key was found in neither keyring.</returns>
     private PgpPublicKeyRing? GetPublicKeyRing(long keyID)
     {
-        var result = FindPublicKeyRing(keyID);
+        var result = FindPublicKeyRing(GetPrimaryKeyID(keyID) ?? keyID); // Public keyring may contain the primary key but not the subkey
         if (SecretBundle.GetSecretKeyRing(keyID) is {} secretRing)
         {
             if (result?.GetPublicKey().KeyId != secretRing.GetSecretKey().KeyId) result = null; // Ignore foreign rings
@@ -158,19 +172,14 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
     private static bool IsValidSigningSubkey(PgpPublicKey primaryKey, PgpPublicKey subkey, DateTime time)
     {
         // A revoked or expired primary key invalidates all of its subkeys
-        if (primaryKey.GetSignaturesOfType(PgpSignature.KeyRevocation)
-                      .Any(x => IsSignedBy(x, primaryKey, () => x.VerifyCertification(primaryKey))))
-            return false;
-        long primaryValidSeconds = primaryKey.GetValidSeconds();
-        if (primaryValidSeconds != 0 && primaryKey.CreationTime.AddSeconds(primaryValidSeconds) < time) return false;
+        if (!IsValidPrimaryKey(primaryKey, time)) return false;
 
         if (subkey.GetSignaturesOfType(PgpSignature.SubkeyRevocation)
                   .Any(x => IsSignedBy(x, primaryKey, () => x.VerifyCertification(primaryKey, subkey))))
             return false;
 
-        if (GetSigningSubkeyBinding(primaryKey, subkey) is not {} binding) return false;
-        long validSeconds = binding.GetHashedSubPackets().GetKeyExpirationTime();
-        return validSeconds == 0 || subkey.CreationTime.AddSeconds(validSeconds) >= time;
+        return GetSigningSubkeyBinding(primaryKey, subkey)?.GetHashedSubPackets() is {} subpackets
+            && !IsExpired(subkey, subpackets.GetKeyExpirationTime(), time);
     }
 
     /// <summary>
@@ -195,6 +204,47 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
             ? binding
             : null;
     }
+
+    /// <summary>
+    /// Determines whether <paramref name="primaryKey"/> was neither revoked nor expired at a specific point in time.
+    /// </summary>
+    /// <remarks>Revocations by designated revokers (i.e., other keys) are not supported.</remarks>
+    private static bool IsValidPrimaryKey(PgpPublicKey primaryKey, DateTime time)
+        => !primaryKey.GetSignaturesOfType(PgpSignature.KeyRevocation)
+                      .Any(x => IsSignedBy(x, primaryKey, () => x.VerifyCertification(primaryKey)))
+        && !IsExpired(primaryKey, GetPrimaryKeyValidSeconds(primaryKey), time);
+
+    /// <summary>
+    /// Returns the number of seconds after its creation until <paramref name="primaryKey"/> expires; 0 for never.
+    /// </summary>
+    /// <remarks>Like GnuPG, prefers the expiration time in direct key signatures over that in user ID certifications.</remarks>
+    private static long GetPrimaryKeyValidSeconds(PgpPublicKey primaryKey)
+    {
+        static long GetNewest(IEnumerable<PgpSignature> signatures)
+            => signatures.OrderByDescending(x => x.CreationTime).FirstOrDefault()
+                        ?.GetHashedSubPackets()?.GetKeyExpirationTime() ?? 0;
+
+        long validSeconds = GetNewest(
+            primaryKey.GetSignaturesOfType(PgpSignature.DirectKey)
+                      .Where(x => IsSignedBy(x, primaryKey, () =>
+                       {
+                           // PgpSignature.VerifyCertification() does not support direct key signatures
+                           byte[] keyData = primaryKey.PublicKeyPacket.GetEncodedContents();
+                           x.Update(0x99, (byte)(keyData.Length >> 8), (byte)keyData.Length);
+                           x.Update(keyData);
+                           return x.Verify();
+                       })));
+        return validSeconds != 0
+            ? validSeconds
+            : GetNewest(
+                from id in primaryKey.GetUserIds()
+                from signature in primaryKey.GetSignaturesForId(id) ?? []
+                where signature.IsCertification() && IsSignedBy(signature, primaryKey, () => signature.VerifyCertification(id, primaryKey))
+                select signature);
+    }
+
+    private static bool IsExpired(PgpPublicKey key, long validSeconds, DateTime time)
+        => validSeconds != 0 && key.CreationTime.AddSeconds(validSeconds) < time;
 
     /// <summary>
     /// Determines whether a signature on a key was really made by <paramref name="signer"/>.

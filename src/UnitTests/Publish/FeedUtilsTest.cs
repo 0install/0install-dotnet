@@ -44,6 +44,24 @@ public class FeedUtilsTest : TestWithMocks
         signedFeed.Should().Be(expectedFeed, because: "Feed should remain unchanged except for appended XML signatre");
     }
 
+    /// <summary>
+    /// Ensures <see cref="FeedUtils.GetKey"/> identifies the key even if the subkey used for the existing signature has been revoked.
+    /// </summary>
+    [Fact]
+    public void GetKeyErrorSignature()
+    {
+        const long subkeyID = 456;
+        var secretKey = new OpenPgpSecretKey(KeyID: 123, new OpenPgpFingerprint([1, 2, 3]), UserID: "user");
+
+        var openPgpMock = GetMock<IOpenPgp>();
+        openPgpMock.Setup(x => x.Verify(It.IsAny<ArraySegment<byte>>(), It.IsAny<byte[]>())).Returns([new ErrorSignature(subkeyID)]);
+        openPgpMock.Setup(x => x.GetPrimaryKeyID(subkeyID)).Returns(secretKey.KeyID);
+        openPgpMock.Setup(x => x.ListSecretKeys()).Returns([secretKey]);
+
+        using var file = new TemporaryFile("0install-test-feed");
+        File.WriteAllText(file, $"<feed/>\n{Store.Feeds.FeedUtils.SignatureBlockStart}{Convert.ToBase64String([1, 2, 3])}\n{Store.Feeds.FeedUtils.SignatureBlockEnd}");
+        FeedUtils.GetKey(file, openPgpMock.Object).Should().Be(secretKey, because: "the feed would otherwise be saved without a signature");
+    }
     [Fact]
     public void AddXsltPolyfill()
     {
