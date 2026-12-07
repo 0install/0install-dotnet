@@ -56,7 +56,15 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
 
         var primaryKey = ring.GetPublicKey();
         if (key.IsMasterKey)
+        {
+            if (!IsValidPrimaryKey(key, signature.CreationTime))
+            {
+                var errorSig = new ErrorSignature(signature.KeyId);
+                Log.Warn($"{errorSig}: Primary key was revoked or expired when the signature was created");
+                return errorSig;
+            }
             return new ValidSignature(key.KeyId, new OpenPgpFingerprint(key.GetFingerprint()), signature.CreationTime);
+        }
 
         // Subkeys are only accepted if properly bound to the primary key, which is the identity users trust
         if (!IsValidSigningSubkey(primaryKey, key, signature.CreationTime))
@@ -105,8 +113,11 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
         var publicRing = GetPublicKeyRing(keyID)!;
         var primaryKey = publicRing.GetPublicKey();
         var now = DateTime.UtcNow;
-        bool IsUsable(PgpSecretKey subkey)
-            => !subkey.IsPrivateKeyEmpty && IsValidSigningSubkey(primaryKey, publicRing.GetPublicKey(subkey.KeyId), now);
+        bool IsUsable(PgpSecretKey key)
+            => !key.IsPrivateKeyEmpty
+            && (key.IsMasterKey
+                   ? IsValidPrimaryKey(primaryKey, now)
+                   : IsValidSigningSubkey(primaryKey, publicRing.GetPublicKey(key.KeyId), now));
 
         if (primaryKey.KeyId != keyID)
         { // Caller explicitly asked for a subkey
@@ -120,7 +131,9 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
                          .Where(x => !x.IsMasterKey && IsUsable(x))
                          .OrderByDescending(x => x.PublicKey.CreationTime)
                          .FirstOrDefault()
-            ?? secretRing.GetSecretKey();
+            ?? (IsUsable(secretRing.GetSecretKey())
+                   ? secretRing.GetSecretKey()
+                   : throw new KeyNotFoundException("Specified OpenPGP key has no usable signing key (revoked, expired or secret key unavailable)"));
     }
 
     /// <summary>
@@ -185,9 +198,7 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
     private static bool IsValidSigningSubkey(PgpPublicKey primaryKey, PgpPublicKey subkey, DateTime? time)
     {
         // A revoked or expired primary key invalidates all of its subkeys
-        if (primaryKey.HasRevocation()) return false;
-        long primaryValidSeconds = primaryKey.GetValidSeconds();
-        if (time != null && primaryValidSeconds != 0 && primaryKey.CreationTime.AddSeconds(primaryValidSeconds) < time) return false;
+        if (!IsValidPrimaryKey(primaryKey, time)) return false;
 
         if (subkey.HasRevocation()) return false;
 
@@ -214,6 +225,18 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
         {
             return false;
         }
+    }
+
+    /// <summary>
+    /// Determines whether <paramref name="primaryKey"/> was neither revoked nor expired at a specific point in time.
+    /// </summary>
+    /// <param name="primaryKey">The primary key to check.</param>
+    /// <param name="time">The point in time to check validity for; <c>null</c> to ignore expiration.</param>
+    private static bool IsValidPrimaryKey(PgpPublicKey primaryKey, DateTime? time)
+    {
+        if (primaryKey.HasRevocation()) return false;
+        long validSeconds = primaryKey.GetValidSeconds();
+        return time == null || validSeconds == 0 || primaryKey.CreationTime.AddSeconds(validSeconds) >= time;
     }
 
     /// <summary>
