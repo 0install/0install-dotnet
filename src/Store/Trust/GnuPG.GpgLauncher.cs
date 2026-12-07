@@ -14,6 +14,17 @@ partial class GnuPG
     private class GpgLauncher(string? homeDir = null)
         : ProcessLauncher(fileName: "gpg", arguments: "--batch --no-secmem-warning")
     {
+        /// <summary>
+        /// Do not treat non-zero exit codes as errors. Useful for commands that report their result via <c>--status-fd</c>.
+        /// </summary>
+        public bool IgnoreExitCode { get; init; }
+
+        /// <inheritdoc/>
+        protected override void HandleExitCode(Process process, string? message = null)
+        {
+            if (!IgnoreExitCode) base.HandleExitCode(process, message);
+        }
+
         /// <inheritdoc/>
         public override ProcessStartInfo GetStartInfo(params string[] arguments)
         {

@@ -14,6 +14,9 @@ public partial class GnuPG(string homeDir) : IOpenPgp
 {
     private readonly GpgLauncher _gpg = new(homeDir ?? throw new ArgumentNullException(nameof(homeDir)));
 
+    // gpg --verify exits with non-zero codes for bad or unverifiable signatures, which are reported via --status-fd instead
+    private readonly GpgLauncher _gpgVerify = new(homeDir) {IgnoreExitCode = true};
+
     /// <inheritdoc/>
     public IEnumerable<OpenPgpSignature> Verify(ArraySegment<byte> data, byte[] signature)
     {
@@ -43,7 +46,18 @@ public partial class GnuPG(string homeDir) : IOpenPgp
     {
         using var signatureFile = new TemporaryFile("0install-sig");
         File.WriteAllBytes(signatureFile, signature);
-        return _gpg.RunAndCapture(data, "--status-fd", "1", "--verify", signatureFile.Path, "-");
+        return RunWithDataFile(_gpgVerify, data, "--status-fd", "1", "--verify", signatureFile.Path);
+    }
+
+    /// <summary>
+    /// Writes <paramref name="data"/> to a temporary file and runs gpg with the file's path appended to <paramref name="arguments"/>.
+    /// </summary>
+    private static string RunWithDataFile(GpgLauncher launcher, ArraySegment<byte> data, params string[] arguments)
+    {
+        using var dataFile = new TemporaryFile("0install-gpg");
+        using (var stream = File.Create(dataFile))
+            stream.Write(data.Array!, data.Offset, data.Count);
+        return launcher.RunAndCapture([..arguments, dataFile.Path]);
     }
 
     /// <summary>
@@ -92,9 +106,12 @@ public partial class GnuPG(string homeDir) : IOpenPgp
         if (secretKey == null) throw new ArgumentNullException(nameof(secretKey));
         #endregion
 
+        var arguments = new List<string>();
+        if (!string.IsNullOrEmpty(passphrase)) arguments.AddRange(["--passphrase", passphrase]);
+        arguments.AddRange(["--local-user", secretKey.FormatKeyID(), "--detach-sign", "--armor", "--output", "-"]);
+
         return Convert.FromBase64String(
-            _gpg
-               .RunAndCapture(data, "--passphrase", passphrase ?? "", "--local-user", secretKey.FormatKeyID(), "--detach-sign", "--armor", "--output", "-", "-")
+            RunWithDataFile(_gpg, data, [..arguments])
                .GetRightPartAtFirstOccurrence(Environment.NewLine + Environment.NewLine)
                .GetLeftPartAtLastOccurrence(Environment.NewLine + "=")
                .ToUnixNewLine());
@@ -102,7 +119,7 @@ public partial class GnuPG(string homeDir) : IOpenPgp
 
     /// <inheritdoc/>
     public void ImportKey(ArraySegment<byte> data)
-        => _gpg.RunAndCapture(data, "--quiet", "--import");
+        => RunWithDataFile(_gpg, data, "--quiet", "--import");
 
     /// <inheritdoc/>
     public string ExportKey(IKeyIDContainer keyIDContainer)
