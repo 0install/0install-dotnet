@@ -100,8 +100,22 @@ public class BouncyCastleTest : OpenPgpTest, IDisposable
         var secretKey = openPgp.ListSecretKeys().Single();
         openPgp.ImportKey(new ArraySegment<byte>(Encoding.ASCII.GetBytes(openPgp.ExportKey(secretKey))));
 
+        Assert.Throws<KeyNotFoundException>(() => openPgp.Sign(_data, secretKey, "passphrase"));
         Assert.Throws<KeyNotFoundException>(() => openPgp.Sign(_data, secretKey with {KeyID = subkeyID}, "passphrase"));
         openPgp.Verify(_data, SignDirectly(subkeyID)).Single().Should().Be(new ErrorSignature(subkeyID));
+    }
+
+    [Fact]
+    public void PrimaryKeySignatureIsOnlyValidBeforeExpiry()
+    {
+        var (primaryKeyID, _) = GenerateKeyRing(KeyFlags.EncryptComms | KeyFlags.EncryptStorage, primaryKeyValidSeconds: 30);
+        var openPgp = new BouncyCastle(_homeDir);
+        var secretKey = openPgp.ListSecretKeys().Single();
+        openPgp.ImportKey(new ArraySegment<byte>(Encoding.ASCII.GetBytes(openPgp.ExportKey(secretKey))));
+
+        Assert.Throws<KeyNotFoundException>(() => openPgp.Sign(_data, secretKey, "passphrase"));
+        openPgp.Verify(_data, SignDirectly(primaryKeyID)).Single().Should().Be(new ErrorSignature(primaryKeyID));
+        openPgp.Verify(_data, SignDirectly(primaryKeyID, DateTime.UtcNow.AddSeconds(-45))).Single().Should().BeOfType<ValidSignature>(because: "signatures made before expiry remain valid");
     }
 
     [Fact]
