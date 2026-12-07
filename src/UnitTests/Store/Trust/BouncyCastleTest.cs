@@ -89,7 +89,21 @@ public class BouncyCastleTest : OpenPgpTest, IDisposable
         var secretKey = openPgp.ListSecretKeys().Single();
         openPgp.ImportKey(new ArraySegment<byte>(Encoding.ASCII.GetBytes(openPgp.ExportKey(secretKey))));
 
+        Assert.Throws<KeyNotFoundException>(() => openPgp.Sign(_data, secretKey, "passphrase"));
         openPgp.Verify(_data, SignDirectly(subkeyID)).Single().Should().Be(new ErrorSignature(subkeyID));
+    }
+
+    [Fact]
+    public void PrimaryKeySignatureIsOnlyValidBeforeExpiry()
+    {
+        var (primaryKeyID, _) = GenerateKeyRing(KeyFlags.EncryptComms | KeyFlags.EncryptStorage, primaryKeyValidSeconds: 30);
+        var openPgp = new BouncyCastle(_homeDir);
+        var secretKey = openPgp.ListSecretKeys().Single();
+        openPgp.ImportKey(new ArraySegment<byte>(Encoding.ASCII.GetBytes(openPgp.ExportKey(secretKey))));
+
+        Assert.Throws<KeyNotFoundException>(() => openPgp.Sign(_data, secretKey, "passphrase"));
+        openPgp.Verify(_data, SignDirectly(primaryKeyID)).Single().Should().Be(new ErrorSignature(primaryKeyID));
+        openPgp.Verify(_data, SignDirectly(primaryKeyID, DateTime.UtcNow.AddSeconds(-45))).Single().Should().BeOfType<ValidSignature>(because: "signatures made before expiry remain valid");
     }
 
     [Fact]
@@ -204,6 +218,35 @@ public class BouncyCastleTest : OpenPgpTest, IDisposable
         openPgp.Verify(_data, signature).Single().Should().BeOfType<ValidSignature>(because: "importing an outdated copy should not remove subkeys");
     }
 
+    [Fact]
+    public void ImportKeyAppliesExtendedExpiryToKnownKey()
+    {
+        var primaryKey = GenerateKeyPair();
+        var signature = SignWith(primaryKey);
+        var openPgp = new BouncyCastle(_homeDir);
+
+        ImportRing(openPgp, GeneratePublicRing(primaryKey, validSeconds: 30, selfSignatureTime: DateTime.UtcNow.AddSeconds(-50)));
+        openPgp.Verify(_data, signature).Single().Should().Be(new ErrorSignature(primaryKey.KeyId));
+
+        ImportRing(openPgp, GeneratePublicRing(primaryKey, validSeconds: 3600));
+        openPgp.Verify(_data, signature).Single().Should().BeOfType<ValidSignature>();
+    }
+
+    [Fact]
+    public void ImportKeyAppliesRevocationToKnownKey()
+    {
+        var primaryKey = GenerateKeyPair();
+        var signature = SignWith(primaryKey);
+        var openPgp = new BouncyCastle(_homeDir);
+
+        var ring = GeneratePublicRing(primaryKey);
+        ImportRing(openPgp, ring);
+        openPgp.Verify(_data, signature).Single().Should().BeOfType<ValidSignature>();
+
+        ImportRing(openPgp, RevokePrimaryKey(ring, revokeWith: primaryKey));
+        openPgp.Verify(_data, signature).Single().Should().Be(new ErrorSignature(primaryKey.KeyId));
+    }
+
     [Theory, InlineData(PgpSignature.SubkeyBinding), InlineData(PgpSignature.DefaultCertification), InlineData(PgpSignature.DirectKey)]
     public void ImportKeyMergesKeyWithVersion3Signature(int signatureType)
     {
@@ -276,6 +319,16 @@ public class BouncyCastleTest : OpenPgpTest, IDisposable
     }
 
     [Fact]
+    public void ForgedPrimaryKeyRevocationIsIgnored()
+    {
+        var primaryKey = GenerateKeyPair();
+        var openPgp = new BouncyCastle(_homeDir);
+        ImportRing(openPgp, RevokePrimaryKey(GeneratePublicRing(primaryKey), revokeWith: GenerateKeyPair()));
+
+        openPgp.Verify(_data, SignWith(primaryKey)).Single().Should().BeOfType<ValidSignature>();
+    }
+
+    [Fact]
     public void ForgedPrimaryKeyRevocationDoesNotAffectSubkeys()
     {
         PgpKeyPair primaryKey = GenerateKeyPair(), subkey = GenerateKeyPair();
@@ -306,6 +359,40 @@ public class BouncyCastleTest : OpenPgpTest, IDisposable
     }
 
     [Fact]
+    public void ForgedPrimaryKeyExpiryIsIgnored()
+    {
+        var primaryKey = GenerateKeyPair();
+        var ring = GeneratePublicRing(primaryKey);
+        var generator = GetForgingGenerator(PgpSignature.DirectKey, claimedKeyID: primaryKey.KeyId, validSeconds: 1);
+        ring = PgpPublicKeyRing.InsertPublicKey(ring, PgpPublicKey.AddCertification(
+            ring.GetPublicKey(), generator.GenerateCertification(primaryKey.PublicKey)));
+
+        var openPgp = new BouncyCastle(_homeDir);
+        ImportRing(openPgp, ring);
+
+        openPgp.Verify(_data, SignWith(primaryKey)).Single().Should().BeOfType<ValidSignature>();
+    }
+
+    [Fact]
+    public void ExpiryInDirectKeySignatureIsHonored()
+    {
+        var primaryKey = GenerateKeyPair();
+        var ring = GeneratePublicRing(primaryKey);
+        var subpackets = new PgpSignatureSubpacketGenerator();
+        subpackets.SetKeyExpirationTime(false, 30);
+        var generator = new PgpSignatureGenerator(PublicKeyAlgorithmTag.RsaGeneral, HashAlgorithmTag.Sha256);
+        generator.InitSign(PgpSignature.DirectKey, primaryKey.PrivateKey);
+        generator.SetHashedSubpackets(subpackets.Generate());
+        ring = PgpPublicKeyRing.InsertPublicKey(ring, PgpPublicKey.AddCertification(
+            ring.GetPublicKey(), generator.GenerateCertification(primaryKey.PublicKey)));
+
+        var openPgp = new BouncyCastle(_homeDir);
+        ImportRing(openPgp, ring);
+
+        openPgp.Verify(_data, SignWith(primaryKey)).Single().Should().Be(new ErrorSignature(primaryKey.KeyId));
+    }
+
+    [Fact]
     public void SubkeyWithVersion3BindingIsRejected()
     {
         PgpKeyPair primaryKey = GenerateKeyPair(), subkey = GenerateKeyPair();
@@ -326,6 +413,19 @@ public class BouncyCastleTest : OpenPgpTest, IDisposable
         using var deployDir = new TemporaryDirectory("0install-unit-test");
         openPgp.DeployPublicKey(new ErrorSignature(primaryKey.KeyId), deployDir);
         File.Exists(Path.Combine(deployDir, $"{primaryKey.KeyId:X16}.gpg")).Should().BeTrue();
+    }
+
+    [Fact]
+    public void SignRejectsPrimaryKeyRevokedInPublicKeyring()
+    {
+        PgpKeyPair primaryKey = GenerateKeyPair(), subkey = GenerateKeyPair();
+        using (var stream = File.Create(Path.Combine(_homeDir, "secring.gpg")))
+            GetRingGenerator(primaryKey, subkey).GenerateSecretKeyRing().Encode(stream);
+        var openPgp = new BouncyCastle(_homeDir);
+        ImportRing(openPgp, RevokePrimaryKey(GeneratePublicRing(primaryKey), revokeWith: primaryKey));
+        var secretKey = openPgp.ListSecretKeys().Single();
+
+        Assert.Throws<KeyNotFoundException>(() => openPgp.Sign(_data, secretKey, "passphrase"));
     }
 
     [Fact]
@@ -354,10 +454,12 @@ public class BouncyCastleTest : OpenPgpTest, IDisposable
         return new(PublicKeyAlgorithmTag.RsaGeneral, generator.GenerateKeyPair(), DateTime.UtcNow.AddMinutes(-1));
     }
 
-    private static PgpKeyRingGenerator GetRingGenerator(PgpKeyPair primaryKey, PgpKeyPair? signingSubkey = null, bool backSignature = true)
+    private static PgpKeyRingGenerator GetRingGenerator(PgpKeyPair primaryKey, PgpKeyPair? signingSubkey = null, bool backSignature = true, long validSeconds = 0, DateTime? selfSignatureTime = null)
     {
         var primarySubpackets = new PgpSignatureSubpacketGenerator();
         primarySubpackets.SetKeyFlags(false, KeyFlags.CertifyOther | KeyFlags.SignData);
+        if (validSeconds != 0) primarySubpackets.SetKeyExpirationTime(false, validSeconds);
+        if (selfSignatureTime != null) primarySubpackets.SetSignatureCreationTime(false, selfSignatureTime.Value);
 
         var generator = new PgpKeyRingGenerator(
             PgpSignature.PositiveCertification, primaryKey, "Test User <test@0install.de>",
@@ -395,8 +497,8 @@ public class BouncyCastleTest : OpenPgpTest, IDisposable
     private static PgpPublicKeyRing ParseRing(string armoredKey)
         => new(PgpUtilities.GetDecoderStream(Encoding.ASCII.GetBytes(armoredKey).ToStream()));
 
-    private static PgpPublicKeyRing GeneratePublicRing(PgpKeyPair primaryKey, PgpKeyPair? signingSubkey = null, bool backSignature = true)
-        => GetRingGenerator(primaryKey, signingSubkey, backSignature).GeneratePublicKeyRing();
+    private static PgpPublicKeyRing GeneratePublicRing(PgpKeyPair primaryKey, PgpKeyPair? signingSubkey = null, bool backSignature = true, long validSeconds = 0, DateTime? selfSignatureTime = null)
+        => GetRingGenerator(primaryKey, signingSubkey, backSignature, validSeconds, selfSignatureTime).GeneratePublicKeyRing();
 
     /// <summary>
     /// Creates a version 3 signature over one or more keys.
