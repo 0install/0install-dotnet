@@ -138,7 +138,7 @@ public static class ContextMenu
         static string? EscapePercent(string? value) => value?.Replace("%", "%%");
     }
 
-    private static string GetLabel(FeedTarget target, Model.Capabilities.ContextMenu contextMenu, Verb verb)
+    internal static string GetLabel(FeedTarget target, Model.Capabilities.ContextMenu contextMenu, Verb verb)
         => GetLabel(verb.Descriptions)
         ?? (contextMenu.Verbs is [_] ? GetLabel(contextMenu.Descriptions) ?? target.Feed.Name : verb.Name);
 
@@ -176,7 +176,7 @@ public static class ContextMenu
     /// <summary>
     /// Returns an ID for the context menu entry. Follows the same rules as <see cref="AccessPoints.ContextMenu.GetConflictIDs"/>.
     /// </summary>
-    private static string GetID(Model.Capabilities.ContextMenu contextMenu)
+    internal static string GetID(Model.Capabilities.ContextMenu contextMenu)
         => $"context-menu/{contextMenu.Target}/{(contextMenu.Verbs is [var verb] ? verb.Name : contextMenu.ID)}";
 
     private static string GetKdePath(Model.Capabilities.ContextMenu contextMenu, bool terminal, bool machineWide)

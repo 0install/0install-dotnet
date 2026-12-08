@@ -22,9 +22,22 @@ public static class BrowserNativeMessagingHost
         if (capability == null) throw new ArgumentNullException(nameof(capability));
         #endregion
 
+        Register(target, capability, machineWide, machineWide ? MachineDirs : UserDirs);
+    }
+
+    /// <summary>
+    /// Registers a browser native messaging host in the current system.
+    /// </summary>
+    /// <param name="target">The application being integrated.</param>
+    /// <param name="capability">The native messaging host to register.</param>
+    /// <param name="machineWide">Register the native messaging host machine-wide instead of just for the current user.</param>
+    /// <param name="manifestDirs">Maps browser names to the directories they read native messaging manifests from. Browsers not in the map are skipped.</param>
+    internal static void Register(FeedTarget target, BrowserNativeMessaging capability, bool machineWide, IReadOnlyDictionary<string, string> manifestDirs)
+    {
         foreach (string browser in capability.Browsers)
         {
-            if (TryGetManifestPath(browser, capability.Name, machineWide) is not {} manifestPath) continue;
+            if (!manifestDirs.TryGetValue(browser, out string? manifestDir)) continue;
+            string manifestPath = GetManifestPath(manifestDir, capability.Name);
 
             if (File.Exists(manifestPath) && !IsOwn(manifestPath, capability, machineWide))
             {
@@ -68,9 +81,21 @@ public static class BrowserNativeMessagingHost
         if (capability == null) throw new ArgumentNullException(nameof(capability));
         #endregion
 
+        Unregister(capability, machineWide, machineWide ? MachineDirs : UserDirs);
+    }
+
+    /// <summary>
+    /// Unregisters a browser native messaging host in the current system.
+    /// </summary>
+    /// <param name="capability">The native messaging host to remove.</param>
+    /// <param name="machineWide">The native messaging host was registered machine-wide instead of just for the current user.</param>
+    /// <param name="manifestDirs">Maps browser names to the directories they read native messaging manifests from. Browsers not in the map are skipped.</param>
+    internal static void Unregister(BrowserNativeMessaging capability, bool machineWide, IReadOnlyDictionary<string, string> manifestDirs)
+    {
         foreach (string browser in capability.Browsers)
         {
-            if (TryGetManifestPath(browser, capability.Name, machineWide) is not {} manifestPath) continue;
+            if (!manifestDirs.TryGetValue(browser, out string? manifestDir)) continue;
+            string manifestPath = GetManifestPath(manifestDir, capability.Name);
 
             if (File.Exists(manifestPath) && IsOwn(manifestPath, capability, machineWide)) File.Delete(manifestPath);
 
@@ -126,34 +151,38 @@ public static class BrowserNativeMessagingHost
     private static string GetScriptPath(string browser, string hostName, bool machineWide)
         => Paths.Combine(GetScriptDir(machineWide), browser, hostName);
 
-    private static string? TryGetManifestPath(string browser, string hostName, bool machineWide)
-        => (machineWide ? TryGetMachineDir(browser) : TryGetUserDir(browser))
-          ?.To(x => Paths.Combine(x, $"{hostName}.json"));
+    private static string GetManifestPath(string manifestDir, string hostName)
+        => Paths.Combine(manifestDir, $"{hostName}.json");
 
-    private static string? TryGetUserDir(string browser)
-        => browser switch
-        {
-            KnownBrowsers.Firefox => Paths.Combine(Locations.HomeDir, ".mozilla", "native-messaging-hosts"),
-            KnownBrowsers.Chrome => ChromiumDir("google-chrome"),
-            KnownBrowsers.Chromium => ChromiumDir("chromium"),
-            KnownBrowsers.Edge => ChromiumDir("microsoft-edge"),
-            KnownBrowsers.Opera => ChromiumDir("opera"),
-            KnownBrowsers.Brave => ChromiumDir("BraveSoftware/Brave-Browser"),
-            KnownBrowsers.Vivaldi => ChromiumDir("vivaldi"),
-            _ => null
-        };
+    /// <summary>
+    /// Maps browser names to the directories they read per-user native messaging manifests from.
+    /// </summary>
+    /// <remarks>A property rather than a field, so that changes to <see cref="Locations.HomeDir"/> are picked up.</remarks>
+    private static IReadOnlyDictionary<string, string> UserDirs => new Dictionary<string, string>
+    {
+        [KnownBrowsers.Firefox] = Paths.Combine(Locations.HomeDir, ".mozilla", "native-messaging-hosts"),
+        [KnownBrowsers.Chrome] = ChromiumDir("google-chrome"),
+        [KnownBrowsers.Chromium] = ChromiumDir("chromium"),
+        [KnownBrowsers.Edge] = ChromiumDir("microsoft-edge"),
+        [KnownBrowsers.Opera] = ChromiumDir("opera"),
+        [KnownBrowsers.Brave] = ChromiumDir("BraveSoftware/Brave-Browser"),
+        [KnownBrowsers.Vivaldi] = ChromiumDir("vivaldi")
+    };
 
     private static string ChromiumDir(string name)
         => Paths.Combine(Locations.UserConfigDir, name, "NativeMessagingHosts");
 
-    internal static string? TryGetMachineDir(string browser)
-        => browser switch
-        {
-            KnownBrowsers.Firefox => "/usr/lib/mozilla/native-messaging-hosts",
-            KnownBrowsers.Chrome or KnownBrowsers.Brave or KnownBrowsers.Opera => "/etc/opt/chrome/native-messaging-hosts", // Brave and Opera use the same directory as Chrome
-            KnownBrowsers.Edge => "/etc/opt/edge/native-messaging-hosts",
-            KnownBrowsers.Vivaldi => "/etc/opt/vivaldi/native-messaging-hosts",
-            KnownBrowsers.Chromium => "/etc/chromium/native-messaging-hosts",
-            _ => null
-        };
+    /// <summary>
+    /// Maps browser names to the directories they read machine-wide native messaging manifests from.
+    /// </summary>
+    private static readonly IReadOnlyDictionary<string, string> MachineDirs = new Dictionary<string, string>
+    {
+        [KnownBrowsers.Firefox] = "/usr/lib/mozilla/native-messaging-hosts",
+        [KnownBrowsers.Chrome] = "/etc/opt/chrome/native-messaging-hosts",
+        [KnownBrowsers.Brave] = "/etc/opt/chrome/native-messaging-hosts", // Same directory as Chrome
+        [KnownBrowsers.Opera] = "/etc/opt/chrome/native-messaging-hosts", // Same directory as Chrome
+        [KnownBrowsers.Edge] = "/etc/opt/edge/native-messaging-hosts",
+        [KnownBrowsers.Vivaldi] = "/etc/opt/vivaldi/native-messaging-hosts",
+        [KnownBrowsers.Chromium] = "/etc/chromium/native-messaging-hosts"
+    };
 }

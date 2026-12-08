@@ -291,7 +291,7 @@ public static class FreeDesktop
     /// <param name="tool">The name of the tool's executable.</param>
     /// <param name="arguments">The arguments to pass to the tool.</param>
     /// <param name="warnOnFailure">Log a warning if the tool exits with an error; <c>false</c> to only log an info message.</param>
-    private static void TryRun(string tool, string[] arguments, bool warnOnFailure = true)
+    internal static void TryRun(string tool, string[] arguments, bool warnOnFailure = true)
     {
         try
         {
