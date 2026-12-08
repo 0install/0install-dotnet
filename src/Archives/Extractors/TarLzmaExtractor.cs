@@ -18,7 +18,7 @@ public class TarLzmaExtractor(ITaskHandler handler) : TarExtractor(handler)
 {
     static TarLzmaExtractor()
     {
-        // Support large LZMA dictionaries
+        // Support large LZMA dictionaries (same is in SevenZipExtractor)
         DictionarySizeLimits.Lzma2 = 256L << 20;
     }
 
