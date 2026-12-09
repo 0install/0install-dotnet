@@ -6,6 +6,7 @@ using NanoByte.Common.Native;
 using ZeroInstall.Services;
 using ZeroInstall.Services.Solvers;
 using ZeroInstall.Store.Configuration;
+using ZeroInstall.Store.Implementations;
 using ZeroInstall.Store.Trust;
 
 #if NETFRAMEWORK
@@ -126,12 +127,18 @@ public static class ZeroInstallInstance
         && !IsLibraryMode;
 
     /// <summary>
+    /// Indicates whether the current Zero Install instance can update itself.
+    /// </summary>
+    public static bool IsSelfUpdatable
+        => !ImplementationStoreUtils.IsImplementation(Locations.InstallBase, out _);
+
+    /// <summary>
     /// Silently checks if an update for Zero Install is available.
     /// </summary>
     /// <returns>The version number of the newest available update; <c>null</c> if no update is available.</returns>
     public static ImplementationVersion? SilentUpdateCheck()
     {
-        if (!IsDeployed) return null;
+        if (!IsSelfUpdatable) return null;
 
         using var handler = new SilentTaskHandler();
         var services = new ServiceProvider(handler) {FeedManager = {Refresh = true}};
