@@ -122,6 +122,8 @@ partial class Self
                     Log.Info($"Detected that '{targetDir}' is an existing machine-wide instance of Zero Install.");
                     _machineWide = true;
                 }
+                else if (Paths.AreEqual(ZeroInstallDeployment.GetPath(machineWide: false), targetDir))
+                    Log.Info($"Detected that '{targetDir}' is an existing user-specific instance of Zero Install.");
                 else if (!targetDir.StartsWithOrdinal(Locations.HomeDir))
                 {
                     string hint = string.Format(Resources.DeployTargetOutsideHome, targetDir);
