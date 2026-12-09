@@ -69,7 +69,7 @@ public abstract class DirectoryOperation(string path, Manifest manifest, ITaskHa
                 {
                     Log.Warn(string.Format(Resources.FailedToUnlockFiles, Path), ex);
                 }
-                catch (Win32Exception ex)
+                catch (Exception ex) when (ex is Win32Exception or DllNotFoundException or EntryPointNotFoundException)
                 {
                     Log.Error("Problem using Windows Restart Manager", ex);
                 }
