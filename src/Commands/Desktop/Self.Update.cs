@@ -3,6 +3,7 @@
 
 using NanoByte.Common.Native;
 using ZeroInstall.Commands.Basic;
+using ZeroInstall.Store.Implementations;
 
 namespace ZeroInstall.Commands.Desktop;
 
@@ -63,7 +64,7 @@ partial class Self
         {
             // NOTE: Does not call base method
 
-            if (!ZeroInstallInstance.IsDeployed) throw new NotSupportedException(Resources.SelfUpdateBlocked);
+            if (ImplementationStoreUtils.IsImplementation(Locations.InstallBase, out _)) throw new NotSupportedException(Resources.SelfUpdateBlocked);
 
             Solve();
             if (!UpdateFound()) return ExitCode.NoChanges;
