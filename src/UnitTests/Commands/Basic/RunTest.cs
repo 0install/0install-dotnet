@@ -77,6 +77,12 @@ public class RunTest : SelectionTestBase<Run>
               .Should().Be("http://example.com/test1.xml");
 
     [Fact]
+    public void GetCanonicalUriRemoteMixedCase()
+        => Sut.GetCanonicalUri("HTTPS://example.com/test1.xml")
+              .ToStringRfc()
+              .Should().Be("https://example.com/test1.xml");
+
+    [Fact]
     public void GetCanonicalUriFileAbsolute()
     {
         if (WindowsUtils.IsWindows)
@@ -84,11 +90,13 @@ public class RunTest : SelectionTestBase<Run>
             Sut.GetCanonicalUri(@"C:\test\file").ToStringRfc().Should().Be(@"C:\test\file");
             Sut.GetCanonicalUri(@"file:///C:\test\file").ToStringRfc().Should().Be(@"C:\test\file");
             Sut.GetCanonicalUri("file:///C:/test/file").ToStringRfc().Should().Be(@"C:\test\file");
+            Sut.GetCanonicalUri("FILE:///C:/test/file").ToStringRfc().Should().Be(@"C:\test\file");
         }
         if (UnixUtils.IsUnix)
         {
             Sut.GetCanonicalUri("/test/file").ToStringRfc().Should().Be("/test/file");
             Sut.GetCanonicalUri("file:///test/file").ToStringRfc().Should().Be("/test/file");
+            Sut.GetCanonicalUri("FILE:///test/file").ToStringRfc().Should().Be("/test/file");
         }
     }
 
@@ -102,12 +110,15 @@ public class RunTest : SelectionTestBase<Run>
             Path.Combine(Environment.CurrentDirectory, "test", "file"));
         Sut.GetCanonicalUri("file:test/file").ToString().Should().Be(
             Path.Combine(Environment.CurrentDirectory, "test", "file"));
+        Sut.GetCanonicalUri("File:test/file").ToString().Should().Be(
+            Path.Combine(Environment.CurrentDirectory, "test", "file"));
     }
 
     [Fact]
     public void GetCanonicalUriFileInvalid()
     {
         Assert.Throws<UriFormatException>(() => Sut.GetCanonicalUri("file:/test/file"));
+        Assert.Throws<UriFormatException>(() => Sut.GetCanonicalUri("FILE:/test/file"));
     }
 
     [Fact]
@@ -128,6 +139,7 @@ public class RunTest : SelectionTestBase<Run>
         }.SaveXml(AppList.GetDefaultPath());
 
         Sut.GetCanonicalUri("alias:test").Should().Be(Fake.Feed1Uri);
+        Sut.GetCanonicalUri("ALIAS:test").Should().Be(Fake.Feed1Uri);
         Assert.Throws<UriFormatException>(() => Sut.GetCanonicalUri("alias:invalid"));
     }
 

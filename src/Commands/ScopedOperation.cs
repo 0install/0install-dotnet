@@ -27,10 +27,10 @@ public abstract class ScopedOperation(ITaskHandler handler) : ServiceProvider(ha
 
         try
         {
-            if (uri.StartsWithOrdinal("file://")) return new(uri);
-            if (uri.StartsWithOrdinal("file:/")) throw new UriFormatException(Resources.FilePrefixAbsoluteUsage);
-            if (uri.StartsWith("file:", out string? path)) return new(Paths.Absolute(path));
-            if (uri.StartsWithOrdinal("http:") || uri.StartsWithOrdinal("https:")) return new(uri);
+            if (uri.StartsWithIgnoreCase("file://")) return new(uri);
+            if (uri.StartsWithIgnoreCase("file:/")) throw new UriFormatException(Resources.FilePrefixAbsoluteUsage);
+            if (uri.StartsWithIgnoreCase("file:", out string? path)) return new(Paths.Absolute(path));
+            if (uri.StartsWithIgnoreCase("http:") || uri.StartsWithIgnoreCase("https:")) return new(uri);
 
             if (TryResolveAlias(uri) is {} resolvedAlias) return resolvedAlias;
 
@@ -56,7 +56,7 @@ public abstract class ScopedOperation(ITaskHandler handler) : ServiceProvider(ha
         var appList = AppList.LoadSafe();
 
         const string aliasPrefix = "alias:";
-        if (uri.StartsWith(aliasPrefix, out string? aliasName))
+        if (uri.StartsWithIgnoreCase(aliasPrefix, out string? aliasName))
         {
             return appList.ResolveAlias(aliasName)
                 ?? throw new UriFormatException(string.Format(Resources.AliasNotFound, aliasName));
