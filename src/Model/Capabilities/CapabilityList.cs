@@ -29,7 +29,7 @@ public sealed partial class CapabilityList : XmlUnknown, ICloneable<CapabilityLi
     [Description("Determines for which operating system the capabilities are applicable.")]
     [XmlAttribute("os")]
 #if !MINIMAL
-    [DefaultValue(typeof(OS), "All")]
+    [DefaultValue(OS.All)]
 #endif
     public OS OS { get; set; }
 

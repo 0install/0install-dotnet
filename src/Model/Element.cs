@@ -129,7 +129,7 @@ public closed partial class Element : TargetBase, IBindingContainer, IDependency
     [Category("Release"), Description("The default stability rating for this implementation.")]
     [XmlAttribute("stability")]
 #if !MINIMAL
-    [DefaultValue(typeof(Stability), "Unset")]
+    [DefaultValue(Stability.Unset)]
 #endif
     public virtual Stability Stability { get; set; } = Stability.Unset;
 

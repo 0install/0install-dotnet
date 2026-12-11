@@ -45,6 +45,6 @@ public sealed partial class PowerShellScript : InterpretedScript
     /// The types of PowerShell supported by the script.
     /// </summary>
     [Category("Details (Script)"), DisplayName(@"PowerShell type"), Description("The types of PowerShell supported by the script.")]
-    [DefaultValue(typeof(PowerShellType), "Any")]
+    [DefaultValue(PowerShellType.Any)]
     public PowerShellType PowerShellType { get; set; }
 }

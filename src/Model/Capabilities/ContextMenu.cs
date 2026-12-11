@@ -41,7 +41,7 @@ public sealed partial class ContextMenu : VerbCapability
     [Description("Controls which file system object types this context menu entry is displayed for.")]
     [XmlAttribute("target")]
 #if !MINIMAL
-    [DefaultValue(typeof(ContextMenuTarget), "Files")]
+    [DefaultValue(ContextMenuTarget.Files)]
 #endif
     public ContextMenuTarget Target { get; set; }
 

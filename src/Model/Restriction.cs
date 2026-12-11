@@ -26,7 +26,7 @@ public partial class Restriction : FeedElement, IInterfaceUri, ICloneable<Restri
     [Description("Determines for which operating systems this dependency is required.")]
     [XmlAttribute("os")]
 #if !MINIMAL
-    [DefaultValue(typeof(OS), "All")]
+    [DefaultValue(OS.All)]
 #endif
     public OS OS { get; set; }
 

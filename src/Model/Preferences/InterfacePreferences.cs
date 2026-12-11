@@ -33,7 +33,7 @@ public sealed partial class InterfacePreferences : XmlUnknown, ICloneable<Interf
     [Description("Implementations at this stability level or higher are preferred. Lower levels are used only if there is no other choice.")]
     [XmlAttribute("stability-policy")]
 #if !MINIMAL
-    [DefaultValue(typeof(Stability), "Unset")]
+    [DefaultValue(Stability.Unset)]
 #endif
     public Stability StabilityPolicy { get; set; } = Stability.Unset;
 

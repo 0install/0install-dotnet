@@ -33,7 +33,7 @@ public partial class Dependency : Restriction, IInterfaceUriBindingContainer, IC
     [Description("Controls how important this dependency is (i.e. whether ignoring it is an option).")]
     [XmlAttribute("importance")]
 #if !MINIMAL
-    [DefaultValue(typeof(Importance), "Essential")]
+    [DefaultValue(Importance.Essential)]
 #endif
     public Importance Importance { get; set; }
 

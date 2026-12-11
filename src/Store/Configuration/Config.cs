@@ -37,7 +37,7 @@ public sealed partial class Config : IEnumerable<KeyValuePair<string, string>>, 
     /// <summary>
     /// Controls how liberally network access is attempted.
     /// </summary>
-    [DefaultValue(typeof(NetworkLevel), "Full"), Category("Policy"), DisplayName(@"Network use"), Description("Controls how liberally network access is attempted.")]
+    [DefaultValue(NetworkLevel.Full), Category("Policy"), DisplayName(@"Network use"), Description("Controls how liberally network access is attempted.")]
     public NetworkLevel NetworkUse
     {
         get;
