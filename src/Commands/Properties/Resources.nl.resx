@@ -184,11 +184,6 @@ Deze bestanden kunnen indien nodig opnieuw worden gedownload.</value>
 U kunt een back-up van deze lijst maken met '0install sync'.</value>
     <comment>Automatically translated.</comment>
   </data>
-  <data name="DataGridCommandAccessPointHelp" xml:space="preserve">
-    <value>Begin met het invoeren van tekst in de laatste regel om een nieuw item aan te maken.
-Selecteer een volledige regel door in de eerste kolom te klikken en druk vervolgens op DEL op het toetsenbord om een item te verwijderen.</value>
-    <comment>Automatically translated.</comment>
-  </data>
   <data name="DataGridDefaultAccessPointHelp" xml:space="preserve">
     <value>Vink een selectievakje aan om een functie als uw gewenste standaardhandler in te stellen.
 Verwijder het vinkje uit een selectievakje om de standaardstatus van een functie ongedaan te maken (de functie blijft wel beschikbaar).</value>

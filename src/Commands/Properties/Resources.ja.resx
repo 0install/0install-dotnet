@@ -184,11 +184,6 @@
 「0install sync」を使用すると、このリストのバックアップを作成できます。</value>
     <comment>Automatically translated.</comment>
   </data>
-  <data name="DataGridCommandAccessPointHelp" xml:space="preserve">
-    <value>最後の行にテキストを入力し始めると、新しいエントリが作成されます。
-最初の列をクリックして行全体を選択し、キーボードのDELキーを押すと、エントリを削除できます。</value>
-    <comment>Automatically translated.</comment>
-  </data>
   <data name="DataGridDefaultAccessPointHelp" xml:space="preserve">
     <value>チェックボックスをオンにすると、その機能をデフォルトのハンドラーに設定できます。
 チェックボックスをオフにすると、その機能のデフォルト設定が解除されます（機能自体は引き続き利用可能です）。</value>

@@ -184,11 +184,6 @@ Estes ficheiros podem ser transferidos novamente, se necessário.</value>
 Pode criar uma cópia de segurança desta lista utilizando o «0install sync».</value>
     <comment>Automatically translated.</comment>
   </data>
-  <data name="DataGridCommandAccessPointHelp" xml:space="preserve">
-    <value>Comece a introduzir texto na última linha para criar uma nova entrada.
-Selecione uma linha inteira clicando na primeira coluna e, em seguida, prima a tecla DEL no teclado para eliminar uma entrada.</value>
-    <comment>Automatically translated.</comment>
-  </data>
   <data name="DataGridDefaultAccessPointHelp" xml:space="preserve">
     <value>Marque uma caixa de seleção para definir uma capacidade como o seu gestor predefinido.
 Desmarque uma caixa de seleção para remover o estatuto predefinido de uma capacidade (esta continua disponível).</value>

@@ -184,11 +184,6 @@
 您可以使用“0install sync”命令对该列表进行备份。</value>
     <comment>Automatically translated.</comment>
   </data>
-  <data name="DataGridCommandAccessPointHelp" xml:space="preserve">
-    <value>在最后一行开始输入文本以创建新条目。
-点击第一列选中整行，然后按键盘上的 DEL 键即可删除该条目。</value>
-    <comment>Automatically translated.</comment>
-  </data>
   <data name="DataGridDefaultAccessPointHelp" xml:space="preserve">
     <value>勾选复选框可将某项功能设为所需的默认处理程序。
 取消勾选复选框可取消该功能的默认状态（该功能仍可使用）。</value>

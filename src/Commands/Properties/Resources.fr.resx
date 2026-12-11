@@ -184,11 +184,6 @@ Ces fichiers peuvent être téléchargés à nouveau si nécessaire.</value>
 Vous pouvez créer une sauvegarde de cette liste à l'aide de la commande « 0install sync ».</value>
     <comment>Automatically translated.</comment>
   </data>
-  <data name="DataGridCommandAccessPointHelp" xml:space="preserve">
-    <value>Commencez à saisir du texte sur la dernière ligne pour créer une nouvelle entrée.
-Sélectionnez une ligne entière en cliquant dans la première colonne, puis appuyez sur la touche Suppr du clavier pour supprimer une entrée.</value>
-    <comment>Automatically translated.</comment>
-  </data>
   <data name="DataGridDefaultAccessPointHelp" xml:space="preserve">
     <value>Cochez une case pour définir une capacité comme gestionnaire par défaut.
 Décochez une case pour supprimer le statut par défaut d'une capacité (celle-ci reste toutefois disponible).</value>

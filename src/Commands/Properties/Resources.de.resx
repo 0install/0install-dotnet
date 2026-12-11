@@ -184,11 +184,6 @@ Diese Dateien können bei Bedarf erneut heruntergeladen werden.</value>
 Sie können eine Sicherungskopie dieser Liste erstellen, indem Sie '0install sync' verwenden.</value>
     <comment>Manually overriden.</comment>
   </data>
-  <data name="DataGridCommandAccessPointHelp" xml:space="preserve">
-    <value>Beginnen Sie mit der Eingabe von Text in der letzten Zeile, um einen neuen Eintrag zu erstellen.
-Wählen Sie eine ganze Zeile aus, indem Sie in die erste Spalte klicken, und drücken Sie dann die Entf-Taste auf der Tastatur, um einen Eintrag zu entfernen.</value>
-    <comment>Manually overriden.</comment>
-  </data>
   <data name="DataGridDefaultAccessPointHelp" xml:space="preserve">
     <value>Setzen Sie ein Häkchen, um eine Fähigkeit zu Ihrem bevorzugten Standard-Handler zu machen.
 Entfernen Sie ein Häkchen, um den Standardstatus einer Fähigkeit aufzuheben (die Fähigkeit selbst bleibt weiterhin verfügbar).</value>

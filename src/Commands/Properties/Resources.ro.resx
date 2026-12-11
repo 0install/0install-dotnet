@@ -184,11 +184,6 @@ Aceste fișiere pot fi descărcate din nou, dacă este necesar.</value>
 Puteți crea o copie de rezervă a acestei liste folosind „0install sync”.</value>
     <comment>Automatically translated.</comment>
   </data>
-  <data name="DataGridCommandAccessPointHelp" xml:space="preserve">
-    <value>Începeți să introduceți text în ultima linie pentru a crea o nouă intrare.
-Selectați o linie întreagă făcând clic în prima coloană, apoi apăsați tasta DEL de pe tastatură pentru a șterge o intrare.</value>
-    <comment>Automatically translated.</comment>
-  </data>
   <data name="DataGridDefaultAccessPointHelp" xml:space="preserve">
     <value>Bifați o casetă de selectare pentru a seta o funcționalitate ca gestionar implicit dorit.
 Debifați o casetă de selectare pentru a elimina statutul implicit al unei funcționalități (aceasta rămâne totuși disponibilă).</value>

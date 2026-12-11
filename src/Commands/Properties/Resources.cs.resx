@@ -184,11 +184,6 @@ Tyto soubory lze v případě potřeby stáhnout znovu.</value>
 Zálohu tohoto seznamu můžete vytvořit pomocí příkazu „0install sync“.</value>
     <comment>Automatically translated.</comment>
   </data>
-  <data name="DataGridCommandAccessPointHelp" xml:space="preserve">
-    <value>Začněte psát text do posledního řádku, abyste vytvořili nový záznam.
-Chcete-li odstranit záznam, vyberte celý řádek kliknutím do prvního sloupce a poté stiskněte klávesu DEL na klávesnici.</value>
-    <comment>Automatically translated.</comment>
-  </data>
   <data name="DataGridDefaultAccessPointHelp" xml:space="preserve">
     <value>Zaškrtnutím políčka nastavíte danou funkci jako výchozího zpracovatele.
 Odškrtnutím políčka zrušíte výchozí nastavení dané funkce (ta však zůstane i nadále k dispozici).</value>
