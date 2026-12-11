@@ -14,7 +14,4 @@ Run-DotNet msbuild /v:Quiet /Restore /t:Build /p:Configuration=Release /p:Versio
 echo "Prepare binaries for publishing"
 Run-DotNet msbuild /v:Quiet /t:Publish /p:NoBuild=True /p:BuildProjectReferences=False /p:Configuration=Release /p:TargetFramework=net10.0 /p:Version=$Version Commands
 
-echo "Link bootstrapper"
-Run-DotNet msbuild /v:Quiet /t:Publish /p:NoBuild=True /p:BuildProjectReferences=False /p:Configuration=Release /p:TargetFramework=net10.0 /p:RuntimeIdentifier=win-x64 /p:Version=$Version Bootstrap.Cli
-
 popd

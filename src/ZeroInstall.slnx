@@ -14,5 +14,4 @@
   <Project Path="Client/Client.csproj" />
   <Project Path="UnitTests/UnitTests.csproj" />
   <Project Path="Bootstrap/Bootstrap.csproj" />
-  <Project Path="Bootstrap.Cli/Bootstrap.Cli.csproj" />
 </Solution>
