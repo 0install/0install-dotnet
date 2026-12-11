@@ -1,7 +1,7 @@
 // Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
-#if NET && !MINIMAL
+#if NET
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -31,6 +31,7 @@ public static class ServiceCollectionExtensions
         /// </summary>
         /// <typeparam name="TTaskHandler">A callback object used when the user needs to be asked questions or informed about download and IO tasks.</typeparam>
         /// <param name="configuration">An optional configuration source for building <see cref="Config"/> instead of the default config files.</param>
+        [RequiresUnreferencedCode("Binds the configuration to Config using reflection.")]
         public IServiceCollection AddZeroInstall<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] TTaskHandler>(IConfiguration? configuration = null)
             where TTaskHandler : class, ITaskHandler
             => services.AddScoped<ITaskHandler, TTaskHandler>()
@@ -55,6 +56,7 @@ public static class ServiceCollectionExtensions
         /// </summary>
         /// <param name="configuration">An optional configuration source for building <see cref="Config"/> instead of the default config files.</param>
         /// <seealso cref="ConfigurationCredentialProviderRegistration.ConfigureCredentials"/>
+        [RequiresUnreferencedCode("Binds the configuration to Config using reflection.")]
         public IServiceCollection AddZeroInstall(IConfiguration? configuration = null)
             => services.AddZeroInstall<ServiceTaskHandler>(configuration);
     }

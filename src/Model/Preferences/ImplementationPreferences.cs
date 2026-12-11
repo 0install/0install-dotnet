@@ -22,9 +22,7 @@ public sealed partial class ImplementationPreferences : XmlUnknown, ICloneable<I
     /// </summary>
     [Description("A user-specified override for the implementation stability specified in the feed.")]
     [XmlAttribute("user-stability")]
-#if !MINIMAL
     [DefaultValue(Stability.Unset)]
-#endif
     public Stability UserStability { get; set; } = Stability.Unset;
 
     /// <summary>

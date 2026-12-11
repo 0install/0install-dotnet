@@ -1,7 +1,6 @@
 // Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
-#if !MINIMAL
 using ZeroInstall.Store.FileSystem;
 
 #if NET11_0_OR_GREATER
@@ -44,4 +43,3 @@ public class TarZstandardExtractor(ITaskHandler handler) : TarExtractor(handler)
         #endregion
     }
 }
-#endif

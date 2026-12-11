@@ -21,6 +21,21 @@ return (int)ProgramUtils.Run(args, handler);
 
 Implement `IBootstrapHandler` to provide your own user interface.
 
+## Trimming
+
+Bootstrappers are usually published as trimmed, self-contained single-file executables. Disable these feature switches to let the trimmer remove functionality a bootstrapper does not need, along with the dependencies it uses:
+
+- `ZeroInstall.Model.TypeConverters.IsSupported`: design-time type converters for model types, used by property grids
+- `ZeroInstall.Archives.ExtendedFormats.IsSupported`: archive formats beyond .zip, .tar, .tar.gz and .tar.bz2, such as 7z, RAR, CAB, MSI, .tar.xz and .tar.zst
+
+```xml
+<ItemGroup>
+  <RuntimeHostConfigurationOption Include="ZeroInstall.Model.TypeConverters.IsSupported" Value="false" Trim="true" />
+  <RuntimeHostConfigurationOption Include="ZeroInstall.Archives.ExtendedFormats.IsSupported" Value="false" Trim="true" />
+  <TrimmerRootAssembly Include="ZeroInstall.Model" /><!-- Keep model types for XmlSerializer -->
+</ItemGroup>
+```
+
 ## Configuration
 
 `BootstrapConfig` loads its settings from an INI file named after the executable and placed next to it (e.g., `my-app.ini` for `my-app.exe`). If there is no such file it falls back to the default config embedded in this library.

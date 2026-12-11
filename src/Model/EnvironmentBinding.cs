@@ -60,9 +60,7 @@ public sealed partial class EnvironmentBinding : Binding
     /// </summary>
     [Description("""Controls how 'Insert' or 'Value' is added to the variable.""")]
     [XmlAttribute("mode")]
-#if !MINIMAL
     [DefaultValue(EnvironmentMode.Prepend)]
-#endif
     public EnvironmentMode Mode { get; set; }
 
     /// <summary>

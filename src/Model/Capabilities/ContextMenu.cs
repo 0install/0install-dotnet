@@ -40,9 +40,7 @@ public sealed partial class ContextMenu : VerbCapability
     /// </summary>
     [Description("Controls which file system object types this context menu entry is displayed for.")]
     [XmlAttribute("target")]
-#if !MINIMAL
     [DefaultValue(ContextMenuTarget.Files)]
-#endif
     public ContextMenuTarget Target { get; set; }
 
     /// <summary>

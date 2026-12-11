@@ -21,9 +21,6 @@ echo "Prepare binaries for publishing"
 $dotnet msbuild -v:Quiet -t:Publish -p:NoBuild=True -p:BuildProjectReferences=False -p:Configuration=Release -p:TargetFramework=net10.0 -p:Version=${1:-1.0.0-pre} Commands
 find ../artifacts/Release/net10.0/publish -name "{*.xml,*.pdb}" -type f -delete
 
-echo "Build minimal binaries"
-$dotnet msbuild -v:Quiet -restore -t:Build -p:Configuration=Minimal -p:Version=${1:-1.0.0-pre}
-
 case "$(uname -s)-$(uname -m)" in
     Linux-x86_64) rid="linux-x64" ;;
     Linux-aarch64 | Linux-arm64) rid="linux-arm64" ;;
@@ -33,5 +30,5 @@ case "$(uname -s)-$(uname -m)" in
 esac
 if [ -n "$rid" ]; then
     echo "Link bootstrapper"
-    $dotnet msbuild -v:Quiet -t:Publish -p:NoBuild=True -p:BuildProjectReferences=False -p:Configuration=Minimal -p:TargetFramework=net10.0 -p:RuntimeIdentifier=$rid -p:Version=${1:-1.0.0-pre} Bootstrap.Cli
+    $dotnet msbuild -v:Quiet -t:Publish -p:NoBuild=True -p:BuildProjectReferences=False -p:Configuration=Release -p:TargetFramework=net10.0 -p:RuntimeIdentifier=$rid -p:Version=${1:-1.0.0-pre} Bootstrap.Cli
 fi

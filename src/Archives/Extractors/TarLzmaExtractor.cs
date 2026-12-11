@@ -1,7 +1,6 @@
 // Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
-#if !MINIMAL
 using NanoByte.Common.Streams;
 using SharpCompress.Common;
 using SharpCompress.Compressors.LZMA;
@@ -38,4 +37,3 @@ public class TarLzmaExtractor(ITaskHandler handler) : TarExtractor(handler)
         #endregion
     }
 }
-#endif

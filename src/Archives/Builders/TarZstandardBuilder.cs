@@ -1,7 +1,6 @@
 ﻿// Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
-#if !MINIMAL
 
 #if NET11_0_OR_GREATER
 using System.IO.Compression;
@@ -37,4 +36,3 @@ public class TarZstandardBuilder(Stream stream, bool fast = false) : TarBuilder(
         }
     }
 }
-#endif

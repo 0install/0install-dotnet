@@ -93,9 +93,7 @@ public sealed partial class PackageImplementation : Element
     /// <summary>Not used.</summary>
     [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden), EditorBrowsable(EditorBrowsableState.Never), IgnoreEquality]
     [XmlAttribute("stability")]
-#if !MINIMAL
     [DefaultValue(Stability.Unset)]
-#endif
     public override Stability Stability { get => Stability.Unset; set {} }
 
     /// <summary>Not used.</summary>

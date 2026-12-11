@@ -6,7 +6,7 @@ using ZeroInstall.Model.Design;
 
 #if NET
 using System.Text.Json.Serialization;
-#elif !MINIMAL
+#else
 using Newtonsoft.Json;
 #endif
 
@@ -26,7 +26,7 @@ public partial record Requirements
     [XmlIgnore]
 #if NET
     [JsonPropertyName("interface_uri")]
-#elif !MINIMAL
+#else
     [JsonProperty("interface_uri")]
 #endif
     public required FeedUri InterfaceUri { get; set; }
@@ -39,7 +39,7 @@ public partial record Requirements
     [XmlAttribute("command")]
 #if NET
     [JsonPropertyName("command")]
-#elif !MINIMAL
+#else
     [JsonProperty("command")]
 #endif
     public string? Command { get; set; }
@@ -52,9 +52,7 @@ public partial record Requirements
     [SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly", Justification = "Complete set can be replaced by PropertyGrid.")]
     [Description("The preferred languages for the implementation.")]
     [XmlIgnore]
-#if !MINIMAL
     [JsonIgnore]
-#endif
     [SetEquality]
     public LanguageSet Languages { get; private set; } = [];
 
@@ -64,9 +62,7 @@ public partial record Requirements
     /// <remarks>Will default to <see cref="Model.Architecture.CurrentSystem"/> if left at default value. Will not try to find any command if set to <see cref="string.Empty"/>.</remarks>
     [Description("The architecture to find executables for. Find for the current system if left at default value.")]
     [XmlIgnore]
-#if !MINIMAL
     [JsonIgnore]
-#endif
     public Architecture Architecture { get; set; }
 
     /// <summary>
@@ -76,7 +72,7 @@ public partial record Requirements
     [XmlElement("message")]
 #if NET
     [JsonPropertyName("message"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-#elif !MINIMAL
+#else
     [JsonProperty("message", DefaultValueHandling = DefaultValueHandling.Ignore)]
 #endif
     public string? Message { get; set; }
@@ -87,9 +83,7 @@ public partial record Requirements
     [SuppressMessage("Microsoft.Design", "CA1056:UriPropertiesShouldNotBeStrings", Justification = "Used for XML serialization")]
     [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden), EditorBrowsable(EditorBrowsableState.Never), IgnoreEquality]
     [XmlAttribute("interface")]
-#if !MINIMAL
     [JsonIgnore]
-#endif
     // ReSharper disable once ConditionalAccessQualifierIsNonNullableAccordingToAPIContract
     // ReSharper disable once ConstantConditionalAccessQualifier
     public string InterfaceUriString { get => InterfaceUri?.ToStringRfc()!; set => InterfaceUri = new(value); }
@@ -99,7 +93,7 @@ public partial record Requirements
     [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden), EditorBrowsable(EditorBrowsableState.Never), IgnoreEquality]
 #if NET
     [JsonPropertyName("langs"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-#elif !MINIMAL
+#else
     [JsonProperty("langs", DefaultValueHandling = DefaultValueHandling.Ignore)]
 #endif
     public string? LanguagesString { get => Languages.Count == 0 ? null : Languages.ToString(); set => Languages = new LanguageSet(value ?? ""); }
@@ -110,7 +104,7 @@ public partial record Requirements
     [DefaultValue(false), XmlAttribute("source")]
 #if NET
     [JsonPropertyName("source")]
-#elif !MINIMAL
+#else
     [JsonProperty("source")]
 #endif
     public bool Source
@@ -125,7 +119,7 @@ public partial record Requirements
     [XmlAttribute("os")]
 #if NET
     [JsonPropertyName("os"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-#elif !MINIMAL
+#else
     [JsonProperty("os", DefaultValueHandling = DefaultValueHandling.Ignore)]
 #endif
     public string? OSString { get => Architecture.OS == OS.All ? null : Architecture.OS.ConvertToString(); set => Architecture = Architecture with {OS = value?.ConvertFromString<OS>() ?? OS.All}; }
@@ -136,7 +130,7 @@ public partial record Requirements
     [XmlAttribute("machine")]
 #if NET
     [JsonPropertyName("cpu"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-#elif !MINIMAL
+#else
     [JsonProperty("cpu", DefaultValueHandling = DefaultValueHandling.Ignore)]
 #endif
     public string? CpuString { get => Architecture.Cpu == Cpu.All ? null : Architecture.Cpu.ConvertToString(); set => Architecture = Architecture with {Cpu = value?.ConvertFromString<Cpu>() ?? Cpu.All}; }
@@ -149,7 +143,7 @@ public partial record Requirements
     [XmlIgnore]
 #if NET
     [JsonPropertyName("extra_restrictions")]
-#elif !MINIMAL
+#else
     [JsonProperty("extra_restrictions")]
 #endif
     [UnorderedEquality]
@@ -160,9 +154,7 @@ public partial record Requirements
     /// </summary>
     [Browsable(false)]
     [XmlIgnore]
-#if !MINIMAL
     [JsonIgnore]
-#endif
     public VersionRange? Versions
     {
         get => ExtraRestrictions.GetValueOrDefault(InterfaceUri);
@@ -190,7 +182,7 @@ public partial record Requirements
     [DefaultValue(false), XmlAttribute("no-packages")]
 #if NET
     [JsonPropertyName("no_packages"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
-#elif !MINIMAL
+#else
     [JsonProperty("no_packages", DefaultValueHandling = DefaultValueHandling.Ignore)]
 #endif
     public bool NoPackages { get; set; }
@@ -202,9 +194,7 @@ public partial record Requirements
     /// <remarks>Used internally by solvers, copied from <see cref="Restriction.Distributions"/>, not set directly by user, not serialized.</remarks>
     [Browsable(false)]
     [XmlIgnore]
-#if !MINIMAL
     [JsonIgnore]
-#endif
     [UnorderedEquality]
     public List<string> Distributions { get; } = [];
 

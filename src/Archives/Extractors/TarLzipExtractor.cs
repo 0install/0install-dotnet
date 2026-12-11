@@ -1,7 +1,6 @@
 // Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
-#if !MINIMAL
 using SharpCompress.Common;
 using SharpCompress.Compressors;
 using SharpCompress.Compressors.LZMA;
@@ -32,4 +31,3 @@ public class TarLzipExtractor(ITaskHandler handler) : TarExtractor(handler)
         #endregion
     }
 }
-#endif

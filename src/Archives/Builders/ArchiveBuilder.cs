@@ -13,7 +13,9 @@ public static class ArchiveBuilder
     /// <summary>
     /// All supported MIME types for creating archives. This is a subset of <see cref="Archive.KnownMimeTypes"/>
     /// </summary>
-    public static readonly string[] SupportedMimeTypes = [Archive.MimeTypeZip, Archive.MimeTypeTar, Archive.MimeTypeTarGzip, Archive.MimeTypeTarBzip, Archive.MimeTypeTarLzip, Archive.MimeTypeTarZstandard];
+    public static readonly string[] SupportedMimeTypes = ArchiveFeatures.ExtendedFormats
+        ? [Archive.MimeTypeZip, Archive.MimeTypeTar, Archive.MimeTypeTarGzip, Archive.MimeTypeTarBzip, Archive.MimeTypeTarLzip, Archive.MimeTypeTarZstandard]
+        : [Archive.MimeTypeZip, Archive.MimeTypeTar, Archive.MimeTypeTarGzip, Archive.MimeTypeTarBzip, Archive.MimeTypeTarZstandard];
 
     /// <summary>
     /// Creates a new <see cref="ArchiveBuilder"/> for creating an archive and writing it to a stream.
@@ -36,11 +38,9 @@ public static class ArchiveBuilder
             Archive.MimeTypeTar => new TarBuilder(stream),
             Archive.MimeTypeTarGzip => new TarGzBuilder(stream, fast),
             Archive.MimeTypeTarBzip => new TarBz2Builder(stream, fast),
-#if !MINIMAL
-            Archive.MimeTypeTarLzip when fast => throw new NotSupportedException($"{mimeType} is not supported here because the compression is too slow."),
-            Archive.MimeTypeTarLzip => new TarLzipBuilder(stream),
             Archive.MimeTypeTarZstandard => new TarZstandardBuilder(stream, fast),
-#endif
+            Archive.MimeTypeTarLzip when ArchiveFeatures.ExtendedFormats && fast => throw new NotSupportedException($"{mimeType} is not supported here because the compression is too slow."),
+            Archive.MimeTypeTarLzip when ArchiveFeatures.ExtendedFormats => new TarLzipBuilder(stream),
             _ => throw new NotSupportedException(string.Format(Resources.UnsupportedArchiveMimeType, mimeType))
         };
     }
