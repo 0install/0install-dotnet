@@ -2,6 +2,7 @@
 // Licensed under the GNU Lesser Public License
 
 using System.ComponentModel.DataAnnotations;
+using NanoByte.Common.Native;
 using NanoByte.Common.Net;
 
 namespace ZeroInstall.Store.Configuration;
@@ -108,17 +109,21 @@ public sealed partial class Config : IEnumerable<KeyValuePair<string, string>>, 
     /// <summary>
     /// The default value for <see cref="SelfUpdateUri"/>.
     /// </summary>
-    public const string DefaultSelfUpdateUri
+    public static string DefaultSelfUpdateUri { get; }
 #if NETFRAMEWORK
         = "https://apps.0install.net/0install/0install-win.xml";
 #else
-        = "https://apps.0install.net/0install/0install-dotnet.xml";
+        = UnixUtils.IsLinux
+            ? "https://apps.0install.net/0install/0install-linux.xml"
+            : UnixUtils.IsMacOSX
+                ? "https://apps.0install.net/0install/0install-macos.xml"
+                : "https://apps.0install.net/0install/0install-dotnet.xml";
 #endif
 
     /// <summary>
     /// The feed URI used to search for updates for Zero Install itself. Set to empty to deactivate self-update.
     /// </summary>
-    [DefaultValue(typeof(FeedUri), DefaultSelfUpdateUri), Category("Sources"), DisplayName(@"Self-update URI"), Description("The feed URI used by the solver to search for updates for Zero Install itself. Set to empty to deactivate self-update.")]
+    [SelfUpdateUriDefaultValue, Category("Sources"), DisplayName(@"Self-update URI"), Description("The feed URI used by the solver to search for updates for Zero Install itself. Set to empty to deactivate self-update.")]
     public FeedUri? SelfUpdateUri { get; set; } = new(DefaultSelfUpdateUri);
 
     /// <summary>
