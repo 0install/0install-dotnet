@@ -112,15 +112,16 @@ public static class ProgramUtils
     }
 
     /// <summary>
-    /// Creates a <see cref="ProcessStartInfo"/> for launching an instance of the 0install graphical interface.
+    /// Creates a <see cref="ProcessStartInfo"/> for launching an instance of the 0install graphical interface, if it is available.
     /// </summary>
     public static ProcessStartInfo? GuiStartInfo(params string[] arguments)
     {
         try
         {
-            return WindowsUtils.IsWindows && WindowsUtils.IsGuiSession
-                ? ProcessUtils.Assembly("0install-win", arguments)
-                : null;
+            if (WindowsUtils.IsWindows)
+                return WindowsUtils.IsGuiSession ? ProcessUtils.Assembly("0install-win", arguments) : null;
+            else
+                return UnixUtils.HasGui ? ProcessUtils.Assembly("0install-gui", arguments) : null;
         }
         catch (FileNotFoundException)
         {
