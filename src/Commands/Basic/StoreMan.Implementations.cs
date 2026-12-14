@@ -149,34 +149,61 @@ partial class StoreMan
     {
         public const string Name = "verify";
         public override string Description => Resources.DescriptionStoreVerify;
-        public override string Usage => "[DIRECTORY] DIGEST";
+        public override string Usage => "(DIRECTORY DIGEST | DIGEST+)";
         protected override int AdditionalArgsMin => 1;
-        protected override int AdditionalArgsMax => 2;
 
         public override ExitCode Execute()
         {
+            if (AdditionalArgs is [var directory, var digest] && (!IsDigest(directory) || IsPath(directory)))
+            {
+                // Verify an arbitrary directory
+                return Run(() => ImplementationStoreUtils.Verify(directory, new ManifestDigest(digest), Handler));
+            }
+
+            // Verify directories inside the store
+            var exitCode = ExitCode.OK;
+            foreach (var manifestDigest in AdditionalArgs.Select(x => new ManifestDigest(x)).ToList())
+            {
+                var result = Run(() => ImplementationStore.Verify(manifestDigest));
+                if (result != ExitCode.OK && exitCode != ExitCode.DigestMismatch)
+                    exitCode = result;
+            }
+            return exitCode;
+        }
+
+        private ExitCode Run(Action verify)
+        {
             try
             {
-                switch (AdditionalArgs.Count)
-                {
-                    case 1:
-                        // Verify a directory inside the store
-                        ImplementationStore.Verify(new ManifestDigest(AdditionalArgs[0]));
-                        break;
-
-                    case 2:
-                        // Verify an arbitrary directory
-                        ImplementationStoreUtils.Verify(AdditionalArgs[0], new ManifestDigest(AdditionalArgs[1]), Handler);
-                        break;
-                }
+                verify();
+                return ExitCode.OK;
             }
             catch (DigestMismatchException ex)
             {
                 Handler.Output(Resources.VerifyImplementation, ex.LongMessage);
                 return ExitCode.DigestMismatch;
             }
-
-            return ExitCode.OK;
+            catch (ImplementationNotFoundException ex) when (AdditionalArgs.Count > 1)
+            {
+                // Report and continue with the remaining digests
+                Handler.Error(ex);
+                return ExitCode.IOError;
+            }
         }
+
+        private static bool IsDigest(string value)
+        {
+            var digest = new ManifestDigest();
+            digest.TryParse(value);
+            return digest.AvailableDigests.Any();
+        }
+
+        /// <summary>
+        /// Indicates whether <paramref name="value"/> is explicitly a path rather than a bare name.
+        /// Store directories are named after their digest, so a bare name matching a directory in the working directory must still be treated as a digest.
+        /// </summary>
+        private static bool IsPath(string value)
+            => Path.IsPathRooted(value)
+            || value.IndexOfAny([Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar]) >= 0;
     }
 }

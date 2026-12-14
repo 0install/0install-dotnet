@@ -255,6 +255,30 @@ public class StoreManTest
             RunAndAssert(new DigestMismatchException().Message, ExitCode.DigestMismatch,
                 _dummyDigest.Best!);
         }
+
+        [Fact]
+        public void Multiple()
+        {
+            var digest1 = new ManifestDigest(Sha256New: "abc");
+            var digest2 = new ManifestDigest(Sha256New: "xyz");
+            StoreMock.Setup(x => x.Verify(digest1));
+            StoreMock.Setup(x => x.Verify(digest2));
+
+            RunAndAssert(null, ExitCode.OK,
+                digest1.Best!, digest2.Best!);
+        }
+
+        [Fact]
+        public void MultipleWithFailure()
+        {
+            var digest1 = new ManifestDigest(Sha256New: "abc");
+            var digest2 = new ManifestDigest(Sha256New: "xyz");
+            StoreMock.Setup(x => x.Verify(digest1)).Throws<DigestMismatchException>();
+            StoreMock.Setup(x => x.Verify(digest2));
+
+            RunAndAssert(new DigestMismatchException().Message, ExitCode.DigestMismatch,
+                digest1.Best!, digest2.Best!);
+        }
     }
 
 
