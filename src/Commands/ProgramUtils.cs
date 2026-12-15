@@ -129,6 +129,32 @@ public static class ProgramUtils
         }
     }
 
+    /// <summary>
+    /// Creates a <see cref="ProcessStartInfo"/> for running a command in an instance of Zero Install that is about to be elevated to admin.
+    /// </summary>
+    /// <param name="args">The command-line arguments to pass to the instance.</param>
+    /// <param name="gui"><c>true</c> if the calling process is a graphical interface.</param>
+    private static ProcessStartInfo? ElevatedStartInfo(string[] args, bool gui)
+        => ElevatesGui(gui)
+            ? GuiStartInfo([AsAdminIndicatorArg, ..args])
+            : CliStartInfo([AsAdminIndicatorArg, ..args]);
+
+    /// <summary>
+    /// Indicates whether elevating to admin launches the graphical rather than the command-line interface.
+    /// </summary>
+    /// <param name="gui"><c>true</c> if the calling process is a graphical interface.</param>
+    private static bool ElevatesGui(bool gui)
+        => WindowsUtils.IsWindows // On Windows only GUIs should elevate, since an elevated console app opens a new console window
+        || UnixUtils.IsMacOSX && gui; // On macOS GUIs can run as root; on Linux only CLIs should elevate, since GUI apps cannot run as root.
+
+    /// <summary>
+    /// Indicates whether a user is available to respond to prompts, such as for elevation to admin.
+    /// </summary>
+    private static bool IsInteractive(ICommandHandler handler)
+        => handler.Verbosity != Verbosity.Batch
+        && (handler.IsGui || !Console.IsOutputRedirected) // GUI processes often have no standard output at all, which counts as redirected
+        && (!WindowsUtils.IsWindows || WindowsUtils.IsGuiSession); // Not running as a service or via remote shell
+
     private const string
         RegKeyFSPolicyMachine = @"HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\FileSystem",
         RegKeyFSPolicyUser = @"HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Group Policy Objects\{B0D05113-7B6B-4D69-81E2-8E8836775C9C}Machine\System\CurrentControlSet\Control\FileSystem",
@@ -155,7 +181,9 @@ public static class ProgramUtils
         if (handler == null) throw new ArgumentNullException(nameof(handler));
         #endregion
 
-        if (args is [AsAdminIndicatorArg or DeployedIndicatorArg, ..])
+        bool isAsAdmin = args is [AsAdminIndicatorArg, ..];
+        bool isDeployed = args is [DeployedIndicatorArg, ..];
+        if (isAsAdmin || isDeployed)
             args = args.Skip(1).ToArray();
 
         try
@@ -164,8 +192,10 @@ public static class ProgramUtils
             return command.Execute();
         }
         #region Error handling
-        catch (OperationCanceledException)
+        catch (OperationCanceledException ex)
         {
+            // An elevated CLI running on behalf of a GUI cannot ask questions, so report which one caused the cancellation
+            if (isAsAdmin && !handler.IsGui && Console.IsErrorRedirected) Console.Error.WriteLine(ex.Message);
             return ExitCode.UserCanceled;
         }
         catch (NeedsGuiException) when (GuiStartInfo(args) is {} startInfo)
@@ -187,20 +217,33 @@ public static class ProgramUtils
                 return ExitCode.AccessDenied;
             }
         }
-        catch (NotAdminException ex) when (WindowsUtils.HasUac
-                                        && args.FirstOrDefault() != AsAdminIndicatorArg
-                                        && GuiStartInfo(args.Prepend(AsAdminIndicatorArg)) is {} startInfo)
+        catch (NotAdminException ex) when (!OSUtils.IsAdmin
+                                        && OSUtils.CanElevate(handler.IsGui)
+                                        && !isAsAdmin
+                                        && IsInteractive(handler)
+                                        && ElevatedStartInfo(args, handler.IsGui) is {} startInfo)
         {
             Log.Info("Elevating to admin", ex);
-            handler.DisableUI();
+            bool elevatesGui = ElevatesGui(handler.IsGui);
+            if (elevatesGui) handler.DisableUI(); // The elevated GUI takes over
             try
             {
-                return (ExitCode)startInfo.AsAdmin().Run();
+                startInfo.AsAdmin(handler.IsGui);
+                if (elevatesGui || !handler.IsGui) return (ExitCode)startInfo.Run();
+
+                // The elevated CLI runs on behalf of a GUI, so its error output would otherwise go unseen
+                var (code, errorOutput) = startInfo.RunWithErrorOutput();
+                var exitCode = (ExitCode)code;
+                string message = errorOutput.Trim();
+                if (exitCode != ExitCode.OK
+                 && (exitCode != ExitCode.UserCanceled || message.Length != 0)) // The elevated CLI reports questions it could not ask as canceled
+                    handler.Error(new IOException(message.Length != 0 ? message : exitCode.ToString()));
+                return exitCode;
             }
-            catch (PlatformNotSupportedException)
-            { // UAC disabled
-                handler.Error(ex);
-                return ExitCode.IOError;
+            catch (NotAdminException ex2)
+            { // User not authorized to elevate
+                handler.Error(ex2);
+                return ExitCode.AccessDenied;
             }
             catch (IOException ex2)
             {
@@ -217,7 +260,7 @@ public static class ProgramUtils
             handler.Error(ex);
             return ExitCode.Conflict;
         }
-        catch (NeedsDeployedInstanceException ex) when (WindowsUtils.IsWindows && args.FirstOrDefault() != DeployedIndicatorArg)
+        catch (NeedsDeployedInstanceException ex) when (WindowsUtils.IsWindows && !isDeployed)
         {
             Log.Info(ex.Message, ex);
 

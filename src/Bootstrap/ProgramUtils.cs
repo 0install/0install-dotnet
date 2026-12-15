@@ -59,17 +59,17 @@ public static class ProgramUtils
             handler.Error(ex);
             return ExitCode.WebError;
         }
-        catch (NotAdminException ex) when (WindowsUtils.HasUac && handler.IsGui)
+        catch (NotAdminException ex) when (!OSUtils.IsAdmin && OSUtils.CanElevate(handler.IsGui) && CanRelaunchAsAdmin(handler))
         {
             Log.Info("Elevating to admin", ex);
             try
             {
-                return (ExitCode)GetStartInfo(args).AsAdmin().Run();
+                return (ExitCode)GetStartInfo(args).AsAdmin(handler.IsGui).Run();
             }
-            catch (PlatformNotSupportedException)
-            { // UAC disabled
-                handler.Error(ex);
-                return ExitCode.IOError;
+            catch (NotAdminException ex2)
+            { // User not authorized to elevate
+                handler.Error(ex2);
+                return ExitCode.AccessDenied;
             }
             catch (IOException ex2)
             {
@@ -124,6 +124,14 @@ public static class ProgramUtils
         }
         #endregion
     }
+
+    /// <summary>
+    /// Indicates whether the current executable can be relaunched elevated to admin.
+    /// </summary>
+    private static bool CanRelaunchAsAdmin(IBootstrapHandler handler)
+        => WindowsUtils.IsWindows
+            ? handler.IsGui // On Windows only GUIs should elevate, since an elevated console app opens a new console window
+            : UnixUtils.IsMacOSX || !handler.IsGui; // On macOS GUIs can run as root; on Linux only CLIs should elevate, since GUI apps cannot run as root.
 
     /// <summary>
     /// Creates a <see cref="ProcessStartInfo"/> for launching another instance of the current executable.
