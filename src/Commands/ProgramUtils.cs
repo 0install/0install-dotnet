@@ -260,7 +260,7 @@ public static class ProgramUtils
             handler.Error(ex);
             return ExitCode.Conflict;
         }
-        catch (NeedsDeployedInstanceException ex) when (WindowsUtils.IsWindows && !isDeployed)
+        catch (NeedsDeployedInstanceException ex) when (!isDeployed)
         {
             Log.Info(ex.Message, ex);
 
