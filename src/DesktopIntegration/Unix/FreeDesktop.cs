@@ -81,6 +81,67 @@ public static class FreeDesktop
         => Paths.Combine(GetApplicationsDir(machineWide), $"{FilePrefix}menu-{FeedUri.Escape($"{menuEntry.Category}/{menuEntry.Name}")}.desktop");
 
     /// <summary>
+    /// Creates a new Desktop Entry in the application menu for a local executable that is not managed by Zero Install's app list.
+    /// </summary>
+    /// <param name="id">The desktop file ID, i.e., the file name without the <c>.desktop</c> extension.</param>
+    /// <param name="name">The name to display.</param>
+    /// <param name="executablePath">The full path of the executable to launch.</param>
+    /// <param name="categories">The freedesktop.org menu categories to list the entry in.</param>
+    /// <param name="machineWide">Create the entry machine-wide instead of just for the current user.</param>
+    /// <param name="iconPath">The full path of an icon file in a format supported by freedesktop.org systems; <c>null</c> for none.</param>
+    /// <param name="comment">A short description of the application; <c>null</c> for none.</param>
+    /// <param name="startupWMClass">The window manager class the application's windows use, so desktops can group them with the entry; <c>null</c> for none.</param>
+    /// <exception cref="IOException">A problem occurred while writing to the filesystem.</exception>
+    /// <exception cref="UnauthorizedAccessException">Write access to the filesystem is not permitted.</exception>
+    public static void CreateMenuEntry(string id, string name, string executablePath, IEnumerable<string> categories, bool machineWide, string? iconPath = null, string? comment = null, string? startupWMClass = null)
+    {
+        #region Sanity checks
+        if (string.IsNullOrEmpty(id)) throw new ArgumentNullException(nameof(id));
+        if (string.IsNullOrEmpty(name)) throw new ArgumentNullException(nameof(name));
+        if (string.IsNullOrEmpty(executablePath)) throw new ArgumentNullException(nameof(executablePath));
+        if (categories == null) throw new ArgumentNullException(nameof(categories));
+        #endregion
+
+        new KeyFile()
+           .Group("Desktop Entry")
+           .Add("Type", "Application")
+           .Add("Version", "1.0")
+           .Add("Name", name)
+           .Add("Comment", comment)
+           .Add("Exec", new[] {executablePath}.ToExec())
+           .Add("Icon", iconPath)
+           .Add("Categories", categories)
+           .Add("StartupWMClass", startupWMClass)
+           .Save(GetMenuEntryPath(id, machineWide));
+        UpdateDatabases(machineWide);
+    }
+
+    /// <summary>
+    /// Removes a Desktop Entry created with <see cref="CreateMenuEntry"/> from the application menu.
+    /// </summary>
+    /// <param name="id">The desktop file ID the entry was created with.</param>
+    /// <param name="machineWide">The entry was created machine-wide instead of just for the current user.</param>
+    /// <exception cref="IOException">A problem occurred while writing to the filesystem.</exception>
+    /// <exception cref="UnauthorizedAccessException">Write access to the filesystem is not permitted.</exception>
+    public static void RemoveMenuEntry(string id, bool machineWide)
+    {
+        #region Sanity checks
+        if (string.IsNullOrEmpty(id)) throw new ArgumentNullException(nameof(id));
+        #endregion
+
+        KeyFile.Delete(GetMenuEntryPath(id, machineWide));
+        UpdateDatabases(machineWide);
+    }
+
+    private static string GetMenuEntryPath(string id, bool machineWide)
+    {
+        if (!id.All(c => c is >= 'a' and <= 'z' or >= 'A' and <= 'Z' or >= '0' and <= '9' or '.' or '_' or '-'))
+            throw new ArgumentException($"Invalid desktop file ID: {id}", nameof(id));
+
+        return Paths.Combine(GetApplicationsDir(machineWide), $"{id}.desktop");
+    }
+
+    /// <summary>
     /// Determines the freedesktop.org menu categories to use for an application.
     /// </summary>
     /// <param name="menuCategory">The category/folder chosen for the menu entry; can be <c>null</c>.</param>

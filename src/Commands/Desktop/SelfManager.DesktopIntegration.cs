@@ -12,6 +12,7 @@ namespace ZeroInstall.Commands.Desktop;
 partial class SelfManager
 {
     private const string UninstallID = "Zero Install_is1";
+    private const string MenuEntryID = "zeroinstall";
 
     /// <summary>
     /// Adds Zero Install to the start menu and the PATH environment variable.
@@ -21,7 +22,7 @@ partial class SelfManager
     private void DesktopIntegrationApply(long size, bool libraryMode)
     {
         if (WindowsUtils.IsWindows) DesktopIntegrationApplyWindows(size, libraryMode);
-        else if (UnixUtils.IsUnix) DesktopIntegrationApplyUnix();
+        else if (UnixUtils.IsUnix) DesktopIntegrationApplyUnix(libraryMode);
     }
 
     [SupportedOSPlatform("windows")]
@@ -55,7 +56,7 @@ partial class SelfManager
         }));
     }
 
-    private void DesktopIntegrationApplyUnix()
+    private void DesktopIntegrationApplyUnix(bool libraryMode)
     {
         Handler.RunTask(new ActionTask(Resources.DesktopIntegrationApply, () =>
         {
@@ -63,7 +64,36 @@ partial class SelfManager
                 CreateAlias(exec, "0install");
             if (ZeroInstallDeployment.FindExecutable(TargetDir, gui: true) is {} guiExec)
                 CreateAlias(guiExec, "0install-gui");
+
+            if (!libraryMode && !UnixUtils.IsMacOSX)
+                CreateCentralMenuEntry();
         }));
+
+        void CreateCentralMenuEntry()
+        {
+            string executablePath = Paths.Combine(ZeroInstallDeployment.GetBinaryDir(TargetDir), "ZeroInstall");
+            if (!File.Exists(executablePath)) return;
+
+            string iconPath = Paths.Combine(ZeroInstallDeployment.GetBinaryDir(TargetDir), "ZeroInstall.png");
+            try
+            {
+                Unix.FreeDesktop.CreateMenuEntry(
+                    id: MenuEntryID,
+                    name: "Zero Install",
+                    executablePath: executablePath,
+                    categories: ["System", "PackageManager"],
+                    machineWide: MachineWide,
+                    iconPath: File.Exists(iconPath) ? iconPath : null,
+                    comment: Resources.DescriptionCentral,
+                    startupWMClass: MenuEntryID);
+            }
+            #region Error handling
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                Log.Warn($"Unable to create menu entry for {executablePath}", ex);
+            }
+            #endregion
+        }
 
         void CreateAlias(string executablePath, string aliasName)
         {
@@ -109,6 +139,20 @@ partial class SelfManager
         {
             RemoveAlias("0install");
             RemoveAlias("0install-gui");
+
+            if (!UnixUtils.IsMacOSX)
+            {
+                try
+                {
+                    Unix.FreeDesktop.RemoveMenuEntry(MenuEntryID, MachineWide);
+                }
+                #region Error handling
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    Log.Warn("Unable to remove menu entry for Zero Install", ex);
+                }
+                #endregion
+            }
         }));
 
         void RemoveAlias(string aliasName)
