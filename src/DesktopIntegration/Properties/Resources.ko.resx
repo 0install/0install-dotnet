@@ -63,7 +63,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="AccessPointInnerConflict" xml:space="preserve">
-    <value>{0} 애플리케이션에 대한 다음 액세스 포인트들이 서로 충돌하고 있습니다:</value>
+    <value>다음과 같은 {0} 애플리케이션의 액세스 포인트들이 서로 충돌하고 있습니다:</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="AccessPointNewConflict" xml:space="preserve">
@@ -103,7 +103,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="PathAddedToProfile" xml:space="preserve">
-    <value>'{1}'의 검색 경로(PATH)에 '{0}'을 추가했습니다. 변경 사항을 적용하려면 로그아웃 후 다시 로그인하십시오.</value>
+    <value>'{1}'의 검색 경로(PATH)에 '{0}'를 추가했습니다. 변경 사항을 적용하려면 로그아웃 후 다시 로그인하십시오.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="PleaseConfigSync" xml:space="preserve">
@@ -127,8 +127,8 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="SyncCryptoKeyInvalid" xml:space="preserve">
-    <value>'Sync'에 입력한 암호화 키가 잘못되었습니다. 동기화 옵션을 확인해 주십시오.
-서버에서 사용되는 암호화 키는 문제 해결 마법사를 실행하거나('Sync' 버튼을 마우스 오른쪽 버튼으로 클릭하면 이동할 수 있음) '0install sync --reset=server' 명령을 실행하여 변경할 수 있습니다.</value>
+    <value>동기화(Sync)에 입력한 암호화 키가 잘못되었습니다. 동기화 옵션을 확인해 주십시오.
+서버에서 사용되는 암호화 키는 문제 해결 마법사(‘Sync’ 버튼을 마우스 오른쪽 버튼으로 클릭하면 실행됩니다)를 실행하거나 ‘0install sync --reset=server’ 명령을 실행하여 변경할 수 있습니다.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="SyncDownloading" xml:space="preserve">
@@ -137,7 +137,7 @@
   </data>
   <data name="SyncServerDataDamaged" xml:space="preserve">
     <value>현재 Sync 서버에 저장된 데이터가 손상되었습니다.
-문제 해결 마법사(‘Sync’ 버튼을 마우스 오른쪽 버튼으로 클릭하여 실행)를 실행하거나 ‘0install sync --reset=server’ 명령을 실행하여 서버에 저장된 데이터를 교체할 수 있습니다.</value>
+서버에 저장된 데이터를 교체하려면 문제 해결 마법사를 실행하거나(‘Sync’ 버튼을 마우스 오른쪽 버튼으로 클릭하여 실행) ‘0install sync --reset=server’ 명령을 실행하십시오.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="SyncUploading" xml:space="preserve">

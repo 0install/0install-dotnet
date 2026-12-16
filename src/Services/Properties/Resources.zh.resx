@@ -99,7 +99,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="DiagProblem" xml:space="preserve">
-    <value>（问题）</value>
+    <value>(问题)</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DiagRejectedCandidates" xml:space="preserve">
@@ -123,7 +123,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="EnvironmentBindingValueInvalid" xml:space="preserve">
-    <value>&lt;environment&gt; 绑定必须包含“value”或“insert”属性之一。</value>
+    <value>&lt;environment&gt; 绑定必须包含 'value' 或 'insert' 属性之一。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="ErrorLoadingCatalog" xml:space="preserve">
@@ -159,7 +159,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="FeedUriLocal" xml:space="preserve">
-    <value>“{0} ”是一个本地文件。该地址应为 HTTP(S) URL。</value>
+    <value>“{0} ”是一个本地文件。它应为一个 HTTP(S) URL。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="FeedUriMismatch" xml:space="preserve">

@@ -85,7 +85,7 @@
   </data>
   <data name="AllComponentsMaterialized" xml:space="preserve">
     <value>{0} 을 실행하는 데 필요한 모든 구성 요소가 '{1}'로 복사되었습니다.
-디렉터리를 이동한 후에도 '{2}'을 실행하여 Zero Install 없이 프로그램을 시작할 수 있습니다.</value>
+디렉터리를 이동한 후에도 '{2}'를 실행하여 Zero Install 없이 프로그램을 시작할 수 있습니다.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="AlreadyInImplDirs" xml:space="preserve">
@@ -101,11 +101,11 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="AskDeployMachineWide" xml:space="preserve">
-    <value>현재 사용자뿐만 아니라 모든 사용자(전체 시스템)를 대상으로 Zero Install을 설정하시겠습니까?</value>
+    <value>현재 사용자뿐만 아니라 모든 사용자(시스템 전체)를 대상으로 Zero Install을 설정하시겠습니까?</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="AskDeployNewTarget" xml:space="preserve">
-    <value>'{0}'에 Zero Install의 새 사본을 배포하시겠습니까?</value>
+    <value>'{0}'에 Zero Install의 새 복사본을 배포하시겠습니까?</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="AskDeployZeroInstall" xml:space="preserve">
@@ -191,7 +191,7 @@
   </data>
   <data name="DataGridDefaultAccessPointHelp" xml:space="preserve">
     <value>체크박스를 선택하면 해당 기능을 원하는 기본 핸들러로 설정할 수 있습니다.
-체크박스를 해제하면 해당 기능의 기본 설정이 제거됩니다(해당 기능은 여전히 사용할 수 있습니다).</value>
+체크박스를 해제하면 해당 기능의 기본 설정이 해제됩니다(해당 기능은 여전히 사용할 수 있습니다).</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DeleteCheckedEntries" xml:space="preserve">
@@ -216,7 +216,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DeprecatedOption" xml:space="preserve">
-    <value>사용 중단된 옵션입니다. 대신 '{0}'을 사용해 주십시오.</value>
+    <value>사용 중단된 옵션입니다. 대신 '{0}'를 사용해 주십시오.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="Description" xml:space="preserve">
@@ -265,7 +265,7 @@
   </data>
   <data name="DescriptionConfig" xml:space="preserve">
     <value>구성 설정을 확인하거나 변경합니다.
-인수를 지정하지 않으면 모든 설정과 해당 현재 값을 표시합니다. 인수를 하나 지정하면 지정한 설정의 현재 값을 표시합니다. 인수를 두 개 지정하면 설정을 주어진 값으로 설정하거나, "{0}" 값이 주어지면 기본값으로 재설정합니다.</value>
+인수를 지정하지 않으면 모든 설정과 해당 현재 값을 표시합니다. 인수를 하나 지정하면 지정된 설정의 현재 값을 표시합니다. 인수를 두 개 지정하면 설정을 주어진 값으로 설정하거나, "{0}" 값이 주어지면 기본값으로 재설정합니다.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionDigest" xml:space="preserve">
@@ -273,8 +273,8 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionDownload" xml:space="preserve">
-    <value>'0install select'와 유사하게 작동하지만, 선택한 버전이 아직 캐시에 저장되어 있지 않은 경우 해당 버전도 다운로드한다는 점이 다릅니다.
-적합한 버전 세트가 선택되었고, 해당 버전들이 모두 다운로드되어 캐시에 저장된 경우 종료 상태 코드 0을 반환하며, 그렇지 않은 경우 상태 코드 1을 반환합니다.</value>
+    <value>'0install select'와 유사하게 동작하지만, 선택한 버전이 아직 캐시에 저장되어 있지 않은 경우 해당 버전도 다운로드한다는 점이 다릅니다.
+적합한 버전 세트를 선택했고, 해당 버전들이 모두 다운로드되어 캐시에 저장된 경우 종료 상태 코드 0을 반환하며, 그렇지 않은 경우 상태 코드 1을 반환합니다.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionExport" xml:space="preserve">
@@ -287,7 +287,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionImportApps" xml:space="preserve">
-    <value>기존의 app-list.xml 파일에서 일련의 애플리케이션과 데스크톱 통합 기능을 가져옵니다.</value>
+    <value>기존 app-list.xml 파일에서 일련의 애플리케이션과 데스크톱 통합 기능을 가져옵니다.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionIntegrateApp" xml:space="preserve">
@@ -341,12 +341,12 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionSearch" xml:space="preserve">
-    <value>지정된 키워드와 일치하는 피드를 미러 서버에서 색인화된 항목 중에서 검색합니다. 기본 미러 서버는 품질에 관계없이 알려진 모든 피드를 색인화하므로, 프로그램을 실행하기 전에 해당 프로그램을 신뢰할지 여부를 직접 판단해야 합니다.</value>
+    <value>지정된 키워드와 일치하는 피드를 미러 서버에서 색인화된 목록 중에서 검색합니다. 기본 미러 서버는 품질에 관계없이 알려진 모든 피드를 색인화하므로, 프로그램을 실행하기 전에 해당 프로그램을 신뢰할지 여부를 직접 판단해야 합니다.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionSelect" xml:space="preserve">
-    <value>URI로 식별되는 프로그램의 버전과, 해당 프로그램의 모든 종속성에 대한 호환 가능한 버전을 선택합니다.
-버전 세트를 선택한 경우 종료 상태 0을 반환하고, 일관된 버전 세트를 찾을 수 없는 경우 상태 1을 반환합니다.</value>
+    <value>URI로 식별되는 프로그램의 버전과, 해당 프로그램의 모든 종속 구성 요소 중 호환되는 버전을 선택합니다.
+일련의 버전을 선택한 경우 종료 상태 0을 반환하고, 일관된 버전을 찾을 수 없는 경우 상태 1을 반환합니다.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionSelfUpdate" xml:space="preserve">
@@ -368,7 +368,7 @@
   </data>
   <data name="DescriptionStoreCopy" xml:space="preserve">
     <value>구현 파일을 캐시에 복사합니다. '0install store add'와 유사하지만, 다이제스트는 디렉터리 이름에서 추출됩니다.
-추가 인수를 사용하여 사용자 지정 캐시 저장 위치를 지정할 수 있습니다.</value>
+추가 인수를 지정하면 사용자 지정 캐시 위치를 설정할 수 있습니다.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionStoreExport" xml:space="preserve">
@@ -392,7 +392,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionStoreOptimise" xml:space="preserve">
-    <value>하드 링크를 사용하여 동일한 파일을 병합함으로써 디스크 공간을 절약합니다.
+    <value>하드 링크를 사용하여 중복 파일을 병합함으로써 디스크 공간을 절약합니다.
 추가 인수를 통해 사용자 지정 캐시 위치를 지정할 수 있습니다.</value>
     <comment>Automatically translated.</comment>
   </data>
@@ -422,7 +422,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionTrustAdd" xml:space="preserve">
-    <value>특정 지문(FINGERPRINT)으로 서명된 경우, 특정 도메인(DOMAIN)의 피드를 신뢰합니다.</value>
+    <value>특정 지문(FINGERPRINT)으로 서명된 경우, 특정 도메인(DOMAIN)에서 제공되는 피드를 신뢰합니다.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionTrustList" xml:space="preserve">
@@ -439,7 +439,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionUpdateApps" xml:space="preserve">
-    <value>애플리케이션 목록에 있는 모든 애플리케이션을 업데이트합니다.</value>
+    <value>응용 프로그램 목록에 있는 모든 응용 프로그램을 업데이트합니다.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DesktopIntegration" xml:space="preserve">
@@ -467,7 +467,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="EnterCatalogUrl" xml:space="preserve">
-    <value>추가할 피드 카탈로그의 URL 또는 로컬 파일 경로를 입력해 주세요:</value>
+    <value>추가할 피드 카탈로그의 URL 또는 로컬 파일 경로를 입력해 주십시오:</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="EnterFeedUrl" xml:space="preserve">
@@ -479,7 +479,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="ExistingInstance" xml:space="preserve">
-    <value>'{0}'에서 Zero Install의 기존 사본이 감지되었습니다.</value>
+    <value>'{0}' 경로에서 Zero Install의 기존 사본이 감지되었습니다.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="ExportComplete" xml:space="preserve">
@@ -503,11 +503,11 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="FeedReplaced" xml:space="preserve">
-    <value>'{0}'이 '{1}'로 대체되었습니다. 업데이트를 고려해 보시기 바랍니다.</value>
+    <value>'{0}'이 '{1}'로 대체되었습니다. 업데이트를 고려해 보십시오.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="FeedReplacedAsk" xml:space="preserve">
-    <value>'{0}' ({1})의 피드가 '{2}'로 변경되었습니다. 대신 새로운 피드를 사용하시겠습니까?</value>
+    <value>'{0}' ({1})의 피드가 '{2}'로 대체되었습니다. 대신 새로운 피드를 사용하시겠습니까?</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="FeedsCached" xml:space="preserve">
@@ -568,7 +568,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="InvalidFeedUri" xml:space="preserve">
-    <value>'{0}'은 유효한 피드 URI 또는 파일 경로가 아닙니다.</value>
+    <value>'{0}'는 유효한 피드 URI 또는 파일 경로가 아닙니다.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="KioskModeNotInCatalog" xml:space="preserve">
@@ -629,16 +629,16 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoIntegrationDeployRequired" xml:space="preserve">
-    <value>데스크톱 통합 기능이 작동하려면 시스템에 Zero Install을 설치해야 합니다.</value>
+    <value>데스크톱 통합 기능이 작동하려면 시스템에 Zero Install이 설치되어 있어야 합니다.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoIntegrationFromPortable" xml:space="preserve">
-    <value>Zero Install이 휴대용 모드로 실행 중입니다. 데스크톱 통합 기능이 작동하려면 영구 저장 위치에 배포해야 합니다.
+    <value>Zero Install은 휴대용 모드로 실행 중입니다. 데스크톱 통합 기능이 작동하려면 영구 저장 위치에 배포해야 합니다.
 '{0}' 명령어를 사용하여 이를 수행할 수 있습니다. 이렇게 하면 휴대용 버전과는 완전히 독립적으로 작동합니다.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoMachineWideIntegrationFromPerUser" xml:space="preserve">
-    <value>Zero Install은 사용자별 디렉터리에서 실행되고 있습니다. 시스템 전체에 걸친 데스크톱 통합 기능이 작동하려면 모든 사용자가 접근할 수 있는 디렉터리에 배포해야 합니다.</value>
+    <value>Zero Install은 사용자별 디렉터리에서 실행됩니다. 시스템 전체에 걸친 데스크톱 통합 기능이 작동하려면 모든 사용자가 접근할 수 있는 디렉터리에 배포해야 합니다.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoRunWithEmptyCommand" xml:space="preserve">
@@ -678,7 +678,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionAliasResolve" xml:space="preserve">
-    <value>지정된 별칭에 해당하는 인터페이스 URI를 출력합니다.</value>
+    <value>지정된 별칭에 대한 인터페이스 URI를 출력합니다.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionBackground" xml:space="preserve">
@@ -686,11 +686,11 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionBatch" xml:space="preserve">
-    <value>가능한 경우 기본값으로 질문에 자동으로 응답하고, 콘솔 출력을 간소화합니다(표나 진행률 표시줄 없음).</value>
+    <value>가능한 경우 기본값을 사용하여 질문에 자동으로 응답하고, 콘솔 출력을 간소화합니다(표나 진행률 표시줄 없음).</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionBefore" xml:space="preserve">
-    <value>{VERSION} 보다 이전 버전의 메인 프로그램이 필요합니다. 즉, 프로그램의 이전 버전을 사용하도록 강제합니다.</value>
+    <value>{VERSION} 보다 이전 버전의 메인 프로그램이 필요합니다. 즉, 프로그램의 이전 버전을 강제로 사용하도록 합니다.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionCatalogAddSkipVerify" xml:space="preserve">
@@ -773,7 +773,7 @@
   </data>
   <data name="OptionLink" xml:space="preserve">
     <value>구성 요소를 복사하는 대신 구현 캐시에 대한 링크를 생성합니다.
-이 방법은 속도가 더 빠르고 디스크 공간을 절약해 주지만, 구성 요소가 캐시에서 제거되면 프로그램이 작동하지 않게 됩니다.</value>
+이렇게 하면 속도가 더 빠르고 디스크 공간을 절약할 수 있지만, 구성 요소가 캐시에서 제거되면 프로그램이 작동하지 않게 됩니다.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionMachine" xml:space="preserve">
@@ -786,7 +786,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionManifest" xml:space="preserve">
-    <value>매니페스트 자체를 표시합니다(파일이나 디렉터리마다 한 줄씩).</value>
+    <value>매니페스트 자체를 표시합니다(파일 또는 디렉터리마다 한 줄씩).</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionMaterializeClean" xml:space="preserve">
@@ -867,14 +867,14 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionVersionRange" xml:space="preserve">
-    <value>주 프로그램의 버전이 지정된 범위 {RANGE} 내에 있어야 합니다.
+    <value>지정된 {RANGE} 범위 내의 메인 프로그램 버전이 필요합니다.
 범위는 파이프(|)로 구분됩니다.
 각 범위는 "START..!END" 형식입니다. 이 범위는 START &lt;= VERSION &lt; END인 버전에 일치합니다. 시작 또는 끝 값은 생략할 수 있습니다.
 범위 대신 단일 버전 번호를 사용하여 해당 버전만 일치시키거나, !VERSION을 사용하여 해당 버전을 제외한 모든 버전을 일치시킬 수 있습니다.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionVersionRangeFor" xml:space="preserve">
-    <value>{0:URI} 가 지정된 라이브러리나 하위 구성 요소의 경우, 해당 버전을 {1:RANGE} (--version 옵션과 동일하게)로 지정합니다.</value>
+    <value>{0:URI} 가 지정된 모든 라이브러리 또는 하위 구성 요소에 대해 {1:RANGE} 버전을 지정합니다(--version 옵션과 동일).</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionWithStore" xml:space="preserve">
@@ -925,7 +925,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="ResetList" xml:space="preserve">
-    <value>목록을 원래 상태로 초기화하시겠습니까?</value>
+    <value>목록을 초기 상태로 재설정하시겠습니까?</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="ResolvedUsingAlias" xml:space="preserve">

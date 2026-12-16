@@ -103,7 +103,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="PathAddedToProfile" xml:space="preserve">
-    <value>Do vyhledávací cesty (PATH) v souboru „{1} “ bylo přidáno „{0} “. Aby se tato změna projevila, je třeba se odhlásit a znovu přihlásit.</value>
+    <value>Do vyhledávací cesty (PATH) v souboru „{1} “ bylo přidáno „{0} “. Aby se změna projevila, je třeba se odhlásit a znovu přihlásit.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="PleaseConfigSync" xml:space="preserve">
@@ -128,7 +128,7 @@
   </data>
   <data name="SyncCryptoKeyInvalid" xml:space="preserve">
     <value>Šifrovací klíč, který jste zadali pro synchronizaci, je nesprávný. Zkontrolujte prosím své možnosti synchronizace.
-Šifrovací klíč používaný na serveru můžete změnit spuštěním průvodce řešením problémů (k tomu klikněte pravým tlačítkem myši na tlačítko „Sync“) nebo provedením příkazu „0install sync --reset=server“.</value>
+Šifrovací klíč používaný na serveru můžete změnit spuštěním průvodce řešením problémů (klikněte pravým tlačítkem myši na tlačítko „Sync“) nebo provedením příkazu „0install sync --reset=server“.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="SyncDownloading" xml:space="preserve">
@@ -137,7 +137,7 @@
   </data>
   <data name="SyncServerDataDamaged" xml:space="preserve">
     <value>Data aktuálně uložená na serveru Sync jsou poškozená.
-Data uložená na serveru můžete nahradit spuštěním průvodce řešením problémů (k němu se dostanete kliknutím pravým tlačítkem myši na tlačítko „Sync“) nebo spuštěním příkazu „0install sync --reset=server“.</value>
+Data uložená na serveru můžete nahradit spuštěním průvodce řešením problémů (k němu se dostanete kliknutím pravým tlačítkem myši na tlačítko „Sync“) nebo provedením příkazu „0install sync --reset=server“.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="SyncUploading" xml:space="preserve">

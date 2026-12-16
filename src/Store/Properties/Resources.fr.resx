@@ -194,7 +194,7 @@ Si vous utilisez un disque formaté en FAT, veuillez le convertir en NTFS.</valu
     <comment>Manually overriden.</comment>
   </data>
   <data name="InvalidPath" xml:space="preserve">
-    <value>L'archive contient un chemin d'accès non valide (ce qui peut constituer un risque pour la sécurité) : {0}</value>
+    <value>L'archive contient un chemin d'accès non valide (ce qui peut constituer un risque de sécurité) : {0}</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="InvalidSignature" xml:space="preserve">
@@ -214,7 +214,7 @@ Si vous utilisez un disque formaté en FAT, veuillez le convertir en NTFS.</valu
     <comment>Manually overriden.</comment>
   </data>
   <data name="NewlineInName" xml:space="preserve">
-    <value>Le nom du fichier ou du répertoire ne doit pas contenir de caractère de saut de ligne.</value>
+    <value>Le nom du fichier ou du répertoire ne doit pas contenir de caractère de fin de ligne.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoDownloadInOfflineMode" xml:space="preserve">
@@ -222,7 +222,7 @@ Si vous utilisez un disque formaté en FAT, veuillez le convertir en NTFS.</valu
     <comment>Manually overriden.</comment>
   </data>
   <data name="NoKnownDigestMethod" xml:space="preserve">
-    <value>Aucune méthode de hachage connue n'a été spécifiée.</value>
+    <value>Aucune méthode de hachage n'a été spécifiée.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NonRootedPathInConfig" xml:space="preserve">

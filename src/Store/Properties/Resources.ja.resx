@@ -59,7 +59,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="CheckingForDamagedFiles" xml:space="preserve">
-    <value>破損したファイルの有無を確認中</value>
+    <value>破損したファイルの有無を確認する</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="CopyFiles" xml:space="preserve">
@@ -190,7 +190,7 @@ FAT形式のドライブを使用している場合は、NTFSに変換してく�
     <comment>Automatically translated.</comment>
   </data>
   <data name="InvalidNumberOfLineParts" xml:space="preserve">
-    <value>行内のパーツ数が不正です。</value>
+    <value>行内の部品数が不正です。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="InvalidPath" xml:space="preserve">
@@ -202,7 +202,7 @@ FAT形式のドライブを使用している場合は、NTFSに変換してく�
     <comment>Manually overriden.</comment>
   </data>
   <data name="InvalidSymlinkTarget" xml:space="preserve">
-    <value>「{0} 」には有効なリンク先が含まれていないため、シンボリックリンクに変換できません。</value>
+    <value>「{0} 」には有効なリンク先が含まれていないため、シンボリックリンクに変換できませんでした。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="MustBeAdminToOptimise" xml:space="preserve">

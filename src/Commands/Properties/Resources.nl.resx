@@ -121,13 +121,13 @@ U kunt '{2}' uitvoeren om het programma zonder Zero Install te starten, ook nada
     <comment>Manually overriden.</comment>
   </data>
   <data name="AskUpdateCapabilities" xml:space="preserve">
-    <value>Wilt u bestaande desktopintegraties aanpassen om dit te weerspiegelen?
+    <value>Wilt u bestaande desktopintegraties aanpassen zodat ze hiermee overeenkomen?
 Als u 'Ja' selecteert, worden mogelijk incompatibele integraties verwijderd.
-Als u 'Nee' selecteert, blijft Zero Install de oude mogelijkheden gebruiken.</value>
+Als u 'Nee' selecteert, blijft Zero Install de oude functies gebruiken.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="CachedImplementations" xml:space="preserve">
-    <value>In de cache opgeslagen implementaties</value>
+    <value>Implementaties in de cache</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="Cancel" xml:space="preserve">
@@ -147,7 +147,7 @@ Als u 'Nee' selecteert, blijft Zero Install de oude mogelijkheden gebruiken.</va
     <comment>Automatically translated.</comment>
   </data>
   <data name="CatalogSources" xml:space="preserve">
-    <value>Bronnen catalogus</value>
+    <value>Bronnen van de catalogus</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="Change" xml:space="preserve">
@@ -186,7 +186,7 @@ U kunt een back-up van deze lijst maken met '0install sync'.</value>
   </data>
   <data name="DataGridCommandAccessPointHelp" xml:space="preserve">
     <value>Begin met het invoeren van tekst in de laatste regel om een nieuw item aan te maken.
-Selecteer een volledige regel door in de eerste kolom te klikken en druk vervolgens op DEL op het toetsenbord om een item te verwijderen.</value>
+Selecteer een hele regel door in de eerste kolom te klikken en druk vervolgens op DEL op het toetsenbord om een item te verwijderen.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DataGridDefaultAccessPointHelp" xml:space="preserve">
@@ -252,7 +252,7 @@ U kunt deze gebruiken door het bestand ZeroInstall.exe in de map uit te voeren.<
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionCatalogReset" xml:space="preserve">
-    <value>Zet de lijst met catalogi terug naar de standaardbron.</value>
+    <value>Stelt de lijst met catalogi terug naar de standaardbron.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionCatalogSearch" xml:space="preserve">
@@ -278,12 +278,12 @@ Geeft een exitstatus van 0 terug als er een geschikte set versies is geselecteer
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionExport" xml:space="preserve">
-    <value>Exporteert alle feeds en implementaties die nodig zijn om het via een URI opgegeven programma te starten naar een DIRECTORY.</value>
+    <value>Exporteert alle feeds en implementaties die nodig zijn om het door een URI gespecificeerde programma te starten naar een DIRECTORY.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionImport" xml:space="preserve">
     <value>Importeert een feed vanuit een lokaal bestand, alsof deze van het netwerk is gedownload. Dit is handig bij het testen van een feedbestand, om te voorkomen dat het naar een externe server moet worden geüpload om het vervolgens opnieuw te downloaden.
-Het bestand moet een betrouwbare digitale handtekening hebben, net als bij het ophalen vanaf het netwerk.</value>
+Het bestand moet een vertrouwde digitale handtekening hebben, net als bij het ophalen vanaf het netwerk.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionImportApps" xml:space="preserve">
@@ -414,7 +414,7 @@ Met aanvullende argumenten kunt u aangepaste cachelocaties opgeven.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionStoreVerify" xml:space="preserve">
-    <value>Controleert of een implementatie niet is beschadigd (d.w.z. of de hash van het manifest niet is gewijzigd).</value>
+    <value>Zorgt ervoor dat een implementatie niet is beschadigd (d.w.z. dat de hash van het manifest niet is gewijzigd).</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionSync" xml:space="preserve">
@@ -426,11 +426,11 @@ Met aanvullende argumenten kunt u aangepaste cachelocaties opgeven.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionTrustList" xml:space="preserve">
-    <value>Geeft een overzicht van de sleutels die vertrouwd zijn voor het ondertekenen van feeds. Geef, indien opgegeven, alleen domeinen weer waarvoor een specifieke FINGERPRINT als vertrouwd wordt beschouwd.</value>
+    <value>Geeft een lijst weer van sleutels die vertrouwd zijn voor het ondertekenen van feeds. Geef, indien opgegeven, alleen domeinen weer waarvoor een specifieke FINGERPRINT als vertrouwd wordt beschouwd.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionTrustRemove" xml:space="preserve">
-    <value>Vertrouwt feeds die met een specifieke FINGERPRINT zijn ondertekend niet meer. Vertrouwt alleen feeds van een specifiek DOMAIN niet meer, indien opgegeven.</value>
+    <value>Vertrouwt feeds die met een specifieke FINGERPRINT zijn ondertekend niet meer. Vertrouwt deze alleen niet meer voor een specifiek DOMAIN, indien opgegeven.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionUpdate" xml:space="preserve">
@@ -475,7 +475,7 @@ Dit is vergelijkbaar met '0install download --refresh', behalve dat er informati
     <comment>Automatically translated.</comment>
   </data>
   <data name="ExclusiveOptions" xml:space="preserve">
-    <value>De opties {0} en {1} kunnen niet samen worden gebruikt.</value>
+    <value>De opties {0} en {1} kunnen niet tegelijkertijd worden gebruikt.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="ExistingInstance" xml:space="preserve">
@@ -539,7 +539,7 @@ Dit is vergelijkbaar met '0install download --refresh', behalve dat er informati
     <comment>Manually overriden.</comment>
   </data>
   <data name="IgnoreMissingFeedFor" xml:space="preserve">
-    <value>Deze feed lijkt niet voor dezelfde applicatie te zijn. Toch toevoegen?
+    <value>Deze feed lijkt niet voor dezelfde applicatie te zijn bedoeld. Toch toevoegen?
 Een &lt;feed-for&gt;-tag geeft aan dat de feed compatibel is.</value>
     <comment>Automatically translated.</comment>
   </data>
@@ -621,7 +621,7 @@ Je mag kopieën van dit programma verspreiden onder de voorwaarden van de GNU Le
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoAddCommandWithoutAlias" xml:space="preserve">
-    <value>{0} mag alleen in combinatie met een aliasnaam worden opgegeven.</value>
+    <value>{0} mag alleen samen met een aliasnaam worden opgegeven.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoCustomizeSelectionsInCli" xml:space="preserve">
@@ -670,7 +670,7 @@ U kunt dit doen met '{0}'. Dit zal volledig onafhankelijk zijn van uw draagbare 
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionAlgorithm" xml:space="preserve">
-    <value>Het {HASH} -algoritme dat voor de digest moet worden gebruikt.</value>
+    <value>Het algoritme {HASH} dat voor de digest moet worden gebruikt.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionAliasRemove" xml:space="preserve">
@@ -686,7 +686,7 @@ U kunt dit doen met '{0}'. Dit zal volledig onafhankelijk zijn van uw draagbare 
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionBatch" xml:space="preserve">
-    <value>Beantwoordt vragen waar mogelijk automatisch met standaardwaarden en vereenvoudigt de console-uitvoer (geen tabellen of voortgangsbalkjes).</value>
+    <value>Beantwoord vragen waar mogelijk automatisch met standaardwaarden en vereenvoudig de console-uitvoer (geen tabellen of voortgangsbalkjes).</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionBefore" xml:space="preserve">
@@ -723,7 +723,7 @@ Stel deze in op leeg ("") om het commando tijdens de selectie te negeren.</value
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionDiscover" xml:space="preserve">
-    <value>Probeer implementaties op andere computers in het lokale netwerk te vinden in plaats van ze op te halen vanuit hun oorspronkelijke bron.</value>
+    <value>Probeer implementaties op andere computers in het lokale netwerk te vinden in plaats van ze op te halen van de oorspronkelijke bron.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionExportIncludeZeroInstall" xml:space="preserve">
@@ -815,7 +815,7 @@ Mag geen opdrachtregelargumenten bevatten! Spaties hoeven niet te worden geësca
   </data>
   <data name="OptionOffline" xml:space="preserve">
     <value>Werk in de offline-modus, waarbij de standaardinstelling wordt overschreven.
-In de offline-modus worden interfaces niet vernieuwd, zelfs niet als ze verouderd zijn, en worden nieuwere versies van programma's niet gedownload, zelfs niet als de injector deze al kent (bijvoorbeeld van een eerdere vernieuwing).</value>
+In de offline-modus worden interfaces niet vernieuwd, zelfs als ze verouderd zijn, en worden nieuwere versies van programma's niet gedownload, zelfs als de injector deze al kent (bijvoorbeeld van een eerdere vernieuwing).</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionOS" xml:space="preserve">
@@ -847,7 +847,7 @@ In de offline-modus worden interfaces niet vernieuwd, zelfs niet als ze verouder
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionSource" xml:space="preserve">
-    <value>Kies voor broncode in plaats van een binair bestand. Dit wordt intern gebruikt door '0compile'.</value>
+    <value>Kies voor de broncode in plaats van een binair bestand. Dit wordt intern gebruikt door '0compile'.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionSyncReset" xml:space="preserve">
@@ -878,7 +878,7 @@ In plaats van een bereik kan een enkel versienummer worden gebruikt om alleen di
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionWithStore" xml:space="preserve">
-    <value>Voeg {DIR} toe aan de lijst met implementatiecaches die moeten worden doorzocht.
+    <value>Voeg {DIR} toe aan de lijst met te doorzoeken implementatiecaches.
 Nieuwe downloads worden echter niet naar deze map geschreven.</value>
     <comment>Automatically translated.</comment>
   </data>
@@ -957,8 +957,8 @@ Mag opdrachtregelargumenten bevatten. Spaties moeten worden geëscapet!</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="SelfUpdateDisabled" xml:space="preserve">
-    <value>Zelfupdaten is uitgeschakeld.
-Voer '0install config self_update_uri default' uit om deze functie in te schakelen.</value>
+    <value>Zelfupdatering is uitgeschakeld.
+Voer '0install config self_update_uri default' uit om deze in te schakelen.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="ServingImplementations" xml:space="preserve">
@@ -974,7 +974,7 @@ Voer '0install config self_update_uri default' uit om deze functie in te schakel
     <comment>Automatically translated.</comment>
   </data>
   <data name="StabilityPolicySuggested" xml:space="preserve">
-    <value>Het stabiliteitsbeleid dat nodig is om implementaties te selecteren van {0} is '{1}'.</value>
+    <value>Het stabiliteitsbeleid dat nodig is om implementaties te selecteren uit {0} is '{1}'.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="StartService" xml:space="preserve">
@@ -1003,7 +1003,7 @@ Voer '0install config self_update_uri default' uit om deze functie in te schakel
   </data>
   <data name="SyncCryptoKeyDescription" xml:space="preserve">
     <value>De cryptosleutel wordt gebruikt om uw gegevens lokaal te versleutelen voordat ze naar de server worden verzonden.
-Houd deze sleutel geheim en gebruik iets anders als wachtwoord. Op deze manier kan niemand toegang krijgen tot uw gegevens, zelfs niet als de server gehackt zou worden.</value>
+Houd deze sleutel geheim en gebruik iets anders als wachtwoord. Op deze manier kan niemand toegang krijgen tot uw gegevens, zelfs niet als de server zou worden gehackt.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="TooManyArguments" xml:space="preserve">

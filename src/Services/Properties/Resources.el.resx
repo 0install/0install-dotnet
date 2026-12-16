@@ -87,7 +87,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DiagNoCommand" xml:space="preserve">
-    <value>Δεν υπάρχει εντολή «{0} »</value>
+    <value>Δεν υπάρχει η εντολή «{0} »</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DiagNoKnownImplementations" xml:space="preserve">

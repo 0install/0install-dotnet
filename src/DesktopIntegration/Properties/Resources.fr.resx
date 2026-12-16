@@ -103,7 +103,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="PathAddedToProfile" xml:space="preserve">
-    <value>Ajoutez «{0} » au chemin de recherche dans «{1} ». Déconnectez-vous puis reconnectez-vous pour que cette modification prenne effet.</value>
+    <value>Ajout de «{0} » au chemin de recherche dans «{1} ». Déconnectez-vous puis reconnectez-vous pour que cette modification prenne effet.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="PleaseConfigSync" xml:space="preserve">

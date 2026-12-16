@@ -572,7 +572,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="KioskModeNotInCatalog" xml:space="preserve">
-    <value>Η λειτουργία Kiosk είναι ενεργοποιημένη και το « {0} » δεν περιλαμβάνεται στον κατάλογο.</value>
+    <value>Η λειτουργία «Kiosk» είναι ενεργοποιημένη και το « {0} » δεν περιλαμβάνεται στον κατάλογο.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="LaterVersionNotSelected" xml:space="preserve">
@@ -638,7 +638,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoMachineWideIntegrationFromPerUser" xml:space="preserve">
-    <value>Το Zero Install εκτελείται από έναν κατάλογο συγκεκριμένου χρήστη. Πρέπει να εγκατασταθεί σε έναν κατάλογο προσβάσιμο από όλους τους χρήστες, ώστε να λειτουργήσει η ενσωμάτωση στην επιφάνεια εργασίας σε επίπεδο συστήματος.</value>
+    <value>Το Zero Install εκτελείται από έναν κατάλογο συγκεκριμένου χρήστη. Πρέπει να εγκατασταθεί σε έναν κατάλογο προσβάσιμο από όλους τους χρήστες, ώστε να λειτουργεί η ενσωμάτωση στην επιφάνεια εργασίας σε επίπεδο συστήματος.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoRunWithEmptyCommand" xml:space="preserve">
@@ -694,7 +694,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionCatalogAddSkipVerify" xml:space="preserve">
-    <value>Παράλειψη της λήψης του καταλόγου για να επαληθευτεί η εγκυρότητά του πριν από την προσθήκη του στη λίστα.</value>
+    <value>Παράλειψη της λήψης του καταλόγου για να επαληθευτεί η εγκυρότητά του πριν προστεθεί στη λίστα.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionClean" xml:space="preserve">

@@ -341,7 +341,7 @@ Retourne un code de sortie à 1 si l'étape de téléchargement a échoué. Sino
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionSearch" xml:space="preserve">
-    <value>Recherche les flux indexés par le serveur miroir qui correspondent aux mots-clés spécifiés. Notez que le serveur miroir par défaut indexe tous les flux connus, quelle que soit leur qualité ; c'est à vous de décider si vous faites confiance aux programmes avant de les exécuter.</value>
+    <value>Recherche les flux indexés par le serveur miroir qui correspondent aux mots-clés spécifiés. Notez que le serveur miroir par défaut indexe tous les flux connus, quelle que soit leur qualité ; c'est à vous de décider si vous pouvez faire confiance aux programmes avant de les exécuter.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionSelect" xml:space="preserve">
@@ -435,7 +435,7 @@ Des arguments supplémentaires permettent de spécifier des emplacements de cach
   </data>
   <data name="DescriptionUpdate" xml:space="preserve">
     <value>Vérifie la présence de mises à jour du programme et les télécharge le cas échéant.
-Ce fonctionnement est similaire à la commande « 0install download --refresh », à la différence qu'il affiche des informations indiquant si des modifications ont été détectées.</value>
+Ce fonctionnement est similaire à la commande « 0install download --refresh », à la différence près qu'il affiche des informations indiquant si des modifications ont été détectées.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionUpdateApps" xml:space="preserve">
@@ -572,7 +572,7 @@ Une balise &lt;feed-for&gt; indique la compatibilité du flux.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="KioskModeNotInCatalog" xml:space="preserve">
-    <value>Le mode kiosque est activé et « {0} » ne figure pas dans le catalogue.</value>
+    <value>Le mode kiosque est activé et « {0} » n'apparaît pas dans le catalogue.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="LaterVersionNotSelected" xml:space="preserve">
@@ -605,7 +605,7 @@ Vous pouvez redistribuer des copies de ce programme suivant les termes de la “
     <comment>Manually overriden.</comment>
   </data>
   <data name="MustBeAdminForMachineWide" xml:space="preserve">
-    <value>Vous devez disposer des droits d'administrateur pour effectuer des opérations à l'échelle de la machine.</value>
+    <value>Vous devez disposer des droits d'administrateur pour effectuer des opérations à l'échelle de l'ordinateur.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="MutexWait" xml:space="preserve">
@@ -883,7 +883,7 @@ Toutefois, les nouveaux téléchargements ne seront pas enregistrés dans ce ré
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionWrapper" xml:space="preserve">
-    <value>Au lieu d'exécuter directement le programme choisi, utilisez la commande {COMMAND} PROGRAMME ARGUMENTS. Cela est utile pour exécuter des débogueurs et des outils de traçage sur le programme (plutôt que sur Zero Install !).
+    <value>Au lieu d'exécuter directement le programme choisi, exécutez {COMMAND} PROGRAM ARGS. Cela est utile pour lancer des débogueurs et des outils de traçage sur le programme (plutôt que sur Zero Install !).
 Notez que le wrapper est exécuté dans l’environnement sélectionné par le programme ; par conséquent, ce mécanisme ne peut pas être utilisé pour le sandboxing.
 Peut contenir des arguments de ligne de commande. Les espaces doivent être échappés !</value>
     <comment>Automatically translated.</comment>
@@ -921,7 +921,7 @@ Peut contenir des arguments de ligne de commande. Les espaces doivent être éch
     <comment>Manually overriden.</comment>
   </data>
   <data name="ReopenTerminal" xml:space="preserve">
-    <value>Il se peut que vous deviez fermer puis rouvrir votre terminal pour que cela prenne effet.</value>
+    <value>Vous devrez peut-être fermer puis rouvrir votre terminal pour que cela prenne effet.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="ResetList" xml:space="preserve">
@@ -1011,7 +1011,7 @@ Gardez cette clé secrète et utilisez autre chose comme mot de passe. De cette 
     <comment>Automatically translated.</comment>
   </data>
   <data name="TrustedForDomains" xml:space="preserve">
-    <value>{0} de confiance pour les domaines</value>
+    <value>{0} fiable pour les domaines</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="TrustedKeys" xml:space="preserve">
@@ -1023,7 +1023,7 @@ Gardez cette clé secrète et utilisez autre chose comme mot de passe. De cette 
     <comment>Manually overriden.</comment>
   </data>
   <data name="TryHelpWith" xml:space="preserve">
-    <value>Essayez {0} avec l'une des options suivantes :</value>
+    <value>Essayez {0} avec l'un des éléments suivants :</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="TryRunAgain" xml:space="preserve">

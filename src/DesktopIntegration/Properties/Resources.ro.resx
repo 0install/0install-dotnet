@@ -103,7 +103,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="PathAddedToProfile" xml:space="preserve">
-    <value>S-a adăugat „{0} ” la calea de căutare din „{1} ”. Deconectați-vă și reconectați-vă pentru ca această modificare să aibă efect.</value>
+    <value>S-a adăugat „{0} ” la calea de căutare (PATH) din „{1} ”. Deconectați-vă și reconectați-vă pentru ca această modificare să aibă efect.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="PleaseConfigSync" xml:space="preserve">

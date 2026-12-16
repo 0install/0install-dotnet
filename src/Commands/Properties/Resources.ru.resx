@@ -84,7 +84,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="AllComponentsMaterialized" xml:space="preserve">
-    <value>Все компоненты, необходимые для работы {0}, были скопированы в папку «{1} ».
+    <value>Все компоненты, необходимые для работы программы « {0} », были скопированы в папку «{1} ».
 Вы можете запустить файл «{2} », чтобы запустить программу без использования Zero Install, в том числе после перемещения каталога.</value>
     <comment>Automatically translated.</comment>
   </data>
@@ -121,13 +121,13 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="AskUpdateCapabilities" xml:space="preserve">
-    <value>Хотите ли вы обновить какие-либо существующие интеграции с рабочим столом, чтобы учесть это?
+    <value>Хотите ли вы обновить какие-либо существующие интеграции с рабочим столом, чтобы учесть эти изменения?
 Если вы выберете «Да», потенциально несовместимые интеграции будут удалены.
 Если вы выберете «Нет», Zero Install продолжит использовать старые возможности.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="CachedImplementations" xml:space="preserve">
-    <value>Реализации в кэше</value>
+    <value>Кэшированные реализации</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="Cancel" xml:space="preserve">
@@ -265,7 +265,7 @@
   </data>
   <data name="DescriptionConfig" xml:space="preserve">
     <value>Просмотр или изменение настроек конфигурации.
-Без аргументов отображает все настройки и их текущие значения. С одним аргументом отображает текущее значение указанной настройки. С двумя аргументами устанавливает для настройки указанное значение или сбрасывает её к значению по умолчанию, если указано значение «{0} ».</value>
+Без аргументов отображает все настройки и их текущие значения. С одним аргументом отображает текущее значение указанной настройки. С двумя аргументами устанавливает значение настройки, указанное в аргументах, или сбрасывает её к значению по умолчанию, если указан аргумент «{0} ».</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionDigest" xml:space="preserve">
@@ -291,7 +291,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionIntegrateApp" xml:space="preserve">
-    <value>Добавляет приложение в список приложений (если его нет) и интегрирует его в рабочий стол.</value>
+    <value>Добавляет приложение в список приложений (если его там нет) и интегрирует его в рабочий стол.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionList" xml:space="preserve">
@@ -315,7 +315,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionMaterialize" xml:space="preserve">
-    <value>Копирует программу, указанную URI, и все её зависимости в DIRECTORY вместе со скриптом запуска, который запускает программу без использования Zero Install.
+    <value>Копирует программу, указанную с помощью URI, и все её зависимости в DIRECTORY вместе со скриптом запуска, который запускает программу без использования Zero Install.
 Повторный запуск этой команды с тем же DIRECTORY обновляет его содержимое.</value>
     <comment>Automatically translated.</comment>
   </data>
@@ -337,7 +337,7 @@
   </data>
   <data name="DescriptionRun" xml:space="preserve">
     <value>Работает аналогично команде «0install download», за исключением того, что также запускает программу после проверки её наличия в кэше.
-Возвращает код завершения 1, если этап загрузки завершился неудачно. В противном случае кодом завершения будет код завершения запускаемой программы.</value>
+Возвращает код завершения 1, если этап загрузки завершился сбоем. В противном случае кодом завершения будет код завершения запускаемой программы.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionSearch" xml:space="preserve">
@@ -350,7 +350,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionSelfUpdate" xml:space="preserve">
-    <value>Обновляет саму программу Zero Install до последней версии.</value>
+    <value>Обновляет саму программу Zero Install до самой последней версии.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionStoreAdd" xml:space="preserve">
@@ -435,7 +435,7 @@
   </data>
   <data name="DescriptionUpdate" xml:space="preserve">
     <value>Проверяет наличие обновлений для программы и загружает их, если они найдены.
-Это похоже на команду «0install download --refresh», за исключением того, что выводится информация о том, были ли найдены какие-либо изменения.</value>
+Это похоже на команду «0install download --refresh», за исключением того, что здесь выводится информация о том, были ли найдены какие-либо изменения.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionUpdateApps" xml:space="preserve">
@@ -633,7 +633,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoIntegrationFromPortable" xml:space="preserve">
-    <value>Zero Install работает в портативном режиме. Для интеграции с рабочим столом его необходимо установить в постоянное местоположение.
+    <value>Zero Install работает в портативном режиме. Для интеграции с рабочим столом его необходимо разместить в постоянном месте.
 Это можно сделать с помощью команды «{0} ». Такая установка будет полностью независима от вашей портативной копии.</value>
     <comment>Automatically translated.</comment>
   </data>
@@ -670,7 +670,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionAlgorithm" xml:space="preserve">
-    <value>Для вычисления дайджеста используется алгоритм « {HASH} ».</value>
+    <value>Для вычисления дайджеста следует использовать алгоритм « {HASH} ».</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionAliasRemove" xml:space="preserve">
@@ -735,7 +735,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionForceSelfUpdate" xml:space="preserve">
-    <value>Выполняет обновление, даже если установленная в данный момент версия такая же или более новая.</value>
+    <value>Выполняет обновление, даже если установленная версия такая же или более новая.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionHelp" xml:space="preserve">
@@ -781,7 +781,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionMain" xml:space="preserve">
-    <value>Запускает указанный исполняемый файл {MAIN} вместо файла по умолчанию. Если путь начинается с символа «/» или «\», то он относится к корневому каталогу реализации, в противном случае — к каталогу, содержащему основную программу по умолчанию.
+    <value>Запускает указанный исполняемый файл {MAIN} вместо файла по умолчанию. Если имя файла начинается с символа «/» или «\», то путь является относительным по отношению к корневому каталогу реализации; в противном случае он является относительным по отношению к каталогу, содержащему основную программу по умолчанию.
 Не может содержать аргументов командной строки! Пробелы не требуют экранирования.</value>
     <comment>Automatically translated.</comment>
   </data>
@@ -814,12 +814,12 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionOffline" xml:space="preserve">
-    <value>Работает в автономном режиме, отменяя настройки по умолчанию.
-В автономном режиме интерфейсы не обновляются, даже если они устарели, и более новые версии программ не загружаются, даже если инжектор уже знает о них (например, из предыдущего обновления).</value>
+    <value>Работает в автономном режиме, переопределяя настройки по умолчанию.
+В автономном режиме интерфейсы не обновляются, даже если они устарели, и более новые версии программ не будут загружаться, даже если инжектор уже знает о них (например, из предыдущего обновления).</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionOS" xml:space="preserve">
-    <value>Принудительно настраивает решатель на работу с операционной системой {OS}.</value>
+    <value>Заставляет решатель ориентироваться на операционную систему {OS}.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionPin" xml:space="preserve">
@@ -859,7 +859,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionVerbose" xml:space="preserve">
-    <value>Более подробный вывод. Используйте дважды для еще более подробного вывода.</value>
+    <value>Более подробный вывод. Используйте дважды для ещё более подробного вывода.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionVersion" xml:space="preserve">
@@ -870,7 +870,7 @@
     <value>Требуется версия основной программы, находящаяся в заданном диапазоне {RANGE}.
 Диапазоны разделяются вертикальными чертами (|).
 Каждый диапазон имеет формат «START..!END». Диапазон соответствует версиям, где START &lt;= VERSION &lt; END. Начало или конец могут быть опущены.
-Вместо диапазона можно использовать отдельный номер версии, чтобы найти только эту версию, или !VERSION, чтобы найти все версии, кроме указанной.</value>
+Вместо диапазона можно использовать отдельный номер версии, чтобы подобрать только эту версию, или !VERSION, чтобы подобрать все версии, кроме указанной.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionVersionRangeFor" xml:space="preserve">

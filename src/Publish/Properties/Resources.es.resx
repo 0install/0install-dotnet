@@ -63,7 +63,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="ArchiveContainsSingleTopLevelDirectory" xml:space="preserve">
-    <value>El archivo contiene únicamente un único directorio de nivel superior: «{0} ». Probablemente deberías establecer el atributo «{1} » en «{0} » para evitar un nivel de anidamiento adicional.</value>
+    <value>El archivo contiene únicamente un único directorio de nivel superior: «{0} ». Probablemente deberías establecer el atributo «{1} » en «{0} » para evitar un nivel adicional de anidación.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="ArchiveFileNotFound" xml:space="preserve">
@@ -108,7 +108,7 @@ Intenta especificarlo manualmente.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="MultipleDefaultProgramsDetected" xml:space="preserve">
-    <value>Se han detectado varios programas nuevos predeterminados en el registro. Se están gestionando todos ellos, pero es posible que, en algunos casos, el último tenga prioridad.</value>
+    <value>Se han detectado varios programas predeterminados nuevos en el registro. Se están gestionando todos ellos, pero es posible que, en algunos casos, el último tenga prioridad.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="MultipleFeedFor" xml:space="preserve">
@@ -116,7 +116,7 @@ Intenta especificarlo manualmente.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="MultipleInstallationDirsDetected" xml:space="preserve">
-    <value>Se han detectado varios directorios de instalación. Se selecciona el primero por defecto.</value>
+    <value>Se han detectado varios directorios de instalación. Se seleccionará el primero por defecto.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="MultipleLocalImplementations" xml:space="preserve">
@@ -124,7 +124,7 @@ Intenta especificarlo manualmente.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="MultipleRegisteredAppsDetected" xml:space="preserve">
-    <value>Se han detectado varios registros de nuevas aplicaciones en el Registro. Se selecciona la primera por defecto.</value>
+    <value>Se han detectado varios registros de nuevas aplicaciones en el registro. Se selecciona la primera por defecto.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="MultipleTestingVersions" xml:space="preserve">
@@ -140,11 +140,11 @@ Intenta especificarlo manualmente.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="NoFeedFor" xml:space="preserve">
-    <value>El feed no tiene un elemento « {0} ». No se puede utilizar como feed local.</value>
+    <value>El feed no tiene ningún elemento « {0} ». No se puede utilizar como feed local.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoImplementations" xml:space="preserve">
-    <value>El feed no contiene ninguna implementación.</value>
+    <value>El feed no contiene implementaciones.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoImplementationWithVersion" xml:space="preserve">

@@ -99,7 +99,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="NameReserved" xml:space="preserve">
-    <value>名称“{0} ”已被保留，不可使用。</value>
+    <value>名称“{0} ”已被保留，无法使用。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="PathAddedToProfile" xml:space="preserve">
@@ -107,7 +107,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="PleaseConfigSync" xml:space="preserve">
-    <value>请使用“0install central”或“0install config”来设置同步功能。</value>
+    <value>请使用“0install central”或“0install config”来配置同步功能。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="ProblemLoading" xml:space="preserve">
@@ -136,7 +136,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="SyncServerDataDamaged" xml:space="preserve">
-    <value>目前存储在同步服务器上的数据已损坏。
+    <value>当前存储在同步服务器上的数据已损坏。
 您可以通过运行故障排除向导（右键单击“同步”按钮即可进入）或执行命令 '0install sync --reset=server' 来替换服务器上的数据。</value>
     <comment>Automatically translated.</comment>
   </data>

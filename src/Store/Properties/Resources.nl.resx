@@ -214,7 +214,7 @@ Als u een FAT-geformatteerde schijf gebruikt, converteer deze dan naar NTFS.</va
     <comment>Manually overriden.</comment>
   </data>
   <data name="NewlineInName" xml:space="preserve">
-    <value>De bestands- of mapnaam mag geen regeleinde bevatten.</value>
+    <value>De naam van het bestand of de map mag geen regeleinde bevatten.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoDownloadInOfflineMode" xml:space="preserve">
@@ -294,7 +294,7 @@ U kunt het bestand "{1}" verwijderen om het probleem op te lossen. Andere instel
     <comment>Automatically translated.</comment>
   </data>
   <data name="WrongPassphrase" xml:space="preserve">
-    <value>De wachtzin die u hebt ingevoerd, is onjuist.</value>
+    <value>De wachtwoordzin die u hebt ingevoerd, is onjuist.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="XmlSignatureInvalidEnd" xml:space="preserve">

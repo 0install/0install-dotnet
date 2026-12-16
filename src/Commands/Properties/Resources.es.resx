@@ -59,7 +59,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Added0installToPath" xml:space="preserve">
-    <value>Se ha añadido el comando «0install» a la ruta PATH de la línea de comandos.</value>
+    <value>Se ha añadido el comando «0install» a la ruta (PATH) de la línea de comandos.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="AliasCreated" xml:space="preserve">
@@ -67,7 +67,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="AliasNotFound" xml:space="preserve">
-    <value>No se ha encontrado ningún alias existente con el nombre «{0} ».</value>
+    <value>No se ha encontrado ningún alias con el nombre «{0} ».</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="AliasRemoved" xml:space="preserve">
@@ -85,7 +85,7 @@ Puedes utilizar el script de importación o el ejecutable de Bootstrap en «{1}�
   </data>
   <data name="AllComponentsMaterialized" xml:space="preserve">
     <value>Todos los componentes necesarios para ejecutar « {0} » se han copiado en «{1} ».
-Puedes ejecutar «{2} » para iniciar el programa sin Zero Install, incluso después de haber movido el directorio.</value>
+Puedes ejecutar «{2} » para iniciar el programa sin Zero Install, incluso después de haber cambiado de directorio.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="AlreadyInImplDirs" xml:space="preserve">
@@ -143,7 +143,7 @@ Si selecciona "No", Zero Install seguirá utilizando las capacidades antiguas.</
     <comment>Automatically translated.</comment>
   </data>
   <data name="CatalogNotRegistered" xml:space="preserve">
-    <value>El URI del catálogo {0} no está registrado.</value>
+    <value>La URI del catálogo {0} no está registrada.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="CatalogSources" xml:space="preserve">
@@ -212,7 +212,7 @@ Puedes utilizarla ejecutando el archivo ZeroInstall.exe que se encuentra en ese 
     <comment>Automatically translated.</comment>
   </data>
   <data name="DeployTargetOutsideHome" xml:space="preserve">
-    <value>El directorio de destino especificado ({0}) se encuentra fuera de tu directorio de usuario.</value>
+    <value>El directorio de destino especificado ({0}) se encuentra fuera de tu directorio de inicio.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DeprecatedOption" xml:space="preserve">
@@ -256,7 +256,7 @@ Puedes utilizarla ejecutando el archivo ZeroInstall.exe que se encuentra en ese 
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionCatalogSearch" xml:space="preserve">
-    <value>Busca en los catálogos registrados las aplicaciones que coincidan con la consulta especificada. Si no se introduce ninguna consulta, se muestran todas las aplicaciones de los catálogos.</value>
+    <value>Busca en los catálogos registrados las aplicaciones que coinciden con la consulta especificada. Si no se introduce ninguna consulta, se muestran todas las aplicaciones de los catálogos.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionCentral" xml:space="preserve">
@@ -265,7 +265,7 @@ Puedes utilizarla ejecutando el archivo ZeroInstall.exe que se encuentra en ese 
   </data>
   <data name="DescriptionConfig" xml:space="preserve">
     <value>Ver o modificar los parámetros de configuración.
-Sin argumentos, muestra todos los parámetros y sus valores actuales. Con un argumento, muestra el valor actual del parámetro indicado. Con dos argumentos, establece el parámetro en el valor indicado o lo restablece al valor por defecto si se especifica el valor «{0} ».</value>
+Sin argumentos, muestra todos los parámetros y sus valores actuales. Con un argumento, muestra el valor actual del parámetro indicado. Con dos argumentos, establece el parámetro en el valor indicado o lo restablece al valor por defecto si se introduce el valor «{0} ».</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionDigest" xml:space="preserve">
@@ -315,7 +315,7 @@ El archivo debe tener una firma digital de confianza, como cuando se obtiene de 
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionMaterialize" xml:space="preserve">
-    <value>Copia el programa especificado por un URI y todas sus dependencias en un DIRECTORIO, junto con un script de inicio que ejecuta el programa sin necesidad de Zero Install.
+    <value>Copia el programa especificado por un URI y todas sus dependencias en un DIRECTORIO, junto con un script de inicio que ejecuta el programa sin Zero Install.
 Al volver a ejecutar este comando con el mismo DIRECTORIO, se actualiza su contenido.</value>
     <comment>Automatically translated.</comment>
   </data>
@@ -337,7 +337,7 @@ Al volver a ejecutar este comando con el mismo DIRECTORIO, se actualiza su conte
   </data>
   <data name="DescriptionRun" xml:space="preserve">
     <value>Funciona de forma similar a «0install download», salvo que además ejecuta el programa tras comprobar que se encuentra en la caché.
-Devuelve un código de salida de 1 si falla el paso de descarga. En caso contrario, el código de salida será el del programa que se esté ejecutando.</value>
+Devuelve un código de salida de 1 si falla la descarga. En caso contrario, el código de salida será el del programa que se esté ejecutando.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionSearch" xml:space="preserve">
@@ -392,7 +392,7 @@ Un argumento adicional especifica una ubicación de caché de destino personaliz
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionStoreOptimise" xml:space="preserve">
-    <value>Ahorra espacio en disco al fusionar archivos idénticos mediante enlaces físicos.
+    <value>Ahorra espacio en disco fusionando archivos idénticos mediante enlaces duros.
 Los argumentos adicionales permiten especificar ubicaciones de caché personalizadas.</value>
     <comment>Automatically translated.</comment>
   </data>
@@ -539,8 +539,8 @@ Esto es similar a «0install download --refresh», salvo que muestra informació
     <comment>Manually overriden.</comment>
   </data>
   <data name="IgnoreMissingFeedFor" xml:space="preserve">
-    <value>Este feed no parece corresponder a la misma aplicación. ¿Lo añades de todos modos?
-Una etiqueta &lt;feed-for&gt; indica la compatibilidad del feed.</value>
+    <value>Esta fuente no parece corresponder a la misma aplicación. ¿La añades de todos modos?
+Una etiqueta &lt;feed-for&gt; indica la compatibilidad de la fuente.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="InstallService" xml:space="preserve">
@@ -625,11 +625,11 @@ Puedes redistribuir copias de este programa bajo los términos de la Licencia P�
     <comment>Manually overriden.</comment>
   </data>
   <data name="NoCustomizeSelectionsInCli" xml:space="preserve">
-    <value>El editor gráfico de políticas no está disponible en modo de línea de comandos.</value>
+    <value>El editor gráfico de políticas no está disponible en el modo de línea de comandos.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoIntegrationDeployRequired" xml:space="preserve">
-    <value>Es necesario instalar Zero Install en tu sistema para que funcione la integración con el escritorio.</value>
+    <value>Es necesario instalar Zero Install en tu sistema para que funcione la integración en el escritorio.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoIntegrationFromPortable" xml:space="preserve">
@@ -638,7 +638,7 @@ Puedes hacerlo utilizando «{0} ». Esta instalación será totalmente independi
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoMachineWideIntegrationFromPerUser" xml:space="preserve">
-    <value>Zero Install se ejecuta desde un directorio específico del usuario. Para que la integración en el escritorio a nivel de todo el equipo funcione, es necesario instalarlo en un directorio accesible para todos los usuarios.</value>
+    <value>Zero Install se ejecuta desde un directorio específico del usuario. Es necesario instalarlo en un directorio accesible para todos los usuarios para que funcione la integración en el escritorio de todo el equipo.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoRunWithEmptyCommand" xml:space="preserve">
@@ -682,7 +682,7 @@ Puedes hacerlo utilizando «{0} ». Esta instalación será totalmente independi
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionBackground" xml:space="preserve">
-    <value>Ocultar la interfaz gráfica de usuario y utilizar, en su lugar, algo parecido a un icono de la bandeja del sistema.</value>
+    <value>Ocultar la interfaz gráfica de usuario y utilizar, en su lugar, algo como un icono de la bandeja del sistema.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionBatch" xml:space="preserve">
@@ -743,7 +743,7 @@ Déjalo en blanco («») para ignorar el comando durante la selección.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionIntegrateAdd" xml:space="preserve">
-    <value>Añade todos los puntos de acceso de una red específica {CATEGORY}.</value>
+    <value>Añade todos los puntos de acceso de un {CATEGORY} específico.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionIntegrateAddAll" xml:space="preserve">
@@ -781,7 +781,7 @@ Esto es más rápido y ahorra espacio en disco, pero el programa deja de funcion
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionMain" xml:space="preserve">
-    <value>Ejecuta el ejecutable especificado {MAIN} en lugar del predeterminado. Si comienza por «/» o «\», la ruta es relativa al directorio de nivel superior de la implementación; en caso contrario, es relativa al directorio que contiene el programa principal predeterminado.
+    <value>Ejecuta el ejecutable especificado {MAIN} en lugar del predeterminado. Si empieza por «/» o «\», la ruta es relativa al directorio de nivel superior de la implementación; en caso contrario, es relativa al directorio que contiene el programa principal predeterminado.
 ¡No puede contener argumentos de línea de comandos! No es necesario escapar los espacios en blanco.</value>
     <comment>Automatically translated.</comment>
   </data>
@@ -827,7 +827,7 @@ En modo sin conexión, no se actualizan las interfaces aunque estén desactualiz
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionPortable" xml:space="preserve">
-    <value>Crea una instalación portátil que se pueda llevar a cualquier parte (por ejemplo, en una memoria USB).</value>
+    <value>Crea una instalación portátil que se pueda trasladar (por ejemplo, en una memoria USB).</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionRefresh" xml:space="preserve">
@@ -870,7 +870,7 @@ En modo sin conexión, no se actualizan las interfaces aunque estén desactualiz
     <value>Se requiere una versión del programa principal dentro del rango especificado {RANGE}.
 Los rangos se separan mediante barras verticales (|).
 Cada rango tiene el formato «START..!END». El rango coincide con las versiones en las que START &lt;= VERSION &lt; END. Se puede omitir el inicio o el final.
-Se puede utilizar un único número de versión en lugar de un rango para buscar solo esa versión, o «!VERSION» para buscar todas las versiones excepto esa.</value>
+Se puede utilizar un único número de versión en lugar de un rango para buscar únicamente esa versión, o «!VERSION» para buscar todas las versiones excepto esa.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionVersionRangeFor" xml:space="preserve">

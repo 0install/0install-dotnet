@@ -79,7 +79,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="FeedNotInCatalog" xml:space="preserve">
-    <value>Nie można znaleźć kanału „{0} ” w katalogu.</value>
+    <value>Nie można znaleźć źródła „{0} ” w katalogu.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="FoundInstead" xml:space="preserve">
@@ -91,7 +91,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="InvalidFeedUri" xml:space="preserve">
-    <value>„{0} ” nie jest prawidłowym adresem URI w formacie „http(s):” ani prawidłową ścieżką lokalną.</value>
+    <value>„{0} ” nie jest prawidłowym adresem URI typu „http(s):” ani prawidłową ścieżką lokalną.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="InvalidXmlAttributeOnTag" xml:space="preserve">
@@ -139,7 +139,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="SelectionCandidateNoteCommand" xml:space="preserve">
-    <value>Nie udostępnia polecenia „{0} ”.</value>
+    <value>Nie obsługuje polecenia „{0} ”.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="SelectionCandidateNoteIncompatibleArchitecture" xml:space="preserve">
@@ -155,7 +155,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="SelectionCandidateNoteSource" xml:space="preserve">
-    <value>Implementacja źródłowa bez możliwości uruchomienia</value>
+    <value>Implementacja źródłowa bez możliwości uruchamiania</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="SelectionCandidateNoteVersionMismatch" xml:space="preserve">

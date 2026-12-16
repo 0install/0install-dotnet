@@ -87,7 +87,7 @@ Chcete tomuto klíči důvěřovat při podepisování kanálů z ‚‚{3}‘�
     <comment>Automatically translated.</comment>
   </data>
   <data name="DiagNoCommand" xml:space="preserve">
-    <value>Žádný příkaz „{0} “</value>
+    <value>Neobsahuje příkaz „{0} “</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DiagNoKnownImplementations" xml:space="preserve">
@@ -163,7 +163,7 @@ Chcete tomuto klíči důvěřovat při podepisování kanálů z ‚‚{3}‘�
     <comment>Automatically translated.</comment>
   </data>
   <data name="FeedUriMismatch" xml:space="preserve">
-    <value>Atribut URI &lt;interface&gt; („{0} “) neodpovídá adrese URL, ze které byl kanál stažen („{1} “).</value>
+    <value>Atribut URI &lt;interface&gt; („{0} “) neodpovídá URL adrese, ze které byl zdroj stažen („{1} “).</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="FeedUriMissing" xml:space="preserve">
@@ -175,7 +175,7 @@ Chcete tomuto klíči důvěřovat při podepisování kanálů z ‚‚{3}‘�
     <comment>Manually overriden.</comment>
   </data>
   <data name="IllegalCharInBindingName" xml:space="preserve">
-    <value>V názvu vazby {0} se nachází nepřípustný znak.</value>
+    <value>V názvu vazby {0} se nachází nepovolený znak.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="ImportNoSource" xml:space="preserve">
