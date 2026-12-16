@@ -75,7 +75,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="ErrorLoadingTrustDB" xml:space="preserve">
-    <value>加载信任数据库时出错。将恢复为默认值。</value>
+    <value>加载信任数据库时发生错误。将恢复为默认值。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="FeedNotInCatalog" xml:space="preserve">
@@ -95,7 +95,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="InvalidXmlAttributeOnTag" xml:space="preserve">
-    <value>{1} 上的“{0} ”属性无效。</value>
+    <value>{1} 上的 '{0}' 属性无效。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="MissingXmlAttributeOnTag" xml:space="preserve">
@@ -131,7 +131,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="RolloutPercentageOnlyValidWhenStabilityTesting" xml:space="preserve">
-    <value>{0} 上的 'rollout-percentage' 属性仅在 'stability' 属性值为 'testing' 或未设置时才可设置。</value>
+    <value>{0} 上的 'rollout-percentage' 属性仅在 'stability' 值为 'testing' 或未设置时才可设置。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="SelectionCandidateNoteBuggy" xml:space="preserve">
@@ -155,7 +155,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="SelectionCandidateNoteSource" xml:space="preserve">
-    <value>非可执行源代码实现</value>
+    <value>不可执行的源代码实现</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="SelectionCandidateNoteVersionMismatch" xml:space="preserve">
@@ -163,7 +163,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="ShouldBeMimeType" xml:space="preserve">
-    <value>应为有效的MIME类型。</value>
+    <value>应为有效的 MIME 类型。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="ShouldBeSafeID" xml:space="preserve">
@@ -175,7 +175,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="UnknownArchiveType" xml:space="preserve">
-    <value>文件扩展名“{0} ”不属于已知的压缩包类型。</value>
+    <value>文件扩展名“{0} ”不属于已知的归档类型。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="UnknownModifier" xml:space="preserve">

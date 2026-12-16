@@ -91,7 +91,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="InvalidFeedUri" xml:space="preserve">
-    <value>「{0} 」は有効な「http(s):」URIではなく、有効なローカルパスでもありません。</value>
+    <value>「{0} 」は、有効な「http(s):」URI ではなく、有効なローカルパスでもありません。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="InvalidXmlAttributeOnTag" xml:space="preserve">
@@ -155,7 +155,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="SelectionCandidateNoteSource" xml:space="preserve">
-    <value>実行不能なソースコードによる実装</value>
+    <value>実行不可のソース実装</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="SelectionCandidateNoteVersionMismatch" xml:space="preserve">
@@ -167,7 +167,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="ShouldBeSafeID" xml:space="preserve">
-    <value>安全なIDである必要があります。使用できる文字は、英数字、スペース ( )、ピリオド (.)、アンダースコア (_)、ハイフン (-)、プラス記号 (+) のみです。</value>
+    <value>安全なIDである必要があります。使用できる文字は、英数字、スペース ( )、ピリオド (.)、アンダースコア (_)、ハイフン (-)、およびプラス記号 (+) のみです。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="UnableToResolveRecipeReference" xml:space="preserve">

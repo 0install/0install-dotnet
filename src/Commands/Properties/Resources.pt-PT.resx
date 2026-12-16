@@ -63,7 +63,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="AliasCreated" xml:space="preserve">
-    <value>Foi criado um alias denominado «{0} » para «{1} ».</value>
+    <value>Foi criado um alias com o nome «{0} » para «{1} ».</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="AliasNotFound" xml:space="preserve">
@@ -181,7 +181,7 @@ Estes ficheiros podem ser transferidos novamente, se necessário.</value>
   </data>
   <data name="ConfirmRemoveAll" xml:space="preserve">
     <value>Deseja remover todas as aplicações da lista «As minhas aplicações»? Isto evita que fiquem entradas no menu após a remoção do Zero Install.
-Pode criar uma cópia de segurança desta lista utilizando o «0install sync».</value>
+Pode criar uma cópia de segurança desta lista utilizando o comando «0install sync».</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DataGridCommandAccessPointHelp" xml:space="preserve">
@@ -252,11 +252,11 @@ Pode utilizá-la executando o ficheiro ZeroInstall.exe nesse diretório.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionCatalogReset" xml:space="preserve">
-    <value>Redefine a lista de catálogos para a fonte predefinida.</value>
+    <value>Repõe a lista de catálogos para a fonte predefinida.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionCatalogSearch" xml:space="preserve">
-    <value>Pesquisa nos catálogos registados por aplicações que correspondam à consulta especificada. Se não for introduzida nenhuma consulta, são apresentadas todas as aplicações dos catálogos.</value>
+    <value>Pesquisa nos catálogos registados por aplicações que correspondam à consulta especificada. Se não for introduzida qualquer consulta, são apresentadas todas as aplicações dos catálogos.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionCentral" xml:space="preserve">
@@ -336,8 +336,8 @@ A execução deste comando novamente com o mesmo DIRECTORY atualiza o seu conte�
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionRun" xml:space="preserve">
-    <value>Funciona de forma semelhante ao «0install download», com a diferença de que também executa o programa após se certificar de que este se encontra na cache.
-Devolve um código de saída igual a 1 se a etapa de transferência falhar. Caso contrário, o código de saída será o código de saída do programa que está a ser executado.</value>
+    <value>Funciona de forma semelhante ao comando «0install download», com a diferença de que também executa o programa após verificar se este se encontra na cache.
+Retorna um código de saída igual a 1 se a etapa de transferência falhar. Caso contrário, o código de saída será o código de saída do programa que está a ser executado.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionSearch" xml:space="preserve">
@@ -503,11 +503,11 @@ Isto é semelhante ao comando «0install download --refresh», com a diferença 
     <comment>Automatically translated.</comment>
   </data>
   <data name="FeedReplaced" xml:space="preserve">
-    <value>«{0} » foi substituído por «{1} ». Considere atualizar.</value>
+    <value>O endereço «{0} » foi substituído por «{1} ». Considere atualizar.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="FeedReplacedAsk" xml:space="preserve">
-    <value>O feed de «{0} » ({1}) foi substituído por «{2} ». Pretende utilizar o novo feed?</value>
+    <value>O feed «{0} » ({1}) foi substituído por «{2} ». Pretende utilizar o novo feed?</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="FeedsCached" xml:space="preserve">
@@ -597,7 +597,7 @@ Pode redistribuir cópias deste programa ao abrigo dos termos da Licença Públi
     <comment>Automatically translated.</comment>
   </data>
   <data name="MissingFeedFor" xml:space="preserve">
-    <value>Falta o elemento &lt;feed-for&gt; em «{0} »; não pode ser utilizado como feed para nenhuma outra interface.</value>
+    <value>Falta o elemento &lt;feed-for&gt; em «{0} »; não pode ser utilizado como feed para qualquer outra interface.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="MissingOptionValue" xml:space="preserve">
@@ -605,7 +605,7 @@ Pode redistribuir cópias deste programa ao abrigo dos termos da Licença Públi
     <comment>Automatically translated.</comment>
   </data>
   <data name="MustBeAdminForMachineWide" xml:space="preserve">
-    <value>É necessário ser administrador para realizar operações a nível do computador.</value>
+    <value>É necessário ser administrador para realizar operações a nível de todo o computador.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="MutexWait" xml:space="preserve">
@@ -633,7 +633,7 @@ Pode redistribuir cópias deste programa ao abrigo dos termos da Licença Públi
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoIntegrationFromPortable" xml:space="preserve">
-    <value>O Zero Install está a ser executado em modo portátil. É necessário instalá-lo num local permanente para que a integração no ambiente de trabalho funcione.
+    <value>O Zero Install está a ser executado no modo portátil. É necessário instalá-lo num local permanente para que a integração no ambiente de trabalho funcione.
 Pode fazê-lo utilizando o comando «{0} ». Esta instalação será totalmente independente da sua cópia portátil.</value>
     <comment>Automatically translated.</comment>
   </data>
@@ -682,7 +682,7 @@ Pode fazê-lo utilizando o comando «{0} ». Esta instalação será totalmente 
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionBackground" xml:space="preserve">
-    <value>Ocultar a interface gráfica do utilizador e utilizar, em vez disso, algo como um ícone na bandeja do sistema.</value>
+    <value>Ocultar a interface gráfica do utilizador e utilizar, em vez disso, algo como um ícone na bandeja.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionBatch" xml:space="preserve">
@@ -707,7 +707,7 @@ Defina como vazio («») para ignorar o comando durante a seleção.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionConfigTab" xml:space="preserve">
-    <value>Alternar para um separador específico na interface gráfica de configuração.</value>
+    <value>Mudar para um separador específico na interface gráfica de configuração.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionCpu" xml:space="preserve">
@@ -731,7 +731,7 @@ Defina como vazio («») para ignorar o comando durante a seleção.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionExportNoImplementations" xml:space="preserve">
-    <value>Não inclua arquivos de implementação na exportação. Exporte apenas feeds.</value>
+    <value>Não inclua arquivos de implementação na exportação. Exporte apenas os feeds.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionForceSelfUpdate" xml:space="preserve">
@@ -889,7 +889,7 @@ Pode conter argumentos de linha de comandos. Os espaços em branco têm de ser e
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionXml" xml:space="preserve">
-    <value>Grava a saída na consola como XML legível por computador.</value>
+    <value>Grava a saída na consola como XML legível por máquina.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="PortableMode" xml:space="preserve">
@@ -966,7 +966,7 @@ Execute «0install config self_update_uri default» para a ativar.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="StabilityPolicyAutoSet" xml:space="preserve">
-    <value>Definir a política de estabilidade para o {0} de forma a corresponder?</value>
+    <value>Definir uma política de estabilidade para o {0} de acordo com isso?</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="StabilityPolicyReset" xml:space="preserve">
@@ -974,7 +974,7 @@ Execute «0install config self_update_uri default» para a ativar.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="StabilityPolicySuggested" xml:space="preserve">
-    <value>A política de estabilidade necessária para selecionar implementações a partir de {0} é «{1} ».</value>
+    <value>A política de estabilidade necessária para selecionar implementações de {0} é «{1} ».</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="StartService" xml:space="preserve">
@@ -1027,7 +1027,7 @@ Mantenha esta chave em segredo e utilize algo diferente como palavra-passe. Dest
     <comment>Automatically translated.</comment>
   </data>
   <data name="TryRunAgain" xml:space="preserve">
-    <value>Por favor, tente executar o « {0} » novamente.</value>
+    <value>Por favor, tente executar novamente o « {0} ».</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="UninstallService" xml:space="preserve">

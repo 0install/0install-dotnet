@@ -108,7 +108,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="MultipleDefaultProgramsDetected" xml:space="preserve">
-    <value>Εντοπίστηκαν πολλά νέα προεπιλεγμένα προγράμματα στο μητρώο. Γίνεται επεξεργασία όλων, αλλά σε ορισμένες περιπτώσεις το τελευταίο μπορεί να έχει προτεραιότητα.</value>
+    <value>Εντοπίστηκαν πολλά νέα προεπιλεγμένα προγράμματα στο μητρώο. Γίνεται επεξεργασία όλων, αλλά το τελευταίο μπορεί να έχει προτεραιότητα σε ορισμένες περιπτώσεις.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="MultipleFeedFor" xml:space="preserve">
@@ -161,7 +161,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoTestingImplementations" xml:space="preserve">
-    <value>Καμία υλοποίηση δεν έχει επισημανθεί προς το παρόν ως υπό δοκιμή.</value>
+    <value>Προς το παρόν, καμία υλοποίηση δεν έχει επισημανθεί ως υπό δοκιμή.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OnlyAvailableOnWindows" xml:space="preserve">

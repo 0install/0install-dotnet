@@ -79,7 +79,7 @@ Wilt u deze sleutel vertrouwen om feeds van "{3}" te ondertekenen?
     <comment>Automatically translated.</comment>
   </data>
   <data name="DiagCpuMismatch" xml:space="preserve">
-    <value>{0} kan niet worden gebruikt in combinatie met de selectie van {1} ({2})</value>
+    <value>{0} kan niet worden gebruikt in combinatie met de optie ' {1} ' ({2})</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DiagIncompatibleWithRestriction" xml:space="preserve">

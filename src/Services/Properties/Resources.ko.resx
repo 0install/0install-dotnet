@@ -71,7 +71,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="CommandNotSpecified" xml:space="preserve">
-    <value>'{0}'에 대한 명령이 지정되지 않았습니다.</value>
+    <value>'{0}' 명령어가 지정되지 않았습니다.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DiagCantFindImplementations" xml:space="preserve">
@@ -79,7 +79,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DiagCpuMismatch" xml:space="preserve">
-    <value>{1} ({2})를 선택하면 {0} 를 사용할 수 없습니다.</value>
+    <value>' {1} ' ({2})를 선택하면 ' {0} '를 사용할 수 없습니다.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DiagIncompatibleWithRestriction" xml:space="preserve">
@@ -127,7 +127,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="ErrorLoadingCatalog" xml:space="preserve">
-    <value>카탈로그 불러오기 오류</value>
+    <value>카탈로그를 불러오는 중 오류가 발생했습니다.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="ErrorSavingTrustDB" xml:space="preserve">

@@ -91,7 +91,7 @@ Doriți să aveți încredere în această cheie pentru semnarea feed-urilor de 
     <comment>Automatically translated.</comment>
   </data>
   <data name="DiagNoKnownImplementations" xml:space="preserve">
-    <value>Nu se cunosc deloc implementări</value>
+    <value>Nu există nicio implementare cunoscută</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DiagNoUsableImplementations" xml:space="preserve">

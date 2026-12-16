@@ -248,7 +248,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionCatalogRemove" xml:space="preserve">
-    <value>从目录列表中移除一个 URI。</value>
+    <value>从目录列表中删除一个 URI。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionCatalogReset" xml:space="preserve">
@@ -265,7 +265,7 @@
   </data>
   <data name="DescriptionConfig" xml:space="preserve">
     <value>查看或修改配置设置。
-若不带参数，则显示所有设置及其当前值。若带一个参数，则显示指定设置的当前值。若带两个参数，则将该设置设为给定的值；若给定值为“{0} ”，则将其重置为默认值。</value>
+若不带参数，则显示所有设置及其当前值。若带一个参数，则显示指定设置的当前值。若带两个参数，则将该设置设为给定值；若给定值为“{0} ”，则将其重置为默认值。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionDigest" xml:space="preserve">
@@ -291,7 +291,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionIntegrateApp" xml:space="preserve">
-    <value>将应用程序添加到应用程序列表中（如果尚未存在），并将其集成到桌面环境中。</value>
+    <value>将应用程序添加到应用程序列表中（若尚未存在），并将其集成到桌面环境中。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionList" xml:space="preserve">
@@ -311,7 +311,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionMaintenanceRemove" xml:space="preserve">
-    <value>从系统中移除当前运行的 Zero Install 实例。</value>
+    <value>从系统中移除当前的 Zero Install 实例。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionMaterialize" xml:space="preserve">
@@ -337,7 +337,7 @@
   </data>
   <data name="DescriptionRun" xml:space="preserve">
     <value>其行为与“0install download”类似，不同之处在于它会在确认程序已存入缓存后，自动运行该程序。
-如果下载步骤失败，则返回退出状态 1。否则，退出状态将取决于所运行程序的退出状态。</value>
+如果下载步骤失败，则返回退出状态 1。否则，退出状态将为所运行程序的退出状态。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionSearch" xml:space="preserve">
@@ -346,7 +346,7 @@
   </data>
   <data name="DescriptionSelect" xml:space="preserve">
     <value>根据 URI 选择程序的某个版本，以及所有依赖项的兼容版本。
-如果成功选定了一组版本，则返回退出状态 0；如果无法找到一致的版本组合，则返回状态 1。</value>
+如果成功选定了一组版本，则返回退出状态 0；如果无法找到一致的版本集，则返回状态 1。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionSelfUpdate" xml:space="preserve">
@@ -367,7 +367,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionStoreCopy" xml:space="preserve">
-    <value>将一个实现复制到缓存中。类似于“0install store add”，但摘要是从目录名称中提取的。
+    <value>将一个实现复制到缓存中。类似于“0install store add”，但摘要是从目录名中提取的。
 通过额外参数可以指定自定义的目标缓存位置。</value>
     <comment>Automatically translated.</comment>
   </data>
@@ -392,7 +392,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionStoreOptimise" xml:space="preserve">
-    <value>通过硬链接合并重复文件，从而节省磁盘空间。
+    <value>通过使用硬链接合并重复文件，从而节省磁盘空间。
 可通过额外参数指定自定义缓存位置。</value>
     <comment>Automatically translated.</comment>
   </data>
@@ -572,16 +572,16 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="KioskModeNotInCatalog" xml:space="preserve">
-    <value>已启用信息亭模式，且目录中未列出{0} 。</value>
+    <value>已启用信息亭模式，且{0} 未在目录中列出。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="LaterVersionNotSelected" xml:space="preserve">
-    <value>虽然存在一个较新版本（{0} ），但未被选中。改用{1} 代替。</value>
+    <value>虽然存在一个更新版本（{0} ），但未被选中。改用{1} 。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="LicenseInfo" xml:space="preserve">
     <value>在法律允许的范围内，本程序不提供任何形式的保证。
-您可以根据 GNU 较少通用公共许可证的条款，重新分发本程序的副本。</value>
+您可以根据 GNU 较宽松通用公共许可证的条款重新分发本程序的副本。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="LocalPathOf" xml:space="preserve">
@@ -633,16 +633,16 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoIntegrationFromPortable" xml:space="preserve">
-    <value>Zero Install 目前处于便携模式。若要实现桌面集成，需要将其部署到永久位置。
+    <value>Zero Install 目前处于便携模式。若要实现桌面集成，需要将其部署到一个永久位置。
 您可以使用 '{0}' 命令完成此操作。这样部署的版本将与您的便携版完全独立。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoMachineWideIntegrationFromPerUser" xml:space="preserve">
-    <value>Zero Install 当前运行于用户专属目录中。为实现全机范围的桌面集成，需将其部署到所有用户均可访问的目录中。</value>
+    <value>Zero Install 当前运行于用户专属目录中。为实现全机桌面集成，需将其部署到所有用户均可访问的目录中。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoRunWithEmptyCommand" xml:space="preserve">
-    <value>运行实现时，该命令不能为空。</value>
+    <value>在运行实现时，该命令不能为空。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoSelectionsDocumentUpdate" xml:space="preserve">
@@ -674,7 +674,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionAliasRemove" xml:space="preserve">
-    <value>删除现有别名。</value>
+    <value>删除现有的别名。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionAliasResolve" xml:space="preserve">
@@ -727,7 +727,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionExportIncludeZeroInstall" xml:space="preserve">
-    <value>在导出时，除应用程序外，还应将 Zero Install 本身包含在内。</value>
+    <value>在导出时，除应用程序外，还应包含 Zero Install 本身。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionExportNoImplementations" xml:space="preserve">
@@ -773,7 +773,7 @@
   </data>
   <data name="OptionLink" xml:space="preserve">
     <value>创建指向实现缓存中组件的链接，而不是复制这些组件。
-这样速度更快且节省磁盘空间，但当组件从缓存中移除时，程序将停止运行。</value>
+这样速度更快且能节省磁盘空间，但当组件从缓存中移除时，程序将停止运行。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionMachine" xml:space="preserve">
@@ -781,7 +781,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionMain" xml:space="preserve">
-    <value>运行指定的可执行文件{MAIN} 而不是默认的可执行文件。如果路径以“/”或“\”开头，则该路径相对于实现的顶级目录；否则，则相对于包含默认主程序的目录。
+    <value>运行指定的可执行文件{MAIN} 而不是默认的可执行文件。如果路径以 '/' 或 '\' 开头，则该路径相对于实现的顶级目录；否则，则相对于包含默认主程序的目录。
 不得包含命令行参数！空格无需转义。</value>
     <comment>Automatically translated.</comment>
   </data>
@@ -802,7 +802,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionNoPackages" xml:space="preserve">
-    <value>请勿选择任何原生软件包（即由操作系统包管理器提供的实现）。</value>
+    <value>请勿选择任何原生软件包（即由操作系统软件包管理器提供的实现）。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionNotBefore" xml:space="preserve">
@@ -868,7 +868,7 @@
   </data>
   <data name="OptionVersionRange" xml:space="preserve">
     <value>要求主程序的版本号在给定的{RANGE} 范围内。
-范围用竖线 (|) 分隔。
+范围之间用竖线 (|) 分隔。
 每个范围的格式为“START..!END”。该范围匹配满足 START &lt;= VERSION &lt; END 的版本。起始值或结束值可以省略。
 可以使用单个版本号代替范围，以仅匹配该版本；或者使用 !VERSION 来匹配除该版本以外的所有版本。</value>
     <comment>Automatically translated.</comment>
@@ -883,7 +883,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionWrapper" xml:space="preserve">
-    <value>不要直接执行所选程序，而是运行{COMMAND} PROGRAM ARGS。这对于在程序上（而非在 Zero Install 上！）运行调试器和跟踪工具非常有用。
+    <value>不要直接执行所选程序，而应运行 `{COMMAND} PROGRAM ARGS`。这对于在程序上（而非在 Zero Install 上！）运行调试器和跟踪工具非常有用。
 请注意，该包装程序是在程序所选的环境中执行的；因此，此机制不能用于沙箱隔离。
 可能包含命令行参数。空格必须进行转义！</value>
     <comment>Automatically translated.</comment>
@@ -925,7 +925,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="ResetList" xml:space="preserve">
-    <value>您要将列表重置为初始状态吗？</value>
+    <value>您要将列表重置为原始状态吗？</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="ResolvedUsingAlias" xml:space="preserve">
@@ -953,7 +953,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="SelfUpdateBlocked" xml:space="preserve">
-    <value>此 Zero Install 实例尚未部署。因此，它无法自行更新。</value>
+    <value>此 Zero Install 实例尚未部署，因此无法自动更新。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="SelfUpdateDisabled" xml:space="preserve">
@@ -974,7 +974,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="StabilityPolicySuggested" xml:space="preserve">
-    <value>从{0} 选择实现时所需的稳定性策略为“{1} ”。</value>
+    <value>从{0} 选择实现所需的稳定性策略为“{1} ”。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="StartService" xml:space="preserve">

@@ -85,7 +85,7 @@ Aby zaimportować te pliki na inny komputer, możesz użyć skryptu importu albo
   </data>
   <data name="AllComponentsMaterialized" xml:space="preserve">
     <value>Wszystkie elementy niezbędne do działania programu „ {0} ” zostały skopiowane do katalogu „{1} ”.
-Możesz uruchomić plik „{2} ”, aby uruchomić program bez korzystania z Zero Install, również po przeniesieniu katalogu.</value>
+Możesz uruchomić plik „{2} ”, aby uruchomić program bez korzystania z Zero Install, nawet po przeniesieniu katalogu.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="AlreadyInImplDirs" xml:space="preserve">
@@ -180,7 +180,7 @@ W razie potrzeby pliki te można pobrać ponownie.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="ConfirmRemoveAll" xml:space="preserve">
-    <value>Czy chcesz usunąć wszystkie aplikacje z listy „Moje aplikacje”? Zapobiega to pozostawaniu niepotrzebnych pozycji w menu po usunięciu Zero Install.
+    <value>Czy chcesz usunąć wszystkie aplikacje z listy „Moje aplikacje”? Zapobiegnie to pozostawaniu wpisów w menu po usunięciu Zero Install.
 Możesz utworzyć kopię zapasową tej listy, korzystając z polecenia „0install sync”.</value>
     <comment>Automatically translated.</comment>
   </data>
@@ -203,7 +203,7 @@ Odznacz pole wyboru, aby usunąć status domyślny danej funkcji (pozostaje ona 
     <comment>Automatically translated.</comment>
   </data>
   <data name="DeployedPortable" xml:space="preserve">
-    <value>Przenośna wersja Zero Install została umieszczona w katalogu „{0} ”.
+    <value>Przenośna wersja Zero Install została umieszczona pod adresem „{0} ”.
 Aby z niej skorzystać, należy uruchomić plik ZeroInstall.exe znajdujący się w tym katalogu.</value>
     <comment>Automatically translated.</comment>
   </data>
@@ -216,7 +216,7 @@ Aby z niej skorzystać, należy uruchomić plik ZeroInstall.exe znajdujący się
     <comment>Automatically translated.</comment>
   </data>
   <data name="DeprecatedOption" xml:space="preserve">
-    <value>Opcja przestarzała. Zamiast niej należy używać „{0} ”.</value>
+    <value>Opcja wycofana. Zamiast niej należy używać „{0} ”.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="Description" xml:space="preserve">
@@ -282,7 +282,7 @@ Zwraca kod zakończenia 0, jeśli wybrano odpowiedni zestaw wersji, a wszystkie 
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionImport" xml:space="preserve">
-    <value>Importuje kanał z pliku lokalnego tak, jakby został pobrany z sieci. Jest to przydatne podczas testowania pliku kanału, aby uniknąć przesyłania go na serwer zdalny w celu ponownego pobrania.
+    <value>Importuje kanał z pliku lokalnego tak, jakby został pobrany z sieci. Jest to przydatne podczas testowania pliku kanału, aby uniknąć konieczności przesyłania go na serwer zdalny w celu ponownego pobrania.
 Plik musi posiadać zaufany podpis cyfrowy, tak samo jak w przypadku pobierania z sieci.</value>
     <comment>Automatically translated.</comment>
   </data>
@@ -291,7 +291,7 @@ Plik musi posiadać zaufany podpis cyfrowy, tak samo jak w przypadku pobierania 
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionIntegrateApp" xml:space="preserve">
-    <value>Dodaje aplikację do listy aplikacji (jeśli jej brakuje) i integruje ją ze środowiskiem pulpitu.</value>
+    <value>Dodaje aplikację do listy aplikacji (jeśli jej tam nie ma) i integruje ją ze środowiskiem pulpitu.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionList" xml:space="preserve">
@@ -315,7 +315,7 @@ Plik musi posiadać zaufany podpis cyfrowy, tak samo jak w przypadku pobierania 
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionMaterialize" xml:space="preserve">
-    <value>Kopiuje program wskazany przez adres URI wraz ze wszystkimi jego zależnościami do katalogu DIRECTORY, wraz ze skryptem uruchamiającym, który uruchamia program bez korzystania z Zero Install.
+    <value>Kopiuje program wskazany przez adres URI wraz ze wszystkimi jego zależnościami do katalogu DIRECTORY, wraz ze skryptem uruchamiającym, który uruchamia program bez użycia Zero Install.
 Ponowne uruchomienie tego polecenia z tym samym katalogiem DIRECTORY powoduje aktualizację jego zawartości.</value>
     <comment>Automatically translated.</comment>
   </data>
@@ -324,7 +324,7 @@ Ponowne uruchomienie tego polecenia z tym samym katalogiem DIRECTORY powoduje ak
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionRemoveApp" xml:space="preserve">
-    <value>Usuwa aplikację z listy aplikacji i cofa wszelkie integracje ze środowiskiem graficznym.</value>
+    <value>Usuwa aplikację z listy aplikacji i cofa wszelką integrację ze środowiskiem graficznym.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionRemoveFeed" xml:space="preserve">
@@ -336,17 +336,17 @@ Ponowne uruchomienie tego polecenia z tym samym katalogiem DIRECTORY powoduje ak
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionRun" xml:space="preserve">
-    <value>Działa podobnie jak polecenie „0install download”, z tą różnicą, że dodatkowo uruchamia program po upewnieniu się, że znajduje się on w pamięci podręcznej.
+    <value>Działa podobnie jak polecenie „0install download”, z tą różnicą, że uruchamia również program po upewnieniu się, że znajduje się on w pamięci podręcznej.
 Zwraca kod zakończenia 1, jeśli etap pobierania zakończył się niepowodzeniem. W przeciwnym razie kod zakończenia będzie odpowiadał kodowi zakończenia uruchamianego programu.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionSearch" xml:space="preserve">
-    <value>Wyszukuje kanały zindeksowane przez serwer lustrzany, które pasują do podanych słów kluczowych. Należy pamiętać, że domyślny serwer lustrzany indeksuje wszystkie znane kanały, niezależnie od ich jakości; przed uruchomieniem programów należy samodzielnie zdecydować, czy można im zaufać.</value>
+    <value>Wyszukuje kanały zindeksowane przez serwer lustrzany, które pasują do określonych słów kluczowych. Należy pamiętać, że domyślny serwer lustrzany indeksuje wszystkie znane kanały, niezależnie od ich jakości; przed uruchomieniem programów należy samodzielnie zdecydować, czy można im zaufać.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionSelect" xml:space="preserve">
-    <value>Wybiera wersję programu określoną przez identyfikator URI oraz zgodne wersje wszystkich jej zależności.
-Zwraca kod zakończenia 0, jeśli wybrano zestaw wersji, oraz kod 1, jeśli nie udało się znaleźć spójnego zestawu.</value>
+    <value>Wybiera wersję programu identyfikowaną przez URI oraz kompatybilne wersje wszystkich jego zależności.
+Zwraca status zakończenia 0, jeśli wybrano zestaw wersji, oraz status 1, jeśli nie udało się znaleźć spójnego zestawu.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionSelfUpdate" xml:space="preserve">
@@ -388,7 +388,7 @@ Dodatkowy argument określa niestandardową lokalizację docelową pamięci podr
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionStoreManage" xml:space="preserve">
-    <value>Wyświetla graficzny interfejs użytkownika do zarządzania implementacjami w pamięci podręcznej. Pokazuje powiązania z buforowanymi kanałami.</value>
+    <value>Wyświetla graficzny interfejs użytkownika służący do zarządzania implementacjami w pamięci podręcznej. Pokazuje powiązania z buforowanymi kanałami.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionStoreOptimise" xml:space="preserve">
@@ -410,7 +410,7 @@ Dodatkowe argumenty określają niestandardowe lokalizacje pamięci podręcznej.
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionStoreServe" xml:space="preserve">
-    <value>Udostępnia implementacje z pamięci podręcznej jako archiwa za pośrednictwem protokołu HTTP.</value>
+    <value>Udostępnia implementacje z pamięci podręcznej w postaci archiwów za pośrednictwem protokołu HTTP.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionStoreVerify" xml:space="preserve">
@@ -426,7 +426,7 @@ Dodatkowe argumenty określają niestandardowe lokalizacje pamięci podręcznej.
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionTrustList" xml:space="preserve">
-    <value>Wyświetla listę kluczy zaufanych do podpisywania kanałów. Jeśli podano, wyświetla tylko domeny, dla których określony FINGERPRINT jest zaufany.</value>
+    <value>Lista kluczy zaufanych do podpisywania kanałów. Jeśli podano, należy wyświetlić wyłącznie domeny, dla których określony FINGERPRINT jest zaufany.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionTrustRemove" xml:space="preserve">
@@ -439,7 +439,7 @@ Działa to podobnie jak polecenie „0install download --refresh”, z tą róż
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionUpdateApps" xml:space="preserve">
-    <value>Aktualizuje wszystkie aplikacje z listy aplikacji.</value>
+    <value>Aktualizuje wszystkie aplikacje znajdujące się na liście aplikacji.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DesktopIntegration" xml:space="preserve">
@@ -511,7 +511,7 @@ Działa to podobnie jak polecenie „0install download --refresh”, z tą róż
     <comment>Automatically translated.</comment>
   </data>
   <data name="FeedsCached" xml:space="preserve">
-    <value>Buforowane kanały</value>
+    <value>Kanały w pamięci podręcznej</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="FeedsRegistered" xml:space="preserve">
@@ -539,7 +539,7 @@ Działa to podobnie jak polecenie „0install download --refresh”, z tą róż
     <comment>Manually overriden.</comment>
   </data>
   <data name="IgnoreMissingFeedFor" xml:space="preserve">
-    <value>Wygląda na to, że ten kanał nie dotyczy tej samej aplikacji. Czy mimo to chcesz go dodać?
+    <value>Wygląda na to, że ten kanał nie dotyczy tej samej aplikacji. Czy mimo to go dodać?
 Tag &lt;feed-for&gt; wskazuje na zgodność kanału.</value>
     <comment>Automatically translated.</comment>
   </data>
@@ -560,7 +560,7 @@ Tag &lt;feed-for&gt; wskazuje na zgodność kanału.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="IntegrateAppUseGui" xml:space="preserve">
-    <value>Należy użyć wersji Zero Install z interfejsem graficznym lub jawnie określić opcje integracji za pomocą argumentów wiersza poleceń.</value>
+    <value>Należy skorzystać z wersji Zero Install z interfejsem graficznym lub jawnie określić opcje integracji za pomocą argumentów wiersza poleceń.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="InvalidArgument" xml:space="preserve">
@@ -617,7 +617,7 @@ Możesz rozpowszechniać kopie tego programu na warunkach określonych w licencj
     <comment>Automatically translated.</comment>
   </data>
   <data name="NeedsGui" xml:space="preserve">
-    <value>Aby skorzystać z tej funkcji, należy użyć wersji Zero Install z graficznym interfejsem użytkownika.</value>
+    <value>Aby skorzystać z tej funkcji, należy użyć wersji Zero Install z interfejsem graficznym.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoAddCommandWithoutAlias" xml:space="preserve">
@@ -646,7 +646,7 @@ Można to zrobić za pomocą polecenia „{0} ”. Będzie to całkowicie niezal
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoSelectionsDocumentUpdate" xml:space="preserve">
-    <value>Aktualizacje są możliwe wyłącznie za pomocą adresów URI kanałów, a nie za pomocą dokumentów z wyborami.</value>
+    <value>Może aktualizować wyłącznie za pomocą adresów URI kanałów, a nie za pomocą dokumentów z wyborami.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NotAvailableInPortableMode" xml:space="preserve">
@@ -686,7 +686,7 @@ Można to zrobić za pomocą polecenia „{0} ”. Będzie to całkowicie niezal
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionBatch" xml:space="preserve">
-    <value>W miarę możliwości automatycznie odpowiada na pytania, stosując wartości domyślne, oraz upraszcza wyjście konsoli (bez tabel i pasków postępu).</value>
+    <value>W miarę możliwości automatycznie odpowiada na pytania, stosując wartości domyślne, oraz upraszcza wyświetlanie wyników w konsoli (bez tabel i pasków postępu).</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionBefore" xml:space="preserve">
@@ -715,7 +715,7 @@ Ustaw wartość pustą („”), aby pominąć polecenie podczas wyboru.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionCustomize" xml:space="preserve">
-    <value>Wyświetla graficzny edytor zasad. Pozwala to dostosować wersję programu lub biblioteki, która ma być używana.</value>
+    <value>Wyświetla graficzny edytor zasad. Pozwala to dostosować, która wersja programu lub biblioteki ma być używana.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionDigest" xml:space="preserve">
@@ -763,7 +763,7 @@ Ustaw wartość pustą („”), aby pominąć polecenie podczas wyboru.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionLanguage" xml:space="preserve">
-    <value>Określa preferowany język implementacji. Należy używać skróconych kodów języków zgodnych z normą ISO (np. en lub en-US).
+    <value>Określa preferowany język dla danej implementacji. Należy używać skróconych kodów języków zgodnych z normą ISO (np. en lub en-US).
 Z tej opcji można skorzystać wielokrotnie, aby określić wiele dopuszczalnych języków.</value>
     <comment>Automatically translated.</comment>
   </data>
@@ -827,11 +827,11 @@ W trybie offline interfejsy nie są odświeżane, nawet jeśli są nieaktualne, 
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionPortable" xml:space="preserve">
-    <value>Stwórz przenośną wersję instalacyjną, którą można przenosić (np. na pendrive).</value>
+    <value>Stwórz przenośną instalację, którą można przenosić (np. na pendrive).</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionRefresh" xml:space="preserve">
-    <value>Pobiera najnowsze wersje wszystkich używanych kanałów.</value>
+    <value>Pobiera najnowsze kopie wszystkich używanych kanałów.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionRestartCentral" xml:space="preserve">
@@ -843,7 +843,7 @@ W trybie offline interfejsy nie są odświeżane, nawet jeśli są nieaktualne, 
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionShow" xml:space="preserve">
-    <value>Pokaż, gdzie na dysku są zapisane wybrane komponenty.</value>
+    <value>Wskazuje, gdzie na dysku przechowywane są wybrane komponenty.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionSource" xml:space="preserve">
@@ -851,7 +851,7 @@ W trybie offline interfejsy nie są odświeżane, nawet jeśli są nieaktualne, 
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionSyncReset" xml:space="preserve">
-    <value>Zresetuj dane synchronizacji. Dopuszczalne wartości parametru „ {MODE}” to: „none” (normalne scalanie danych z klienta i serwera), „client” (zastąpienie wszystkich danych na kliencie danymi z serwera) oraz „server” (zastąpienie wszystkich danych na serwerze danymi z klienta).</value>
+    <value>Zresetuj dane synchronizacji. Dopuszczalne wartości parametru „ {MODE}” to „none” (normalne scalanie danych z klienta i serwera), „client” (zastąpienie wszystkich danych na kliencie danymi z serwera) oraz „server” (zastąpienie wszystkich danych na serwerze danymi z klienta).</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionUnpin" xml:space="preserve">

@@ -79,7 +79,7 @@ Souhaitez-vous faire confiance à cette clé pour signer les flux de '{3}' ?
     <comment>Automatically translated.</comment>
   </data>
   <data name="DiagCpuMismatch" xml:space="preserve">
-    <value>Impossible d'utiliser {0} avec la sélection de {1} ({2})</value>
+    <value>Impossible d'utiliser {0} avec l'option « {1} » ({2})</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DiagIncompatibleWithRestriction" xml:space="preserve">
@@ -163,11 +163,11 @@ Souhaitez-vous faire confiance à cette clé pour signer les flux de '{3}' ?
     <comment>Automatically translated.</comment>
   </data>
   <data name="FeedUriMismatch" xml:space="preserve">
-    <value>L'attribut uri de l'élément &lt;interface&gt; («{0} ») ne correspond pas à l'URL à partir de laquelle le flux a été téléchargé («{1} »).</value>
+    <value>L'attribut uri de &lt;interface&gt; («{0} ») ne correspond pas à l'URL à partir de laquelle le flux a été téléchargé («{1} »).</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="FeedUriMissing" xml:space="preserve">
-    <value>L'attribut uri de &lt;interface&gt; est manquant. Il devrait être «{0} ».</value>
+    <value>L'attribut uri de l'élément &lt;interface&gt; est manquant. Il devrait être «{0} ».</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="FetcherProblem" xml:space="preserve">
@@ -179,7 +179,7 @@ Souhaitez-vous faire confiance à cette clé pour signer les flux de '{3}' ?
     <comment>Manually overriden.</comment>
   </data>
   <data name="ImportNoSource" xml:space="preserve">
-    <value>Pour pouvoir être importés, les flux doivent préciser l'URI d'où ils proviennent.</value>
+    <value>Pour pouvoir être importés, les flux doivent indiquer l'URI d'où ils proviennent.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="MissingBindingName" xml:space="preserve">
@@ -234,7 +234,7 @@ Nouvelle date : {2}</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="UnknownPackageID" xml:space="preserve">
-    <value>«{0} » n'est pas un identifiant reconnu par le gestionnaire de paquets {1}.</value>
+    <value>«{0} » n'est pas un identifiant reconnu dans le gestionnaire de paquets {1}.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="UntrustedKeys" xml:space="preserve">
@@ -250,7 +250,7 @@ Nouvelle date : {2}</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="WorkingDirInvalidPath" xml:space="preserve">
-    <value>Le répertoire de travail contient un chemin d'accès non valide (ce qui peut constituer un risque de sécurité).</value>
+    <value>Le répertoire de travail contient un chemin d'accès non valide (ce qui peut constituer un risque pour la sécurité).</value>
     <comment>Automatically translated.</comment>
   </data>
 </root>

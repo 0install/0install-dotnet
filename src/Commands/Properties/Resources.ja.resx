@@ -63,7 +63,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="AliasCreated" xml:space="preserve">
-    <value>「{1} 」のエイリアスとして「{0} 」が作成されました。</value>
+    <value>「{1} 」というパスに対する「{0} 」というエイリアスが作成されました。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="AliasNotFound" xml:space="preserve">
@@ -180,17 +180,17 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="ConfirmRemoveAll" xml:space="preserve">
-    <value>「マイアプリケーション」リストからすべてのアプリケーションを削除しますか？ これにより、Zero Installを削除した後もメニュー項目が残るのを防ぐことができます。
+    <value>「マイアプリケーション」リストからすべてのアプリケーションを削除しますか？これにより、Zero Installを削除した後もメニュー項目が残るのを防ぐことができます。
 「0install sync」を使用すると、このリストのバックアップを作成できます。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DataGridCommandAccessPointHelp" xml:space="preserve">
-    <value>最後の行にテキストを入力し始めると、新しいエントリが作成されます。
+    <value>最後の行にテキストを入力して、新しいエントリを作成してください。
 最初の列をクリックして行全体を選択し、キーボードのDELキーを押すと、エントリを削除できます。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DataGridDefaultAccessPointHelp" xml:space="preserve">
-    <value>チェックボックスをオンにすると、その機能をデフォルトのハンドラーに設定できます。
+    <value>チェックボックスをオンにすると、その機能を希望するデフォルトのハンドラーに設定できます。
 チェックボックスをオフにすると、その機能のデフォルト設定が解除されます（機能自体は引き続き利用可能です）。</value>
     <comment>Automatically translated.</comment>
   </data>
@@ -203,12 +203,12 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DeployedPortable" xml:space="preserve">
-    <value>Zero Installのポータブル版が「{0} 」に展開されました。
-このディレクトリ内のZeroInstall.exeファイルを実行することで利用できます。</value>
+    <value>Zero Installのポータブル版が「{0} 」に公開されました。
+ディレクトリ内のZeroInstall.exeファイルを実行することで利用できます。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DeployMissingTargetForPortable" xml:space="preserve">
-    <value>「{0} 」オプションを使用する場合は、保存先ディレクトリを明示的に指定する必要があります。</value>
+    <value>「{0} 」オプションを使用する場合は、インストール先ディレクトリを明示的に指定する必要があります。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DeployTargetOutsideHome" xml:space="preserve">
@@ -248,7 +248,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionCatalogRemove" xml:space="preserve">
-    <value>カタログ一覧からURIを削除します。</value>
+    <value>カタログの一覧からURIを削除します。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionCatalogReset" xml:space="preserve">
@@ -273,12 +273,12 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionDownload" xml:space="preserve">
-    <value>動作は「0install select」と似ていますが、選択されたバージョンがまだキャッシュされていない場合は、それらもダウンロードするという点が異なります。
-適切なバージョンのセットが選択され、それらがすべてダウンロードされてキャッシュされている場合は、終了ステータス0を返します。それ以外の場合は、ステータス1を返します。</value>
+    <value>「0install select」と同様の動作をしますが、選択されたバージョンがまだキャッシュされていない場合は、それらもダウンロードするという点が異なります。
+適切なバージョンのセットが選択され、それらがすべてダウンロードされてキャッシュされている場合は、終了ステータス 0 を返します。それ以外の場合は、ステータス 1 を返します。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionExport" xml:space="preserve">
-    <value>URIで指定されたプログラムを起動するために必要なすべてのフィードおよび実装を、指定されたディレクトリにエクスポートします。</value>
+    <value>URIで指定されたプログラムを起動するために必要なすべてのフィードおよび実装を、DIRECTORYにエクスポートします。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionImport" xml:space="preserve">
@@ -287,7 +287,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionImportApps" xml:space="preserve">
-    <value>既存の「app-list.xml」ファイルから、一連のアプリケーションおよびデスクトップ統合機能をインポートします。</value>
+    <value>既存の「app-list.xml」ファイルから、一連のアプリケーションとデスクトップ統合機能をインポートします。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionIntegrateApp" xml:space="preserve">
@@ -299,7 +299,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionListApps" xml:space="preserve">
-    <value>現在アプリケーションリストに登録されているすべてのアプリケーションを一覧表示します。URIが指定された場合は、そのフィードURIを持つアプリケーションのみが表示されます。PATTERNが指定された場合は、名前にその文字列を含むアプリケーションのみが表示されます（大文字小文字は区別されません）。</value>
+    <value>アプリケーションリストに現在登録されているすべてのアプリケーションを一覧表示します。URIが指定された場合は、そのフィードURIを持つアプリケーションのみが表示されます。PATTERNが指定された場合は、名前にその文字列を含むアプリケーションのみが表示されます（大文字小文字は区別されません）。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionListFeeds" xml:space="preserve">
@@ -324,7 +324,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionRemoveApp" xml:space="preserve">
-    <value>アプリケーションリストからアプリケーションを削除し、デスクトップ環境との連携を解除します。</value>
+    <value>アプリケーションリストからアプリケーションを削除し、デスクトップ環境との統合を解除します。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionRemoveFeed" xml:space="preserve">
@@ -336,8 +336,8 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionRun" xml:space="preserve">
-    <value>「0install download」と同様の動作をしますが、キャッシュにプログラムが格納されていることを確認した上で、そのプログラムを実行するという点が異なります。
-ダウンロード工程で失敗した場合は、終了ステータス1を返します。それ以外の場合は、実行中のプログラムの終了ステータスが返されます。</value>
+    <value>「0install download」と同様の動作をしますが、キャッシュにプログラムが格納されていることを確認した上で、そのプログラムを実行する点が異なります。
+ダウンロード工程が失敗した場合は、終了ステータス1を返します。それ以外の場合は、実行中のプログラムの終了ステータスが返されます。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionSearch" xml:space="preserve">
@@ -345,8 +345,8 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionSelect" xml:space="preserve">
-    <value>URI で指定されたプログラムのバージョンと、そのすべての依存関係の互換性のあるバージョンを選択します。
-バージョンのセットを選択できた場合は終了ステータス 0 を返し、一貫性のあるセットが見つからなかった場合はステータス 1 を返します。</value>
+    <value>URIで指定されたプログラムのバージョンと、そのすべての依存関係の互換性のあるバージョンを選択します。
+バージョンのセットを選択できた場合は終了ステータス0を返し、一貫性のあるセットが見つからなかった場合はステータス1を返します。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionSelfUpdate" xml:space="preserve">
@@ -363,7 +363,7 @@
   </data>
   <data name="DescriptionStoreAudit" xml:space="preserve">
     <value>キャッシュ内のすべての実装に破損がないことを確認します。
-追加の引数により、カスタムキャッシュの保存場所を指定できます。</value>
+追加の引数で、カスタムキャッシュの保存場所を指定できます。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionStoreCopy" xml:space="preserve">
@@ -397,7 +397,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionStorePurge" xml:space="preserve">
-    <value>キャッシュからすべての実装を削除します。Zero Install を削除する前に、このコマンドを使用してシステムをクリーンアップしてください。実装が改変されないよう保護するために NTFS ACL が使用されているため、キャッシュディレクトリを手動で削除するのは困難な場合があります。
+    <value>キャッシュからすべての実装を削除します。Zero Install を削除する前に、システムをクリーンアップするにはこのコマンドを使用してください。実装が変更されないよう保護するために NTFS ACL が使用されているため、キャッシュディレクトリを手動で削除するのは困難な場合があります。
 追加の引数を指定することで、キャッシュの保存場所をカスタマイズできます。</value>
     <comment>Automatically translated.</comment>
   </data>
@@ -426,7 +426,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionTrustList" xml:space="preserve">
-    <value>フィードの署名に信頼される鍵を一覧表示します。指定がある場合は、特定のFINGERPRINTが信頼されるドメインのみを一覧表示します。</value>
+    <value>フィードの署名に信頼される鍵を一覧表示します。指定されている場合は、特定のFINGERPRINTが信頼されるドメインのみを一覧表示します。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionTrustRemove" xml:space="preserve">
@@ -711,7 +711,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionCpu" xml:space="preserve">
-    <value>ソルバーが特定の{CPU} をターゲットとするよう強制します。</value>
+    <value>ソルバーに対し、特定の{CPU} をターゲットとするよう強制します。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionCustomize" xml:space="preserve">
@@ -782,7 +782,7 @@
   </data>
   <data name="OptionMain" xml:space="preserve">
     <value>デフォルトの代わりに、指定された実行ファイル `{MAIN} ` を実行します。ファイル名が「/」または「\」で始まる場合、そのパスは実装の最上位ディレクトリを基準とした相対パスとなります。それ以外の場合は、デフォルトのメインプログラムが含まれるディレクトリを基準とした相対パスとなります。
-コマンドライン引数を含めてはいけません！空白文字はエスケープする必要はありません。</value>
+コマンドライン引数を含めてはいけません！ 空白文字はエスケープする必要はありません。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionManifest" xml:space="preserve">
@@ -790,7 +790,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionMaterializeClean" xml:space="preserve">
-    <value>以前の実行で生成された、もはや不要な実装を削除します。</value>
+    <value>以前の実行で生成され、もはや不要になった実装を削除します。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionMessage" xml:space="preserve">
@@ -819,11 +819,11 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionOS" xml:space="preserve">
-    <value>ソルバーに対し、{OS} をターゲットとするよう強制します。</value>
+    <value>ソルバーに対し、オペレーティングシステム「{OS} 」をターゲットとするよう強制します。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionPin" xml:space="preserve">
-    <value>選択したバージョンを、今後の実行時の優先バージョンとして設定します。</value>
+    <value>選択したバージョンを、今後の実行時に優先されるバージョンとして設定します。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionPortable" xml:space="preserve">
@@ -870,11 +870,11 @@
     <value>指定された{RANGE} の範囲内のメインプログラムのバージョンを必要とします。
 範囲はパイプ（|）で区切られます。
 各範囲は「START..!END」という形式です。この範囲は、START &lt;= VERSION &lt; END を満たすバージョンに一致します。START または END は省略可能です。
-範囲の代わりに単一のバージョン番号を指定すると、そのバージョンのみに一致し、!VERSIONを指定すると、そのバージョンを除くすべてに一致します。</value>
+範囲の代わりに単一のバージョン番号を指定すると、そのバージョンのみに一致させることができます。また、!VERSIONを指定すると、そのバージョンを除くすべてに一致させることができます。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionVersionRangeFor" xml:space="preserve">
-    <value>指定された{0:URI} を持つライブラリやサブコンポーネントについては、バージョン{1:RANGE} を指定します（--versionの場合と同様）。</value>
+    <value>指定された{0:URI} を持つライブラリやサブコンポーネントについては、{1:RANGE} のバージョンを指定します（--versionと同様）。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionWithStore" xml:space="preserve">
@@ -897,7 +897,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="PropertiesFor" xml:space="preserve">
-    <value>プロパティ：{0}</value>
+    <value>プロパティ{0}</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="Remove" xml:space="preserve">
@@ -1002,12 +1002,12 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="SyncCryptoKeyDescription" xml:space="preserve">
-    <value>暗号化キーは、データをサーバーに送信する前にローカルで暗号化するために使用されます。
+    <value>暗号化キーは、データをサーバーに送信する前に、ローカルでデータを暗号化するために使用されます。
 このキーは秘密にしておき、パスワードとは別のものを使用してください。そうすれば、たとえサーバーが侵害されたとしても、誰もあなたのデータにアクセスすることはできません。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="TooManyArguments" xml:space="preserve">
-    <value>引数が多すぎます、または不明なオプションが指定されています。</value>
+    <value>引数が多すぎます、または不明なオプションが指定されました。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="TrustedForDomains" xml:space="preserve">

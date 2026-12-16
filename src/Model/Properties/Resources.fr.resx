@@ -83,7 +83,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="FoundInstead" xml:space="preserve">
-    <value>Ce qui a été trouvé à la place :</value>
+    <value>Trouvé à la place :</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="ImplementationNotInSelection" xml:space="preserve">
@@ -119,7 +119,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="NoKnownDigestMethod" xml:space="preserve">
-    <value>Aucune méthode de hachage connue n'a été spécifiée.</value>
+    <value>Aucune méthode de hachage n'a été spécifiée.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="RelativePathUnresolvable" xml:space="preserve">
@@ -131,7 +131,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="RolloutPercentageOnlyValidWhenStabilityTesting" xml:space="preserve">
-    <value>L'attribut « rollout-percentage » de la balise {0} ne peut être défini que lorsque l'attribut « stability » a la valeur « testing » ou n'est pas défini.</value>
+    <value>L'attribut « rollout-percentage » de la balise {0} ne peut être défini que lorsque « stability » est défini sur « testing » ou n'est pas défini.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="SelectionCandidateNoteBuggy" xml:space="preserve">

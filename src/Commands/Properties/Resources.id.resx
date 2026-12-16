@@ -109,7 +109,7 @@ Anda dapat menjalankan '{2}' untuk memulai program tanpa Zero Install, bahkan se
     <comment>Automatically translated.</comment>
   </data>
   <data name="AskDeployZeroInstall" xml:space="preserve">
-    <value>Ini akan menambahkan Zero Install ke menu Start dan baris perintah. Lanjutkan?</value>
+    <value>Ini akan menambahkan Zero Install ke menu Mulai dan baris perintah. Lanjutkan?</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="AskRemoveZeroInstall" xml:space="preserve">
@@ -256,7 +256,7 @@ Anda dapat menggunakannya dengan menjalankan berkas ZeroInstall.exe di direktori
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionCatalogSearch" xml:space="preserve">
-    <value>Mencari aplikasi yang sesuai dengan kueri yang ditentukan dalam katalog yang terdaftar. Jika tidak ada kueri yang diberikan, semua aplikasi dalam katalog akan ditampilkan.</value>
+    <value>Mencari aplikasi yang sesuai dengan kueri yang ditentukan di katalog-katalog yang terdaftar. Jika tidak ada kueri yang diberikan, semua aplikasi di katalog-katalog tersebut akan ditampilkan.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionCentral" xml:space="preserve">
@@ -315,7 +315,7 @@ Berkas tersebut harus memiliki tanda tangan digital yang tepercaya, sama seperti
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionMaterialize" xml:space="preserve">
-    <value>Menyalin program yang ditentukan oleh URI beserta semua dependensinya ke dalam DIRECTORY, bersama dengan skrip peluncur yang menjalankan program tanpa menggunakan Zero Install.
+    <value>Menyalin program yang ditentukan oleh URI beserta semua dependensinya ke dalam DIRECTORY, bersama dengan skrip peluncur yang menjalankan program tersebut tanpa menggunakan Zero Install.
 Menjalankan perintah ini lagi dengan DIRECTORY yang sama akan memperbarui isinya.</value>
     <comment>Automatically translated.</comment>
   </data>
@@ -345,12 +345,12 @@ Mengembalikan status keluar 1 jika langkah pengunduhan gagal. Jika tidak, status
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionSelect" xml:space="preserve">
-    <value>Memilih versi program yang diidentifikasi oleh URI, serta versi yang kompatibel dari semua dependensinya.
+    <value>Memilih versi program yang diidentifikasi oleh URI, serta versi-versi yang kompatibel dari semua dependensinya.
 Mengembalikan status keluar 0 jika berhasil memilih sekumpulan versi, dan status 1 jika tidak dapat menemukan sekumpulan versi yang konsisten.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionSelfUpdate" xml:space="preserve">
-    <value>Memperbarui Zero Install itu sendiri ke versi terbaru.</value>
+    <value>Memperbarui Zero Install sendiri ke versi terbaru.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionStoreAdd" xml:space="preserve">
@@ -367,7 +367,7 @@ Argumen tambahan menentukan lokasi cache khusus.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionStoreCopy" xml:space="preserve">
-    <value>Menyalin implementasi ke dalam cache. Mirip dengan perintah '0install store add', tetapi nilai digest diekstraksi dari nama direktori.
+    <value>Menyalin implementasi ke dalam cache. Mirip dengan perintah '0install store add', tetapi ringkasan (digest) diekstraksi dari nama direktori.
 Argumen tambahan menentukan lokasi cache tujuan yang disesuaikan.</value>
     <comment>Automatically translated.</comment>
   </data>
@@ -475,7 +475,7 @@ Ini mirip dengan perintah '0install download --refresh', kecuali bahwa perintah 
     <comment>Automatically translated.</comment>
   </data>
   <data name="ExclusiveOptions" xml:space="preserve">
-    <value>Opsi {0} dan {1} tidak dapat digunakan bersamaan.</value>
+    <value>Opsi {0} dan {1} tidak dapat digunakan secara bersamaan.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="ExistingInstance" xml:space="preserve">
@@ -633,12 +633,12 @@ Anda dapat menyebarluaskan salinan program ini di bawah persyaratan GNU Lesser G
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoIntegrationFromPortable" xml:space="preserve">
-    <value>Zero Install sedang berjalan dalam mode portabel. Aplikasi ini perlu dipasang ke lokasi permanen agar integrasi desktop dapat berfungsi.
+    <value>Zero Install sedang berjalan dalam mode portabel. Aplikasi ini perlu dipasang di lokasi permanen agar integrasi desktop dapat berfungsi.
 Anda dapat melakukannya dengan menggunakan perintah '{0}'. Hal ini akan sepenuhnya terpisah dari salinan portabel Anda.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoMachineWideIntegrationFromPerUser" xml:space="preserve">
-    <value>Zero Install berjalan dari direktori khusus pengguna. Untuk memastikan integrasi desktop di seluruh mesin berfungsi, Zero Install perlu ditempatkan di direktori yang dapat diakses oleh semua pengguna.</value>
+    <value>Zero Install berjalan dari direktori khusus pengguna. Untuk memastikan integrasi desktop di seluruh sistem berfungsi, Zero Install perlu ditempatkan di direktori yang dapat diakses oleh semua pengguna.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoRunWithEmptyCommand" xml:space="preserve">
@@ -646,7 +646,7 @@ Anda dapat melakukannya dengan menggunakan perintah '{0}'. Hal ini akan sepenuhn
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoSelectionsDocumentUpdate" xml:space="preserve">
-    <value>Hanya dapat memperbarui menggunakan URI Feed, bukan dengan dokumen pilihan.</value>
+    <value>Hanya dapat memperbarui menggunakan Feed URI, bukan dengan dokumen pilihan.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NotAvailableInPortableMode" xml:space="preserve">
@@ -654,7 +654,7 @@ Anda dapat melakukannya dengan menggunakan perintah '{0}'. Hal ini akan sepenuhn
     <comment>Automatically translated.</comment>
   </data>
   <data name="NotInImplDirs" xml:space="preserve">
-    <value>'{0}' tidak terdapat dalam daftar cache implementasi khusus.</value>
+    <value>'{0}' tidak ada dalam daftar cache implementasi khusus.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoUpdatesFound" xml:space="preserve">
@@ -670,7 +670,7 @@ Anda dapat melakukannya dengan menggunakan perintah '{0}'. Hal ini akan sepenuhn
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionAlgorithm" xml:space="preserve">
-    <value>Algoritma {HASH} yang digunakan untuk menghasilkan digest.</value>
+    <value>Algoritma {HASH} yang akan digunakan untuk menghasilkan digest.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionAliasRemove" xml:space="preserve">
@@ -690,7 +690,7 @@ Anda dapat melakukannya dengan menggunakan perintah '{0}'. Hal ini akan sepenuhn
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionBefore" xml:space="preserve">
-    <value>Memerlukan versi program utama yang lebih lama dari {VERSION}. Artinya, memaksa penggunaan versi lama dari program tersebut.</value>
+    <value>Memerlukan versi program utama yang lebih lama dari {VERSION}, yaitu memaksa penggunaan versi lama dari program tersebut.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionCatalogAddSkipVerify" xml:space="preserve">
@@ -810,7 +810,7 @@ Tidak boleh mengandung argumen baris perintah! Spasi kosong tidak perlu di-escap
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionNoWait" xml:space="preserve">
-    <value>Segera kembali setelah program yang dipilih diluncurkan, tanpa menunggu hingga proses eksekusi selesai. Pada Windows, kode keluarnya adalah ID proses dari program yang diluncurkan.</value>
+    <value>Segera kembali setelah program yang dipilih diluncurkan, tanpa menunggu hingga proses eksekusinya selesai. Pada Windows, kode keluarnya adalah ID proses dari program yang diluncurkan.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionOffline" xml:space="preserve">
@@ -941,7 +941,7 @@ Dapat berisi argumen baris perintah. Spasi kosong harus di-escape!</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="SelectedImplementations" xml:space="preserve">
-    <value>Implementasi yang dipilih</value>
+    <value>Contoh implementasi</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="SelfRemoveNotDeployed" xml:space="preserve">
@@ -1002,7 +1002,7 @@ Jalankan perintah '0install config self_update_uri default' untuk mengaktifkanny
     <comment>Automatically translated.</comment>
   </data>
   <data name="SyncCryptoKeyDescription" xml:space="preserve">
-    <value>Kunci enkripsi ini digunakan untuk mengenkripsi data Anda secara lokal sebelum dikirim ke server.
+    <value>Kunci enkripsi ini digunakan untuk mengenkripsi data Anda secara lokal sebelum mengirimkannya ke server.
 Jaga kerahasiaan kunci ini dan gunakan kata sandi yang berbeda. Dengan cara ini, tidak ada yang dapat mengakses data Anda, bahkan jika server diretas.</value>
     <comment>Automatically translated.</comment>
   </data>

@@ -87,7 +87,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="ImplementationNotInSelection" xml:space="preserve">
-    <value>Nu s-a găsit o implementare pentru interfața „{0} ” în selecție.</value>
+    <value>Nu s-a găsit nicio implementare pentru interfața „{0} ” în selecție.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="InvalidFeedUri" xml:space="preserve">
@@ -111,7 +111,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="MustBeValidVersionPart" xml:space="preserve">
-    <value>Numărul versiunii poate conține numai zecimale separate prin punct și șiruri de caractere modificatoare.</value>
+    <value>Numărul versiunii poate conține doar zecimale separate prin punct și șiruri de caractere modificatoare.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="MustStartWithDottedList" xml:space="preserve">

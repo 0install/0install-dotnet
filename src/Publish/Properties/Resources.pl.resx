@@ -140,7 +140,7 @@ Spróbuj określić go ręcznie.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoFeedFor" xml:space="preserve">
-    <value>Kanał nie zawiera elementu {0}. Nie można go wykorzystać jako kanału lokalnego.</value>
+    <value>Kanał nie zawiera elementu {0}. Nie można go używać jako kanału lokalnego.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoImplementations" xml:space="preserve">

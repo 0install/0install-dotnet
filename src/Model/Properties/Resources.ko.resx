@@ -91,7 +91,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="InvalidFeedUri" xml:space="preserve">
-    <value>'{0}'은 유효한 'http(s):' URI가 아니며, 유효한 로컬 경로도 아닙니다.</value>
+    <value>'{0}'는 유효한 'http(s):' URI가 아니며, 유효한 로컬 경로도 아닙니다.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="InvalidXmlAttributeOnTag" xml:space="preserve">
@@ -123,7 +123,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="RelativePathUnresolvable" xml:space="preserve">
-    <value>상대 경로 '{0}'을(를) 찾을 수 없습니다. 로컬 파일로 저장된 피드에만 상대 경로를 포함할 수 있습니다.</value>
+    <value>상대 경로 '{0}'을 확인할 수 없습니다. 상대 경로는 로컬 파일로 저장된 피드에만 포함될 수 있습니다.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="RelativeUriUnresolvable" xml:space="preserve">
@@ -171,7 +171,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="UnableToResolveRecipeReference" xml:space="preserve">
-    <value>구현 '{1}'의 레시피 단계 '{0}'에 잘못된 구현 참조가 있습니다.</value>
+    <value>'{1}' 구현체의 '{0}' 레시피 단계에 잘못된 구현체 참조가 있습니다.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="UnknownArchiveType" xml:space="preserve">

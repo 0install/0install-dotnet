@@ -132,7 +132,7 @@ Provare a specificarlo manualmente.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="MultipleUnreleasedImplementations" xml:space="preserve">
-    <value>Sono disponibili diverse implementazioni senza una data di rilascio. Seleziona invece una versione specifica.</value>
+    <value>Esistono diverse implementazioni senza una data di rilascio. Seleziona invece una versione specifica.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoCachedImplementation" xml:space="preserve">
