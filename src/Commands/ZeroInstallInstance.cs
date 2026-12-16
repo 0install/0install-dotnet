@@ -90,10 +90,16 @@ public static class ZeroInstallInstance
     /// On Unixoid systems, an instance whose binary directory is in the <c>PATH</c> also counts as deployed.
     /// </summary>
     public static bool IsDeployed
+        => IsAtRegisteredLocation
+        || !Locations.IsPortable && UnixUtils.IsUnix && Locations.IsInSearchPath(Locations.InstallBase);
+
+    /// <summary>
+    /// Indicates whether the current Zero Install instance is deployed to a location registered by <c>0install self deploy</c>.
+    /// </summary>
+    private static bool IsAtRegisteredLocation
         => !Locations.IsPortable
         && (Paths.AreEqual(ZeroInstallDeployment.GetPath(machineWide: false), DeploymentRoot)
-         || Paths.AreEqual(ZeroInstallDeployment.GetPath(machineWide: true), DeploymentRoot)
-         || UnixUtils.IsUnix && Locations.IsInSearchPath(Locations.InstallBase));
+         || Paths.AreEqual(ZeroInstallDeployment.GetPath(machineWide: true), DeploymentRoot));
 
     /// <summary>
     /// Indicates whether Zero Install is running from a machine-wide location.
@@ -121,9 +127,8 @@ public static class ZeroInstallInstance
     /// Indicates whether the current Zero Install instance is integrated into the desktop environment.
     /// </summary>
     public static bool IsIntegrated
-        => !Locations.IsPortable
-        && WindowsUtils.IsWindows
-        && IsDeployed
+        => (WindowsUtils.IsWindows || UnixUtils.IsUnix && !UnixUtils.IsMacOSX)
+        && IsAtRegisteredLocation
         && !IsLibraryMode;
 
     /// <summary>
