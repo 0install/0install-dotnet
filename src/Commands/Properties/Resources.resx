@@ -213,10 +213,6 @@ These files can be downloaded again if needed.</value>
     <value>Do you wish to remove all applications from the 'My applications' list? This prevents leftover menu entries after removing Zero Install.
 You can create a backup of this list by using '0install sync'.</value>
   </data>
-  <data name="DataGridCommandAccessPointHelp" xml:space="preserve">
-    <value>Start entering text in the last line to create a new entry.
-Select an entire line by clicking in the first column and then press DEL on the keyboard to remove an entry.</value>
-  </data>
   <data name="DataGridDefaultAccessPointHelp" xml:space="preserve">
     <value>Set a checkbox to make a capability your desired default handler.
 Remove a checkbox to remove a capability's default status (it still remains available).</value>

@@ -184,11 +184,6 @@ Estos archivos se pueden volver a descargar si es necesario.</value>
 Puedes crear una copia de seguridad de esta lista utilizando «0install sync».</value>
     <comment>Automatically translated.</comment>
   </data>
-  <data name="DataGridCommandAccessPointHelp" xml:space="preserve">
-    <value>Empieza a escribir en la última línea para crear una nueva entrada.
-Selecciona una línea completa haciendo clic en la primera columna y, a continuación, pulsa la tecla SUPR del teclado para eliminar una entrada.</value>
-    <comment>Automatically translated.</comment>
-  </data>
   <data name="DataGridDefaultAccessPointHelp" xml:space="preserve">
     <value>Marca una casilla de selección para establecer una capacidad como tu gestor predeterminado.
 Desmarca una casilla de selección para eliminar el estado predeterminado de una capacidad (que seguirá estando disponible).</value>

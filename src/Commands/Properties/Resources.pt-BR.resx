@@ -184,11 +184,6 @@ Estes arquivos podem ser baixados novamente, se necessário.</value>
 Você pode criar um backup desta lista usando '0install sync'.</value>
     <comment>Manually overriden.</comment>
   </data>
-  <data name="DataGridCommandAccessPointHelp" xml:space="preserve">
-    <value>Comece digitando o texto na última linha para criar uma nova entrada.
-Selecione uma linha inteira clicando na primeira coluna e pressione DEL no teclado para remover uma entrada.</value>
-    <comment>Manually overriden.</comment>
-  </data>
   <data name="DataGridDefaultAccessPointHelp" xml:space="preserve">
     <value>Defina uma caixa de seleção para tornar um recurso seu manipulador padrão desejado.
 Remova uma caixa de seleção para remover o status padrão de um recurso (ele ainda permanece disponível).</value>

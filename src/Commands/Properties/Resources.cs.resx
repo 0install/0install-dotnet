@@ -181,12 +181,7 @@ Tyto soubory lze v případě potřeby stáhnout znovu.</value>
   </data>
   <data name="ConfirmRemoveAll" xml:space="preserve">
     <value>Chcete odstranit všechny aplikace ze seznamu „Moje aplikace“? Tím zabráníte tomu, aby po odstranění Zero Install zůstaly v nabídce nějaké položky.
-Zálohu tohoto seznamu si můžete vytvořit pomocí příkazu „0install sync“.</value>
-    <comment>Automatically translated.</comment>
-  </data>
-  <data name="DataGridCommandAccessPointHelp" xml:space="preserve">
-    <value>Začněte psát text do posledního řádku, abyste vytvořili nový záznam.
-Vyberte celý řádek kliknutím do prvního sloupce a poté stiskněte klávesu DEL na klávesnici, abyste záznam odstranili.</value>
+Zálohu tohoto seznamu můžete vytvořit pomocí příkazu „0install sync“.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DataGridDefaultAccessPointHelp" xml:space="preserve">

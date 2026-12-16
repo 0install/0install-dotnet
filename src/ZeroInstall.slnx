@@ -10,6 +10,7 @@
   <Project Path="Services/Services.csproj" />
   <Project Path="DesktopIntegration/DesktopIntegration.csproj" />
   <Project Path="Commands/Commands.csproj" />
+  <Project Path="Commands.EtoForms/Commands.EtoForms.csproj" />
   <Project Path="Publish/Publish.csproj" />
   <Project Path="Client/Client.csproj" />
   <Project Path="UnitTests/UnitTests.csproj" />

@@ -184,11 +184,6 @@ Berkas-berkas ini dapat diunduh kembali jika diperlukan.</value>
 Anda dapat membuat cadangan daftar ini dengan menggunakan '0install sync'.</value>
     <comment>Automatically translated.</comment>
   </data>
-  <data name="DataGridCommandAccessPointHelp" xml:space="preserve">
-    <value>Mulailah mengetik teks di baris terakhir untuk membuat entri baru.
-Pilih seluruh baris dengan mengklik kolom pertama, lalu tekan tombol DEL pada keyboard untuk menghapus entri.</value>
-    <comment>Automatically translated.</comment>
-  </data>
   <data name="DataGridDefaultAccessPointHelp" xml:space="preserve">
     <value>Centang kotak centang untuk menjadikan suatu kemampuan sebagai penangan default yang Anda inginkan.
 Hapus centang pada kotak centang untuk menghapus status default suatu kemampuan (kemampuan tersebut tetap tersedia).</value>
