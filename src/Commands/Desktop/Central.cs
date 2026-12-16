@@ -1,8 +1,6 @@
 // Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
-using NanoByte.Common.Native;
-
 namespace ZeroInstall.Commands.Desktop;
 
 /// <summary>
@@ -27,8 +25,7 @@ public class Central : CliCommand
     /// <inheritdoc/>
     public override ExitCode Execute()
     {
-        if (_machineWide && !OSUtils.IsAdmin)
-            throw new NotAdminException(Resources.MustBeAdminForMachineWide);
+        // NOTE: Intentionally not elevating on machine-wide, since central GUI will do that on-demand
 
         var startInfo = ProcessUtils.Assembly(
             "ZeroInstall",
