@@ -1,0 +1,661 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="About" xml:space="preserve">
+    <value>&amp;About Zero Install</value>
+  </data>
+  <data name="AddAndIntegrate" xml:space="preserve">
+    <value>Add &amp;&amp; Integrate</value>
+  </data>
+  <data name="AddButton" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="AddFeedFromSearch" xml:space="preserve">
+    <value>Add {0} to "My apps"</value>
+  </data>
+  <data name="AllCategories" xml:space="preserve">
+    <value>All categories</value>
+  </data>
+  <data name="Apps" xml:space="preserve">
+    <value>&amp;Apps</value>
+  </data>
+  <data name="Arguments" xml:space="preserve">
+    <value>&amp;Arguments:</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>Browse</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>Categories</value>
+  </data>
+  <data name="CategoriesLabel" xml:space="preserve">
+    <value>Categories:</value>
+  </data>
+  <data name="Category3DGraphics" xml:space="preserve">
+    <value>3D graphics</value>
+  </data>
+  <data name="CategoryAudio" xml:space="preserve">
+    <value>Audio</value>
+  </data>
+  <data name="CategoryAudioVideo" xml:space="preserve">
+    <value>Audio &amp; video</value>
+  </data>
+  <data name="CategoryAudioVideoEditing" xml:space="preserve">
+    <value>Audio &amp; video editing</value>
+  </data>
+  <data name="CategoryDevelopment" xml:space="preserve">
+    <value>Development</value>
+  </data>
+  <data name="CategoryEducation" xml:space="preserve">
+    <value>Education</value>
+  </data>
+  <data name="CategoryEmail" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+  <data name="CategoryFileTools" xml:space="preserve">
+    <value>File tools</value>
+  </data>
+  <data name="CategoryFileTransfer" xml:space="preserve">
+    <value>File transfer</value>
+  </data>
+  <data name="CategoryGame" xml:space="preserve">
+    <value>Games</value>
+  </data>
+  <data name="CategoryGraphics" xml:space="preserve">
+    <value>Graphics</value>
+  </data>
+  <data name="CategoryNetwork" xml:space="preserve">
+    <value>Network</value>
+  </data>
+  <data name="CategoryOffice" xml:space="preserve">
+    <value>Office</value>
+  </data>
+  <data name="CategoryPlayer" xml:space="preserve">
+    <value>Media players</value>
+  </data>
+  <data name="CategoryRasterGraphics" xml:space="preserve">
+    <value>Raster graphics</value>
+  </data>
+  <data name="CategoryScanning" xml:space="preserve">
+    <value>Scanning</value>
+  </data>
+  <data name="CategoryScience" xml:space="preserve">
+    <value>Science</value>
+  </data>
+  <data name="CategorySettings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="CategorySystem" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="CategoryUtility" xml:space="preserve">
+    <value>Utilities</value>
+  </data>
+  <data name="CategoryVectorGraphics" xml:space="preserve">
+    <value>Vector graphics</value>
+  </data>
+  <data name="CategoryVideo" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="CategoryViewer" xml:space="preserve">
+    <value>Viewers</value>
+  </data>
+  <data name="CategoryWebBrowser" xml:space="preserve">
+    <value>Web browsers</value>
+  </data>
+  <data name="ChangeCryptoKeyTitle" xml:space="preserve">
+    <value>Change crypto key</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>&amp;Close</value>
+  </data>
+  <data name="Command" xml:space="preserve">
+    <value>&amp;Command:</value>
+  </data>
+  <data name="CommandLine" xml:space="preserve">
+    <value>C&amp;ommand-line</value>
+  </data>
+  <data name="CommandLineHint" xml:space="preserve">
+    <value>Enter &apos;{0}&apos; to see a list of available commands.</value>
+  </data>
+  <data name="CopyUri" xml:space="preserve">
+    <value>&amp;Copy URI</value>
+  </data>
+  <data name="CryptoKey" xml:space="preserve">
+    <value>Crypto &amp;key:</value>
+  </data>
+  <data name="CryptoKeyChangedTitle" xml:space="preserve">
+    <value>Crypto key changed</value>
+  </data>
+  <data name="CryptoKeyTitle" xml:space="preserve">
+    <value>Crypto key</value>
+  </data>
+  <data name="Customize" xml:space="preserve">
+    <value>C&amp;ustomize</value>
+  </data>
+  <data name="Deploy" xml:space="preserve">
+    <value>&amp;Deploy</value>
+  </data>
+  <data name="DeployInfo" xml:space="preserve">
+    <value>This will add Zero Install to the start menu and command-line.</value>
+  </data>
+  <data name="DeployNotification" xml:space="preserve">
+    <value>Click to setup Zero Install on this computer...</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>&amp;Details</value>
+  </data>
+  <data name="DirectoryPath" xml:space="preserve">
+    <value>Directory path</value>
+  </data>
+  <data name="Documentation" xml:space="preserve">
+    <value>&amp;Documentation</value>
+  </data>
+  <data name="EquivalentCommandLine" xml:space="preserve">
+    <value>Equivalent command-line</value>
+  </data>
+  <data name="FeedLabel" xml:space="preserve">
+    <value>Feed:</value>
+  </data>
+  <data name="ForAllUsers" xml:space="preserve">
+    <value>For all users</value>
+  </data>
+  <data name="ForCurrentUser" xml:space="preserve">
+    <value>For current user</value>
+  </data>
+  <data name="ForgotKey" xml:space="preserve">
+    <value>&amp;Forgot key</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>&amp;Help</value>
+  </data>
+  <data name="HiddenCount" xml:space="preserve">
+    <value>({0} hidden)</value>
+  </data>
+  <data name="HomepageLabel" xml:space="preserve">
+    <value>Homepage:</value>
+  </data>
+  <data name="IgnoringDuplicateAppListEntry" xml:space="preserve">
+    <value>Ignoring duplicate app entry for &apos;{0}&apos;.</value>
+  </data>
+  <data name="IncludeCommandLineApps" xml:space="preserve">
+    <value>Include &amp;command-line apps</value>
+  </data>
+  <data name="Integrate" xml:space="preserve">
+    <value>Integrate (start menu, etc.)</value>
+  </data>
+  <data name="IntegrateButton" xml:space="preserve">
+    <value>Integrate</value>
+  </data>
+  <data name="Intro" xml:space="preserve">
+    <value>&amp;Intro Video</value>
+  </data>
+  <data name="IntroCommonApp" xml:space="preserve">
+    <value>Common app</value>
+  </data>
+  <data name="IntroCommonAppSummary" xml:space="preserve">
+    <value>does the usual stuff</value>
+  </data>
+  <data name="IntroCoolApp" xml:space="preserve">
+    <value>Cool app</value>
+  </data>
+  <data name="IntroCoolAppSummary" xml:space="preserve">
+    <value>does something cool</value>
+  </data>
+  <data name="IntroOtherApp" xml:space="preserve">
+    <value>Other app</value>
+  </data>
+  <data name="IntroOtherAppSummary" xml:space="preserve">
+    <value>does something else</value>
+  </data>
+  <data name="IntroSubtitlesAddApp" xml:space="preserve">
+    <value>If you like an app,
+add it to &quot;My apps&quot;.</value>
+  </data>
+  <data name="IntroSubtitlesCatalogSearch" xml:space="preserve">
+    <value>Search for an app in the &quot;Catalog&quot;...</value>
+  </data>
+  <data name="IntroSubtitlesIntegrateApp" xml:space="preserve">
+    <value>&quot;Integrate&quot; an app to put it
+in the start menu or on the desktop.</value>
+  </data>
+  <data name="IntroSubtitlesMyApps" xml:space="preserve">
+    <value>You can manage your list of favorite apps here.</value>
+  </data>
+  <data name="IntroSubtitlesRunApp" xml:space="preserve">
+    <value>... and run it!</value>
+  </data>
+  <data name="IntroSubtitlesThanks" xml:space="preserve">
+    <value>Have fun!</value>
+  </data>
+  <data name="IntroSubtitlesWelcome" xml:space="preserve">
+    <value>With Zero Install you don&apos;t have to install apps.</value>
+  </data>
+  <data name="IntroTitle" xml:space="preserve">
+    <value>Getting started</value>
+  </data>
+  <data name="IntroVideo" xml:space="preserve">
+    <value>A short introduction video</value>
+  </data>
+  <data name="LoadingCatalog" xml:space="preserve">
+    <value>Loading catalog from server...</value>
+  </data>
+  <data name="MachineWideMode" xml:space="preserve">
+    <value>Machine-wide mode</value>
+  </data>
+  <data name="ModifyButton" xml:space="preserve">
+    <value>Modify</value>
+  </data>
+  <data name="ModifyIntegration" xml:space="preserve">
+    <value>Modify integration</value>
+  </data>
+  <data name="MyAppsAdd" xml:space="preserve">
+    <value>Add to &quot;My apps&quot;</value>
+  </data>
+  <data name="MyAppsAdded" xml:space="preserve">
+    <value>Added to &quot;My apps&quot;.</value>
+  </data>
+  <data name="MyAppsAddedAndIntegrate" xml:space="preserve">
+    <value>Added to &quot;My apps&quot; and integrated in desktop environment.</value>
+  </data>
+  <data name="NewCryptoKey" xml:space="preserve">
+    <value>New crypto &amp;key:</value>
+  </data>
+  <data name="Options" xml:space="preserve">
+    <value>&amp;Options</value>
+  </data>
+  <data name="OptionsLabel" xml:space="preserve">
+    <value>Options:</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>&amp;Password:</value>
+  </data>
+  <data name="PinVersion" xml:space="preserve">
+    <value>&amp;Pin version</value>
+  </data>
+  <data name="PlayAgain" xml:space="preserve">
+    <value>Play &amp;again</value>
+  </data>
+  <data name="PortableCreator" xml:space="preserve">
+    <value>&amp;Portable creator</value>
+  </data>
+  <data name="PortableCreatorInfo" xml:space="preserve">
+    <value>Here you can create a portable version of Zero Install, e.g. for use on a USB thumb drive. The target must be NTFS formatted.</value>
+  </data>
+  <data name="PortableCreatorInfo2" xml:space="preserve">
+    <value>- Stores Zero Install configuration and cached applications within a single directory.
+- Does not automatically make the applications launched via Zero Install portable as well.
+- Portable versions of Zero Install cannot perform desktop integration (e.g. create start menu entries).
+- Consider using regular Zero Install on multiple computers with Zero Install Sync instead.</value>
+  </data>
+  <data name="PortableCreatorTitle" xml:space="preserve">
+    <value>Portable creator</value>
+  </data>
+  <data name="PortableDirNotEmptyAsk" xml:space="preserve">
+    <value>The directory &apos;{0}&apos; is not empty.
+Are you sure you want place a portable version of Zero Install there?</value>
+  </data>
+  <data name="PortableMode" xml:space="preserve">
+    <value>Portable mode</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>&amp;Refresh</value>
+  </data>
+  <data name="RefreshCatalog" xml:space="preserve">
+    <value>&amp;Refresh list</value>
+  </data>
+  <data name="Reload" xml:space="preserve">
+    <value>Reload</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>&amp;Remove</value>
+  </data>
+  <data name="ResetCryptoKeyTitle" xml:space="preserve">
+    <value>Reset crypto key</value>
+  </data>
+  <data name="ResetLocalDataTitle" xml:space="preserve">
+    <value>Reset local data</value>
+  </data>
+  <data name="ResetSyncServerTitle" xml:space="preserve">
+    <value>Reset Sync server</value>
+  </data>
+  <data name="Run" xml:space="preserve">
+    <value>Run</value>
+  </data>
+  <data name="RunWithOptions" xml:space="preserve">
+    <value>Run with &amp;options</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="SearchOnline" xml:space="preserve">
+    <value>Search online for "{0}"</value>
+  </data>
+  <data name="SearchOrPasteUrl" xml:space="preserve">
+    <value>Search or paste a feed URL</value>
+  </data>
+  <data name="SelfUpdateNotification" xml:space="preserve">
+    <value>Click to update to Zero Install v{0}...</value>
+  </data>
+  <data name="ShowMatchesInCatalog" xml:space="preserve">
+    <value>Show {0} more in &quot;Catalog&quot;</value>
+  </data>
+  <data name="StatusCommandLineApp" xml:space="preserve">
+    <value>Command-line app</value>
+  </data>
+  <data name="StatusInMyApps" xml:space="preserve">
+    <value>In &quot;My apps&quot;</value>
+  </data>
+  <data name="StatusIntegrated" xml:space="preserve">
+    <value>Integrated</value>
+  </data>
+  <data name="StoreManage" xml:space="preserve">
+    <value>&amp;Cache management</value>
+  </data>
+  <data name="Sync" xml:space="preserve">
+    <value>&amp;Sync</value>
+  </data>
+  <data name="SyncAccountTitle" xml:space="preserve">
+    <value>Sync account</value>
+  </data>
+  <data name="SyncChangeCryptoKey" xml:space="preserve">
+    <value>I want to &amp;change my crypto key</value>
+  </data>
+  <data name="SyncChangeCryptoKeyWarning" xml:space="preserve">
+    <value>You should not run Zero Install Sync on other computers while this process is running.</value>
+  </data>
+  <data name="SyncCompleteSetupFirst" xml:space="preserve">
+    <value>You need to complete Sync Setup first.</value>
+  </data>
+  <data name="SyncCredentialsInfo" xml:space="preserve">
+    <value>Please enter your login credentials for the Sync server below:</value>
+  </data>
+  <data name="SyncCredentialsInvalid" xml:space="preserve">
+    <value>The username and/or password you entered are incorrect.</value>
+  </data>
+  <data name="SyncCryptoKeyChanged" xml:space="preserve">
+    <value>The crypto key has been changed. Now you will need to enter the new key on all other computers you have already set up for Zero Install Sync.</value>
+  </data>
+  <data name="SyncCryptoKeyChangedHint" xml:space="preserve">
+    <value>Enter the key on other computers using the &apos;Options&apos; window. Do not use this wizard there since it is only required to perform the initial change.</value>
+  </data>
+  <data name="SyncCryptoKeyInvalid" xml:space="preserve">
+    <value>The Crypto key you entered is incorrect.</value>
+  </data>
+  <data name="SyncCustomServer" xml:space="preserve">
+    <value>Use a c&amp;ustom server:</value>
+  </data>
+  <data name="SyncCustomServerHelp" xml:space="preserve">
+    <value>How do I set up my own Sync server?</value>
+  </data>
+  <data name="SyncExistingCryptoKey" xml:space="preserve">
+    <value>Please enter the crypto key you used previously on this and/or other computers:</value>
+  </data>
+  <data name="SyncFileShare" xml:space="preserve">
+    <value>Use a Windows &amp;file share:</value>
+  </data>
+  <data name="SyncNewCryptoKey" xml:space="preserve">
+    <value>The crypto key is used to encrypt your data locally before transmitting it to the server. Write down the suggested one or choose your own.</value>
+  </data>
+  <data name="SyncNewCryptoKeyHint" xml:space="preserve">
+    <value>Keep this key secret and use something different for your password. This way nobody can access your data, even if the server were to be compromised.</value>
+  </data>
+  <data name="SyncOfficialServer" xml:space="preserve">
+    <value>Use the &amp;0install.de server (recommended)</value>
+  </data>
+  <data name="SyncRegister" xml:space="preserve">
+    <value>Register</value>
+  </data>
+  <data name="SyncRegisterInfo" xml:space="preserve">
+    <value>Click on the following link to create a new Sync account in your browser:</value>
+  </data>
+  <data name="SyncRegisterInfo2" xml:space="preserve">
+    <value>Once you have created an account, verified your e-mail address and noted your login credentials, click on &apos;Next&apos;.</value>
+  </data>
+  <data name="SyncReplaceConfigAsk" xml:space="preserve">
+    <value>Do you wish to reset the Sync settings and start from scratch?
+Choose "No" to edit the existing settings instead.</value>
+  </data>
+  <data name="SyncResetClient" xml:space="preserve">
+    <value>I want to replace my &amp;local data</value>
+  </data>
+  <data name="SyncResetClientFinished" xml:space="preserve">
+    <value>The local application list is being reset. You can now continue using Zero Install.</value>
+  </data>
+  <data name="SyncResetClientWarning" xml:space="preserve">
+    <value>You are about to replace your local application list with the data stored on the Sync server. Any changes you have made locally but not synchronized yet will be lost!</value>
+  </data>
+  <data name="SyncResetCryptoKeyWarning" xml:space="preserve">
+    <value>Any changes you have made on other computers but not synchronized with this one yet will be lost!</value>
+  </data>
+  <data name="SyncResetServer" xml:space="preserve">
+    <value>The data stored on the &amp;server is damaged</value>
+  </data>
+  <data name="SyncResetServerFinished" xml:space="preserve">
+    <value>The server data is being reset. You can now continue using Zero Install.</value>
+  </data>
+  <data name="SyncResetServerFinishedHint" xml:space="preserve">
+    <value>You may also wish to reset the local data on other computers you are using Zero Install Sync on.</value>
+  </data>
+  <data name="SyncResetServerWarning" xml:space="preserve">
+    <value>You are about to replace the data stored on the Sync server with your local application list. Any changes you have made on other computers but not synchronized with this one yet will be lost!</value>
+  </data>
+  <data name="SyncResetWelcome" xml:space="preserve">
+    <value>This wizard can help you solve a number of possible Sync problems. What issue do you wish to resolve?</value>
+  </data>
+  <data name="SyncServerDataDamaged" xml:space="preserve">
+    <value>The data currently stored on the Sync server is damaged.
+You can replace the data stored on the server by choosing that you don&apos;t remember the Crypto key.</value>
+  </data>
+  <data name="SyncServerInfo" xml:space="preserve">
+    <value>0install.de provides free accounts for storing Sync data. All data is encrypted locally before it is transmitted to the server. You can use your own server for storage instead if you wish.</value>
+  </data>
+  <data name="SyncServerTitle" xml:space="preserve">
+    <value>Sync Server</value>
+  </data>
+  <data name="SyncServerType" xml:space="preserve">
+    <value>Which server do you want to use?</value>
+  </data>
+  <data name="SyncServerUri" xml:space="preserve">
+    <value>Server URI</value>
+  </data>
+  <data name="SyncSetup" xml:space="preserve">
+    <value>&amp;Setup</value>
+  </data>
+  <data name="SyncSetupFinished" xml:space="preserve">
+    <value>Zero Install Sync is now set up and ready to use. Run this wizard on any other computers you wish to keep synchronized with this one.</value>
+  </data>
+  <data name="SyncSetupFinishedTitle" xml:space="preserve">
+    <value>Sync Setup complete</value>
+  </data>
+  <data name="SyncSetupFirst" xml:space="preserve">
+    <value>Yes, this is the &amp;first computer</value>
+  </data>
+  <data name="SyncSetupQuestion" xml:space="preserve">
+    <value>Is this the first computer you are setting up for Zero Install Sync?</value>
+  </data>
+  <data name="SyncSetupSubsequent" xml:space="preserve">
+    <value>No, I have already set up &amp;other computers</value>
+  </data>
+  <data name="SyncSetupTitle" xml:space="preserve">
+    <value>Sync Setup</value>
+  </data>
+  <data name="SyncSetupWelcome" xml:space="preserve">
+    <value>Zero Install Sync takes your application list and desktop integrations and automatically transfers them to your other computers.</value>
+  </data>
+  <data name="SyncTroubleshoot" xml:space="preserve">
+    <value>&amp;Troubleshooting</value>
+  </data>
+  <data name="SyncTroubleshootingTitle" xml:space="preserve">
+    <value>Sync troubleshooting</value>
+  </data>
+  <data name="SyncWizardTitle" xml:space="preserve">
+    <value>Zero Install Sync</value>
+  </data>
+  <data name="TabCatalog" xml:space="preserve">
+    <value>Catalog</value>
+  </data>
+  <data name="TabMyApps" xml:space="preserve">
+    <value>My apps</value>
+  </data>
+  <data name="TargetDirectory" xml:space="preserve">
+    <value>Target directory</value>
+  </data>
+  <data name="Tools" xml:space="preserve">
+    <value>&amp;Tools</value>
+  </data>
+  <data name="UnableToLoadFeedForApp" xml:space="preserve">
+    <value>Unable to load feed for app entry &apos;{0}&apos;.</value>
+  </data>
+  <data name="UnencryptedSyncServer" xml:space="preserve">
+    <value>Are you sure you want to use an unencrypted connection to a Sync server?
+Encrypted connections use an https:// prefix.</value>
+  </data>
+  <data name="UnpinVersion" xml:space="preserve">
+    <value>&amp;Unpin version</value>
+  </data>
+  <data name="Update" xml:space="preserve">
+    <value>&amp;Update</value>
+  </data>
+  <data name="UpdateAll" xml:space="preserve">
+    <value>&amp;Update all</value>
+  </data>
+  <data name="UpdateAllClean" xml:space="preserve">
+    <value>Update all and &amp;clean</value>
+  </data>
+  <data name="UpdateAllCleanWillRemove" xml:space="preserve">
+    <value>This will automatically remove implementations from the cache that are no longer needed after the update. Continue?
+Important: Applications you have &quot;Run&quot; previously without adding them to &quot;My apps&quot; will also be removed from the cache.  You will need to be online if you decide to run them again.</value>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>&amp;Username:</value>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>&amp;Version:</value>
+  </data>
+  <data name="Working" xml:space="preserve">
+    <value>Working...</value>
+  </data>
+  <data name="ZeroInstallDescription" xml:space="preserve">
+    <value>A decentralised cross-platform software installation system.</value>
+  </data>
+</root>

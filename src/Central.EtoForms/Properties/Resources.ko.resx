@@ -1,0 +1,753 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AllCategories" xml:space="preserve">
+    <value>모든 카테고리</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Arguments" xml:space="preserve">
+    <value>인수:</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>찾아보기</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>취소</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>카테고리</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Category3DGraphics" xml:space="preserve">
+    <value>3D 그래픽</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryAudio" xml:space="preserve">
+    <value>오디오</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryAudioVideo" xml:space="preserve">
+    <value>오디오 및 비디오</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryAudioVideoEditing" xml:space="preserve">
+    <value>오디오 및 비디오 편집</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryDevelopment" xml:space="preserve">
+    <value>개발</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryEducation" xml:space="preserve">
+    <value>교육</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryEmail" xml:space="preserve">
+    <value>이메일</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryFileTools" xml:space="preserve">
+    <value>파일 도구</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryFileTransfer" xml:space="preserve">
+    <value>파일 전송</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryGame" xml:space="preserve">
+    <value>게임</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryGraphics" xml:space="preserve">
+    <value>그래픽</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryNetwork" xml:space="preserve">
+    <value>네트워크</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryOffice" xml:space="preserve">
+    <value>오피스</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryPlayer" xml:space="preserve">
+    <value>미디어 플레이어</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryRasterGraphics" xml:space="preserve">
+    <value>래스터 그래픽</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryScanning" xml:space="preserve">
+    <value>스캔</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryScience" xml:space="preserve">
+    <value>과학</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategorySettings" xml:space="preserve">
+    <value>설정</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategorySystem" xml:space="preserve">
+    <value>시스템</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryUtility" xml:space="preserve">
+    <value>유틸리티</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryVectorGraphics" xml:space="preserve">
+    <value>벡터 그래픽</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryVideo" xml:space="preserve">
+    <value>동영상</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryViewer" xml:space="preserve">
+    <value>뷰어</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryWebBrowser" xml:space="preserve">
+    <value>웹 브라우저</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="ChangeCryptoKeyTitle" xml:space="preserve">
+    <value>암호화 키 변경</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>닫기</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Command" xml:space="preserve">
+    <value>명령어:</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CommandLine" xml:space="preserve">
+    <value>명령줄</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CommandLineHint" xml:space="preserve">
+    <value>사용 가능한 명령어 목록을 보려면 &apos;{0}&apos;을(를) 입력하십시오.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CryptoKey" xml:space="preserve">
+    <value>암호화 키(&amp;K):</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CryptoKeyChangedTitle" xml:space="preserve">
+    <value>암호화 키가 변경되었습니다</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CryptoKeyTitle" xml:space="preserve">
+    <value>암호화 키</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Customize" xml:space="preserve">
+    <value>사용자 지정</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Deploy" xml:space="preserve">
+    <value>배포</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="DeployNotification" xml:space="preserve">
+    <value>이 컴퓨터에 Zero Install을 설치하려면 클릭하세요...</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="DirectoryPath" xml:space="preserve">
+    <value>디렉터리 경로</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Documentation" xml:space="preserve">
+    <value>문서</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="EquivalentCommandLine" xml:space="preserve">
+    <value>이에 상응하는 명령줄</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="ForAllUsers" xml:space="preserve">
+    <value>모든 사용자용</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="ForCurrentUser" xml:space="preserve">
+    <value>현재 사용자용</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="ForgotKey" xml:space="preserve">
+    <value>키를 잊으셨나요?(&amp;F)</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>도움말</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="HiddenCount" xml:space="preserve">
+    <value>({0} 숨김)</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IgnoringDuplicateAppListEntry" xml:space="preserve">
+    <value>&apos;{0}&apos;에 대한 중복 앱 항목을 무시합니다.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IncludeCommandLineApps" xml:space="preserve">
+    <value>명령줄 앱 포함</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Integrate" xml:space="preserve">
+    <value>통합 (시작 메뉴 등)</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Intro" xml:space="preserve">
+    <value>소개 동영상</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroCommonApp" xml:space="preserve">
+    <value>일반적인 앱</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroCommonAppSummary" xml:space="preserve">
+    <value>일반적인 기능을 수행합니다</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroCoolApp" xml:space="preserve">
+    <value>멋진 앱</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroCoolAppSummary" xml:space="preserve">
+    <value>멋진 기능을 수행합니다</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroOtherApp" xml:space="preserve">
+    <value>기타 앱</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroOtherAppSummary" xml:space="preserve">
+    <value>다른 작업을 수행합니다</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroSubtitlesAddApp" xml:space="preserve">
+    <value>마음에 드는 앱이 있다면,
+&quot;내 앱&quot;에 추가하세요.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroSubtitlesCatalogSearch" xml:space="preserve">
+    <value>&quot;카탈로그&quot;에서 앱을 검색하세요...</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroSubtitlesIntegrateApp" xml:space="preserve">
+    <value>앱을 “통합”하여
+시작 메뉴나 바탕 화면에 배치합니다.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroSubtitlesMyApps" xml:space="preserve">
+    <value>여기에서 즐겨찾는 앱 목록을 관리할 수 있습니다.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroSubtitlesRunApp" xml:space="preserve">
+    <value>... 그리고 실행해 보세요!</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroSubtitlesThanks" xml:space="preserve">
+    <value>즐겁게 사용하세요!</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroSubtitlesWelcome" xml:space="preserve">
+    <value>Zero Install을 사용하면 앱을 설치할 필요가 없습니다.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroTitle" xml:space="preserve">
+    <value>시작하기</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroVideo" xml:space="preserve">
+    <value>간단한 소개 동영상</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="LoadingCatalog" xml:space="preserve">
+    <value>서버에서 카탈로그를 불러오는 중...</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="MachineWideMode" xml:space="preserve">
+    <value>전체 시스템 모드</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="ModifyIntegration" xml:space="preserve">
+    <value>통합 수정</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="MyAppsAdd" xml:space="preserve">
+    <value>&quot;내 앱&quot;에 추가</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="MyAppsAdded" xml:space="preserve">
+    <value>&quot;내 앱&quot;에 추가되었습니다.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="MyAppsAddedAndIntegrate" xml:space="preserve">
+    <value>&quot;내 앱&quot;에 추가되었으며 데스크톱 환경에 통합되었습니다.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="NewCryptoKey" xml:space="preserve">
+    <value>새로운 암호화 키:</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Options" xml:space="preserve">
+    <value>옵션</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="OptionsLabel" xml:space="preserve">
+    <value>옵션:</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>비밀번호:</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PinVersion" xml:space="preserve">
+    <value>버전 고정</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PlayAgain" xml:space="preserve">
+    <value>다시 재생</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PortableCreator" xml:space="preserve">
+    <value>휴대용 생성기</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PortableCreatorInfo" xml:space="preserve">
+    <value>여기에서는 USB 메모리 등에서 사용할 수 있는 Zero Install의 휴대용 버전을 생성할 수 있습니다. 대상 저장 장치는 NTFS로 포맷되어 있어야 합니다.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PortableCreatorInfo2" xml:space="preserve">
+    <value>- Zero Install 구성 정보와 캐시된 애플리케이션을 단일 디렉터리에 저장합니다.
+- Zero Install을 통해 실행된 애플리케이션이 자동으로 휴대용 버전으로 변환되지는 않습니다.
+- Zero Install의 휴대용 버전은 데스크톱 통합 기능(예: 시작 메뉴 항목 생성)을 수행할 수 없습니다.
+- 대신 Zero Install Sync를 사용하여 여러 대의 컴퓨터에서 일반 Zero Install을 사용하는 것을 고려해 보십시오.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PortableCreatorTitle" xml:space="preserve">
+    <value>휴대용 생성기</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PortableDirNotEmptyAsk" xml:space="preserve">
+    <value>&apos;{0}&apos; 디렉터리가 비어 있지 않습니다.
+이곳에 Zero Install의 휴대용 버전을 저장하시겠습니까?</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PortableMode" xml:space="preserve">
+    <value>휴대용 모드</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>새로 고침</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="RefreshCatalog" xml:space="preserve">
+    <value>목록 새로 고침</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Reload" xml:space="preserve">
+    <value>새로 고침</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>제거</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="ResetCryptoKeyTitle" xml:space="preserve">
+    <value>암호화 키 재설정</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="ResetLocalDataTitle" xml:space="preserve">
+    <value>로컬 데이터 초기화</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="ResetSyncServerTitle" xml:space="preserve">
+    <value>동기화 서버 재설정</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Run" xml:space="preserve">
+    <value>실행</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="RunWithOptions" xml:space="preserve">
+    <value>옵션을 지정하여 실행</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>검색</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SelfUpdateNotification" xml:space="preserve">
+    <value>클릭하여 Zero Install v{0}(으)로 업데이트하세요...</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="StoreManage" xml:space="preserve">
+    <value>캐시 관리</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Sync" xml:space="preserve">
+    <value>동기화</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncAccountTitle" xml:space="preserve">
+    <value>동기화 계정</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncChangeCryptoKey" xml:space="preserve">
+    <value>암호화 키를 변경하고 싶습니다.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncChangeCryptoKeyWarning" xml:space="preserve">
+    <value>이 프로세스가 실행 중인 동안 다른 컴퓨터에서 Zero Install Sync를 실행해서는 안 됩니다.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncCompleteSetupFirst" xml:space="preserve">
+    <value>먼저 동기화 설정을 완료해야 합니다.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncCredentialsInfo" xml:space="preserve">
+    <value>아래에 Sync 서버의 로그인 정보를 입력해 주십시오:</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncCredentialsInvalid" xml:space="preserve">
+    <value>입력하신 사용자 이름 및/또는 비밀번호가 잘못되었습니다.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncCryptoKeyChanged" xml:space="preserve">
+    <value>암호화 키가 변경되었습니다. 이제 Zero Install Sync를 이미 설정해 둔 다른 모든 컴퓨터에서 새로운 키를 입력해야 합니다.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncCryptoKeyChangedHint" xml:space="preserve">
+    <value>&apos;옵션&apos; 창을 사용하여 다른 컴퓨터에서 키를 입력하십시오. 이 마법사는 초기 변경을 수행하는 데만 필요하므로, 다른 컴퓨터에서는 이 마법사를 사용하지 마십시오.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncCryptoKeyInvalid" xml:space="preserve">
+    <value>입력하신 암호화 키가 잘못되었습니다.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncCustomServer" xml:space="preserve">
+    <value>사용자 지정 서버 사용:</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncCustomServerHelp" xml:space="preserve">
+    <value>나만의 동기화 서버를 설정하려면 어떻게 해야 하나요?</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncExistingCryptoKey" xml:space="preserve">
+    <value>이 컴퓨터 및/또는 다른 컴퓨터에서 이전에 사용했던 암호화 키를 입력해 주십시오:</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncFileShare" xml:space="preserve">
+    <value>Windows 파일 공유 사용:</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncNewCryptoKey" xml:space="preserve">
+    <value>암호화 키는 데이터를 서버로 전송하기 전에 로컬에서 데이터를 암호화하는 데 사용됩니다. 제안된 키를 기록해 두거나 직접 키를 선택하십시오.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncNewCryptoKeyHint" xml:space="preserve">
+    <value>이 키는 비밀로 유지하고, 비밀번호로는 다른 것을 사용하십시오. 이렇게 하면 서버가 해킹당하더라도 아무도 귀하의 데이터에 접근할 수 없습니다.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncOfficialServer" xml:space="preserve">
+    <value>0install.de 서버 사용 (권장)</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncRegister" xml:space="preserve">
+    <value>등록</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncRegisterInfo" xml:space="preserve">
+    <value>브라우저에서 새로운 Sync 계정을 생성하려면 다음 링크를 클릭하세요:</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncRegisterInfo2" xml:space="preserve">
+    <value>계정을 생성하고, 이메일 주소를 인증한 후, 로그인 정보를 확인했다면 &apos;다음&apos;을 클릭하십시오.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncReplaceConfigAsk" xml:space="preserve">
+    <value>동기화 설정을 초기화하고 처음부터 다시 시작하시겠습니까?</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncResetClient" xml:space="preserve">
+    <value>내 로컬 데이터를 교체하고 싶습니다.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncResetClientFinished" xml:space="preserve">
+    <value>로컬 애플리케이션 목록이 초기화되고 있습니다. 이제 Zero Install을 계속 사용할 수 있습니다.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncResetClientWarning" xml:space="preserve">
+    <value>로컬 애플리케이션 목록을 Sync 서버에 저장된 데이터로 대체하려고 합니다. 로컬에서 변경했으나 아직 동기화하지 않은 내용은 모두 사라집니다!</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncResetCryptoKeyWarning" xml:space="preserve">
+    <value>다른 컴퓨터에서 변경한 내용 중 아직 이 컴퓨터와 동기화되지 않은 내용은 모두 사라집니다!</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncResetServer" xml:space="preserve">
+    <value>서버에 저장된 데이터가 손상되었습니다.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncResetServerFinished" xml:space="preserve">
+    <value>서버 데이터가 초기화되고 있습니다. 이제 Zero Install을 계속 사용할 수 있습니다.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncResetServerFinishedHint" xml:space="preserve">
+    <value>또한 Zero Install Sync를 사용 중인 다른 컴퓨터의 로컬 데이터를 초기화할 수도 있습니다.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncResetServerWarning" xml:space="preserve">
+    <value>Sync 서버에 저장된 데이터를 로컬 애플리케이션 목록으로 대체하려고 합니다. 다른 컴퓨터에서 변경했지만 아직 이 컴퓨터와 동기화되지 않은 모든 변경 사항은 사라집니다!</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncResetWelcome" xml:space="preserve">
+    <value>이 마법사는 발생할 수 있는 다양한 동기화 문제를 해결하는 데 도움을 드릴 수 있습니다. 어떤 문제를 해결하시겠습니까?</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncServerDataDamaged" xml:space="preserve">
+    <value>현재 Sync 서버에 저장된 데이터가 손상되었습니다.
+암호화 키를 기억하지 않는다고 선택하면 서버에 저장된 데이터를 교체할 수 있습니다.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncServerInfo" xml:space="preserve">
+    <value>0install.de는 동기화 데이터를 저장할 수 있는 무료 계정을 제공합니다. 모든 데이터는 서버로 전송되기 전에 로컬에서 암호화됩니다. 원하신다면 저장소로 자체 서버를 사용할 수도 있습니다.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncServerTitle" xml:space="preserve">
+    <value>동기화 서버</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncServerType" xml:space="preserve">
+    <value>어떤 서버를 사용하시겠습니까?</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncServerUri" xml:space="preserve">
+    <value>서버 URI</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncSetup" xml:space="preserve">
+    <value>설정(&amp;S)</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncSetupFinished" xml:space="preserve">
+    <value>Zero Install Sync가 이제 설정되어 사용할 준비가 되었습니다. 이 컴퓨터와 동기화를 유지하고자 하는 다른 컴퓨터에서도 이 마법사를 실행하십시오.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncSetupFinishedTitle" xml:space="preserve">
+    <value>동기화 설정 완료</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncSetupFirst" xml:space="preserve">
+    <value>네, 이것이 최초의 컴퓨터입니다.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncSetupQuestion" xml:space="preserve">
+    <value>Zero Install Sync를 위해 설정하는 첫 번째 컴퓨터입니까?</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncSetupSubsequent" xml:space="preserve">
+    <value>아니요, 다른 컴퓨터들은 이미 설정해 두었습니다.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncSetupTitle" xml:space="preserve">
+    <value>동기화 설정</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncSetupWelcome" xml:space="preserve">
+    <value>Zero Install Sync는 사용자의 애플리케이션 목록과 데스크톱 통합 설정을 가져와 다른 컴퓨터로 자동으로 전송합니다.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncTroubleshoot" xml:space="preserve">
+    <value>문제 해결</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncTroubleshootingTitle" xml:space="preserve">
+    <value>동기화 문제 해결</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="TabCatalog" xml:space="preserve">
+    <value>카탈로그</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="TabMyApps" xml:space="preserve">
+    <value>내 앱</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="TargetDirectory" xml:space="preserve">
+    <value>대상 디렉터리</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Tools" xml:space="preserve">
+    <value>도구</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="UnableToLoadFeedForApp" xml:space="preserve">
+    <value>앱 항목 &apos;{0}&apos;의 피드를 불러올 수 없습니다.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="UnencryptedSyncServer" xml:space="preserve">
+    <value>Sync 서버에 대한 암호화되지 않은 연결을 사용하시겠습니까?
+암호화된 연결은 https:// 접두사를 사용합니다.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="UnpinVersion" xml:space="preserve">
+    <value>버전 고정 해제(&amp;U)</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Update" xml:space="preserve">
+    <value>업데이트</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="UpdateAll" xml:space="preserve">
+    <value>모두 업데이트</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="UpdateAllClean" xml:space="preserve">
+    <value>모두 업데이트 및 정리</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="UpdateAllCleanWillRemove" xml:space="preserve">
+    <value>업데이트 후 더 이상 필요하지 않은 구현 항목이 캐시에서 자동으로 삭제됩니다. 계속하시겠습니까?
+중요: 이전에 “내 앱”에 추가하지 않고 “실행”했던 애플리케이션도 캐시에서 삭제됩니다. 해당 앱을 다시 실행하려면 인터넷에 연결되어 있어야 합니다.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>사용자 이름:</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>버전:</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Working" xml:space="preserve">
+    <value>작업 중...</value>
+    <comment>Manually overriden.</comment>
+  </data>
+</root>

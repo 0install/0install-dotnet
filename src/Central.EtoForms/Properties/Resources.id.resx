@@ -1,0 +1,753 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AllCategories" xml:space="preserve">
+    <value>Semua kategori</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Arguments" xml:space="preserve">
+    <value>Argumen:</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>Jelajahi</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Batal</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>Kategori</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Category3DGraphics" xml:space="preserve">
+    <value>Grafik 3D</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryAudio" xml:space="preserve">
+    <value>Audio</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryAudioVideo" xml:space="preserve">
+    <value>Audio &amp; video</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryAudioVideoEditing" xml:space="preserve">
+    <value>Pengeditan audio &amp; video</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryDevelopment" xml:space="preserve">
+    <value>Pengembangan</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryEducation" xml:space="preserve">
+    <value>Pendidikan</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryEmail" xml:space="preserve">
+    <value>Surel</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryFileTools" xml:space="preserve">
+    <value>Alat berkas</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryFileTransfer" xml:space="preserve">
+    <value>Transfer file</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryGame" xml:space="preserve">
+    <value>Permainan</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryGraphics" xml:space="preserve">
+    <value>Grafik</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryNetwork" xml:space="preserve">
+    <value>Jaringan</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryOffice" xml:space="preserve">
+    <value>Office</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryPlayer" xml:space="preserve">
+    <value>Pemutar media</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryRasterGraphics" xml:space="preserve">
+    <value>Grafik raster</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryScanning" xml:space="preserve">
+    <value>Pemindaian</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryScience" xml:space="preserve">
+    <value>Ilmu Pengetahuan</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategorySettings" xml:space="preserve">
+    <value>Pengaturan</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategorySystem" xml:space="preserve">
+    <value>Sistem</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryUtility" xml:space="preserve">
+    <value>Utilitas</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryVectorGraphics" xml:space="preserve">
+    <value>Grafik vektor</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryVideo" xml:space="preserve">
+    <value>Video</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryViewer" xml:space="preserve">
+    <value>Penampil</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryWebBrowser" xml:space="preserve">
+    <value>Peramban web</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="ChangeCryptoKeyTitle" xml:space="preserve">
+    <value>Ubah kunci kripto</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Tutup</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Command" xml:space="preserve">
+    <value>Perintah:</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CommandLine" xml:space="preserve">
+    <value>Baris perintah</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CommandLineHint" xml:space="preserve">
+    <value>Ketik &apos;{0}&apos; untuk melihat daftar perintah yang tersedia.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CryptoKey" xml:space="preserve">
+    <value>&amp;Kunci kripto:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CryptoKeyChangedTitle" xml:space="preserve">
+    <value>Kunci kripto telah diubah</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CryptoKeyTitle" xml:space="preserve">
+    <value>Kunci kripto</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Customize" xml:space="preserve">
+    <value>Sesuaikan</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Deploy" xml:space="preserve">
+    <value>&amp;Pasang</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="DeployNotification" xml:space="preserve">
+    <value>Klik untuk memasang Zero Install di komputer ini...</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="DirectoryPath" xml:space="preserve">
+    <value>Jalur direktori</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Documentation" xml:space="preserve">
+    <value>Dokumentasi</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="EquivalentCommandLine" xml:space="preserve">
+    <value>Baris perintah yang setara</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="ForAllUsers" xml:space="preserve">
+    <value>Untuk semua pengguna</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="ForCurrentUser" xml:space="preserve">
+    <value>Untuk pengguna saat ini</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="ForgotKey" xml:space="preserve">
+    <value>&amp;Lupa kunci</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>Bantuan</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="HiddenCount" xml:space="preserve">
+    <value>({0} tersembunyi)</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IgnoringDuplicateAppListEntry" xml:space="preserve">
+    <value>Mengabaikan entri aplikasi duplikat untuk &apos;{0}&apos;.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IncludeCommandLineApps" xml:space="preserve">
+    <value>Termasuk aplikasi baris perintah</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Integrate" xml:space="preserve">
+    <value>Integrasikan (menu Start, dll.)</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Intro" xml:space="preserve">
+    <value>Video Pengantar</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroCommonApp" xml:space="preserve">
+    <value>Aplikasi umum</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroCommonAppSummary" xml:space="preserve">
+    <value>melakukan hal-hal biasa</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroCoolApp" xml:space="preserve">
+    <value>Aplikasi keren</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroCoolAppSummary" xml:space="preserve">
+    <value>melakukan sesuatu yang keren</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroOtherApp" xml:space="preserve">
+    <value>Aplikasi lain</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroOtherAppSummary" xml:space="preserve">
+    <value>melakukan hal lain</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroSubtitlesAddApp" xml:space="preserve">
+    <value>Jika Anda menyukai sebuah aplikasi,
+tambahkan ke &quot;Aplikasi saya&quot;.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroSubtitlesCatalogSearch" xml:space="preserve">
+    <value>Cari aplikasi di &quot;Katalog&quot;...</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroSubtitlesIntegrateApp" xml:space="preserve">
+    <value>&quot;Integrasikan&quot; sebuah aplikasi untuk menempatkannya
+di menu Start atau di desktop.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroSubtitlesMyApps" xml:space="preserve">
+    <value>Anda dapat mengelola daftar aplikasi favorit Anda di sini.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroSubtitlesRunApp" xml:space="preserve">
+    <value>... dan jalankan!</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroSubtitlesThanks" xml:space="preserve">
+    <value>Selamat bersenang-senang!</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroSubtitlesWelcome" xml:space="preserve">
+    <value>Dengan Zero Install, Anda tidak perlu menginstal aplikasi.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroTitle" xml:space="preserve">
+    <value>Memulai</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroVideo" xml:space="preserve">
+    <value>Video pengenalan singkat</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="LoadingCatalog" xml:space="preserve">
+    <value>Memuat katalog dari server...</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="MachineWideMode" xml:space="preserve">
+    <value>Mode seluruh sistem</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="ModifyIntegration" xml:space="preserve">
+    <value>Ubah integrasi</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="MyAppsAdd" xml:space="preserve">
+    <value>Tambahkan ke &quot;Aplikasi saya&quot;</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="MyAppsAdded" xml:space="preserve">
+    <value>Ditambahkan ke &quot;Aplikasi saya&quot;.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="MyAppsAddedAndIntegrate" xml:space="preserve">
+    <value>Ditambahkan ke &quot;Aplikasi saya&quot; dan terintegrasi dalam lingkungan desktop.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="NewCryptoKey" xml:space="preserve">
+    <value>&amp;Kunci kripto baru:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Options" xml:space="preserve">
+    <value>Opsi</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="OptionsLabel" xml:space="preserve">
+    <value>Opsi:</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Kata sandi:</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PinVersion" xml:space="preserve">
+    <value>&amp;Sematkan versi</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="PlayAgain" xml:space="preserve">
+    <value>Mainkan lagi</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PortableCreator" xml:space="preserve">
+    <value>Pembuat portabel</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PortableCreatorInfo" xml:space="preserve">
+    <value>Di sini Anda dapat membuat versi portabel Zero Install, misalnya untuk digunakan pada flashdisk USB. Media penyimpanan tersebut harus diformat dengan sistem file NTFS.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PortableCreatorInfo2" xml:space="preserve">
+    <value>- Menyimpan konfigurasi Zero Install dan aplikasi yang disimpan dalam cache di dalam satu direktori.
+- Tidak secara otomatis menjadikan aplikasi yang dijalankan melalui Zero Install menjadi portabel juga.
+- Versi portabel Zero Install tidak dapat melakukan integrasi desktop (misalnya, membuat entri menu Start).
+- Pertimbangkan untuk menggunakan Zero Install biasa di beberapa komputer dengan Zero Install Sync sebagai gantinya.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PortableCreatorTitle" xml:space="preserve">
+    <value>Pembuat aplikasi portabel</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PortableDirNotEmptyAsk" xml:space="preserve">
+    <value>Direktori &apos;{0}&apos; tidak kosong.
+Apakah Anda yakin ingin menempatkan versi portabel Zero Install di sana?</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PortableMode" xml:space="preserve">
+    <value>Mode portabel</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Segarkan</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="RefreshCatalog" xml:space="preserve">
+    <value>Segarkan daftar</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Reload" xml:space="preserve">
+    <value>Muat ulang</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Hapus</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="ResetCryptoKeyTitle" xml:space="preserve">
+    <value>Atur ulang kunci kripto</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="ResetLocalDataTitle" xml:space="preserve">
+    <value>Atur ulang data lokal</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="ResetSyncServerTitle" xml:space="preserve">
+    <value>Atur ulang server sinkronisasi</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Run" xml:space="preserve">
+    <value>Jalankan</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="RunWithOptions" xml:space="preserve">
+    <value>Jalankan dengan opsi</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Cari</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SelfUpdateNotification" xml:space="preserve">
+    <value>Klik untuk memperbarui ke Zero Install v{0}...</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="StoreManage" xml:space="preserve">
+    <value>Pengelolaan cache</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Sync" xml:space="preserve">
+    <value>Sinkronisasi</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncAccountTitle" xml:space="preserve">
+    <value>Akun Sinkronisasi</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncChangeCryptoKey" xml:space="preserve">
+    <value>Saya ingin &amp;mengubah kunci kripto saya</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncChangeCryptoKeyWarning" xml:space="preserve">
+    <value>Anda tidak boleh menjalankan Zero Install Sync di komputer lain saat proses ini sedang berjalan.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncCompleteSetupFirst" xml:space="preserve">
+    <value>Anda harus menyelesaikan Pengaturan Sinkronisasi terlebih dahulu.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncCredentialsInfo" xml:space="preserve">
+    <value>Silakan masukkan kredensial login Anda untuk server Sync di bawah ini:</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncCredentialsInvalid" xml:space="preserve">
+    <value>Nama pengguna dan/atau kata sandi yang Anda masukkan salah.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncCryptoKeyChanged" xml:space="preserve">
+    <value>Kunci kripto telah diubah. Sekarang Anda perlu memasukkan kunci baru tersebut di semua komputer lain yang telah Anda konfigurasi untuk Zero Install Sync.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncCryptoKeyChangedHint" xml:space="preserve">
+    <value>Masukkan kunci tersebut di komputer lain melalui jendela &apos;Opsi&apos;. Jangan gunakan wizard ini di sana karena wizard ini hanya diperlukan untuk melakukan perubahan awal.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncCryptoKeyInvalid" xml:space="preserve">
+    <value>Kunci kripto yang Anda masukkan salah.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncCustomServer" xml:space="preserve">
+    <value>Gunakan server khusus:</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncCustomServerHelp" xml:space="preserve">
+    <value>Bagaimana cara mengatur server Sync saya sendiri?</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncExistingCryptoKey" xml:space="preserve">
+    <value>Silakan masukkan kunci kripto yang sebelumnya Anda gunakan di komputer ini dan/atau komputer lain:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncFileShare" xml:space="preserve">
+    <value>Gunakan berbagi file Windows:</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncNewCryptoKey" xml:space="preserve">
+    <value>Kunci kripto digunakan untuk mengenkripsi data Anda secara lokal sebelum mengirimkannya ke server. Tuliskan kunci yang disarankan atau pilih kunci Anda sendiri.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncNewCryptoKeyHint" xml:space="preserve">
+    <value>Jaga kerahasiaan kunci ini dan gunakan kata sandi yang berbeda. Dengan cara ini, tidak ada yang dapat mengakses data Anda, bahkan jika server diretas.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncOfficialServer" xml:space="preserve">
+    <value>Gunakan server 0install.de (disarankan)</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncRegister" xml:space="preserve">
+    <value>Daftar</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncRegisterInfo" xml:space="preserve">
+    <value>Klik tautan berikut untuk membuat akun Sync baru di browser Anda:</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncRegisterInfo2" xml:space="preserve">
+    <value>Setelah Anda membuat akun, memverifikasi alamat email, dan mencatat kredensial login Anda, klik &apos;Selanjutnya&apos;.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncReplaceConfigAsk" xml:space="preserve">
+    <value>Apakah Anda ingin mengatur ulang pengaturan Sinkronisasi dan memulai dari awal?</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncResetClient" xml:space="preserve">
+    <value>Saya ingin mengganti data lokal saya</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncResetClientFinished" xml:space="preserve">
+    <value>Daftar aplikasi lokal sedang diatur ulang. Anda sekarang dapat melanjutkan penggunaan Zero Install.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncResetClientWarning" xml:space="preserve">
+    <value>Anda akan mengganti daftar aplikasi lokal Anda dengan data yang tersimpan di server Sync. Setiap perubahan yang telah Anda buat secara lokal tetapi belum disinkronkan akan hilang!</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncResetCryptoKeyWarning" xml:space="preserve">
+    <value>Setiap perubahan yang telah Anda lakukan di komputer lain tetapi belum disinkronkan dengan komputer ini akan hilang!</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncResetServer" xml:space="preserve">
+    <value>Data yang disimpan di server rusak</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncResetServerFinished" xml:space="preserve">
+    <value>Data server sedang diatur ulang. Anda sekarang dapat melanjutkan penggunaan Zero Install.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncResetServerFinishedHint" xml:space="preserve">
+    <value>Anda mungkin juga ingin mengatur ulang data lokal pada komputer lain yang Anda gunakan dengan Zero Install Sync.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncResetServerWarning" xml:space="preserve">
+    <value>Anda akan mengganti data yang tersimpan di server Sync dengan daftar aplikasi lokal Anda. Setiap perubahan yang telah Anda lakukan di komputer lain tetapi belum disinkronkan dengan komputer ini akan hilang!</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncResetWelcome" xml:space="preserve">
+    <value>Wizard ini dapat membantu Anda mengatasi sejumlah masalah sinkronisasi yang mungkin terjadi. Masalah apa yang ingin Anda selesaikan?</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncServerDataDamaged" xml:space="preserve">
+    <value>Data yang saat ini tersimpan di server Sync rusak.
+Anda dapat mengganti data yang tersimpan di server dengan memilih opsi bahwa Anda tidak mengingat kunci kripto.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncServerInfo" xml:space="preserve">
+    <value>0install.de menyediakan akun gratis untuk menyimpan data Sync. Semua data dienkripsi secara lokal sebelum dikirim ke server. Anda dapat menggunakan server Anda sendiri untuk penyimpanan jika diinginkan.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncServerTitle" xml:space="preserve">
+    <value>Server Sinkronisasi</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncServerType" xml:space="preserve">
+    <value>Server mana yang ingin Anda gunakan?</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncServerUri" xml:space="preserve">
+    <value>URI server</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncSetup" xml:space="preserve">
+    <value>Pengaturan</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncSetupFinished" xml:space="preserve">
+    <value>Zero Install Sync kini telah disiapkan dan siap digunakan. Jalankan wizard ini pada komputer lain mana pun yang ingin Anda sinkronkan dengan komputer ini.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncSetupFinishedTitle" xml:space="preserve">
+    <value>Pengaturan Sinkronisasi selesai</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncSetupFirst" xml:space="preserve">
+    <value>Ya, ini adalah komputer pertama</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncSetupQuestion" xml:space="preserve">
+    <value>Apakah ini komputer pertama yang Anda konfigurasi untuk Zero Install Sync?</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncSetupSubsequent" xml:space="preserve">
+    <value>Tidak, saya sudah mengkonfigurasi komputer lain</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncSetupTitle" xml:space="preserve">
+    <value>Pengaturan Sinkronisasi</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncSetupWelcome" xml:space="preserve">
+    <value>Zero Install Sync mengambil daftar aplikasi dan integrasi desktop Anda, lalu secara otomatis mentransfernya ke komputer Anda yang lain.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncTroubleshoot" xml:space="preserve">
+    <value>Pemecahan masalah</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncTroubleshootingTitle" xml:space="preserve">
+    <value>Pemecahan masalah sinkronisasi</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="TabCatalog" xml:space="preserve">
+    <value>Katalog</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="TabMyApps" xml:space="preserve">
+    <value>Aplikasi saya</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="TargetDirectory" xml:space="preserve">
+    <value>Direktori tujuan</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Tools" xml:space="preserve">
+    <value>Alat</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="UnableToLoadFeedForApp" xml:space="preserve">
+    <value>Tidak dapat memuat feed untuk entri aplikasi &apos;{0}&apos;.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="UnencryptedSyncServer" xml:space="preserve">
+    <value>Apakah Anda yakin ingin menggunakan koneksi yang tidak terenkripsi ke server Sync?
+Koneksi terenkripsi menggunakan awalan https://.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="UnpinVersion" xml:space="preserve">
+    <value>&amp;Lepas sematan versi</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Update" xml:space="preserve">
+    <value>&amp;Perbarui</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="UpdateAll" xml:space="preserve">
+    <value>Perbarui semuanya</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="UpdateAllClean" xml:space="preserve">
+    <value>Perbarui semua dan bersihkan</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="UpdateAllCleanWillRemove" xml:space="preserve">
+    <value>Ini akan secara otomatis menghapus implementasi dari cache yang tidak lagi diperlukan setelah pembaruan. Lanjutkan?
+Penting: Aplikasi yang sebelumnya Anda &quot;Jalankan&quot; tanpa menambahkannya ke &quot;Aplikasi saya&quot; juga akan dihapus dari cache. Anda harus terhubung ke internet jika ingin menjalankannya kembali.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>Nama pengguna:</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>Versi:</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Working" xml:space="preserve">
+    <value>Dalam proses...</value>
+    <comment>Manually overriden.</comment>
+  </data>
+</root>
