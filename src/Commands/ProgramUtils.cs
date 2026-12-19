@@ -405,7 +405,7 @@ public static class ProgramUtils
         {
             Log.Info($"Redirecting to Zero Install instance at: {installLocation}");
             handler.DisableUI();
-            return (ExitCode)ProcessUtils.Assembly(Paths.Combine(installLocation, exeName), args).Run();
+            return (ExitCode)ProcessUtils.Assembly(Paths.Combine(ZeroInstallDeployment.GetBinaryDir(installLocation), exeName), args).Run();
         }
         else return null;
     }
