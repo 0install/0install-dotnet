@@ -114,8 +114,24 @@ public static class ZeroInstallDeployment
     public static void SetPortable(string deploymentPath, bool portable, bool appBundle)
     {
         string flagPath = GetPortableFlagPath(deploymentPath, appBundle);
-        if (portable) FileUtils.Touch(flagPath);
+        if (portable)
+        {
+            if (appBundle) RemoveCodeSignature(deploymentPath);
+            FileUtils.Touch(flagPath);
+        }
         else File.Delete(flagPath);
+    }
+
+    /// <summary>
+    /// Removes code signing and notarization files from a macOS app bundle, if present.
+    /// </summary>
+    private static void RemoveCodeSignature(string bundlePath)
+    {
+        string signatureDir = Paths.Combine(bundlePath, "Contents", "_CodeSignature");
+        if (Directory.Exists(signatureDir)) Directory.Delete(signatureDir, recursive: true);
+
+        string notarizationTicketPath = Paths.Combine(bundlePath, "Contents", "CodeResources");
+        if (File.Exists(notarizationTicketPath)) File.Delete(notarizationTicketPath);
     }
 
     private static string GetPortableFlagPath(string deploymentPath, bool appBundle)
