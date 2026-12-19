@@ -127,8 +127,7 @@ public static class ZeroInstallInstance
     /// Indicates whether the current Zero Install instance is integrated into the desktop environment.
     /// </summary>
     public static bool IsIntegrated
-        => (WindowsUtils.IsWindows || UnixUtils.IsUnix && !UnixUtils.IsMacOSX)
-        && IsAtRegisteredLocation
+        => IsAtRegisteredLocation
         && !IsLibraryMode;
 
     /// <summary>
