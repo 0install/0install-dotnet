@@ -1,10 +1,12 @@
 // Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
+using NanoByte.Common.Native;
 using ZeroInstall.DesktopIntegration;
 using ZeroInstall.DesktopIntegration.AccessPoints;
 using ZeroInstall.DesktopIntegration.ViewModel;
 using ZeroInstall.Services.Feeds;
+using ZeroInstall.Store.Implementations;
 
 namespace ZeroInstall.Commands.Desktop;
 
@@ -128,6 +130,20 @@ public class IntegrateApp : AppCommand
         if (integrationManager == null) throw new ArgumentNullException(nameof(integrationManager));
         if (interfaceUri == null) throw new ArgumentNullException(nameof(interfaceUri));
         #endregion
+
+        if (integrationManager.AppList.ContainsEntry(interfaceUri) && ZeroInstallInstance.IsLibraryMode && Handler.IsGui)
+        {
+            Log.Info("Modifying existing integration; running automatic store audit because users can't trigger it themselves in library mode");
+            Handler.Background = false; // Must be set before any other network/IO operations have triggered the UI
+            try
+            {
+                ImplementationStore.Audit(Handler);
+            }
+            catch (NotAdminException)
+            {
+                Log.Info("Skipping automatic store audit because of missing admin rights");
+            }
+        }
 
         var appEntry = base.GetAppEntry(integrationManager, ref interfaceUri);
         var feed = FeedManager.GetFresh(interfaceUri);
