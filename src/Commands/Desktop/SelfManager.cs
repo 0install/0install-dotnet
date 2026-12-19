@@ -4,6 +4,7 @@
 using NanoByte.Common.Native;
 using ZeroInstall.Store;
 using ZeroInstall.Store.Deployment;
+using ZeroInstall.Store.Manifests;
 
 #if NET
 using System.Runtime.Versioning;
@@ -100,6 +101,10 @@ public partial class SelfManager : ManagerBase
                 if (Portable) ZeroInstallDeployment.SetPortable(TargetDir, true, appBundle: ZeroInstallInstance.IsAppBundle);
                 deployDir.Commit();
                 clearDir.Commit();
+
+                // Files that are not listed in the app bundle's code signature break it
+                if (ZeroInstallInstance.IsAppBundle && !Portable)
+                    File.Delete(Paths.Combine(TargetDir, Manifest.ManifestFile));
             }
 
             if (!Portable)

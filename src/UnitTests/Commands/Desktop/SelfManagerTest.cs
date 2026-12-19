@@ -288,6 +288,33 @@ public class SelfManagerTest : DirectoryOperationTestBase
         File.Exists(InTarget(Locations.PortableFlagName)).Should().BeFalse();
     }
 
+    [Fact]
+    public void DeployNonPortableAppBundle()
+    {
+        Assert.SkipUnless(UnixUtils.IsMacOSX, "Tests macOS app bundles");
+
+        string targetDir = DeployAppBundle();
+
+        File.Exists(Path.Combine(targetDir, "Contents", "Info.plist")).Should().BeTrue();
+        File.Exists(Path.Combine(targetDir, Manifest.ManifestFile)).Should().BeFalse(because: "A manifest file would break the app bundle's code signature.");
+    }
+
+    /// <summary>
+    /// Turns the deployment source into an app bundle and deploys it to a target ending with <c>.app</c>.
+    /// </summary>
+    private string DeployAppBundle()
+    {
+        string binaryDir = Path.Combine(TempDir, "Contents", "MacOS");
+        Directory.CreateDirectory(binaryDir);
+        FileUtils.Touch(Path.Combine(TempDir, "Contents", "Info.plist"));
+        Locations.OverrideInstallBase(binaryDir);
+
+        string targetDir = Path.Combine(_targetParent, "target.app");
+        using var manager = new TestSelfManager(targetDir, new SilentTaskHandler());
+        manager.Deploy();
+        return targetDir;
+    }
+
     [Fact, UnsupportedOSPlatform("windows")]
     public void DeployExecutableAndSymlink()
     {
