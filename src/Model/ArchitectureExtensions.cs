@@ -14,8 +14,9 @@ public static class ArchitectureExtensions
         /// Determines whether an implementation for <paramref name="architecture"/> can run on <paramref name="target"/>.
         /// </summary>
         public bool RunsOn(Architecture target)
-            => architecture.OS.RunsOn(target.OS) && architecture.Cpu.RunsOn(target.Cpu)
-            || architecture is {Cpu: >= Cpu.I386 and <= Cpu.X64} && target is {Cpu: Cpu.AArch64, OS: OS.Windows or OS.MacOSX}; // x86/64 emulation on ARM
+            => architecture.OS.RunsOn(target.OS)
+            && (architecture.Cpu.RunsOn(target.Cpu)
+             || architecture.Cpu is >= Cpu.I386 and <= Cpu.X64 && target is {Cpu: Cpu.AArch64, OS: OS.Windows or OS.MacOSX}); // x86/64 emulation on ARM
     }
 
     extension(OS os)

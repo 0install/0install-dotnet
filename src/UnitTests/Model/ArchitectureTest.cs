@@ -30,8 +30,16 @@ public class ArchitectureTest
         // Windows/macOS ARM x86/x64 emulation
         new Architecture(OS.Windows, Cpu.I486).RunsOn(new Architecture(OS.Windows, Cpu.AArch64)).Should().BeTrue();
         new Architecture(OS.Windows, Cpu.X64).RunsOn(new Architecture(OS.Windows, Cpu.AArch64)).Should().BeTrue();
-        new Architecture(OS.Windows, Cpu.I486).RunsOn(new Architecture(OS.MacOSX, Cpu.AArch64)).Should().BeTrue();
-        new Architecture(OS.Windows, Cpu.X64).RunsOn(new Architecture(OS.MacOSX, Cpu.AArch64)).Should().BeTrue();
+        new Architecture(OS.MacOSX, Cpu.I686).RunsOn(new Architecture(OS.MacOSX, Cpu.AArch64)).Should().BeTrue();
+        new Architecture(OS.MacOSX, Cpu.X64).RunsOn(new Architecture(OS.MacOSX, Cpu.AArch64)).Should().BeTrue();
+        new Architecture(OS.Darwin, Cpu.X64).RunsOn(new Architecture(OS.MacOSX, Cpu.AArch64)).Should().BeTrue();
+        new Architecture(OS.All, Cpu.X64).RunsOn(new Architecture(OS.MacOSX, Cpu.AArch64)).Should().BeTrue();
+
+        // Emulation does not bridge operating systems
+        new Architecture(OS.Windows, Cpu.I486).RunsOn(new Architecture(OS.MacOSX, Cpu.AArch64)).Should().BeFalse();
+        new Architecture(OS.Windows, Cpu.X64).RunsOn(new Architecture(OS.MacOSX, Cpu.AArch64)).Should().BeFalse();
+        new Architecture(OS.Darwin, Cpu.X64).RunsOn(new Architecture(OS.Windows, Cpu.AArch64)).Should().BeFalse();
+        new Architecture(OS.Linux, Cpu.X64).RunsOn(new Architecture(OS.Linux, Cpu.AArch64)).Should().BeFalse();
     }
 
     [Fact]
