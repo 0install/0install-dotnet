@@ -97,7 +97,6 @@ public partial class SelfManager : ManagerBase
                 using var deployDir = new DeployDirectory(ZeroInstallInstance.DeploymentRoot, newManifest, TargetDir, Handler);
                 deployDir.Stage();
                 clearDir.Stage();
-                // Pass the layout explicitly, since staged files (e.g., Info.plist) are not at their final paths yet
                 if (Portable) ZeroInstallDeployment.SetPortable(TargetDir, true, appBundle: ZeroInstallInstance.IsAppBundle);
                 deployDir.Commit();
                 clearDir.Commit();
