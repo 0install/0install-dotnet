@@ -143,18 +143,36 @@ partial class Self
 
         private void RestartCentral(string targetDir)
         {
-            if (!WindowsUtils.IsWindows) return;
-
-            var startInfo = new ProcessStartInfo(Paths.Combine(targetDir, "ZeroInstall.exe"));
+            var startInfo = new ProcessStartInfo(Paths.Combine(
+                ZeroInstallDeployment.GetBinaryDir(targetDir),
+                WindowsUtils.IsWindows ? "ZeroInstall.exe" : "ZeroInstall"));
             if (!File.Exists(startInfo.FileName)) return;
 
-            if (_machineWide && WindowsUtils.HasUac)
+            if (UnixUtils.IsUnix)
+            {
+                if (!UnixUtils.HasGui) return;
+                if (OSUtils.IsAdmin)
+                {
+                    Log.Info("Not restarting Central, since it would run as root");
+                    return;
+                }
+            }
+            else if (_machineWide && WindowsUtils.HasUac)
             {
                 // Use indirection via explorer.exe to de-elevate
                 startInfo = new("explorer.exe", startInfo.FileName.EscapeArgument()) {UseShellExecute = false};
             }
 
-            startInfo.Start();
+            try
+            {
+                startInfo.Start();
+            }
+            #region Error handling
+            catch (IOException ex)
+            {
+                Log.Warn("Failed to restart Central", ex);
+            }
+            #endregion
         }
     }
 }
