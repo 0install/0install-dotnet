@@ -47,18 +47,17 @@ public abstract class ManagerBase(ITaskHandler handler, bool machineWide) : IDis
         if (Locations.IsPortable)
             name += $"-{Locations.PortableBase.ToLowerInvariant().GetStableHashCode()}";
 
-#if NETFRAMEWORK
         if (MachineWide)
         {
+#if NETFRAMEWORK
             var mutexSecurity = new MutexSecurity();
             mutexSecurity.AddAccessRule(new(new SecurityIdentifier(WellKnownSidType.WorldSid, null), MutexRights.FullControl, AccessControlType.Allow));
             _mutex = new(false, $@"Global\{name}", out _, mutexSecurity);
-        }
-        else
+#else
+            _mutex = new(false, name, new NamedWaitHandleOptions {CurrentUserOnly = false, CurrentSessionOnly = false}, out _);
 #endif
-        {
-            _mutex = new(false, name);
         }
+        else _mutex = new(false, name);
 
         _mutex.WaitOne(Handler.CancellationToken, millisecondsTimeout: 2000);
     }
