@@ -143,18 +143,42 @@ partial class Self
 
         private void RestartCentral(string targetDir)
         {
-            if (!WindowsUtils.IsWindows) return;
+            var startInfo = new ProcessStartInfo(Paths.Combine(
+                ZeroInstallDeployment.GetBinaryDir(targetDir),
+                WindowsUtils.IsWindows ? "ZeroInstall.exe" : "ZeroInstall"));
 
-            var startInfo = new ProcessStartInfo(Paths.Combine(targetDir, "ZeroInstall.exe"));
             if (!File.Exists(startInfo.FileName)) return;
 
-            if (_machineWide && WindowsUtils.HasUac)
+            if (_machineWide)
             {
-                // Use indirection via explorer.exe to de-elevate
-                startInfo = new("explorer.exe", startInfo.FileName.EscapeArgument()) {UseShellExecute = false};
+                if (WindowsUtils.IsWindows && WindowsUtils.HasUac)
+                {
+                    // Use indirection via explorer.exe to de-elevate
+                    startInfo = new("explorer.exe", startInfo.FileName.EscapeArgument()) {UseShellExecute = false};
+                }
+                else
+                {
+                    Log.Info("Not restarting Central, since it would run as admin");
+                    return;
+                }
             }
 
-            startInfo.Start();
+            if (UnixUtils.IsMacOSX && ZeroInstallDeployment.UsesAppBundleLayout(targetDir))
+            {
+                // Use LaunchServices so the app gets focus
+                startInfo = new("open", new[] {"-n", targetDir}.JoinEscapeArguments()) {UseShellExecute = false};
+            }
+
+            try
+            {
+                startInfo.Start();
+            }
+            #region Error handling
+            catch (IOException ex)
+            {
+                Log.Warn("Failed to restart Central", ex);
+            }
+            #endregion
         }
     }
 }
