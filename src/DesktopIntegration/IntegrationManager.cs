@@ -25,17 +25,6 @@ public class IntegrationManager : IntegrationManagerBase
     /// The name of the cross-process mutex used to signal that a desktop integration process class is currently active.
     /// </summary>
     protected override string MutexName => "ZeroInstall.DesktopIntegration";
-
-    /// <summary>
-    /// The window message ID (for use with <see cref="WindowsUtils.BroadcastMessage"/>) that signals integration changes to interested observers.
-    /// </summary>
-    public static readonly int ChangedWindowMessageID;
-
-    static IntegrationManager()
-    {
-        if (WindowsUtils.IsWindows)
-            ChangedWindowMessageID = WindowsUtils.RegisterWindowMessage("ZeroInstall.DesktopIntegration");
-    }
     #endregion
 
     /// <summary>
@@ -131,7 +120,6 @@ public class IntegrationManager : IntegrationManagerBase
         };
 
         AppList.Entries.Add(appEntry);
-        _appListChanged = true;
 
         WriteAppDir(appEntry);
         return appEntry;
@@ -173,7 +161,6 @@ public class IntegrationManager : IntegrationManagerBase
 
         var appEntry = prototype.Clone();
         AppList.Entries.Add(appEntry);
-        _appListChanged = true;
 
         WriteAppDir(appEntry);
 
@@ -201,7 +188,6 @@ public class IntegrationManager : IntegrationManagerBase
         }
 
         AppList.Entries.Remove(appEntry);
-        _appListChanged = true;
     }
 
     /// <inheritdoc/>
@@ -263,7 +249,7 @@ public class IntegrationManager : IntegrationManagerBase
 
         // Check if any access points are truly new, rather than just re-applying exist ones
         if (!accessPoints.All(appEntry.AccessPoints.Entries.Contains))
-            _appListChanged = _integrationChanged = true;
+            _integrationChanged = true;
 
         var iconStore = IconStores.DesktopIntegration(Config, Handler, MachineWide);
 
@@ -344,7 +330,7 @@ public class IntegrationManager : IntegrationManagerBase
         foreach (var accessPoint in accessPoints)
         {
             accessPoint.Unapply(appEntry, MachineWide);
-            _appListChanged = _integrationChanged = true;
+            _integrationChanged = true;
         }
 
         // Remove the access points from the AppList
@@ -372,7 +358,6 @@ public class IntegrationManager : IntegrationManagerBase
     #endregion
 
     #region Finish
-    private bool _appListChanged;
     private bool _integrationChanged;
 
     /// <inheritdoc/>
@@ -382,20 +367,13 @@ public class IntegrationManager : IntegrationManagerBase
         // Retry to handle race conditions with read-only access to the file
         ExceptionUtils.Retry<IOException>(() => AppList.SaveXml(AppListPath));
 
-        if (!Locations.IsPortable)
+        if (_integrationChanged && !Locations.IsPortable)
         {
-            if (WindowsUtils.IsWindows)
-            {
-                if (_appListChanged) WindowsUtils.BroadcastMessage(ChangedWindowMessageID);
-                if (_integrationChanged) WindowsUtils.NotifyAssocChanged();
-            }
-            else if (_integrationChanged)
-            {
-                if (UnixUtils.IsMacOSX) MacOS.DesktopEntry.UpdateDatabases(MachineWide);
-                else if (UnixUtils.IsUnix) Unix.FreeDesktop.UpdateDatabases(MachineWide);
-            }
+            if (WindowsUtils.IsWindows) WindowsUtils.NotifyAssocChanged();
+            else if (UnixUtils.IsMacOSX) MacOS.DesktopEntry.UpdateDatabases(MachineWide);
+            else if (UnixUtils.IsUnix) Unix.FreeDesktop.UpdateDatabases(MachineWide);
         }
-        _appListChanged = _integrationChanged = false;
+        _integrationChanged = false;
     }
     #endregion
 
