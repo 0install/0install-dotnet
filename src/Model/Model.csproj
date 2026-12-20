@@ -25,7 +25,7 @@
 
   <!-- Dependencies -->
   <ItemGroup>
-    <PackageReference Include="NanoByte.Common" Version="3.8.1" />
+    <PackageReference Include="NanoByte.Common" Version="3.8.2" />
     <PackageReference Include="Generator.Equals.Runtime" Version="3.3.0" />
   </ItemGroup>
 
