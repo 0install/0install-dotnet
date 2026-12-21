@@ -1,7 +1,6 @@
 // Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
-using System.Diagnostics;
 using NanoByte.Common.Dispatch;
 using ZeroInstall.Model.Selection;
 using ZeroInstall.Services.Native;
@@ -93,8 +92,18 @@ public static class SolverUtils
         if (from == null) throw new ArgumentNullException(nameof(from));
         #endregion
 
-        Debug.Assert(requirements.Command != null);
-        var command = from[requirements.Command];
+        string? commandName = requirements.Command;
+        if (string.IsNullOrEmpty(commandName)) return null;
+
+        // Handle legacy launch commands
+        var command = from.GetCommand(commandName);
+        if (command == null)
+        {
+            if (commandName == Command.NameRun && from.Main != null)
+                command = new() {Name = commandName, Path = from.Main};
+            else if (commandName == Command.NameTest && from.SelfTest != null)
+                command = new() {Name = commandName, Path = from.SelfTest};
+        }
         if (command == null) return null;
 
         var newCommand = new Command
