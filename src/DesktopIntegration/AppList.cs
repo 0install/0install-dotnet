@@ -122,16 +122,17 @@ public sealed partial class AppList : XmlUnknown, ICloneable<AppList>
         if (string.IsNullOrEmpty(aliasName)) throw new ArgumentNullException(nameof(aliasName));
         #endregion
 
+        (AppAlias, AppEntry)? inexactMatch = null;
         foreach (var appEntry in Entries)
         {
             if (appEntry.AccessPoints == null) continue;
             foreach (var alias in appEntry.AccessPoints.Entries.OfType<AppAlias>())
             {
-                if (alias.Name == aliasName)
-                    return (alias, appEntry);
+                if (alias.Name == aliasName) return (alias, appEntry);
+                if (StringUtils.EqualsIgnoreCase(alias.Name, aliasName)) inexactMatch ??= (alias, appEntry);
             }
         }
-        return null;
+        return inexactMatch;
     }
 
     /// <summary>
