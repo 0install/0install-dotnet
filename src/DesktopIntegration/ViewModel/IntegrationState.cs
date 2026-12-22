@@ -63,7 +63,7 @@ public partial class IntegrationState
     /// Checks whether <see cref="ApplyChanges"/> would run into a conflict, without changing anything on the system.
     /// </summary>
     /// <exception cref="ConflictException">One or more of the new <see cref="AccessPoints.AccessPoint"/>s would cause a conflict with the existing <see cref="AccessPoints.AccessPoint"/>s in <see cref="IIntegrationManager.AppList"/>.</exception>
-    /// <exception cref="InvalidDataException">An <see cref="AccessPoints.AccessPoint"/> reference to a <see cref="Capability"/> is invalid.</exception>
+    /// <exception cref="InvalidDataException">An <see cref="AccessPoints.AccessPoint"/> reference to a <see cref="Capability"/> is invalid or a new <see cref="AccessPoints.CommandAccessPoint"/> has a name that is not allowed.</exception>
     public void CheckForConflicts()
     {
         var (toAdd, toRemove) = CollectChanges();
@@ -79,9 +79,33 @@ public partial class IntegrationState
             appEntry.AccessPoints?.Entries.Remove(toRemove);
 
             appList.CheckForConflicts(toAdd, appEntry);
+            ValidateNames(toAdd);
         }
         #region Error handling
         catch (KeyNotFoundException ex)
+        {
+            // Wrap exception since only certain exception types are allowed
+            throw new InvalidDataException(ex.Message, ex);
+        }
+        #endregion
+    }
+
+    /// <summary>
+    /// Ensures that all names can be used for files, like <see cref="AccessPoints.AccessPoint.Apply"/> does.
+    /// </summary>
+    /// <exception cref="InvalidDataException">A name is not allowed.</exception>
+    private static void ValidateNames(IEnumerable<AccessPoints.AccessPoint> accessPoints)
+    {
+        try
+        {
+            foreach (var accessPoint in accessPoints.OfType<AccessPoints.CommandAccessPoint>())
+            {
+                SafeName.Validate(accessPoint.Name);
+                if (accessPoint is AccessPoints.MenuEntry {Category: {Length: > 0} category}) SafeName.ValidatePath(category);
+            }
+        }
+        #region Error handling
+        catch (IOException ex)
         {
             // Wrap exception since only certain exception types are allowed
             throw new InvalidDataException(ex.Message, ex);

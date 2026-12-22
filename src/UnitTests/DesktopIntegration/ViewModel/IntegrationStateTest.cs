@@ -104,6 +104,32 @@ public sealed class IntegrationStateTest : TestWithRedirect
         state.CheckForConflicts();
     }
 
+    [Theory, InlineData("my/alias"), InlineData("con"), InlineData("0install")]
+    public void CheckForConflictsInvalidName(string name)
+    {
+        var (_, state) = AddApp(FeedTest.Test1Uri, "App1");
+        state.Aliases.Add(new AppAlias {Name = name});
+
+        state.Invoking(x => x.CheckForConflicts()).Should().Throw<InvalidDataException>();
+    }
+
+    [Fact]
+    public void CheckForConflictsInvalidCategory()
+    {
+        var (_, state) = AddApp(FeedTest.Test1Uri, "App1");
+        state.MenuEntries.Add(new MenuEntry {Name = "App1", Category = "a//b"});
+
+        state.Invoking(x => x.CheckForConflicts()).Should().Throw<InvalidDataException>();
+    }
+
+    [Fact]
+    public void CheckForConflictsIgnoresInvalidNameOfUnchangedAccessPoint()
+    {
+        var (_, state) = AddApp(FeedTest.Test1Uri, "App1", new AppAlias {Name = "my;alias"});
+
+        state.CheckForConflicts();
+    }
+
     [Fact]
     public void CheckForConflictsInvalidCapabilityReference()
     {
