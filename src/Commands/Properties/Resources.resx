@@ -544,6 +544,9 @@ You may redistribute copies of this program under the terms of the GNU Lesser Ge
   <data name="MyApps" xml:space="preserve">
     <value>My applications</value>
   </data>
+  <data name="NamedAppAsTarget" xml:space="preserve">
+    <value>'{0}' is a named app. Please specify the interface URI of the app you wish to add instead.</value>
+  </data>
   <data name="NamedAppMissingRequirements" xml:space="preserve">
     <value>The named app '{0}' does not specify any requirements.</value>
   </data>
@@ -551,7 +554,7 @@ You may redistribute copies of this program under the terms of the GNU Lesser Ge
     <value>Please use the GUI version of Zero Install for this feature.</value>
   </data>
   <data name="NoAddCommandWithoutAlias" xml:space="preserve">
-    <value>{0} may only be specified together with an alias name.</value>
+    <value>{0} may only be specified together with an app name.</value>
   </data>
   <data name="NoCustomizeSelectionsInCli" xml:space="preserve">
     <value>The graphical policy editor is not available in command-line mode.</value>
