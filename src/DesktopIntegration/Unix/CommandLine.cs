@@ -50,7 +50,7 @@ internal static class CommandLine
     /// <param name="verb">The verb to run.</param>
     /// <returns>The arguments, with <see cref="Item"/> in place of the file or URL to be opened.</returns>
     public static IReadOnlyList<string> GetRunArguments(FeedTarget target, Verb verb)
-        => [..GetRunArguments(target.Uri, verb.Command), ..GetVerbArguments(verb)];
+        => [..GetRunArguments(target.Uri, target.GetExplicitCommand(verb.Command)), ..GetVerbArguments(verb)];
 
     private static IEnumerable<string> GetVerbArguments(Verb verb)
     {

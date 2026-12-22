@@ -182,7 +182,7 @@ public static class DesktopEntry
     {
         var dict = PropertyList.Dict();
         dict["Label"] = GetAutoStartLabel(autoStart);
-        dict["ProgramArguments"] = CommandLine.GetRunArguments(target.Uri, autoStart.Command).Prepend(CommandLine.GetLauncher(gui: true)).ToList();
+        dict["ProgramArguments"] = CommandLine.GetRunArguments(target.Uri, target.GetExplicitCommand(autoStart.Command)).Prepend(CommandLine.GetLauncher(gui: true)).ToList();
         dict["RunAtLoad"] = true;
         dict["ProcessType"] = "Interactive";
         dict[AutoStartMarker] = true;

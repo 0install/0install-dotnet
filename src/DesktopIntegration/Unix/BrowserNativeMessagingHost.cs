@@ -56,7 +56,7 @@ public static class BrowserNativeMessagingHost
 
             // Native messaging manifests cannot specify command-line arguments
             string scriptPath = GetScriptPath(browser, capability.Name, machineWide);
-            Write(scriptPath, GetScript(target.Uri, capability.Command), executable: true);
+            Write(scriptPath, GetScript(target.Uri, target.GetExplicitCommand(capability.Command)), executable: true);
 
             var manifest = BrowserNativeMessagingManifest.For(
                 browser,

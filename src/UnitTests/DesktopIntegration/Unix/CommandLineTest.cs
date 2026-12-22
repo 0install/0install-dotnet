@@ -32,6 +32,11 @@ public class CommandLineTest
         => GetExec(new() {Name = Verb.NameOpen}).Should().Be("run http://example.com/a.xml %f");
 
     [Fact]
+    public void VerbForNamedAppWithoutCommand()
+        => CommandLine.GetRunArguments(new FeedTarget(FeedUri.FromPetName("test"), Fake.Feed), new Verb {Name = Verb.NameOpen}).ToExec("%f")
+                      .Should().Be("run --command run petname:test %f", because: "the requirements of a named app may specify a different command to be used by default");
+
+    [Fact]
     public void VerbWithArguments()
         => GetExec(new() {Name = Verb.NameOpen, Command = "gui", Arguments = {"--open", "${item}", "my arg"}})
            .Should().Be("run --command gui http://example.com/a.xml --open %f \"my arg\"");
