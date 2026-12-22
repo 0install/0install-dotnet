@@ -133,7 +133,7 @@ public abstract class IntegrationCommand : CliCommand
     /// <summary>
     /// Pre-download application in a background process for later use.
     /// </summary>
-    private void BackgroundDownload(FeedUri interfaceUri)
+    protected internal virtual void BackgroundDownload(FeedUri interfaceUri)
     {
         if (!NoDownload && Config.EffectiveNetworkUse == NetworkLevel.Full)
         {

@@ -544,6 +544,9 @@ You may redistribute copies of this program under the terms of the GNU Lesser Ge
   <data name="MyApps" xml:space="preserve">
     <value>My applications</value>
   </data>
+  <data name="NamedAppMissingRequirements" xml:space="preserve">
+    <value>The named app '{0}' does not specify any requirements.</value>
+  </data>
   <data name="NeedsGui" xml:space="preserve">
     <value>Please use the GUI version of Zero Install for this feature.</value>
   </data>

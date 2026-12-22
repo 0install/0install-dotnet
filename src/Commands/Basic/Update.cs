@@ -42,14 +42,14 @@ public class Update : Download
     }
 
     /// <summary>
-    /// Run solver with refresh forced off to get the old values.
+    /// Run solver with refresh forced off and without any version restrictions from the command-line to get the old values.
     /// </summary>
     private void OldSolve()
     {
         try
         {
             using (PropertyPointer.For(() => FeedManager.Refresh).SetTemp(false))
-            using (PropertyPointer.ForNullable(() => Requirements.Versions).SetTemp(null))
+            using (PropertyPointer.ForNullable(() => Requirements.Versions).SetTemp(NamedAppVersions))
                 _oldSelections = Solver.Solve(Requirements);
         }
         catch (SolverException ex)

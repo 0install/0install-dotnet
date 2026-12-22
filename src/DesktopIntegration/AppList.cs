@@ -112,6 +112,19 @@ public sealed partial class AppList : XmlUnknown, ICloneable<AppList>
     }
 
     /// <summary>
+    /// Returns all other <see cref="AppEntry"/>s that use the same feed as <paramref name="appEntry"/>.
+    /// </summary>
+    public IEnumerable<AppEntry> GetAppsSharingFeed(AppEntry appEntry)
+    {
+        #region Sanity checks
+        if (appEntry == null) throw new ArgumentNullException(nameof(appEntry));
+        #endregion
+
+        var interfaceUri = appEntry.EffectiveRequirements.InterfaceUri;
+        return Entries.Where(x => x.InterfaceUri != appEntry.InterfaceUri && x.EffectiveRequirements.InterfaceUri == interfaceUri);
+    }
+
+    /// <summary>
     /// Returns all <see cref="AppEntry"/>s that match a specific search query.
     /// </summary>
     /// <param name="query">The search query. Must be contained within <see cref="AppEntry.Name"/>.</param>

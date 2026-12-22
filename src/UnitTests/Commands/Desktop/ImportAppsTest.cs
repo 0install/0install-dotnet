@@ -68,4 +68,21 @@ public class ImportAppsTest : CliCommandTestBase<ImportApps>
 
         AppList.LoadSafe().Entries.Should().Equal(existing);
     }
+
+    [Fact]
+    public void NamedAppIsDownloaded()
+    {
+        GetMock<IFeedCache>().Setup(x => x.GetFeed(Fake.Feed1Uri)).Returns(Fake.Feed);
+        var uri = FeedUri.FromPetName("test");
+        new AppList
+        {
+            Entries = {new() {InterfaceUri = uri, Requirements = new(Fake.Feed1Uri), Name = "MyApp"}}
+        }.SaveXml(_importFile);
+
+        ExceptionUtils.Retry<UnauthorizedAccessException>(() => // Other processes might be competing for IntegrationManager mutex
+            RunAndAssert(null, ExitCode.OK, _importFile));
+
+        AppList.LoadSafe().ContainsEntry("test").Should().BeTrue();
+        Mock.Get(Sut).Verify(x => x.BackgroundDownload(uri), Times.Once);
+    }
 }

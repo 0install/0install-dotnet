@@ -31,6 +31,8 @@ public abstract class AppCommand(ICommandHandler handler) : IntegrationCommand(h
         try
         {
             InterfaceUri = GetCanonicalUri((AdditionalArgs.Count > 1) ? AdditionalArgs[1] : AdditionalArgs[0]);
+            if (InterfaceUri.IsPetName && !LoadAppList(MachineWide).ContainsEntry(InterfaceUri))
+                InterfaceUri = GetNamedApp(InterfaceUri).EffectiveRequirements.InterfaceUri; // Named apps can only be modified in their own scope
             Handler.FeedUri = InterfaceUri;
 
             using (IntegrationManager = new CategoryIntegrationManager(Config, Handler, MachineWide))

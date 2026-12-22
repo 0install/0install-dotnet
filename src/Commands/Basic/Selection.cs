@@ -51,6 +51,9 @@ public class Selection : CliCommand
     /// <summary>Indicates the user wants to unpin a previously pinned version.</summary>
     private bool Unpin;
 
+    /// <summary>The version restriction stored in the named app being used, if any. Does not include restrictions specified on the command-line.</summary>
+    protected VersionRange? NamedAppVersions { get; private set; }
+
     /// <summary>
     /// Creates a new select command.
     /// </summary>
@@ -164,6 +167,7 @@ public class Selection : CliCommand
         if (Requirements.Languages.Count == 0) Requirements.Languages.Add(app.Languages);
         foreach (var (feedUri, range) in app.ExtraRestrictions)
             Requirements.ExtraRestrictions.TryAdd(feedUri, range);
+        NamedAppVersions = app.Versions;
 
         return app.InterfaceUri;
     }

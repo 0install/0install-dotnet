@@ -29,8 +29,13 @@ public class RemoveApp(ICommandHandler handler) : AppCommand(handler)
         if (appEntry.AccessPoints != null)
             EnsureIsDeployed();
 
-        foreach (var hook in appEntry.CapabilityLists.CompatibleCapabilities().OfType<RemoveHook>())
-            RunRemoveHook(appEntry, hook);
+        if (IntegrationManager.AppList.GetAppsSharingFeed(appEntry).FirstOrDefault() is {} otherApp)
+            Log.Info($"Skipped remove hooks for {InterfaceUri} because its feed is still used by {otherApp.InterfaceUri}");
+        else
+        {
+            foreach (var hook in appEntry.CapabilityLists.CompatibleCapabilities().OfType<RemoveHook>())
+                RunRemoveHook(appEntry, hook);
+        }
 
         IntegrationManager.RemoveApp(appEntry);
 
@@ -60,7 +65,7 @@ public class RemoveApp(ICommandHandler handler) : AppCommand(handler)
         }
 
         Log.Debug($"Solving remove hook {hook.ID} for {InterfaceUri}");
-        if (TrySolveOffline(new(appEntry.EffectiveRequirements.InterfaceUri, hook.Command)) is {} selections)
+        if (TrySolveOffline(appEntry.EffectiveRequirements with {Command = hook.Command}) is {} selections)
         {
             Executor.Inject(selections)
                     .AddArguments(hook.Arguments.Select(x => x.Value).ToArray())
