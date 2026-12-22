@@ -223,6 +223,50 @@ public class AddAppTest : CliCommandTestBase<AddApp>
         Mock.Get(Sut).Verify(x => x.CreateAlias(It.Is<AppEntry>(x => x.PetName == TestName), TestName, null), Times.Once);
     }
 
+    private void SetupReplacedFeed()
+    {
+        CatalogManagerMock.Setup(x => x.TryGetCached()).Returns(new Catalog());
+        var oldFeed = Fake.Feed;
+        oldFeed.ReplacedBy = new() {Target = Fake.Feed2Uri};
+        var newFeed = Fake.Feed;
+        newFeed.Uri = Fake.Feed2Uri;
+        FeedCache.Setup(x => x.GetFeed(Fake.Feed1Uri)).Returns(oldFeed);
+        FeedCache.Setup(x => x.GetFeed(Fake.Feed2Uri)).Returns(newFeed);
+        Handler.AnswerQuestionWith = true;
+    }
+
+    [Theory]
+    [InlineData(TestName)]
+    [InlineData(TestName, "http://example.com/test1.xml")]
+    public void NamedAppFollowsReplacedFeed(params string[] args)
+    {
+        SetupNamedApp(NamedEntry());
+        SetupReplacedFeed();
+
+        ExceptionUtils.Retry<UnauthorizedAccessException>(() => // Other processes might be competing for IntegrationManager mutex
+            RunAndAssert(null, ExitCode.OK, ["--offline", ..args]));
+
+        AppList.LoadSafe().Entries.Should().ContainSingle()
+               .Which.Requirements.Should().Be(new Requirements(Fake.Feed2Uri, "command1") {Versions = new("1.0")});
+    }
+
+    [Fact]
+    public void NamedAppReplacesAliasForReplacedFeed()
+    {
+        SetupNamedApp(new AppEntry
+        {
+            InterfaceUri = Fake.Feed1Uri,
+            Name = "MyApp",
+            AccessPoints = new() {Entries = {new AppAlias {Name = TestName, Command = "command1"}}}
+        });
+        SetupReplacedFeed();
+
+        ExceptionUtils.Retry<UnauthorizedAccessException>(() => // Other processes might be competing for IntegrationManager mutex
+            RunAndAssert(null, ExitCode.OK, "--offline", TestName, Fake.Feed1Uri.ToStringRfc()));
+
+        AppList.LoadSafe().GetEntry(TestName)!.Requirements.Should().Be(new Requirements(Fake.Feed2Uri, "command1"));
+    }
+
     [Fact]
     public void NamedAppWithNameOfOtherApp()
     {

@@ -71,8 +71,17 @@ public abstract class IntegrationCommand : CliCommand
         {
             var namedEntry = integrationManager.AppList.GetEntry(interfaceUri)
                           ?? throw new UriFormatException(string.Format(Resources.AppNameNotFound, interfaceUri.PetName));
-            EnsureAllowed(namedEntry.EffectiveRequirements.InterfaceUri);
-            Handler.FeedUri = namedEntry.EffectiveRequirements.InterfaceUri;
+            var feedUri = namedEntry.EffectiveRequirements.InterfaceUri;
+            EnsureAllowed(feedUri);
+
+            var newTarget = GetTarget(ref feedUri, out bool feedReplaced);
+            if (feedReplaced)
+            {
+                ReplaceFeed(integrationManager, namedEntry, newTarget);
+                BackgroundDownload(namedEntry.InterfaceUri);
+            }
+
+            Handler.FeedUri = feedUri;
             return namedEntry;
         }
 
@@ -117,6 +126,22 @@ public abstract class IntegrationCommand : CliCommand
         if (entry.AccessPoints != null)
             integrationManager.AddAccessPoints(newEntry, newTarget.Feed, entry.AccessPoints.Entries);
         return newEntry;
+    }
+
+    /// <summary>
+    /// Makes an existing named app use a different feed. Keeps all other <see cref="Requirements"/>, including restrictions on the version of the app itself.
+    /// </summary>
+    protected static void ReplaceFeed(IIntegrationManager integrationManager, AppEntry namedEntry, FeedTarget newTarget)
+    {
+        var requirements = namedEntry.EffectiveRequirements;
+
+        // Version restrictions are stored by interface URI
+        var versions = requirements.Versions;
+        requirements.Versions = null;
+        requirements.InterfaceUri = newTarget.Uri;
+        if (versions != null) requirements.Versions = versions;
+
+        integrationManager.UpdateApp(namedEntry, newTarget.Feed, requirements);
     }
 
     private AppEntry CreateAppEntry(IIntegrationManager integrationManager, FeedTarget target)

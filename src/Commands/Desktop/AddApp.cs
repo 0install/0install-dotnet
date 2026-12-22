@@ -98,21 +98,28 @@ public class AddApp : AppCommand
         EnsureIsDeployed(); // Required for creating the alias, so check before modifying anything
 
         EnsureAllowed(InterfaceUri);
-        var target = GetTarget(ref InterfaceUri, out _);
+        var originalUri = InterfaceUri;
+        var target = GetTarget(ref InterfaceUri, out bool replaced);
 
-        if (IntegrationManager.AppList.GetEntry(name) is {} existingEntry
-         && existingEntry.EffectiveRequirements.InterfaceUri == target.Uri
-         && TryUpdateNamedApp(existingEntry, target.Feed))
+        if (IntegrationManager.AppList.GetEntry(name) is {} existingEntry)
         {
-            BackgroundDownload(existingEntry.InterfaceUri);
-            return existingEntry;
+            bool migrate = replaced && existingEntry.EffectiveRequirements.InterfaceUri == originalUri;
+            if (migrate) ReplaceFeed(IntegrationManager, existingEntry, target);
+
+            if (existingEntry.EffectiveRequirements.InterfaceUri == target.Uri
+             && (TryUpdateNamedApp(existingEntry, target.Feed) || migrate))
+            {
+                BackgroundDownload(existingEntry.InterfaceUri);
+                return existingEntry;
+            }
         }
 
         var requirements = new Requirements {InterfaceUri = target.Uri, Command = _command};
         if (_version != null) requirements.Versions = _version;
 
         // Older versions created an alias instead of a named app
-        if (IntegrationManager.AppList.FindAppAlias(name) is var (oldAlias, oldEntry) && oldEntry.InterfaceUri == target.Uri)
+        if (IntegrationManager.AppList.FindAppAlias(name) is var (oldAlias, oldEntry)
+         && (oldEntry.InterfaceUri == target.Uri || oldEntry.InterfaceUri == originalUri))
         {
             requirements.Command ??= oldAlias.Command;
             IntegrationManager.RemoveAccessPoints(oldEntry, [oldAlias]);
