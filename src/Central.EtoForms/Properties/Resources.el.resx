@@ -1,0 +1,753 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AllCategories" xml:space="preserve">
+    <value>Όλες οι κατηγορίες</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Arguments" xml:space="preserve">
+    <value>&amp;Ορίσματα:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>Περιήγηση</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Ακύρωση</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>Κατηγορίες</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Category3DGraphics" xml:space="preserve">
+    <value>Τρισδιάστατα γραφικά</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryAudio" xml:space="preserve">
+    <value>Ήχος</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryAudioVideo" xml:space="preserve">
+    <value>Ήχος και βίντεο</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryAudioVideoEditing" xml:space="preserve">
+    <value>Επεξεργασία ήχου και βίντεο</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryDevelopment" xml:space="preserve">
+    <value>Ανάπτυξη</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryEducation" xml:space="preserve">
+    <value>Εκπαίδευση</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryEmail" xml:space="preserve">
+    <value>Ηλεκτρονικό ταχυδρομείο</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryFileTools" xml:space="preserve">
+    <value>Εργαλεία αρχείων</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryFileTransfer" xml:space="preserve">
+    <value>Μεταφορά αρχείων</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryGame" xml:space="preserve">
+    <value>Παιχνίδια</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryGraphics" xml:space="preserve">
+    <value>Γραφικά</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryNetwork" xml:space="preserve">
+    <value>Δίκτυο</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryOffice" xml:space="preserve">
+    <value>Γραφείο</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryPlayer" xml:space="preserve">
+    <value>Προγράμματα αναπαραγωγής πολυμέσων</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryRasterGraphics" xml:space="preserve">
+    <value>Γραφικά ράστερ</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryScanning" xml:space="preserve">
+    <value>Σάρωση</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryScience" xml:space="preserve">
+    <value>Επιστήμη</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategorySettings" xml:space="preserve">
+    <value>Ρυθμίσεις</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategorySystem" xml:space="preserve">
+    <value>Σύστημα</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryUtility" xml:space="preserve">
+    <value>Βοηθητικά προγράμματα</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryVectorGraphics" xml:space="preserve">
+    <value>Διανυσματικά γραφικά</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryVideo" xml:space="preserve">
+    <value>Βίντεο</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryViewer" xml:space="preserve">
+    <value>Προγράμματα προβολής</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryWebBrowser" xml:space="preserve">
+    <value>Προγράμματα περιήγησης ιστού</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="ChangeCryptoKeyTitle" xml:space="preserve">
+    <value>Αλλαγή Crypto κλειδιου</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>&amp;Κλείσιμο</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Command" xml:space="preserve">
+    <value>Εντολή:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CommandLine" xml:space="preserve">
+    <value>Γραμμή εντολών</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CommandLineHint" xml:space="preserve">
+    <value>Πληκτρολογήστε &apos;{0}&apos; για να δείτε μια λίστα με τις διαθέσιμες εντολές.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CryptoKey" xml:space="preserve">
+    <value>Crypto κλειδί:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CryptoKeyChangedTitle" xml:space="preserve">
+    <value>Το κλειδί Crypto άλλαξε</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CryptoKeyTitle" xml:space="preserve">
+    <value>Crypto κλειδί</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Customize" xml:space="preserve">
+    <value>Προσαρμογή</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Deploy" xml:space="preserve">
+    <value>&amp;Εγκατάσταση</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="DeployNotification" xml:space="preserve">
+    <value>Κάντε κλικ για να εγκαταστήσετε το Zero Install σε αυτόν τον υπολογιστή...</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="DirectoryPath" xml:space="preserve">
+    <value>Διαδρομή καταλόγου</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Documentation" xml:space="preserve">
+    <value>Τεκμηρίωση</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="EquivalentCommandLine" xml:space="preserve">
+    <value>Ισοδύναμη γραμμή εντολών</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="ForAllUsers" xml:space="preserve">
+    <value>Για όλους τους χρήστες</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="ForCurrentUser" xml:space="preserve">
+    <value>Για τον τρέχοντα χρήστη</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="ForgotKey" xml:space="preserve">
+    <value>Ξεχάσατε το κλειδί</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>Βοήθεια</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="HiddenCount" xml:space="preserve">
+    <value>({0} κρυφές)</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IgnoringDuplicateAppListEntry" xml:space="preserve">
+    <value>Παράβλεψη διπλής καταχώρησης λίστας εφαρμογών για &apos;{0}&apos;.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IncludeCommandLineApps" xml:space="preserve">
+    <value>Συμπερίληψη εφαρμογών &amp;γραμμής εντολών</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Integrate" xml:space="preserve">
+    <value>Ενσωμάτωση (μενού έναρξης κ.λπ.)</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Intro" xml:space="preserve">
+    <value>Εισαγωγικό Βίντεο</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroCommonApp" xml:space="preserve">
+    <value>Κοινή εφαρμογή</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroCommonAppSummary" xml:space="preserve">
+    <value>κάνει τα συνηθισμένα</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroCoolApp" xml:space="preserve">
+    <value>Cool εφαρμογή</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroCoolAppSummary" xml:space="preserve">
+    <value>κάνει κάτι cool</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroOtherApp" xml:space="preserve">
+    <value>Άλλη εφαρμογή</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroOtherAppSummary" xml:space="preserve">
+    <value>Κάνει κάτι άλλο</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroSubtitlesAddApp" xml:space="preserve">
+    <value>Αν σας αρέσει μια εφαρμογή, 
+προσθέστε το στο &quot;Οι εφαρμογές μου&quot;.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroSubtitlesCatalogSearch" xml:space="preserve">
+    <value>Αναζήτηση για μια εφαρμογή στο &quot;Κατάλογος&quot;...</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroSubtitlesIntegrateApp" xml:space="preserve">
+    <value>Πατήστε &quot;Ενσωμάτωση&quot; σε μια εφαρμογή για να μπει
+στο μενού έναρξης ή στην επιφάνεια εργασίας.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroSubtitlesMyApps" xml:space="preserve">
+    <value>Μπορείτε να διαχειριστείτε τη λίστα με τις αγαπημένες εφαρμογές εδώ.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroSubtitlesRunApp" xml:space="preserve">
+    <value>... Και να την εκτελέσετε!</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroSubtitlesThanks" xml:space="preserve">
+    <value>Καλή διασκέδαση!</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroSubtitlesWelcome" xml:space="preserve">
+    <value>Με Zero Install δεν χρειάζεται να εγκαταστήσετε εφαρμογές.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroTitle" xml:space="preserve">
+    <value>Έναρξη</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroVideo" xml:space="preserve">
+    <value>Ένα σύντομο εισαγωγικό βίντεο</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="LoadingCatalog" xml:space="preserve">
+    <value>Φόρτωση καταλόγου από το διακομιστή...</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="MachineWideMode" xml:space="preserve">
+    <value>Λειτουργία σε επίπεδο συστήματος</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="ModifyIntegration" xml:space="preserve">
+    <value>Τροποποίηση ενσωμάτωσης</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="MyAppsAdd" xml:space="preserve">
+    <value>Προσθήκη στο &quot;Οι εφαρμογές μου&quot;</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="MyAppsAdded" xml:space="preserve">
+    <value>Προστέθηκε στο &quot;Οι εφαρμογές μου&quot;.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="MyAppsAddedAndIntegrate" xml:space="preserve">
+    <value>Προστέθηκε στο &quot;Οι εφαρμογές μου&quot; και ενσωματώθηκε στο περιβάλλον εργασίας.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="NewCryptoKey" xml:space="preserve">
+    <value>Νέο Crypto κλειδί:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Options" xml:space="preserve">
+    <value>Επιλογές</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="OptionsLabel" xml:space="preserve">
+    <value>Επιλογές:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Κωδικός:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="PinVersion" xml:space="preserve">
+    <value>&amp;Καρφίτσωμα έκδοσης</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="PlayAgain" xml:space="preserve">
+    <value>&amp;Αναπαραγωγή ξανά</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="PortableCreator" xml:space="preserve">
+    <value>&amp;Δημιουργός φορητής έκδοσης</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="PortableCreatorInfo" xml:space="preserve">
+    <value>Εδώ μπορείτε να δημιουργήσετε μια φορητή έκδοση του Zero Install, π.χ. για χρήση σε μια μονάδα USB. Ο προορισμός πρέπει να είναι μορφοποιημένος σε NTFS.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PortableCreatorInfo2" xml:space="preserve">
+    <value>- Αποθηκεύει τη διαμόρφωση του Zero Install και τις εφαρμογές που έχουν αποθηκευτεί στην προσωρινή μνήμη σε έναν ενιαίο κατάλογο.
+- Δεν καθιστά αυτόματα φορητές και τις εφαρμογές που εκκινούνται μέσω του Zero Install.
+- Οι φορητές εκδόσεις του Zero Install δεν μπορούν να πραγματοποιήσουν ενσωμάτωση στην επιφάνεια εργασίας (π.χ. να δημιουργήσουν καταχωρήσεις στο μενού «Έναρξη»).
+- Εξετάστε το ενδεχόμενο να χρησιμοποιήσετε το κανονικό Zero Install σε πολλούς υπολογιστές με το Zero Install Sync.</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PortableCreatorTitle" xml:space="preserve">
+    <value>Δημιουργός φορητής έκδοσης</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="PortableDirNotEmptyAsk" xml:space="preserve">
+    <value>Ο κατάλογος &apos;{0}&apos; δεν είναι άδειος.
+Είστε σίγουροι ότι θέλετε να τοποθετήσετε μια φορητή έκδοση του Zero Install εκεί;</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="PortableMode" xml:space="preserve">
+    <value>Φορητή λειτουργία</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Ανανέωση</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="RefreshCatalog" xml:space="preserve">
+    <value>Ανανέωση λίστας</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Reload" xml:space="preserve">
+    <value>Ανανέωση</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>&amp;Αφαίρεση</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="ResetCryptoKeyTitle" xml:space="preserve">
+    <value>Επαναφορά Crypto κλειδιου</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="ResetLocalDataTitle" xml:space="preserve">
+    <value>Επαναφορά τοπικών δεδομένων</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="ResetSyncServerTitle" xml:space="preserve">
+    <value>Επαναφορά του διακομιστή συγχρονισμού</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Run" xml:space="preserve">
+    <value>Εκτέλεση</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="RunWithOptions" xml:space="preserve">
+    <value>Εκτέλεση με επιλογές</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Αναζήτηση</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SelfUpdateNotification" xml:space="preserve">
+    <value>Κάντε κλικ για ενημέρωση στο Zero Install v{0}...</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="StoreManage" xml:space="preserve">
+    <value>Διαχείριση μνήμης cache</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Sync" xml:space="preserve">
+    <value>Συγχρονισμός</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncAccountTitle" xml:space="preserve">
+    <value>Λογαριασμός συγχρονισμού</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncChangeCryptoKey" xml:space="preserve">
+    <value>Θέλω να &amp;αλλάξω το κλειδί Crypto μου</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncChangeCryptoKeyWarning" xml:space="preserve">
+    <value>Δεν πρέπει να εκτελέσετε το Zero Install Sync σε άλλους υπολογιστές, ενώ η διαδικασία αυτή βρίσκεται σε λειτουργία.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncCompleteSetupFirst" xml:space="preserve">
+    <value>Πρέπει πρώτα να ολοκληρώσετε την εγκατάσταση του συγχρονισμού.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncCredentialsInfo" xml:space="preserve">
+    <value>Παρακαλούμε εισάγετε τα στοιχεία σύνδεσής για τον διακομιστή συγχρονισμού παρακάτω:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncCredentialsInvalid" xml:space="preserve">
+    <value>Το όνομα χρήστη και/ή ο κωδικός πρόσβασης που εισάγατε δεν είναι σωστος.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncCryptoKeyChanged" xml:space="preserve">
+    <value>Το Crypto κλειδί έχει αλλάξει. Τώρα θα πρέπει να εισάγετε το νέο κλειδί για όλους τους άλλους υπολογιστές που έχουν ήδη συσταθεί για το Zero Install Sync.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncCryptoKeyChangedHint" xml:space="preserve">
+    <value>Πληκτρολογήστε το κλειδί σε άλλους υπολογιστές, χρησιμοποιώντας το παράθυρο «Επιλογές». Μην χρησιμοποιείτε αυτόν τον οδηγό εκεί, δεδομένου ότι απαιτείται μόνο για να εκτελέσει την αρχική αλλαγή.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncCryptoKeyInvalid" xml:space="preserve">
+    <value>Το κλειδί Κρυπτογραφίας που εισαγατε είναι λάθος.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncCustomServer" xml:space="preserve">
+    <value>Χρησιμοποιήστε έναν &amp;προσαρμοσμένο διακομιστή:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncCustomServerHelp" xml:space="preserve">
+    <value>Πώς μπορώ να δημιουργήσω έναν δικό μου διακομιστή Sync;</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncExistingCryptoKey" xml:space="preserve">
+    <value>Παρακαλούμε εισάγετε το κλειδί Crypto που χρησιμοποιηθηκε στο παρελθόν σε αυτόν ή/και σε άλλους υπολογιστές:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncFileShare" xml:space="preserve">
+    <value>Χρησιμοποιήστε έναν &amp;κοινόχρηστο φάκελο των Windows:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncNewCryptoKey" xml:space="preserve">
+    <value>Το Crypto κλειδί χρησιμοποιείται για την κρυπτογράφηση των δεδομένων σας σε τοπικό επίπεδο πριν τη μετάδοσή τους στο διακομιστή. Γράψτε κάτω την προτεινόμενη μία ή επιλέξτε τη δική σας.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncNewCryptoKeyHint" xml:space="preserve">
+    <value>Κρατήστε αυτό το κλειδί μυστικό και χρησιμοποιήστε κάτι διαφορετικό για τον κωδικό πρόσβασής σας. Με αυτόν τον τρόπο κανείς δεν μπορεί να έχει πρόσβαση στα δεδομένα σας, ακόμα και αν ο διακομιστής τεθεί σε κίνδυνο.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncOfficialServer" xml:space="preserve">
+    <value>χρησιμοποιήστε το διακομιστή 0install.de (συνιστάται)</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncRegister" xml:space="preserve">
+    <value>Εγγραφή</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncRegisterInfo" xml:space="preserve">
+    <value>Κάντε κλικ στον παρακάτω σύνδεσμο για να δημιουργήσετε έναν νέο λογαριασμό συγχρονισμού στο πρόγραμμα περιήγησής σας:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncRegisterInfo2" xml:space="preserve">
+    <value>Αφού δημιουργήσετε λογαριασμό, επαληθεύσετε τη διεύθυνση e-mail σας και σημειώσετε τα διαπιστευτήριά σας, κάντε κλικ στο &apos;Επόμενο&apos;.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncReplaceConfigAsk" xml:space="preserve">
+    <value>Θέλετε να επαναφέρετε τις ρυθμίσεις συγχρονισμού και να ξεκινήσετε από το μηδέν;</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncResetClient" xml:space="preserve">
+    <value>Θέλω να αντικαταστήσω τα &amp;τοπικά δεδομένα μου</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncResetClientFinished" xml:space="preserve">
+    <value>Η τοπική λίστα εφαρμογών επαναφέρεται. Τώρα μπορείτε να συνεχίσετε να χρησιμοποιείτε το Zero Install.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncResetClientWarning" xml:space="preserve">
+    <value>Πρόκειται να αντικαταστήσετε την τοπική λίστα εφαρμογών σας με τα δεδομένα που είναι αποθηκευμένα στο διακομιστή συγχρονισμού. Τυχόν αλλαγές που έχετε κάνει τοπικά, αλλά δεν έχουν συγχρονιστεί ακόμα, θα χαθούν!</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncResetCryptoKeyWarning" xml:space="preserve">
+    <value>Τυχόν αλλαγές που έχετε κάνει σε άλλους υπολογιστές, αλλά δεν έχουν συγχρονιστεί ακόμα με αυτόν, θα χαθούν!</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncResetServer" xml:space="preserve">
+    <value>Τα δεδομένα που είναι αποθηκευμένα στον &amp;διακομιστή είναι κατεστραμμένα</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncResetServerFinished" xml:space="preserve">
+    <value>Τα δεδομένα του διακομιστή επαναφέρθηκαν. Τώρα μπορείτε να συνεχίσετε να χρησιμοποιείτε το Zero Install.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncResetServerFinishedHint" xml:space="preserve">
+    <value>Μπορεί επίσης να θέλετε να επαναφέρετε τα τοπικά δεδομένα σε άλλους υπολογιστές που χρησιμοποιείτε το Zero Install Sync.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncResetServerWarning" xml:space="preserve">
+    <value>Πρόκειται να αντικαταστήσετε τα δεδομένα που είναι αποθηκευμένα στο διακομιστή συγχρονισμού με την τοπική λίστα εφαρμογών σας. Τυχόν αλλαγές που έχετε κάνει σε άλλους υπολογιστές, αλλά δεν έχουν συγχρονιστεί ακόμα με αυτόν, θα χαθούν!</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncResetWelcome" xml:space="preserve">
+    <value>Αυτός ο οδηγός μπορεί να σας βοηθήσει να λύσετε μια σειρά πιθανών προβλημάτων συγχρονισμού. Ποιο θέμα θέλετε να επιλύσετε;</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncServerDataDamaged" xml:space="preserve">
+    <value>Τα δεδομένα που είναι αποθηκευμένα αυτήν τη στιγμή στον διακομιστή Συγχρονισμού είναι κατεστραμμένα.
+Μπορείτε να αντικαταστήσετε τα δεδομένα που είναι αποθηκευμένα στον διακομιστή, επιλέγοντας ότι δεν θυμάστε το κλειδί Crypto.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncServerInfo" xml:space="preserve">
+    <value>Το 0install.de παρέχει δωρεάν λογαριασμούς για την αποθήκευση δεδομένων συγχρονισμού. Όλα τα δεδομένα είναι κρυπτογραφημένα τοπικά προτού μεταδοθούν στο διακομιστή. Μπορείτε να χρησιμοποιήσετε το δικό σας διακομιστή για την αποθήκευση αν το επιθυμείτε.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncServerTitle" xml:space="preserve">
+    <value>Διακομιστής συγχρονισμού</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncServerType" xml:space="preserve">
+    <value>Θέλετε να χρησιμοποιήσετε τον διακομιστή 0install.de;</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncServerUri" xml:space="preserve">
+    <value>Διακομιστής URI</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncSetup" xml:space="preserve">
+    <value>Εγκατάσταση</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncSetupFinished" xml:space="preserve">
+    <value>Το Zero Install Sync έχει πλέον ρυθμιστεί και είναι έτοιμο για χρήση. Εκτελέστε αυτόν τον οδηγό σε όποιον άλλον υπολογιστή θέλετε να διατηρείτε συγχρονισμένο με αυτόν.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncSetupFinishedTitle" xml:space="preserve">
+    <value>Ολοκλήρωση εγκατάστασης συγχρονισμού</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncSetupFirst" xml:space="preserve">
+    <value>Ναι, αυτός είναι ο &amp;πρώτος υπολογιστής</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncSetupQuestion" xml:space="preserve">
+    <value>Είναι αυτός ο πρώτος υπολογιστής που ρυθμίζετε για το Zero Install Sync;</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncSetupSubsequent" xml:space="preserve">
+    <value>Όχι, έχω ήδη ρυθμίσει &amp;άλλους υπολογιστές</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncSetupTitle" xml:space="preserve">
+    <value>Εγκατάσταση συγχρονισμού</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncSetupWelcome" xml:space="preserve">
+    <value>Το Zero Install Sync μεταφέρει αυτόματα τη λίστα εφαρμογών και τις ενσωματώσεις επιφάνειας εργασίας σας στους άλλους υπολογιστές σας.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncTroubleshoot" xml:space="preserve">
+    <value>Αντιμετώπιση Προβλημάτων</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncTroubleshootingTitle" xml:space="preserve">
+    <value>Αντιμετώπιση προβλημάτων συγχρονισμού </value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="TabCatalog" xml:space="preserve">
+    <value>Κατάλογος</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="TabMyApps" xml:space="preserve">
+    <value>Οι εφαρμογές μου</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="TargetDirectory" xml:space="preserve">
+    <value>Κατάλογος προορισμού</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Tools" xml:space="preserve">
+    <value>Εργαλεία</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="UnableToLoadFeedForApp" xml:space="preserve">
+    <value>Δεν είναι δυνατή η φόρτωση τροφοδοσίας για την είσοδο λίστας εφαρμογών &apos;{0}&apos;.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="UnencryptedSyncServer" xml:space="preserve">
+    <value>Είστε σίγουροι ότι θέλετε να χρησιμοποιήσετε μια σύνδεση χωρίς κρυπτογράφηση σε ένα διακομιστή συγχρονισμού;
+Κρυπτογραφημένες συνδέσεις χρησιμοποιούν το πρόθεμα https://.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="UnpinVersion" xml:space="preserve">
+    <value>&amp;Ξεκαρφίτσωμα έκδοσης</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Update" xml:space="preserve">
+    <value>Ενημέρωση</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="UpdateAll" xml:space="preserve">
+    <value>Ενημέρωση όλων</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="UpdateAllClean" xml:space="preserve">
+    <value>Ενημέρωση όλων και &amp;εκκαθάριση</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="UpdateAllCleanWillRemove" xml:space="preserve">
+    <value>Αυτό θα αφαιρέσει αυτόματα από την προσωρινή μνήμη τις υλοποιήσεις που δεν χρειάζονται πλέον μετά την ενημέρωση. Συνέχεια;
+Σημαντικό: Οι εφαρμογές που έχετε εκτελέσει (&quot;Εκτέλεση&quot;) στο παρελθόν χωρίς να τις προσθέσετε στο &quot;Οι εφαρμογές μου&quot; θα αφαιρεθούν επίσης από την προσωρινή μνήμη. Θα χρειαστείτε σύνδεση στο διαδίκτυο αν αποφασίσετε να τις εκτελέσετε ξανά.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>Όνομα Χρήστη:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>Έκδοση:</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Working" xml:space="preserve">
+    <value>Εργασία...</value>
+    <comment>Manually overriden.</comment>
+  </data>
+</root>

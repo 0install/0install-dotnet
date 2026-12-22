@@ -29,7 +29,7 @@ When writing your own ad-hoc PowerShell for this skill, keep in mind:
 
 ### 1. Determine scope
 
-Parse the arguments into languages (file-name codes such as `fr`, `pt-BR`) and projects (`Archives`, `Commands`, `DesktopIntegration`, `Model`, `Publish`, `Services`, `Store`).
+Parse the arguments into languages (file-name codes such as `fr`, `pt-BR`) and projects (`Archives`, `Central.EtoForms`, `Commands`, `Commands.EtoForms`, `DesktopIntegration`, `Model`, `Publish`, `Services`, `Store`). In `Central.EtoForms`, the Sync wizard's Back, Next, Finish and Cancel buttons come from `NanoByte.Common`; strings that refer to them (e.g. "click on 'Next'") must match its translations.
 - Languages default to **all** localized languages, including `de`, `pt-BR` and `tr`.
 - Projects default to all; process them one at a time (smallest first is fine) so batches stay reviewable.
 - Make sure the working tree has no uncommitted changes to `*.resx` files, so that `HEAD` is a clean baseline for detecting what this run changed. If there are, ask the user how to proceed.

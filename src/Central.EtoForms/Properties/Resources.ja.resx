@@ -1,0 +1,753 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AllCategories" xml:space="preserve">
+    <value>すべてのカテゴリ</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Arguments" xml:space="preserve">
+    <value>引数：</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>参照</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>カテゴリ</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Category3DGraphics" xml:space="preserve">
+    <value>3Dグラフィックス</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryAudio" xml:space="preserve">
+    <value>音声</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryAudioVideo" xml:space="preserve">
+    <value>オーディオ・ビデオ</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryAudioVideoEditing" xml:space="preserve">
+    <value>音声・動画編集</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryDevelopment" xml:space="preserve">
+    <value>開発</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryEducation" xml:space="preserve">
+    <value>教育</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryEmail" xml:space="preserve">
+    <value>電子メール</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryFileTools" xml:space="preserve">
+    <value>ファイルツール</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryFileTransfer" xml:space="preserve">
+    <value>ファイル転送</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryGame" xml:space="preserve">
+    <value>ゲーム</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryGraphics" xml:space="preserve">
+    <value>グラフィックス</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryNetwork" xml:space="preserve">
+    <value>ネットワーク</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryOffice" xml:space="preserve">
+    <value>Office</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryPlayer" xml:space="preserve">
+    <value>メディアプレーヤー</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryRasterGraphics" xml:space="preserve">
+    <value>ラスターグラフィックス</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryScanning" xml:space="preserve">
+    <value>スキャン</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryScience" xml:space="preserve">
+    <value>科学</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategorySettings" xml:space="preserve">
+    <value>設定</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategorySystem" xml:space="preserve">
+    <value>システム</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryUtility" xml:space="preserve">
+    <value>ユーティリティ</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryVectorGraphics" xml:space="preserve">
+    <value>ベクターグラフィックス</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryVideo" xml:space="preserve">
+    <value>動画</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryViewer" xml:space="preserve">
+    <value>ビューア</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CategoryWebBrowser" xml:space="preserve">
+    <value>Webブラウザ</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="ChangeCryptoKeyTitle" xml:space="preserve">
+    <value>暗号キーの変更</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>閉じる</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Command" xml:space="preserve">
+    <value>コマンド：</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CommandLine" xml:space="preserve">
+    <value>コマンドライン</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CommandLineHint" xml:space="preserve">
+    <value>「{0} 」と入力すると、利用可能なコマンドの一覧が表示されます。</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="CryptoKey" xml:space="preserve">
+    <value>暗号キー(&amp;K)：</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CryptoKeyChangedTitle" xml:space="preserve">
+    <value>暗号キーが変更されました</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CryptoKeyTitle" xml:space="preserve">
+    <value>暗号キー</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Customize" xml:space="preserve">
+    <value>カスタマイズ</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Deploy" xml:space="preserve">
+    <value>デプロイ(&amp;D)</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="DeployNotification" xml:space="preserve">
+    <value>クリックして、このコンピュータにZero Installをセットアップしてください...</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="DirectoryPath" xml:space="preserve">
+    <value>ディレクトリパス</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Documentation" xml:space="preserve">
+    <value>ドキュメント</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="EquivalentCommandLine" xml:space="preserve">
+    <value>同等のコマンドライン</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="ForAllUsers" xml:space="preserve">
+    <value>すべてのユーザー向け</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="ForCurrentUser" xml:space="preserve">
+    <value>現在のユーザー向け</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="ForgotKey" xml:space="preserve">
+    <value>暗号キーを忘れた(&amp;F)</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>ヘルプ</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="HiddenCount" xml:space="preserve">
+    <value>({0}件非表示)</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IgnoringDuplicateAppListEntry" xml:space="preserve">
+    <value>「{0} 」という重複したアプリエントリは無視します。</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IncludeCommandLineApps" xml:space="preserve">
+    <value>コマンドラインアプリを含める</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Integrate" xml:space="preserve">
+    <value>統合（スタートメニューなど）</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Intro" xml:space="preserve">
+    <value>紹介動画</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroCommonApp" xml:space="preserve">
+    <value>汎用アプリ</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroCommonAppSummary" xml:space="preserve">
+    <value>一般的な操作を行います</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroCoolApp" xml:space="preserve">
+    <value>かっこいいアプリ</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroCoolAppSummary" xml:space="preserve">
+    <value>何かクールなことをする</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroOtherApp" xml:space="preserve">
+    <value>その他のアプリ</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroOtherAppSummary" xml:space="preserve">
+    <value>他にも何かを行う</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroSubtitlesAddApp" xml:space="preserve">
+    <value>気に入ったアプリがあれば、
+「マイアプリ」に追加してください。</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroSubtitlesCatalogSearch" xml:space="preserve">
+    <value>「カタログ」でアプリを検索...</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroSubtitlesIntegrateApp" xml:space="preserve">
+    <value>アプリを「統合」して、
+スタートメニューやデスクトップに配置します。</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroSubtitlesMyApps" xml:space="preserve">
+    <value>ここでは、お気に入りのアプリの一覧を管理できます。</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroSubtitlesRunApp" xml:space="preserve">
+    <value>... そして実行しましょう！</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroSubtitlesThanks" xml:space="preserve">
+    <value>楽しんでください！</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroSubtitlesWelcome" xml:space="preserve">
+    <value>Zero Installを使えば、アプリをインストールする必要はありません。</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroTitle" xml:space="preserve">
+    <value>はじめに</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="IntroVideo" xml:space="preserve">
+    <value>簡単な紹介動画</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="LoadingCatalog" xml:space="preserve">
+    <value>サーバーからカタログを読み込んでいます...</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="MachineWideMode" xml:space="preserve">
+    <value>システム全体モード</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="ModifyIntegration" xml:space="preserve">
+    <value>統合の変更</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="MyAppsAdd" xml:space="preserve">
+    <value>「マイアプリ」に追加</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="MyAppsAdded" xml:space="preserve">
+    <value>「マイアプリ」に追加されました。</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="MyAppsAddedAndIntegrate" xml:space="preserve">
+    <value>「マイアプリ」に追加され、デスクトップ環境に統合されました。</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="NewCryptoKey" xml:space="preserve">
+    <value>新しい暗号キー(&amp;K)：</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Options" xml:space="preserve">
+    <value>オプション</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="OptionsLabel" xml:space="preserve">
+    <value>オプション：</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>パスワード：</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PinVersion" xml:space="preserve">
+    <value>バージョンを固定</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PlayAgain" xml:space="preserve">
+    <value>もう一度再生</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PortableCreator" xml:space="preserve">
+    <value>ポータブルクリエーター</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PortableCreatorInfo" xml:space="preserve">
+    <value>ここでは、USBメモリなどで使用するためのZero Installのポータブル版を作成できます。保存先はNTFS形式でフォーマットされている必要があります。</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PortableCreatorInfo2" xml:space="preserve">
+    <value>- Zero Installの設定およびキャッシュされたアプリケーションは、単一のディレクトリ内に保存されます。
+- Zero Install経由で起動されたアプリケーションは、自動的にポータブル版にはなりません。
+- Zero Installのポータブル版では、デスクトップへの統合（スタートメニュー項目の作成など）を行うことはできません。
+- 複数のコンピュータで使用する場合は、代わりにZero Install Syncを利用した通常のZero Installの使用をご検討ください。</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PortableCreatorTitle" xml:space="preserve">
+    <value>ポータブルクリエーター</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PortableDirNotEmptyAsk" xml:space="preserve">
+    <value>ディレクトリ「{0} 」にはファイルがあります。
+そこにZero Installのポータブル版を配置してもよろしいですか？</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="PortableMode" xml:space="preserve">
+    <value>ポータブルモード</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>更新</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="RefreshCatalog" xml:space="preserve">
+    <value>リストを更新</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Reload" xml:space="preserve">
+    <value>再読み込み</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>削除</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="ResetCryptoKeyTitle" xml:space="preserve">
+    <value>暗号キーのリセット</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="ResetLocalDataTitle" xml:space="preserve">
+    <value>ローカルデータをリセット</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="ResetSyncServerTitle" xml:space="preserve">
+    <value>同期サーバーをリセット</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Run" xml:space="preserve">
+    <value>実行</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="RunWithOptions" xml:space="preserve">
+    <value>オプションを指定して実行</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>検索</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SelfUpdateNotification" xml:space="preserve">
+    <value>クリックして Zero Install v{0} に更新してください ...</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="StoreManage" xml:space="preserve">
+    <value>キャッシュ管理</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Sync" xml:space="preserve">
+    <value>同期</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncAccountTitle" xml:space="preserve">
+    <value>同期アカウント</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncChangeCryptoKey" xml:space="preserve">
+    <value>暗号キーを変更したい(&amp;C)</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncChangeCryptoKeyWarning" xml:space="preserve">
+    <value>このプロセスが実行されている間は、他のコンピュータでZero Install Syncを実行しないでください。</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncCompleteSetupFirst" xml:space="preserve">
+    <value>まず、同期設定を完了する必要があります。</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncCredentialsInfo" xml:space="preserve">
+    <value>以下に、Syncサーバーのログイン情報を入力してください：</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncCredentialsInvalid" xml:space="preserve">
+    <value>入力されたユーザー名および／またはパスワードが間違っています。</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncCryptoKeyChanged" xml:space="preserve">
+    <value>暗号キーが変更されました。これに伴い、Zero Install Syncの設定を済ませている他のすべてのコンピュータで、新しいキーを入力する必要があります。</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncCryptoKeyChangedHint" xml:space="preserve">
+    <value>「オプション」ウィンドウを使用して、他のコンピュータでキーを入力してください。このウィザードは初期設定の変更にのみ必要ですので、他のコンピュータでは使用しないでください。</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncCryptoKeyInvalid" xml:space="preserve">
+    <value>入力された暗号キーが正しくありません。</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncCustomServer" xml:space="preserve">
+    <value>カスタムサーバーを使用する(&amp;U)：</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncCustomServerHelp" xml:space="preserve">
+    <value>独自の同期サーバーを設定するにはどうすればよいですか？</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncExistingCryptoKey" xml:space="preserve">
+    <value>このコンピュータおよび／または他のコンピュータで以前使用した暗号キーを入力してください：</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncFileShare" xml:space="preserve">
+    <value>Windowsのファイル共有を使用する：</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncNewCryptoKey" xml:space="preserve">
+    <value>暗号キーは、データをサーバーに送信する前にローカルで暗号化するために使用されます。提案されたキーを書き留めるか、独自のキーを選択してください。</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncNewCryptoKeyHint" xml:space="preserve">
+    <value>このキーは秘密にしておき、パスワードには別のものを使用してください。そうすれば、万が一サーバーが侵害されたとしても、誰もあなたのデータにアクセスすることはできません。</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncOfficialServer" xml:space="preserve">
+    <value>0install.de サーバーを使用する（推奨）</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncRegister" xml:space="preserve">
+    <value>登録</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncRegisterInfo" xml:space="preserve">
+    <value>ブラウザで新しいSyncアカウントを作成するには、以下のリンクをクリックしてください：</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncRegisterInfo2" xml:space="preserve">
+    <value>アカウントを作成し、メールアドレスの確認を済ませ、ログイン情報を控えたら、「次へ」をクリックしてください。</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncReplaceConfigAsk" xml:space="preserve">
+    <value>同期設定をリセットして、最初からやり直しますか？</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncResetClient" xml:space="preserve">
+    <value>ローカルデータを置き換えたい</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncResetClientFinished" xml:space="preserve">
+    <value>ローカルのアプリケーション一覧がリセットされています。これで、Zero Installを引き続きご利用いただけます。</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncResetClientWarning" xml:space="preserve">
+    <value>ローカルのアプリケーション一覧を、Syncサーバーに保存されているデータに置き換えようとしています。ローカルで行った変更のうち、まだ同期されていないものはすべて失われます！</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncResetCryptoKeyWarning" xml:space="preserve">
+    <value>他のコンピュータで行った変更で、まだこのコンピュータと同期されていないものはすべて失われます！</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncResetServer" xml:space="preserve">
+    <value>サーバーに保存されているデータが破損しています</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncResetServerFinished" xml:space="preserve">
+    <value>サーバーのデータがリセットされています。これで、Zero Installを引き続きご利用いただけます。</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncResetServerFinishedHint" xml:space="preserve">
+    <value>また、Zero Install Sync を使用している他のコンピュータ上のローカルデータをリセットすることも検討してください。</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncResetServerWarning" xml:space="preserve">
+    <value>Syncサーバーに保存されているデータを、ローカルのアプリケーションリストで上書きしようとしています。他のコンピュータで行った変更のうち、まだこのコンピュータと同期されていないものはすべて失われます！</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncResetWelcome" xml:space="preserve">
+    <value>このウィザードは、同期に関するさまざまな問題を解決するのに役立ちます。どのような問題を解決したいですか？</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncServerDataDamaged" xml:space="preserve">
+    <value>現在、Syncサーバーに保存されているデータが破損しています。
+「暗号キーを覚えていない」を選択することで、サーバーに保存されているデータを上書きできます。</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncServerInfo" xml:space="preserve">
+    <value>0install.deでは、同期データを保存するための無料アカウントを提供しています。すべてのデータは、サーバーへ送信される前にローカルで暗号化されます。ご希望であれば、代わりにご自身のサーバーを保存先として使用することも可能です。</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncServerTitle" xml:space="preserve">
+    <value>同期サーバー</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncServerType" xml:space="preserve">
+    <value>どのサーバーを使用しますか？</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncServerUri" xml:space="preserve">
+    <value>サーバーURI</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncSetup" xml:space="preserve">
+    <value>セットアップ</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncSetupFinished" xml:space="preserve">
+    <value>Zero Install Sync の設定が完了し、使用可能な状態になりました。このコンピュータと同期させたい他のコンピュータでも、このウィザードを実行してください。</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncSetupFinishedTitle" xml:space="preserve">
+    <value>同期設定が完了しました</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncSetupFirst" xml:space="preserve">
+    <value>はい、これが最初のコンピュータです</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncSetupQuestion" xml:space="preserve">
+    <value>Zero Install Syncの設定を行うのは、これが初めてのコンピュータですか？</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncSetupSubsequent" xml:space="preserve">
+    <value>いいえ、他のコンピュータはすでにセットアップ済みです</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncSetupTitle" xml:space="preserve">
+    <value>同期設定</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncSetupWelcome" xml:space="preserve">
+    <value>Zero Install Syncは、アプリケーション一覧やデスクトップ統合設定を取得し、それらを他のコンピュータに自動的に転送します。</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncTroubleshoot" xml:space="preserve">
+    <value>トラブルシューティング</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="SyncTroubleshootingTitle" xml:space="preserve">
+    <value>同期に関するトラブルシューティング</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="TabCatalog" xml:space="preserve">
+    <value>カタログ</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="TabMyApps" xml:space="preserve">
+    <value>マイアプリ</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="TargetDirectory" xml:space="preserve">
+    <value>インストール先ディレクトリ</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Tools" xml:space="preserve">
+    <value>ツール</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="UnableToLoadFeedForApp" xml:space="preserve">
+    <value>アプリ「{0} 」のフィードを読み込めませんでした。</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="UnencryptedSyncServer" xml:space="preserve">
+    <value>Syncサーバーへの接続に暗号化されていない接続を使用してもよろしいですか？
+暗号化された接続では、https:// というプレフィックスが使用されます。</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="UnpinVersion" xml:space="preserve">
+    <value>バージョンの固定を解除(&amp;U)</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Update" xml:space="preserve">
+    <value>更新</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="UpdateAll" xml:space="preserve">
+    <value>すべて更新</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="UpdateAllClean" xml:space="preserve">
+    <value>すべて更新してクリーンアップ</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="UpdateAllCleanWillRemove" xml:space="preserve">
+    <value>これにより、更新後に不要となった実装がキャッシュから自動的に削除されます。続行しますか？
+重要：「マイアプリ」に追加せずに以前に「実行」したアプリも、キャッシュから削除されます。それらを再度実行する場合は、インターネットに接続している必要があります。</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>ユーザー名：</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>バージョン：</value>
+    <comment>Automatically translated.</comment>
+  </data>
+  <data name="Working" xml:space="preserve">
+    <value>処理中...</value>
+    <comment>Automatically translated.</comment>
+  </data>
+</root>
