@@ -32,7 +32,8 @@ public abstract class ScopedOperation(ITaskHandler handler) : ServiceProvider(ha
             if (uri.StartsWithIgnoreCase("file:", out string? path)) return new(Paths.Absolute(path));
             if (uri.StartsWithIgnoreCase("http:") || uri.StartsWithIgnoreCase("https:")) return new(uri);
 
-            if (TryResolveAlias(uri) is {} resolvedAlias) return resolvedAlias;
+            var appLists = GetAppLists(LoadAppList(machineWide: false), new(() => LoadAppList(machineWide: true)));
+            if (TryResolveAlias(uri, appLists) is {} resolvedAlias) return resolvedAlias;
 
             if (Paths.IsAbsolute(uri)) return new(uri);
 
@@ -51,25 +52,39 @@ public abstract class ScopedOperation(ITaskHandler handler) : ServiceProvider(ha
         #endregion
     }
 
-    private static FeedUri? TryResolveAlias(string uri)
+    /// <summary>
+    /// Enumerates the per-user <see cref="AppList"/> first and the machine-wide one second, loading the latter only if needed.
+    /// </summary>
+    private static IEnumerable<AppList> GetAppLists(AppList user, Lazy<AppList> machineWide)
     {
-        var appList = AppList.LoadSafe();
+        yield return user;
+        yield return machineWide.Value;
+    }
 
+    /// <summary>
+    /// Loads the per-user or machine-wide <see cref="AppList"/>.
+    /// </summary>
+    protected internal virtual AppList LoadAppList(bool machineWide)
+        => AppList.LoadSafe(machineWide);
+
+    private static FeedUri? TryResolveAlias(string uri, IEnumerable<AppList> appLists)
+    {
         const string aliasPrefix = "alias:";
         if (uri.StartsWithIgnoreCase(aliasPrefix, out string? aliasName))
         {
-            return appList.ResolveAlias(aliasName)
+            return appLists.Select(x => x.ResolveAlias(aliasName)).WhereNotNull().FirstOrDefault()
                 ?? throw new UriFormatException(string.Format(Resources.AliasNotFound, aliasName));
         }
-        else
+
+        foreach (var appList in appLists)
         {
             if (appList.ResolveAlias(uri) is {} result)
             {
                 Log.Info(string.Format(Resources.ResolvedUsingAlias, uri, result));
                 return result;
             }
-            return null;
         }
+        return null;
     }
 
     private FeedUri? TryResolveCatalog(string shortName)

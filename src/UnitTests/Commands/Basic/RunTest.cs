@@ -144,6 +144,26 @@ public class RunTest : SelectionTestBase<Run>
     }
 
     [Fact]
+    public void GetCanonicalUriMachineWideAliases()
+    {
+        static AppEntry EntryWithAliases(FeedUri uri, params string[] names) => new()
+        {
+            InterfaceUri = uri,
+            Name = "Test",
+            AccessPoints = new() {Entries = {names.Select(name => new AppAlias {Name = name})}}
+        };
+
+        var sutMock = Mock.Get(Sut);
+        sutMock.Setup(x => x.LoadAppList(false)).Returns(new AppList {Entries = {EntryWithAliases(Fake.Feed1Uri, "both")}});
+        sutMock.Setup(x => x.LoadAppList(true)).Returns(new AppList {Entries = {EntryWithAliases(Fake.Feed2Uri, "both", "machine")}});
+
+        Sut.GetCanonicalUri("machine").Should().Be(Fake.Feed2Uri);
+        Sut.GetCanonicalUri("alias:machine").Should().Be(Fake.Feed2Uri);
+        Sut.GetCanonicalUri("both").Should().Be(Fake.Feed1Uri, because: "per-user aliases take precedence over machine-wide ones");
+        Sut.GetCanonicalUri("alias:both").Should().Be(Fake.Feed1Uri, because: "per-user aliases take precedence over machine-wide ones");
+    }
+
+    [Fact]
     public void GetCanonicalUriCatalogCached()
     {
         CatalogManagerMock.Setup(x => x.TryGetCached()).Returns(new Catalog {Feeds = {new() {Uri = Fake.Feed1Uri, Name = "MyApp"}}});
