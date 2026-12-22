@@ -68,8 +68,8 @@ public class AddApp : AppCommand
         }
         #region Error handling
         catch (InvalidOperationException ex)
-            // WebException is a subclass of InvalidOperationException but we don't want to catch it here
-            when (ex is not WebException)
+            // WebException and ConflictException are subclasses of InvalidOperationException but we don't want to catch them here
+            when (ex is not (WebException or ConflictException))
         { // Application already in AppList
             Handler.OutputLow(Resources.DesktopIntegration, ex.Message);
             return ExitCode.NoChanges;
