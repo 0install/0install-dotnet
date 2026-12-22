@@ -18,11 +18,14 @@ public class RemoveApp(ICommandHandler handler) : AppCommand(handler)
     public override string Usage => "[OPTIONS] (ALIAS|INTERFACE)";
 
     /// <inheritdoc/>
+    protected override bool RemoveOnly => true;
+
+    /// <inheritdoc/>
     protected override ExitCode ExecuteHelper()
     {
         if (IntegrationManager.AppList.GetEntry(InterfaceUri) is not {} appEntry)
         {
-            Log.Warn(string.Format(Resources.AliasNotFound, InterfaceUri));
+            WarnAppNotFound();
             return ExitCode.NoChanges;
         }
 
