@@ -79,21 +79,25 @@ partial class Self
                     Log.Info($"Detected that '{ZeroInstallInstance.DeploymentRoot}' is an unregistered instance of Zero Install in the default machine-wide location.");
                     _machineWide = true;
                 }
-                return ZeroInstallDeployment.GetPath(_machineWide)
-                    ?? GetDefaultTargetDir(_machineWide);
+                return GetDefaultTargetDir(_machineWide);
             }
             else return GetCustomTargetDir();
         }
 
-        private static string GetDefaultTargetDir(bool machineWide)
-            => ZeroInstallDeployment.GetDefaultPath(machineWide, appBundle: ZeroInstallInstance.IsAppBundle);
+        /// <summary>
+        /// Gets the directory the current Zero Install instance is deployed to if no explicit target is specified.
+        /// </summary>
+        /// <param name="machineWide"><c>true</c> for a machine-wide deployment; <c>false</c> for a user-specific deployment.</param>
+        /// <returns>The directory of an existing registered deployment; the default location if there is none.</returns>
+        /// <exception cref="PlatformNotSupportedException">The current platform is not supported.</exception>
+        public static string GetDefaultTargetDir(bool machineWide)
+            => ZeroInstallDeployment.GetPath(machineWide)
+            ?? ZeroInstallDeployment.GetDefaultPath(machineWide, appBundle: ZeroInstallInstance.IsAppBundle);
 
         /// <summary>
-        /// Indicates whether the current instance is located in the default machine-wide location without being registered,
-        /// e.g., because the user copied an app bundle to <c>/Applications</c> manually.
-        /// Deploying such an instance machine-wide applies desktop integration without copying any files.
+        /// Indicates whether the current Zero Install instance is located in the default machine-wide location without being registered.
         /// </summary>
-        private static bool IsUnregisteredInMachineWideDefault
+        public static bool IsUnregisteredInMachineWideDefault
             => UnixUtils.IsUnix
             && !Locations.IsPortable
             && ZeroInstallDeployment.GetPath(machineWide: false) == null
