@@ -148,11 +148,11 @@ public static class ProgramUtils
         || UnixUtils.IsMacOSX && gui; // On macOS GUIs can run as root; on Linux only CLIs should elevate, since GUI apps cannot run as root.
 
     /// <summary>
-    /// Indicates whether a user is available to respond to prompts, such as for elevation to admin.
+    /// Indicates whether the user may be prompted for elevation to admin.
     /// </summary>
-    private static bool IsInteractive(ICommandHandler handler)
-        => handler.Verbosity != Verbosity.Batch
-        && (handler.IsGui || !Console.IsOutputRedirected) // GUI processes often have no standard output at all, which counts as redirected
+    private static bool CanPromptForElevation(ICommandHandler handler)
+        // GUIs may prompt even in batch mode, since they would otherwise fail without the user noticing
+        => (handler.IsGui || (handler.Verbosity != Verbosity.Batch && !Console.IsOutputRedirected))
         && (!WindowsUtils.IsWindows || WindowsUtils.IsGuiSession); // Not running as a service or via remote shell
 
     private const string
@@ -220,7 +220,7 @@ public static class ProgramUtils
         catch (NotAdminException ex) when (!OSUtils.IsAdmin
                                         && OSUtils.CanElevate(handler.IsGui)
                                         && !isAsAdmin
-                                        && IsInteractive(handler)
+                                        && CanPromptForElevation(handler)
                                         && ElevatedStartInfo(args, handler.IsGui) is {} startInfo)
         {
             Log.Info("Elevating to admin", ex);
