@@ -3,6 +3,7 @@
 
 using NanoByte.Common.Native;
 using ZeroInstall.DesktopIntegration;
+using ZeroInstall.DesktopIntegration.AccessPoints;
 using ZeroInstall.Services.Solvers;
 
 namespace ZeroInstall.Commands.Desktop;
@@ -15,7 +16,7 @@ public class AddApp : AppCommand
     public const string Name = "add";
     public const string AltName = "add-app";
     public override string Description => Resources.DescriptionAddApp;
-    public override string Usage => "[OPTIONS] [ALIAS] INTERFACE";
+    public override string Usage => "[OPTIONS] [NAME] INTERFACE";
     protected override int AdditionalArgsMax => 2;
 
     private string? _command;
@@ -53,12 +54,14 @@ public class AddApp : AppCommand
     {
         try
         {
-            var appEntry = GetAppEntry(IntegrationManager, ref InterfaceUri);
-
-            if (AdditionalArgs is [var alias, _])
-                CreateAlias(appEntry, alias, _command);
-
-            if (_version != null) SetVersion(appEntry, _version);
+            AppEntry appEntry;
+            if (AdditionalArgs is [var name, _])
+                appEntry = AddNamedApp(name);
+            else
+            {
+                appEntry = GetAppEntry(IntegrationManager, ref InterfaceUri);
+                if (_version != null) SetVersion(appEntry, _version);
+            }
 
             var catalog = CatalogManager.TryGetCached() ?? new();
             if (WindowsUtils.IsWindows && !catalog.ContainsFeed(appEntry.EffectiveRequirements.InterfaceUri))
@@ -75,6 +78,73 @@ public class AddApp : AppCommand
             return ExitCode.NoChanges;
         }
         #endregion
+    }
+
+    /// <summary>
+    /// Adds a named app with its own <see cref="Requirements"/> and creates an alias with the same name for it.
+    /// Updates the <see cref="Requirements"/> if a named app with the same name and interface already exists.
+    /// </summary>
+    /// <param name="name">The pet-name for the app.</param>
+    private AppEntry AddNamedApp(string name)
+    {
+        SafeName.Validate(name);
+        if (InterfaceUri.IsPetName)
+        {
+            // The short name originally used to add a named app may now resolve to the app itself
+            InterfaceUri = StringUtils.EqualsIgnoreCase(InterfaceUri.PetName, name) && IntegrationManager.AppList.GetEntry(name) is {} namedApp
+                ? namedApp.EffectiveRequirements.InterfaceUri
+                : throw new UriFormatException(string.Format(Resources.NamedAppAsTarget, InterfaceUri.PetName));
+        }
+        EnsureIsDeployed(); // Required for creating the alias, so check before modifying anything
+
+        EnsureAllowed(InterfaceUri);
+        var target = GetTarget(ref InterfaceUri, out _);
+
+        if (IntegrationManager.AppList.GetEntry(name) is {} existingEntry
+         && existingEntry.EffectiveRequirements.InterfaceUri == target.Uri
+         && TryUpdateNamedApp(existingEntry, target.Feed))
+        {
+            BackgroundDownload(existingEntry.InterfaceUri);
+            return existingEntry;
+        }
+
+        var requirements = new Requirements {InterfaceUri = target.Uri, Command = _command};
+        if (_version != null) requirements.Versions = _version;
+
+        // Older versions created an alias instead of a named app
+        if (IntegrationManager.AppList.FindAppAlias(name) is var (oldAlias, oldEntry) && oldEntry.InterfaceUri == target.Uri)
+        {
+            requirements.Command ??= oldAlias.Command;
+            IntegrationManager.RemoveAccessPoints(oldEntry, [oldAlias]);
+        }
+
+        var appEntry = IntegrationManager.AddApp(name, requirements, target.Feed);
+        CreateAlias(appEntry, name);
+        BackgroundDownload(appEntry.InterfaceUri);
+        return appEntry;
+    }
+
+    /// <summary>
+    /// Applies command-line options to the <see cref="Requirements"/> of an existing named app and restores its alias if it is missing. Leaves requirements that were not specified on the command-line unchanged.
+    /// </summary>
+    /// <returns><c>true</c> if anything was changed; <c>false</c> if the app was already up-to-date.</returns>
+    private bool TryUpdateNamedApp(AppEntry appEntry, Feed feed)
+    {
+        if (appEntry is not {PetName: {} petName, Requirements: {} requirements}) return false;
+
+        bool newCommand = _command != null && _command != requirements.Command;
+        bool newVersion = _version != null && !_version.Equals(requirements.Versions);
+        if (newCommand || newVersion)
+        {
+            if (newCommand) requirements.Command = _command;
+            if (newVersion) requirements.Versions = _version;
+            IntegrationManager.UpdateApp(appEntry, feed, requirements);
+        }
+
+        bool missingAlias = !(appEntry.AccessPoints?.Entries.OfType<AppAlias>().Any(x => StringUtils.EqualsIgnoreCase(x.Name, petName)) ?? false);
+        if (missingAlias) CreateAlias(appEntry, petName);
+
+        return newCommand || newVersion || missingAlias;
     }
 
     /// <summary>

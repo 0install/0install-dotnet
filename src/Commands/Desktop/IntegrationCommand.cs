@@ -48,7 +48,7 @@ public abstract class IntegrationCommand : CliCommand
     /// </remarks>
     /// <exception cref="NotSupportedException">Zero Install is running in portable mode.</exception>
     /// <exception cref="NeedsDeployedInstanceException">Zero Install is either not deployed or deployed per-user while running a <see cref="MachineWide"/> operation.</exception>
-    protected void EnsureIsDeployed()
+    protected internal virtual void EnsureIsDeployed()
     {
         if (Locations.IsPortable) throw new NotSupportedException(string.Format(Resources.NoIntegrationFromPortable, "0install self deploy"));
         if (!ZeroInstallInstance.IsDeployed) throw new NeedsDeployedInstanceException(Resources.NoIntegrationDeployRequired, MachineWide);
@@ -88,7 +88,12 @@ public abstract class IntegrationCommand : CliCommand
                 : existingEntry;
     }
 
-    private FeedTarget GetTarget(ref FeedUri interfaceUri, out bool replaced)
+    /// <summary>
+    /// Gets the feed for an interface URI. Offers to switch to a replacement feed if <see cref="Feed.ReplacedBy"/> is set.
+    /// </summary>
+    /// <param name="interfaceUri">The interface URI to get the feed for. Will be updated if <see cref="Feed.ReplacedBy"/> is set and accepted by the user.</param>
+    /// <param name="replaced">Indicates whether <paramref name="interfaceUri"/> was replaced.</param>
+    protected FeedTarget GetTarget(ref FeedUri interfaceUri, out bool replaced)
     {
         var feed = FeedManager[interfaceUri];
 

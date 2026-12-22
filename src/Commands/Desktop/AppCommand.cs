@@ -56,7 +56,7 @@ public abstract class AppCommand(ICommandHandler handler) : IntegrationCommand(h
     /// <param name="appEntry">The app entry to add the alias to.</param>
     /// <param name="aliasName">The name of the alias to create.</param>
     /// <param name="command">A command within the interface the alias shall point to; can be <c>null</c>.</param>
-    protected void CreateAlias(AppEntry appEntry, string aliasName, string? command = null)
+    protected internal virtual void CreateAlias(AppEntry appEntry, string aliasName, string? command = null)
     {
         #region Sanity checks
         if (appEntry == null) throw new ArgumentNullException(nameof(appEntry));
