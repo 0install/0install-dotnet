@@ -37,8 +37,9 @@ public interface IIntegrationManager
     /// <param name="requirements">The requirements describing the application to add.</param>
     /// <param name="feed">The feed providing additional metadata, capabilities, etc. for the application.</param>
     /// <returns>The newly created application entry (already added to <see cref="AppList"/>).</returns>
-    /// <exception cref="InvalidOperationException">An application with the same <paramref name="petName"/> is already in the list.</exception>
-    /// <exception cref="IOException">A problem occurred while writing to the filesystem or registry.</exception>
+    /// <exception cref="InvalidOperationException">An application with the same <paramref name="petName"/> and interface is already in the list.</exception>
+    /// <exception cref="ConflictException">The <paramref name="petName"/> is already used by an application with a different interface or by an alias.</exception>
+    /// <exception cref="IOException"><paramref name="petName"/> is not a valid <see cref="SafeName"/> or a problem occurred while writing to the filesystem or registry.</exception>
     /// <exception cref="UnauthorizedAccessException">Write access to the filesystem or registry is not permitted.</exception>
     AppEntry AddApp(string petName, Requirements requirements, Feed feed);
 
