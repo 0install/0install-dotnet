@@ -34,7 +34,8 @@ public class RemoveApp(ICommandHandler handler) : AppCommand(handler)
 
         IntegrationManager.RemoveApp(appEntry);
 
-        PinUtils.Unpin(InterfaceUri);
+        // Named apps store version restrictions in their requirements and may share their feed with other apps
+        if (appEntry.PetName == null) PinUtils.Unpin(InterfaceUri);
 
         if (ZeroInstallInstance.IsLibraryMode
          && AppList.IsEmpty()

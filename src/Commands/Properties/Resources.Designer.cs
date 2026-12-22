@@ -152,6 +152,15 @@ namespace ZeroInstall.Commands.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to No existing app named &apos;{0}&apos; was found..
+        /// </summary>
+        public static string AppNameNotFound {
+            get {
+                return ResourceManager.GetString("AppNameNotFound", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Setup Zero Install for all users (machine-wide) instead of just the current user?.
         /// </summary>
         public static string AskDeployMachineWide {
@@ -1983,6 +1992,15 @@ namespace ZeroInstall.Commands.Properties {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Resolved &apos;{0}&apos; to &apos;{1}&apos; using an app name..
+        /// </summary>
+        public static string ResolvedUsingAppName {
+            get {
+                return ResourceManager.GetString("ResolvedUsingAppName", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Resolved &apos;{0}&apos; to &apos;{1}&apos; using a catalog..
         /// </summary>

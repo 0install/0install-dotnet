@@ -24,7 +24,7 @@ partial class StoreMan
 
             if (AdditionalArgs is [var feedUri])
             {
-                var uri = GetCanonicalUri(feedUri);
+                var uri = GetCanonicalInterfaceUri(feedUri);
                 if (uri.IsFile && !File.Exists(uri.LocalPath))
                     throw new FileNotFoundException(string.Format(Resources.FileOrDirNotFound, uri.LocalPath), uri.LocalPath);
 
