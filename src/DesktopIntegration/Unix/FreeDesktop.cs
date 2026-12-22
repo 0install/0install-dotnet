@@ -280,7 +280,7 @@ public static class FreeDesktop
                 target,
                 accessPoint.Name,
                 accessPoint.Command,
-                CommandLine.GetRunArguments(target.Uri, accessPoint.Command),
+                CommandLine.GetRunArguments(target.Uri, target.GetExplicitCommand(accessPoint.Command)),
                 fieldCode: null,
                 iconStore)
            .Add("StartupWMClass", target.Feed.GetEntryPoint(accessPoint.Command.EmptyAsNull())?.BinaryName);

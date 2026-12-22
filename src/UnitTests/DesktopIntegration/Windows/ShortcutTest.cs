@@ -3,6 +3,7 @@
 
 using System.Runtime.Versioning;
 using NanoByte.Common.Native;
+using ZeroInstall.Store.Icons;
 
 namespace ZeroInstall.DesktopIntegration.Windows;
 
@@ -27,6 +28,19 @@ public class ShortcutTest
         var shortcut = ShellLink.Shortcut.ReadFromFile(path);
         shortcut.ExtraData.EnvironmentVariableDataBlock.TargetUnicode.Should().Be("abc");
         shortcut.StringData.CommandLineArguments.Should().Be("xyz");
+    }
+
+    [Theory] // The requirements of a named app may specify a different command to be used by default
+    [InlineData(null)]
+    [InlineData(Command.NameRun)]
+    public void TestCreateNamedAppRunCommand(string? command)
+    {
+        using var tempDir = new TemporaryDirectory("0install-unit-test");
+        string path = Path.Combine(tempDir, "shortcut.lnk");
+        Shortcut.Create(path, new FeedTarget(FeedUri.FromPetName("test"), Fake.Feed), command, Mock.Of<IIconStore>());
+
+        ShellLink.Shortcut.ReadFromFile(path).StringData.CommandLineArguments
+                 .Should().Be("run --no-wait --command run petname:test");
     }
 
     [Fact]

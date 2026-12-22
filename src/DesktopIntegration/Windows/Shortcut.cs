@@ -22,7 +22,7 @@ public static partial class Shortcut
     /// <param name="target">The target the shortcut shall point to.</param>
     /// <param name="command">The command within <paramref name="target"/> the shortcut shall point to; can be <c>null</c>.</param>
     /// <param name="iconStore">Stores icon files downloaded from the web as local files.</param>
-    private static void Create(string path, FeedTarget target, string? command, IIconStore iconStore)
+    internal static void Create(string path, FeedTarget target, string? command, IIconStore iconStore)
     {
         if (string.IsNullOrEmpty(command)) command = Command.NameRun;
 
@@ -33,7 +33,7 @@ public static partial class Shortcut
 
         string arguments = "run ";
         if (!needsTerminal) arguments += "--no-wait ";
-        if (command != Command.NameRun) arguments += $"--command {command.EscapeArgument()} ";
+        if (command != Command.NameRun || target.Uri.IsPetName) arguments += $"--command {command.EscapeArgument()} ";
         arguments += target.Uri.ToStringRfc().EscapeArgument();
 
         var icon = target.Feed.GetBestIcon(Icon.MimeTypeIco, command);

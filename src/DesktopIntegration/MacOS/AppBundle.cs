@@ -413,7 +413,7 @@ internal sealed class AppBundle
     public static Launch GetLaunch(FeedTarget target, string? command)
     {
         bool terminal = FreeDesktop.NeedsTerminal(target, command);
-        return new(CommandLine.GetRunArguments(target.Uri, command).Prepend(CommandLine.GetLauncher(gui: !terminal)).ToList(), terminal);
+        return new(CommandLine.GetRunArguments(target.Uri, target.GetExplicitCommand(command)).Prepend(CommandLine.GetLauncher(gui: !terminal)).ToList(), terminal);
     }
 
     /// <summary>

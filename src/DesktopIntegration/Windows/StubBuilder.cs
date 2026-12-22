@@ -31,6 +31,7 @@ public class StubBuilder(IIconStore iconStore)
     /// <exception cref="UnauthorizedAccessException">Write access to the filesystem is not permitted.</exception>
     public IReadOnlyList<string> GetRunCommandLine(FeedTarget target, string? command, bool machineWide, bool? needsTerminal = null)
     {
+        command = target.GetExplicitCommand(command);
         string targetKey = $"{target.Uri}#{command}";
 
         var entryPoint = target.Feed.GetEntryPoint(command);
