@@ -37,6 +37,28 @@ public class CategoryIntegrationManager(Config config, ITaskHandler handler, boo
         if (categories == null) throw new ArgumentNullException(nameof(categories));
         #endregion
 
+        bool menu = categories.Contains(MenuEntry.TagName);
+        try
+        {
+            AddAccessPointsInternal(appEntry, feed, SuggestAccessPoints(appEntry, feed, categories));
+            if (menu && (MachineWide || WindowsUtils.IsWindows8)) ToggleIconsVisible(appEntry, true);
+        }
+        catch (KeyNotFoundException ex)
+        {
+            // Wrap exception since only certain exception types are allowed
+            throw new InvalidDataException(ex.Message, ex);
+        }
+        finally
+        {
+            Finish();
+        }
+    }
+
+    /// <summary>
+    /// Builds a list of suitable <see cref="AccessPoint"/>s for a set of categories.
+    /// </summary>
+    internal IReadOnlyCollection<AccessPoint> SuggestAccessPoints(AppEntry appEntry, Feed feed, params string[] categories)
+    {
         // Parse categories list
         bool capabilities = categories.Contains(CapabilityRegistration.TagName);
         bool menu = categories.Contains(MenuEntry.TagName);
@@ -64,20 +86,7 @@ public class CategoryIntegrationManager(Config config, ITaskHandler handler, boo
                 select capability.ToAccessPoint()));
         }
 
-        try
-        {
-            AddAccessPointsInternal(appEntry, feed, accessPointsToAdd);
-            if (menu && (MachineWide || WindowsUtils.IsWindows8)) ToggleIconsVisible(appEntry, true);
-        }
-        catch (KeyNotFoundException ex)
-        {
-            // Wrap exception since only certain exception types are allowed
-            throw new InvalidDataException(ex.Message, ex);
-        }
-        finally
-        {
-            Finish();
-        }
+        return accessPointsToAdd;
     }
     #endregion
 
