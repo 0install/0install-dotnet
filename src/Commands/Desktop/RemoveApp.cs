@@ -30,7 +30,7 @@ public class RemoveApp(ICommandHandler handler) : AppCommand(handler)
             EnsureIsDeployed();
 
         foreach (var hook in appEntry.CapabilityLists.CompatibleCapabilities().OfType<RemoveHook>())
-            RunRemoveHook(hook);
+            RunRemoveHook(appEntry, hook);
 
         IntegrationManager.RemoveApp(appEntry);
 
@@ -50,7 +50,7 @@ public class RemoveApp(ICommandHandler handler) : AppCommand(handler)
     /// <summary>
     /// Runs a remove <paramref name="hook"/> if the app is already cached.
     /// </summary>
-    private void RunRemoveHook(RemoveHook hook)
+    private void RunRemoveHook(AppEntry appEntry, RemoveHook hook)
     {
         if (Handler.Verbosity == Verbosity.Batch)
         {
@@ -59,7 +59,7 @@ public class RemoveApp(ICommandHandler handler) : AppCommand(handler)
         }
 
         Log.Debug($"Solving remove hook {hook.ID} for {InterfaceUri}");
-        if (TrySolveOffline(new(InterfaceUri, hook.Command)) is {} selections)
+        if (TrySolveOffline(new(appEntry.EffectiveRequirements.InterfaceUri, hook.Command)) is {} selections)
         {
             Executor.Inject(selections)
                     .AddArguments(hook.Arguments.Select(x => x.Value).ToArray())

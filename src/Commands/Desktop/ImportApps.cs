@@ -36,7 +36,7 @@ public class ImportApps : IntegrationCommand
 
             if (importEntry.AccessPoints != null)
             {
-                var feed = FeedManager[interfaceUri];
+                var feed = FeedManager[appEntry.EffectiveRequirements.InterfaceUri];
                 integrationManager.AddAccessPoints(appEntry, feed, importEntry.AccessPoints.Entries);
             }
         }

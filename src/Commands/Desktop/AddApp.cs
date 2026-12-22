@@ -61,7 +61,7 @@ public class AddApp : AppCommand
             if (_version != null) PinVersion(_version);
 
             var catalog = CatalogManager.TryGetCached() ?? new();
-            if (WindowsUtils.IsWindows && !catalog.ContainsFeed(appEntry.InterfaceUri))
+            if (WindowsUtils.IsWindows && !catalog.ContainsFeed(appEntry.EffectiveRequirements.InterfaceUri))
                 WindowsUtils.BroadcastMessage(AddedNonCatalogAppWindowMessageID); // Notify Zero Install GUIs of changes
 
             return ExitCode.OK;

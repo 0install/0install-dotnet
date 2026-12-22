@@ -1,7 +1,6 @@
 // Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
-using System.ComponentModel;
 using System.Diagnostics;
 using System.Text.RegularExpressions;
 using NanoByte.Common.Native;
@@ -178,7 +177,7 @@ public class IntegrationManager : IntegrationManagerBase
         WriteAppDir(appEntry);
 
         if (appEntry.AccessPoints != null)
-            AddAccessPointsInternal(appEntry, feedRetriever(appEntry.InterfaceUri), appEntry.AccessPoints.Clone().Entries);
+            AddAccessPointsInternal(appEntry, feedRetriever(appEntry.EffectiveRequirements.InterfaceUri), appEntry.AccessPoints.Clone().Entries);
     }
 
     /// <inheritdoc/>
