@@ -184,11 +184,6 @@ W razie potrzeby pliki te można pobrać ponownie.</value>
 Możesz utworzyć kopię zapasową tej listy, korzystając z polecenia „0install sync”.</value>
     <comment>Automatically translated.</comment>
   </data>
-  <data name="DataGridCommandAccessPointHelp" xml:space="preserve">
-    <value>Aby utworzyć nowy wpis, zacznij wpisywać tekst w ostatnim wierszu.
-Aby usunąć wpis, zaznacz cały wiersz, klikając w pierwszej kolumnie, a następnie naciśnij klawisz DEL na klawiaturze.</value>
-    <comment>Automatically translated.</comment>
-  </data>
   <data name="DataGridDefaultAccessPointHelp" xml:space="preserve">
     <value>Zaznacz pole wyboru, aby ustawić daną funkcję jako domyślny moduł obsługi.
 Odznacz pole wyboru, aby usunąć status domyślny danej funkcji (pozostaje ona nadal dostępna).</value>

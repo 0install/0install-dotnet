@@ -185,11 +185,6 @@ Daha sonra gerekirse bu dosyalar yeniden indirilebilir.</value>
 Bu listeyi yedeklemek için '0install sync' komutunu kullanın.</value>
     <comment>Manually overriden.</comment>
   </data>
-  <data name="DataGridCommandAccessPointHelp" xml:space="preserve">
-    <value>Yeni bir kayıt oluşturmak için son satıra yazı yazmaya başlayın.
-Tüm satırı seçmek için ilk sütuna tıklayın ve sonra bir kaydı silmek için klavyenizin DEL tuşuna basın.</value>
-    <comment>Manually overriden.</comment>
-  </data>
   <data name="DataGridDefaultAccessPointHelp" xml:space="preserve">
     <value>Bir özelliği varsayılan olarak ayarlamak için ilgili onay kutusunu işaretleyin.
 Bir özelliğin varsayılan durumunu kaldırmak için ilgili onay kutusunun işaretini kaldırın (özellik kullanılabilir olmayı sürdürür).</value>
