@@ -184,11 +184,6 @@ Questi file possono essere scaricati nuovamente, se necessario.</value>
 È possibile creare un backup di questo elenco utilizzando "0install sync".</value>
     <comment>Automatically translated.</comment>
   </data>
-  <data name="DataGridCommandAccessPointHelp" xml:space="preserve">
-    <value>Inizia a digitare del testo nell'ultima riga per creare una nuova voce.
-Seleziona un'intera riga cliccando sulla prima colonna, quindi premi il tasto CANC sulla tastiera per eliminare una voce.</value>
-    <comment>Automatically translated.</comment>
-  </data>
   <data name="DataGridDefaultAccessPointHelp" xml:space="preserve">
     <value>Selezionare una casella di controllo per impostare una funzionalità come gestore predefinito desiderato.
 Deselezionare una casella di controllo per rimuovere lo stato predefinito di una funzionalità (che rimane comunque disponibile).</value>

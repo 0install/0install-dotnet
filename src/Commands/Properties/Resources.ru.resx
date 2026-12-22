@@ -184,11 +184,6 @@
 Вы можете создать резервную копию этого списка с помощью команды «0install sync».</value>
     <comment>Automatically translated.</comment>
   </data>
-  <data name="DataGridCommandAccessPointHelp" xml:space="preserve">
-    <value>Начните вводить текст в последнюю строку, чтобы создать новую запись.
-Выделите всю строку, щелкнув в первом столбце, а затем нажмите клавишу DEL на клавиатуре, чтобы удалить запись.</value>
-    <comment>Automatically translated.</comment>
-  </data>
   <data name="DataGridDefaultAccessPointHelp" xml:space="preserve">
     <value>Установите флажок, чтобы сделать данную возможность желаемым обработчиком по умолчанию.
 Снимите флажок, чтобы снять статус возможности по умолчанию (она по-прежнему останется доступной).</value>

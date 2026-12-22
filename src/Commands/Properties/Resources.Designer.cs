@@ -336,16 +336,6 @@ namespace ZeroInstall.Commands.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Start entering text in the last line to create a new entry.
-        ///Select an entire line by clicking in the first column and then press DEL on the keyboard to remove an entry..
-        /// </summary>
-        public static string DataGridCommandAccessPointHelp {
-            get {
-                return ResourceManager.GetString("DataGridCommandAccessPointHelp", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Set a checkbox to make a capability your desired default handler.
         ///Remove a checkbox to remove a capability&apos;s default status (it still remains available)..
         /// </summary>
