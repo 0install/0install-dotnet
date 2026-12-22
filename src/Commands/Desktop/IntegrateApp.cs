@@ -59,7 +59,7 @@ public class IntegrateApp : AppCommand
         {
             if (IntegrationManager.AppList.GetEntry(InterfaceUri) is not {} appEntry)
             {
-                Log.Warn(string.Format(Resources.AliasNotFound, InterfaceUri));
+                WarnAppNotFound();
                 return ExitCode.NoChanges;
             }
             IntegrationManager.RemoveAccessPointCategories(appEntry, _removeCategories.ToArray());
@@ -114,7 +114,7 @@ public class IntegrateApp : AppCommand
     /// <summary>
     /// Determines whether the user specified only removals. This means we do not need to fetch any feeds.
     /// </summary>
-    private bool RemoveOnly => !_addCategories.Any() && _removeCategories.Any();
+    protected override bool RemoveOnly => !_addCategories.Any() && _removeCategories.Any();
 
     /// <summary>
     /// Determines whether the user specified no integration changes. This means we need a GUI to ask what to do.

@@ -42,6 +42,19 @@ public class RemoveAppTest : CliCommandTestBase<RemoveApp>
     }
 
     [Fact]
+    public void NamedAppInOtherScope()
+    {
+        var unnamedEntry = new AppEntry {InterfaceUri = Fake.Feed1Uri, Name = "MyApp"};
+        new AppList {Entries = {unnamedEntry}}.SaveXml(AppList.GetDefaultPath());
+        Mock.Get(Sut).Setup(x => x.LoadAppList(true)).Returns(new AppList {Entries = {NamedEntry("app1")}});
+
+        ExceptionUtils.Retry<UnauthorizedAccessException>(() => // Other processes might be competing for IntegrationManager mutex
+            RunAndAssert(null, ExitCode.NoChanges, "app1"));
+
+        AppList.LoadSafe().Entries.Should().Equal([unnamedEntry], because: "an unrelated app for the same feed must not be removed");
+    }
+
+    [Fact]
     public void RemoveHookSkippedWhileFeedIsUsedByOtherApp()
     {
         new AppList {Entries = {NamedEntry("app1"), NamedEntry("app2")}}.SaveXml(AppList.GetDefaultPath());
