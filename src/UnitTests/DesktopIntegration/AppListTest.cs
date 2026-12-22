@@ -140,6 +140,37 @@ public sealed class AppListTest
         appList.FindAppAlias("other").Should().BeNull();
     }
 
+    [Theory]
+    [InlineData("hello")]
+    [InlineData("my app")]
+    [InlineData("café")]
+    [InlineData("a#b&c%20d")]
+    public void PetNameRoundTrip(string petName)
+    {
+        var appList = new AppList
+        {
+            Entries =
+            {
+                new()
+                {
+                    InterfaceUri = FeedUri.FromPetName(petName),
+                    Requirements = new() {InterfaceUri = FeedTest.Test1Uri},
+                    Name = "Test"
+                }
+            }
+        };
+        appList.Entries[0].PetName.Should().Be(petName);
+        appList.GetEntry(petName).Should().BeSameAs(appList.Entries[0]);
+
+        AppList loaded;
+        using (var tempFile = new TemporaryFile("0install-test-applist"))
+        {
+            appList.SaveXml(tempFile);
+            loaded = XmlStorage.LoadXml<AppList>(tempFile);
+        }
+        loaded.GetEntry(petName).Should().NotBeNull();
+    }
+
     [Fact]
     public void ResolveAppAlias()
     {
