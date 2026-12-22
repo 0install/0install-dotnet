@@ -1297,6 +1297,15 @@ namespace ZeroInstall.Commands.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The named app &apos;{0}&apos; does not specify any requirements..
+        /// </summary>
+        public static string NamedAppMissingRequirements {
+            get {
+                return ResourceManager.GetString("NamedAppMissingRequirements", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Please use the GUI version of Zero Install for this feature..
         /// </summary>
         public static string NeedsGui {

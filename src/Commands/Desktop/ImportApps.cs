@@ -32,7 +32,9 @@ public class ImportApps : IntegrationCommand
         foreach (var importEntry in importList.Entries)
         {
             var interfaceUri = importEntry.InterfaceUri;
-            var appEntry = GetAppEntry(integrationManager, ref interfaceUri);
+            var appEntry = interfaceUri.IsPetName
+                ? GetOrAddNamedApp(integrationManager, importEntry)
+                : GetAppEntry(integrationManager, ref interfaceUri);
 
             if (importEntry.AccessPoints != null)
             {
@@ -42,5 +44,29 @@ public class ImportApps : IntegrationCommand
         }
 
         return ExitCode.OK;
+    }
+
+    /// <summary>
+    /// Gets an existing named app matching the pet-name of <paramref name="importEntry"/> or adds a new one.
+    /// Updates the <see cref="AppEntry.Requirements"/> of an existing named app if they differ from the imported ones.
+    /// </summary>
+    private AppEntry GetOrAddNamedApp(IIntegrationManager integrationManager, AppEntry importEntry)
+    {
+        if (importEntry.Requirements is not {} requirements)
+            throw new InvalidDataException(string.Format(Resources.NamedAppMissingRequirements, importEntry.PetName));
+
+        EnsureAllowed(requirements.InterfaceUri);
+        var feed = FeedManager[requirements.InterfaceUri];
+
+        if (integrationManager.AppList.GetEntry(importEntry.InterfaceUri) is {} existingEntry)
+        {
+            if (!requirements.Equals(existingEntry.Requirements))
+                integrationManager.UpdateApp(existingEntry, feed, requirements);
+            return existingEntry;
+        }
+
+        var appEntry = integrationManager.AddApp(importEntry.PetName!, requirements, feed);
+        BackgroundDownload(appEntry.InterfaceUri);
+        return appEntry;
     }
 }

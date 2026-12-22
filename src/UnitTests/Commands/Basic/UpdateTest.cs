@@ -1,6 +1,8 @@
 // Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
+using ZeroInstall.Commands.Properties;
+using ZeroInstall.DesktopIntegration;
 using ZeroInstall.Services.Feeds;
 using ZeroInstall.Services.Solvers;
 using ZeroInstall.Store.Feeds;
@@ -52,5 +54,23 @@ public class UpdateTest : SelectionTestBase<Update>
         selections.SaveXml(tempFile);
         Sut.Parse([tempFile]);
         Assert.Throws<NotSupportedException>(() => Sut.Execute());
+    }
+
+    [Fact] // Ensures the permanent version restriction of a named app is not mistaken for a change.
+    public void TestNamedAppWithVersion()
+    {
+        var requirements = new Requirements(Fake.Feed1Uri) {Versions = new("1.0")};
+        new AppList
+        {
+            Entries = {new() {InterfaceUri = FeedUri.FromPetName("my app"), Requirements = requirements, Name = "Test"}}
+        }.SaveXml(AppList.GetDefaultPath());
+
+        var selections = Fake.Selections;
+        GetMock<ISolver>().Setup(x => x.Solve(requirements)).Returns(selections);
+        GetMock<IFeedCache>().Setup(x => x.GetFeed(Fake.Feed1Uri)).Returns(Fake.Feed);
+        ExpectListUncached(selections);
+        GetMock<ISelectionsManager>().Setup(x => x.GetDiff(selections, selections)).Returns([]);
+
+        RunAndAssert(Resources.NoUpdatesFound, ExitCode.NoChanges, "my app");
     }
 }
