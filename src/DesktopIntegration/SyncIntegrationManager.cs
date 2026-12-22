@@ -26,6 +26,13 @@ public class SyncIntegrationManager : IntegrationManager
     /// </summary>
     public const string AppListLastSyncSuffix = ".last-sync";
 
+    /// <summary>
+    /// Returns the name of the file on the sync server that stores the <see cref="AppList"/>.
+    /// </summary>
+    /// <param name="machineWide"><c>true</c> for the machine-wide <see cref="AppList"/>; <c>false</c> for the current user's <see cref="AppList"/>.</param>
+    public static string GetAppListFileName(bool machineWide)
+        => machineWide ? "app-list-machine" : "app-list";
+
     private readonly Uri _syncServer;
     private readonly Converter<FeedUri, Feed> _feedRetriever;
     private readonly AppList _appListLastSync;
@@ -97,7 +104,7 @@ public class SyncIntegrationManager : IntegrationManager
     /// <exception cref="UnauthorizedAccessException">Write access to the filesystem or registry is not permitted.</exception>
     public void Sync(SyncResetMode resetMode = SyncResetMode.None)
     {
-        var uri = new Uri(_syncServer, new Uri(MachineWide ? "app-list-machine" : "app-list", UriKind.Relative));
+        var uri = new Uri(_syncServer, new Uri(GetAppListFileName(MachineWide), UriKind.Relative));
 
         ExceptionUtils.Retry<SyncRaceException>(() =>
         {
