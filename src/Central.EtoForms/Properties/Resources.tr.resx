@@ -1,0 +1,753 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AllCategories" xml:space="preserve">
+    <value>Tüm kategoriler</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Arguments" xml:space="preserve">
+    <value>&amp;Değişkenler:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>Göz at</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>İptal</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>Kategoriler</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Category3DGraphics" xml:space="preserve">
+    <value>3B grafikler</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryAudio" xml:space="preserve">
+    <value>Ses</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryAudioVideo" xml:space="preserve">
+    <value>Ses ve video</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryAudioVideoEditing" xml:space="preserve">
+    <value>Ses ve video düzenleme</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryDevelopment" xml:space="preserve">
+    <value>Geliştirme</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryEducation" xml:space="preserve">
+    <value>Eğitim</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryEmail" xml:space="preserve">
+    <value>E-posta</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryFileTools" xml:space="preserve">
+    <value>Dosya araçları</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryFileTransfer" xml:space="preserve">
+    <value>Dosya aktarımı</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryGame" xml:space="preserve">
+    <value>Oyunlar</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryGraphics" xml:space="preserve">
+    <value>Grafik</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryNetwork" xml:space="preserve">
+    <value>Ağ</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryOffice" xml:space="preserve">
+    <value>Ofis</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryPlayer" xml:space="preserve">
+    <value>Ortam oynatıcılar</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryRasterGraphics" xml:space="preserve">
+    <value>Raster grafikleri</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryScanning" xml:space="preserve">
+    <value>Tarama</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryScience" xml:space="preserve">
+    <value>Bilim</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategorySettings" xml:space="preserve">
+    <value>Ayarlar</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategorySystem" xml:space="preserve">
+    <value>Sistem</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryUtility" xml:space="preserve">
+    <value>Araçlar</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryVectorGraphics" xml:space="preserve">
+    <value>Vektör grafikleri</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryVideo" xml:space="preserve">
+    <value>Video</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryViewer" xml:space="preserve">
+    <value>Görüntüleyiciler</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryWebBrowser" xml:space="preserve">
+    <value>İnternet tarayıcıları</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="ChangeCryptoKeyTitle" xml:space="preserve">
+    <value>Şifreleme anahtarını değiştir</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>&amp;Kapat</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Command" xml:space="preserve">
+    <value>&amp;Komut:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CommandLine" xml:space="preserve">
+    <value>K&amp;omut satırı</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CommandLineHint" xml:space="preserve">
+    <value>Kullanılabilecek komutları görmek için &apos;{0}&apos; yazın.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CryptoKey" xml:space="preserve">
+    <value>Şifreleme &amp;anahtarı:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CryptoKeyChangedTitle" xml:space="preserve">
+    <value>Şifreleme anahtarı değiştirildi</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CryptoKeyTitle" xml:space="preserve">
+    <value>Şifreleme anahtarı</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Customize" xml:space="preserve">
+    <value>Ö&amp;zelleştir</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Deploy" xml:space="preserve">
+    <value>&amp;Hazırla</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="DeployNotification" xml:space="preserve">
+    <value>Zero Install uygulamasını bu bilgisayara kurmak için tıklayın...</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="DirectoryPath" xml:space="preserve">
+    <value>Klasör yolu</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Documentation" xml:space="preserve">
+    <value>&amp;Belgeler</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="EquivalentCommandLine" xml:space="preserve">
+    <value>Eşdeğer komut satırı</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="ForAllUsers" xml:space="preserve">
+    <value>Tüm kullanıcılar için</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="ForCurrentUser" xml:space="preserve">
+    <value>Geçerli kullanıcı için</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="ForgotKey" xml:space="preserve">
+    <value>Anahtarı &amp;unut</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>&amp;Yardım</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="HiddenCount" xml:space="preserve">
+    <value>({0} gizli)</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IgnoringDuplicateAppListEntry" xml:space="preserve">
+    <value>&apos;{0}&apos; için çift uygulama listesi kaydı yok sayılıyor.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IncludeCommandLineApps" xml:space="preserve">
+    <value>&amp;Komut satırı uygulamaları katılsın</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Integrate" xml:space="preserve">
+    <value>Bütünleştir (başlat menüsü, vb)</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Intro" xml:space="preserve">
+    <value>Tanıtım &amp;görüntüsü</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroCommonApp" xml:space="preserve">
+    <value>Sıradan uygulama</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroCommonAppSummary" xml:space="preserve">
+    <value>sıradan işler yapıyor</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroCoolApp" xml:space="preserve">
+    <value>Harika uygulama</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroCoolAppSummary" xml:space="preserve">
+    <value>harika işler yapıyor</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroOtherApp" xml:space="preserve">
+    <value>Diğer uygulama</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroOtherAppSummary" xml:space="preserve">
+    <value>başka işler yapıyor</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroSubtitlesAddApp" xml:space="preserve">
+    <value>Bir uygulamayı beğendiyseniz,
+&quot;Uygulamalarım&quot; içine ekleyin.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroSubtitlesCatalogSearch" xml:space="preserve">
+    <value>&quot;Katalog&quot; içinde bir uygulama arayın...</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroSubtitlesIntegrateApp" xml:space="preserve">
+    <value>Bir uygulamayı başlat menüsü
+ya da masaüstüne ekleyerek &quot;bütünleştirin&quot;.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroSubtitlesMyApps" xml:space="preserve">
+    <value>Sık kullandığınız uygulamaların listesini buradan yönetebilirsiniz.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroSubtitlesRunApp" xml:space="preserve">
+    <value>... ve çalıştırın!</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroSubtitlesThanks" xml:space="preserve">
+    <value>Eğlenin!</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroSubtitlesWelcome" xml:space="preserve">
+    <value>Zero Install ile artık uygulamaları kurmak zorunda değilsiniz.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroTitle" xml:space="preserve">
+    <value>Başlarken</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroVideo" xml:space="preserve">
+    <value>Kısa bilgilendirme görüntüsü</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="LoadingCatalog" xml:space="preserve">
+    <value>Katalog sunucudan yükleniyor...</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="MachineWideMode" xml:space="preserve">
+    <value>Bilgisayar genelinde geçerli kip</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="ModifyIntegration" xml:space="preserve">
+    <value>Bütünleştirmeyi değiştir</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="MyAppsAdd" xml:space="preserve">
+    <value>&quot;Uygulamalarım&quot; içine ekle</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="MyAppsAdded" xml:space="preserve">
+    <value>&quot;Uygulamalarım&quot; içine eklendi.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="MyAppsAddedAndIntegrate" xml:space="preserve">
+    <value>&quot;Uygulamalarım&quot; içine eklendi ve masaüstü ortamı ile bütünleştirildi.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="NewCryptoKey" xml:space="preserve">
+    <value>Yeni şifreleme &amp;anahtarı:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Options" xml:space="preserve">
+    <value>&amp;Seçenekler</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="OptionsLabel" xml:space="preserve">
+    <value>Seçenekler:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>&amp;Parola:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="PinVersion" xml:space="preserve">
+    <value>Sürümü &amp;sabitle</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="PlayAgain" xml:space="preserve">
+    <value>Yeniden &amp;oynat</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="PortableCreator" xml:space="preserve">
+    <value>Taşınabilir &amp;oluşturucu</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="PortableCreatorInfo" xml:space="preserve">
+    <value>Bu bölümden Zero Install uygulamasını USB disk sürücü gibi taşınabilir bir ortama kurabilirsiniz. Hedef sürücü NTFS biçiminde olmalıdır.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="PortableCreatorInfo2" xml:space="preserve">
+    <value>- Zero Install yapılandırmasını ve ön bellekteki uygulamaları tek klasörde depolar.
+- Zero Install ile başlatılan uygulamaları da otomatik olarak taşınabilir yapmaz.
+- Zero Install taşınabilir sürümü, masaüstü ile bütünleşemez (örneğin başlat menüsü kayıtları oluşturamaz).
+- Farklı bilgisayarlarda kullanmak için taşınabilir sürüm yerine Zero Install Sync özelliğini kullanmayı düşünün.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="PortableCreatorTitle" xml:space="preserve">
+    <value>Taşınabilir oluşturucu</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="PortableDirNotEmptyAsk" xml:space="preserve">
+    <value>&apos;{0}&apos; klasörü boş değil.
+Bu klasöre Zero Install taşınabilir sürümünü kopyalamak istediğinize emin misiniz?</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="PortableMode" xml:space="preserve">
+    <value>Taşınabilir kip</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>&amp;Yenile</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="RefreshCatalog" xml:space="preserve">
+    <value>Listeyi &amp;yenile</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Reload" xml:space="preserve">
+    <value>Yeniden yükle</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Kaldı&amp;r</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="ResetCryptoKeyTitle" xml:space="preserve">
+    <value>Şifreleme anahtarını sıfırla</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="ResetLocalDataTitle" xml:space="preserve">
+    <value>Yerel veriyi sıfırla</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="ResetSyncServerTitle" xml:space="preserve">
+    <value>Sync sunucusunu sıfırla</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Run" xml:space="preserve">
+    <value>Çalıştır</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="RunWithOptions" xml:space="preserve">
+    <value>&amp;Seçenekler ile çalıştır</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Arama</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SelfUpdateNotification" xml:space="preserve">
+    <value>Zero Install v{0} sürümüne güncellemek için tıklayın...</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="StoreManage" xml:space="preserve">
+    <value>Ö&amp;nbellek yönetimi</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Sync" xml:space="preserve">
+    <value>&amp;Sync</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncAccountTitle" xml:space="preserve">
+    <value>Sync hesabı</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncChangeCryptoKey" xml:space="preserve">
+    <value>Şifreleme anahtarımı &amp;değiştirmek istiyorum</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncChangeCryptoKeyWarning" xml:space="preserve">
+    <value>Bu işlem yapılırken diğer bilgisayarlarda Zero Install Sync çalışmamalıdır.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncCompleteSetupFirst" xml:space="preserve">
+    <value>Önce Sync kurulumu tamamlanmalıdır.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncCredentialsInfo" xml:space="preserve">
+    <value>Lütfen Sync sunucusu için oturum açma bilgilerinizi aşağıya yazın:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncCredentialsInvalid" xml:space="preserve">
+    <value>Yazdığınız kullanıcı adı ya da parola hatalı.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncCryptoKeyChanged" xml:space="preserve">
+    <value>Şifreleme anahtarı değiştirildi. Artık tüm diğer bilgisayarlara kurulmuş olan Zero Install Sync kopyaları için yeni şifreleme anahtarını kullanmanız gerekiyor.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncCryptoKeyChangedHint" xml:space="preserve">
+    <value>Anahtarı diğer bilgisayarlardaki &apos;Seçenekler&apos; bölümüne yazın. Yalnızca ilk değişiklik için gerekli olduğundan diğer bilgisayarlarda bu yardımcıyı kullanmayın.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncCryptoKeyInvalid" xml:space="preserve">
+    <value>Yazdığınız şifreleme anahtarı hatalı.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncCustomServer" xml:space="preserve">
+    <value>Ö&amp;zel bir sunucu kullanacağım:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncCustomServerHelp" xml:space="preserve">
+    <value>Kendi Sync sunucumu nasıl kurarım?</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncExistingCryptoKey" xml:space="preserve">
+    <value>Lütfen daha önce bu ve diğer bilgisayarlarda kullanılan şifreleme anahtarını yazın:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncFileShare" xml:space="preserve">
+    <value>Windows &amp;dosya paylaşımı kullanılsın:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncNewCryptoKey" xml:space="preserve">
+    <value>Şifreleme anahtarı, verilerinizin sunucuya iletilmeden önce yerel olarak şifrelenmesi için kullanılır. Önerilen ya da sizin seçeceğiniz bir anahtarı yazın.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncNewCryptoKeyHint" xml:space="preserve">
+    <value>Bu anahtarı gizli tutun ve parolanızdan farklı olmasına özen gösterin. Böylece sunucuya kötü niyetli bir saldırı yapılsa bile kimse verilerinize erişemez.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncOfficialServer" xml:space="preserve">
+    <value>&amp;0install.de sunucusu kullanılsın (önerilir)</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncRegister" xml:space="preserve">
+    <value>Kayıt ol</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncRegisterInfo" xml:space="preserve">
+    <value>Tarayıcınızdan yeni bir Sync hesabı oluşturmak için şu bağlantıya tıklayın:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncRegisterInfo2" xml:space="preserve">
+    <value>Yeni bir hesap açtıktan, e-posta adresinizi doğruladıktan ve oturum açma bilgilerinizi not ettikten sonra &apos;İleri&apos; düğmesine tıklayın.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncReplaceConfigAsk" xml:space="preserve">
+    <value>Sync ayarlarınızı sıfırlamak ve baştan başlamak ister misiniz?</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncResetClient" xml:space="preserve">
+    <value>&amp;Yerel verilerimi değiştirmek istiyorum</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncResetClientFinished" xml:space="preserve">
+    <value>Yerel uygulama listesi sıfırlandı. Zero Install kullanmayı sürdürebilirsiniz.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncResetClientWarning" xml:space="preserve">
+    <value>Yerel uygulama listenizi Sync sunucusunda depolanan verilerle değiştirmek üzeresiniz. Yerel olarak yaptığınız ve henüz eşitlemediğiniz değişiklikler kaybolacak!</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncResetCryptoKeyWarning" xml:space="preserve">
+    <value>Diğer bilgisayarlarda yapılmış ve bu bilgisayar ile eşitlenmemiş değişiklikler kaybolacak!</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncResetServer" xml:space="preserve">
+    <value>&amp;Sunucudaki veriler bozuk</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncResetServerFinished" xml:space="preserve">
+    <value>Sunucu verileri sıfırlandı. Zero Install kullanmayı sürdürebilirsiniz.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncResetServerFinishedHint" xml:space="preserve">
+    <value>Zero Install Sync kullanılan diğer bilgisayarlar üzerindeki yerel verileri de sıfırlamak isteyebilirsiniz.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncResetServerWarning" xml:space="preserve">
+    <value>Sync sunucusu üzerindeki verileri yerel uygulama listeniz ile değiştirmek üzeresiniz. Diğer bilgisayarlarda yapılmış ve eşitlenmemiş değişiklikler kaybolacak!</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncResetWelcome" xml:space="preserve">
+    <value>Bu yardımcı olası Sync sorunlarını çözmenize yardımcı olabilir. Yaşadığınız sorun nedir?</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncServerDataDamaged" xml:space="preserve">
+    <value>Sync sunucusundaki kayıtlı veri bozulmuş.
+Sunucudaki kayıtlı veriyi değiştirmek için Şifreleme anahtarını unuttum seçeneğini kullanın.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncServerInfo" xml:space="preserve">
+    <value>0install.de üzerinde Sync verilerini depolamak için ücretsiz hesap açabilirsiniz. Sunucuya gönderilmeden önce tüm veriler yerel olarak şifrelenir. Dilerseniz depolama için kendi sunucunuzu da kullanabilirsiniz.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncServerTitle" xml:space="preserve">
+    <value>Sync sunucusu</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncServerType" xml:space="preserve">
+    <value>Hangi sunucuyu kullanmak istiyorsunuz?</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncServerUri" xml:space="preserve">
+    <value>Sunucu İnternet adresi</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncSetup" xml:space="preserve">
+    <value>&amp;Kurulum</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncSetupFinished" xml:space="preserve">
+    <value>Zero Install Sync kurulumu tamamlandı ve kullanılmaya hazır. Bu bilgisayar ile eşitlemek istediğiniz diğer bilgisayarlar üzerinde de bu yardımcıyı çalıştırın.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncSetupFinishedTitle" xml:space="preserve">
+    <value>Sync kurulumu tamamlandı</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncSetupFirst" xml:space="preserve">
+    <value>Evet, bu ilk bilgisayar</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncSetupQuestion" xml:space="preserve">
+    <value>Zero Install Sync ilk kez bu bilgisayarda mı ayarlanacak?</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncSetupSubsequent" xml:space="preserve">
+    <value>Hayır, diğer bilgisayarlarda zaten ayarlamıştım</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncSetupTitle" xml:space="preserve">
+    <value>Sync kurulumu</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncSetupWelcome" xml:space="preserve">
+    <value>Zero Install Sync uygulama listenizi ve Masaüstü bütünleştirmelerinizi alarak otomatik olarak diğer bilgisayarlarınıza aktarılmasını sağlar.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncTroubleshoot" xml:space="preserve">
+    <value>&amp;Sorun giderme</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncTroubleshootingTitle" xml:space="preserve">
+    <value>Sync sorunlarını gider</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="TabCatalog" xml:space="preserve">
+    <value>Katalog</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="TabMyApps" xml:space="preserve">
+    <value>Uygulamalarım</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="TargetDirectory" xml:space="preserve">
+    <value>Hedef klasör</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Tools" xml:space="preserve">
+    <value>&amp;Araçlar</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="UnableToLoadFeedForApp" xml:space="preserve">
+    <value>&apos;{0}&apos; uygulama kaydının akışı yüklenemedi.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="UnencryptedSyncServer" xml:space="preserve">
+    <value>Sync sunucusu ile şifresiz bir bağlantı kurmak istediğinize emin misiniz?
+Şifrelenmiş bağlantılar https:// ile başlar.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="UnpinVersion" xml:space="preserve">
+    <value>Sürüm sabitlemesini &amp;kaldır</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Update" xml:space="preserve">
+    <value>&amp;Güncelle</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="UpdateAll" xml:space="preserve">
+    <value>Tümünü &amp;güncelle</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="UpdateAllClean" xml:space="preserve">
+    <value>Tümünü güncelle ve &amp;temizle</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="UpdateAllCleanWillRemove" xml:space="preserve">
+    <value>Bu işlem, güncelleme sonrasında otomatik olarak artık gerek duyulmayan uyarlamaları ön bellekten siler. İlerlemek istiyor musunuz?
+Önemli: Daha önce &quot;Uygulamalarım&quot; altına eklemeden &quot;Çalıştırdığınız&quot; uygulamalar da ön bellekten silinecek. Bu uygulamaları yeniden çalıştırmak istiyorsanız çevrim içi olmanız gerekecek.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>&amp;Kullanıcı adı:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>&amp;Sürüm:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Working" xml:space="preserve">
+    <value>İşleniyor...</value>
+    <comment>Manually overriden.</comment>
+  </data>
+</root>

@@ -1,0 +1,753 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AllCategories" xml:space="preserve">
+    <value>Alle Kategorien</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Arguments" xml:space="preserve">
+    <value>&amp;Argumente:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>Durchsuchen</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>Kategorien</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Category3DGraphics" xml:space="preserve">
+    <value>3D-Grafik</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryAudio" xml:space="preserve">
+    <value>Audio</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryAudioVideo" xml:space="preserve">
+    <value>Audio &amp; Video</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryAudioVideoEditing" xml:space="preserve">
+    <value>Audio- &amp; Videobearbeitung</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryDevelopment" xml:space="preserve">
+    <value>Entwicklung</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryEducation" xml:space="preserve">
+    <value>Bildung</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryEmail" xml:space="preserve">
+    <value>E-Mail</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryFileTools" xml:space="preserve">
+    <value>Dateiwerkzeuge</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryFileTransfer" xml:space="preserve">
+    <value>Dateiübertragung</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryGame" xml:space="preserve">
+    <value>Spiele</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryGraphics" xml:space="preserve">
+    <value>Grafik</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryNetwork" xml:space="preserve">
+    <value>Netzwerk</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryOffice" xml:space="preserve">
+    <value>Büro</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryPlayer" xml:space="preserve">
+    <value>Medienplayer</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryRasterGraphics" xml:space="preserve">
+    <value>Rastergrafik</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryScanning" xml:space="preserve">
+    <value>Scannen</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryScience" xml:space="preserve">
+    <value>Wissenschaft</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategorySettings" xml:space="preserve">
+    <value>Einstellungen</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategorySystem" xml:space="preserve">
+    <value>System</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryUtility" xml:space="preserve">
+    <value>Dienstprogramme</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryVectorGraphics" xml:space="preserve">
+    <value>Vektorgrafik</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryVideo" xml:space="preserve">
+    <value>Video</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryViewer" xml:space="preserve">
+    <value>Betrachter</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CategoryWebBrowser" xml:space="preserve">
+    <value>Webbrowser</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="ChangeCryptoKeyTitle" xml:space="preserve">
+    <value>Kryptoschlüssel ändern</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>&amp;Schließen</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Command" xml:space="preserve">
+    <value>&amp;Befehl:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CommandLine" xml:space="preserve">
+    <value>&amp;Befehlszeile</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CommandLineHint" xml:space="preserve">
+    <value>Geben Sie &apos;{0}&apos; ein, um eine Liste der verfügbaren Befehle anzuzeigen.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CryptoKey" xml:space="preserve">
+    <value>Kryptoschlüssel:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CryptoKeyChangedTitle" xml:space="preserve">
+    <value>Kryptoschlüssel geändert</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="CryptoKeyTitle" xml:space="preserve">
+    <value>Kryptoschlüssel</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Customize" xml:space="preserve">
+    <value>&amp;Anpassen</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Deploy" xml:space="preserve">
+    <value>&amp;Erstellen</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="DeployNotification" xml:space="preserve">
+    <value>Klicken, um Zero Install auf diesem Computer einzurichten...</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="DirectoryPath" xml:space="preserve">
+    <value>Verzeichnispfad</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Documentation" xml:space="preserve">
+    <value>&amp;Dokumentation</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="EquivalentCommandLine" xml:space="preserve">
+    <value>Entsprechende Befehlszeile</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="ForAllUsers" xml:space="preserve">
+    <value>Für alle Benutzer</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="ForCurrentUser" xml:space="preserve">
+    <value>Für aktuellen Benutzer</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="ForgotKey" xml:space="preserve">
+    <value>Schlüssel vergessen</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>&amp;Hilfe</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="HiddenCount" xml:space="preserve">
+    <value>({0} versteckt)</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IgnoringDuplicateAppListEntry" xml:space="preserve">
+    <value>Doppelter App-Eintrag für &apos;{0}&apos; wird ignoriert.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IncludeCommandLineApps" xml:space="preserve">
+    <value>&amp;Befehlszeilen-Apps anzeigen</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Integrate" xml:space="preserve">
+    <value>Integrieren (Startmenü, usw.)</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Intro" xml:space="preserve">
+    <value>Einführungsv&amp;ideo</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroCommonApp" xml:space="preserve">
+    <value>Normale App</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroCommonAppSummary" xml:space="preserve">
+    <value>macht die üblichen Sachen</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroCoolApp" xml:space="preserve">
+    <value>Cool App</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroCoolAppSummary" xml:space="preserve">
+    <value>macht etwas Cooles</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroOtherApp" xml:space="preserve">
+    <value>Andere App</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroOtherAppSummary" xml:space="preserve">
+    <value>macht etwas anderes</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroSubtitlesAddApp" xml:space="preserve">
+    <value>Wenn Ihnen eine Anwendung gefällt,
+fügen Sie sie zu &quot;Meine Apps&quot; hinzu.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroSubtitlesCatalogSearch" xml:space="preserve">
+    <value>Suchen Sie im &quot;Katalog&quot; nach einer App...</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroSubtitlesIntegrateApp" xml:space="preserve">
+    <value>&quot;Integrieren&quot; Sie eine Anwendung,
+um sie dem Startmenü oder dem Desktop hinzuzufügen.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroSubtitlesMyApps" xml:space="preserve">
+    <value>Hier können Sie Ihre Liste an Lieblingsanwendungen verwalten.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroSubtitlesRunApp" xml:space="preserve">
+    <value>... und starten Sie sie!</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroSubtitlesThanks" xml:space="preserve">
+    <value>Viel Spaß!</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroSubtitlesWelcome" xml:space="preserve">
+    <value>Mit Zero Install müssen Sie Anwendungen nicht installieren.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroTitle" xml:space="preserve">
+    <value>Erste Schritte</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="IntroVideo" xml:space="preserve">
+    <value>Ein kurzes Einführungsvideo</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="LoadingCatalog" xml:space="preserve">
+    <value>Katalog wird vom Server geladen...</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="MachineWideMode" xml:space="preserve">
+    <value>Maschinenweiter Modus</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="ModifyIntegration" xml:space="preserve">
+    <value>Integration ändern</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="MyAppsAdd" xml:space="preserve">
+    <value>Zu &quot;Meine Apps&quot; hinzufügen</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="MyAppsAdded" xml:space="preserve">
+    <value>Zu &quot;Meine Apps&quot; hinzugefügt.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="MyAppsAddedAndIntegrate" xml:space="preserve">
+    <value>Zu &quot;Meine Apps&quot; hinzugefügt und in die Desktopumgebung integriert.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="NewCryptoKey" xml:space="preserve">
+    <value>Neuer Kryptoschlüssel:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Options" xml:space="preserve">
+    <value>&amp;Optionen</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="OptionsLabel" xml:space="preserve">
+    <value>Optionen:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>&amp;Passwort:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="PinVersion" xml:space="preserve">
+    <value>Version &amp;festhalten</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="PlayAgain" xml:space="preserve">
+    <value>&amp;Erneut abspielen</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="PortableCreator" xml:space="preserve">
+    <value>&amp;Portable Version erstellen</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="PortableCreatorInfo" xml:space="preserve">
+    <value>Hier können Sie eine portable Version von Zero Install erstellen, z. B. für die Verwendung auf einem USB-Stick. Das Ziel muss NTFS-formatiert sein.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="PortableCreatorInfo2" xml:space="preserve">
+    <value>- Speichert die Zero Install-Konfiguration und gecachte Anwendungen in einem einzigen Verzeichnis.
+- Macht die über Zero Install gestarteten Anwendungen nicht automatisch auch portabel.
+- Portable Versionen von Zero Install können keine Desktop-Integration durchführen (z. B. Startmenüeinträge erstellen).
+- Ziehen Sie stattdessen die Verwendung des regulären Zero Install auf mehreren Computern mit Zero Install Sync in Betracht.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="PortableCreatorTitle" xml:space="preserve">
+    <value>Portable Version erstellen</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="PortableDirNotEmptyAsk" xml:space="preserve">
+    <value>Das Verzeichnis &apos;{0}&apos; ist nicht leer.
+Sind Sie sicher, dass Sie eine portable Version von Zero Install dort ablegen möchten?</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="PortableMode" xml:space="preserve">
+    <value>Portabler Modus</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>&amp;Aktualisieren</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="RefreshCatalog" xml:space="preserve">
+    <value>Liste &amp;aktualisieren</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Reload" xml:space="preserve">
+    <value>Neu laden</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>&amp;Entfernen</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="ResetCryptoKeyTitle" xml:space="preserve">
+    <value>Kryptoschlüssel zurücksetzen</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="ResetLocalDataTitle" xml:space="preserve">
+    <value>Lokale Daten zurücksetzen</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="ResetSyncServerTitle" xml:space="preserve">
+    <value>Sync-Server zurücksetzen</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Run" xml:space="preserve">
+    <value>Start</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="RunWithOptions" xml:space="preserve">
+    <value>Start mit &amp;Optionen</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Suche</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SelfUpdateNotification" xml:space="preserve">
+    <value>Klicken, um auf Zero Install v{0} zu aktualisieren...</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="StoreManage" xml:space="preserve">
+    <value>&amp;Cache-Verwaltung</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Sync" xml:space="preserve">
+    <value>&amp;Sync</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncAccountTitle" xml:space="preserve">
+    <value>Sync-Konto</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncChangeCryptoKey" xml:space="preserve">
+    <value>Ich möchte meinen &amp;Kryptoschlüssel ändern</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncChangeCryptoKeyWarning" xml:space="preserve">
+    <value>Sie sollten Zero Install Sync nicht auf anderen Computern ausführen, während dieser Prozess läuft.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncCompleteSetupFirst" xml:space="preserve">
+    <value>Sie müssen zuerst das Sync-Setup abschließen.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncCredentialsInfo" xml:space="preserve">
+    <value>Bitte geben Sie Ihre Zugangsdaten für den Sync-Server ein:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncCredentialsInvalid" xml:space="preserve">
+    <value>Der von Ihnen eingegebene Benutzername und/oder das Passwort sind falsch.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncCryptoKeyChanged" xml:space="preserve">
+    <value>Der Kryptoschlüssel wurde geändert. Nun müssen Sie den neuen Schlüssel auf allen anderen Computern eingeben, die Sie bereits für Zero Install Sync eingerichtet haben.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncCryptoKeyChangedHint" xml:space="preserve">
+    <value>Geben Sie den Schlüssel auf anderen Computern über das Fenster &quot;Optionen&quot; ein. Verwenden Sie diesen Assistenten dort nicht, da er nur für die erste Änderung erforderlich ist.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncCryptoKeyInvalid" xml:space="preserve">
+    <value>Der von Ihnen eingegebene Kryptoschlüssel ist falsch.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncCustomServer" xml:space="preserve">
+    <value>&amp;Eigenen Server verwenden:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncCustomServerHelp" xml:space="preserve">
+    <value>Wie kann ich meinen eigenen Sync-Server einrichten?</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncExistingCryptoKey" xml:space="preserve">
+    <value>Bitte geben Sie den Kryptoschlüssel ein, den Sie zuvor auf diesem und/oder anderen Computern verwendet haben:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncFileShare" xml:space="preserve">
+    <value>Windows-&amp;Dateifreigabe verwenden:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncNewCryptoKey" xml:space="preserve">
+    <value>Der Kryptoschlüssel wird verwendet, um Ihre Daten lokal zu verschlüsseln, bevor sie an den Server übertragen werden. Schreiben Sie den vorgeschlagenen Schlüssel auf oder wählen Sie Ihren eigenen.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncNewCryptoKeyHint" xml:space="preserve">
+    <value>Halten Sie diesen Schlüssel geheim und verwenden Sie ein anderes Passwort. Auf diese Weise kann niemand auf Ihre Daten zugreifen, selbst wenn der Server kompromittiert werden sollte.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncOfficialServer" xml:space="preserve">
+    <value>&amp;0install.de-Server verwenden (empfohlen)</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncRegister" xml:space="preserve">
+    <value>Registrieren</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncRegisterInfo" xml:space="preserve">
+    <value>Klicken Sie auf den folgenden Link, um ein neues Sync-Konto in Ihrem Browser zu erstellen:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncRegisterInfo2" xml:space="preserve">
+    <value>Sobald Sie ein Konto erstellt, Ihre E-Mail-Adresse verifiziert und Ihre Anmeldedaten notiert haben, klicken Sie auf &quot;Weiter&quot;.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncReplaceConfigAsk" xml:space="preserve">
+    <value>Möchten Sie die Sync-Einstellungen zurücksetzen und von vorne beginnen?</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncResetClient" xml:space="preserve">
+    <value>Ich möchte meine &amp;lokalen Daten ersetzen</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncResetClientFinished" xml:space="preserve">
+    <value>Die lokale Anwendungsliste wird zurückgesetzt. Sie können nun Zero Install weiter nutzen.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncResetClientWarning" xml:space="preserve">
+    <value>Sie sind dabei, Ihre lokale Anwendungsliste durch die auf dem Sync-Server gespeicherten Daten zu ersetzen. Alle Änderungen, die Sie lokal vorgenommen, aber noch nicht synchronisiert haben, gehen verloren!</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncResetCryptoKeyWarning" xml:space="preserve">
+    <value>Alle Änderungen, die Sie auf anderen Computern vorgenommen haben, die aber noch nicht mit diesem Computer synchronisiert wurden, gehen verloren!</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncResetServer" xml:space="preserve">
+    <value>Die auf dem &amp;Server gespeicherten Daten sind beschädigt</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncResetServerFinished" xml:space="preserve">
+    <value>Die Serverdaten werden zurückgesetzt. Sie können nun mit Zero Install fortfahren.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncResetServerFinishedHint" xml:space="preserve">
+    <value>Möglicherweise möchten Sie auch die lokalen Daten auf anderen Computern, auf denen Sie Zero Install Sync verwenden, zurücksetzen.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncResetServerWarning" xml:space="preserve">
+    <value>Sie sind dabei, die auf dem Sync-Server gespeicherten Daten durch Ihre lokale Anwendungsliste zu ersetzen. Alle Änderungen, die Sie auf anderen Computern vorgenommen haben, die aber noch nicht mit diesem Computer synchronisiert wurden, gehen verloren!</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncResetWelcome" xml:space="preserve">
+    <value>Dieser Assistent kann Ihnen helfen, eine Reihe von möglichen Synchronisierungsproblemen zu lösen. Welches Problem möchten Sie beheben?</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncServerDataDamaged" xml:space="preserve">
+    <value>Die derzeit auf dem Sync-Server gespeicherten Daten sind beschädigt.
+Sie können die auf dem Server gespeicherten Daten ersetzen, indem Sie auswählen, dass Sie sich nicht mehr an den Kryptoschlüssel erinnern.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncServerInfo" xml:space="preserve">
+    <value>0install.de bietet kostenlose Konten zum Speichern von Sync-Daten an. Alle Daten werden lokal verschlüsselt, bevor sie an den Server übertragen werden. Sie können stattdessen Ihren eigenen Server für die Speicherung verwenden, wenn Sie dies wünschen.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncServerTitle" xml:space="preserve">
+    <value>Sync-Server</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncServerType" xml:space="preserve">
+    <value>Welchen Server möchten Sie verwenden?</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncServerUri" xml:space="preserve">
+    <value>Server-URI</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncSetup" xml:space="preserve">
+    <value>&amp;Einrichtung</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncSetupFinished" xml:space="preserve">
+    <value>Zero Install Sync ist nun eingerichtet und einsatzbereit. Führen Sie diesen Assistenten auf allen anderen Computern aus, die Sie mit diesem synchronisieren möchten.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncSetupFinishedTitle" xml:space="preserve">
+    <value>Sync-Setup abgeschlossen</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncSetupFirst" xml:space="preserve">
+    <value>Ja, dies ist der &amp;erste Computer</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncSetupQuestion" xml:space="preserve">
+    <value>Ist dies der erste Computer, den Sie für Zero Install Sync einrichten?</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncSetupSubsequent" xml:space="preserve">
+    <value>Nein, ich habe bereits &amp;andere Computer eingerichtet</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncSetupTitle" xml:space="preserve">
+    <value>Sync einrichten</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncSetupWelcome" xml:space="preserve">
+    <value>Zero Install Sync übernimmt Ihre Anwendungsliste und Desktop-Integrationen und überträgt sie automatisch auf Ihre anderen Computer.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncTroubleshoot" xml:space="preserve">
+    <value>&amp;Fehlersuche</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="SyncTroubleshootingTitle" xml:space="preserve">
+    <value>Sync-Fehlerbehebung</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="TabCatalog" xml:space="preserve">
+    <value>Katalog</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="TabMyApps" xml:space="preserve">
+    <value>Meine Apps</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="TargetDirectory" xml:space="preserve">
+    <value>Zielverzeichnis</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Tools" xml:space="preserve">
+    <value>&amp;Tools</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="UnableToLoadFeedForApp" xml:space="preserve">
+    <value>Feed für App-Eintrag &apos;{0}&apos; konnte nicht geladen werden.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="UnencryptedSyncServer" xml:space="preserve">
+    <value>Sind Sie sicher, dass Sie eine unverschlüsselte Verbindung zu einem Sync-Server verwenden möchten?
+Verschlüsselte Verbindungen verwenden ein https://-Präfix.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="UnpinVersion" xml:space="preserve">
+    <value>Version &amp;freigeben</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Update" xml:space="preserve">
+    <value>&amp;Aktualisieren</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="UpdateAll" xml:space="preserve">
+    <value>Alle &amp;aktualisieren</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="UpdateAllClean" xml:space="preserve">
+    <value>Aktualisieren und aufräumen</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="UpdateAllCleanWillRemove" xml:space="preserve">
+    <value>Dies entfernt automatisch Implementierungen aus dem Cache, die nach der Aktualisierung nicht mehr benötigt werden. Fortfahren?
+Wichtig: Anwendungen, die Sie zuvor mit &quot;Start&quot; aufgerufen haben, ohne sie zu &quot;Meine Apps&quot; hinzuzufügen, werden ebenfalls aus dem Cache entfernt. Wenn Sie sie erneut ausführen möchten, müssen Sie online sein.</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>&amp;Benutzername:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>&amp;Version:</value>
+    <comment>Manually overriden.</comment>
+  </data>
+  <data name="Working" xml:space="preserve">
+    <value>Wird ausgeführt...</value>
+    <comment>Manually overriden.</comment>
+  </data>
+</root>
