@@ -31,9 +31,10 @@ public abstract class ScopedOperation(ITaskHandler handler) : ServiceProvider(ha
             if (uri.StartsWithIgnoreCase("file:/")) throw new UriFormatException(Resources.FilePrefixAbsoluteUsage);
             if (uri.StartsWithIgnoreCase("file:", out string? path)) return new(Paths.Absolute(path));
             if (uri.StartsWithIgnoreCase("http:") || uri.StartsWithIgnoreCase("https:")) return new(uri);
+            if (uri.StartsWithIgnoreCase($"{FeedUri.PetNameScheme}:")) return FeedUri.ParseAppIdentifier(uri);
 
             var appLists = GetAppLists(LoadAppList(machineWide: false), new(() => LoadAppList(machineWide: true)));
-            if (TryResolveAlias(uri, appLists) is {} resolvedAlias) return resolvedAlias;
+            if (TryResolveApp(uri, appLists) is {} resolvedApp) return resolvedApp;
 
             if (Paths.IsAbsolute(uri)) return new(uri);
 
@@ -53,6 +54,20 @@ public abstract class ScopedOperation(ITaskHandler handler) : ServiceProvider(ha
     }
 
     /// <summary>
+    /// Converts an interface or feed URI to its canonical representation. Unlike <see cref="GetCanonicalUri"/>, this resolves named apps to the interface URI they point to.
+    /// </summary>
+    /// <remarks>Use this for operations on feeds and interfaces rather than on entries in an <see cref="AppList"/>.</remarks>
+    /// <exception cref="UriFormatException"><paramref name="uri"/> is an invalid interface URI or no app with the specified pet-name was found.</exception>
+    [SuppressMessage("Microsoft.Design", "CA1054:UriParametersShouldNotBeStrings", MessageId = "0#", Justification = "This method handles a number of non-standard URI types which cannot be represented by the regular Uri class.")]
+    public FeedUri GetCanonicalInterfaceUri(string uri)
+    {
+        var result = GetCanonicalUri(uri);
+        return result.IsPetName
+            ? GetNamedApp(result).EffectiveRequirements.InterfaceUri
+            : result;
+    }
+
+    /// <summary>
     /// Enumerates the per-user <see cref="AppList"/> first and the machine-wide one second, loading the latter only if needed.
     /// </summary>
     private static IEnumerable<AppList> GetAppLists(AppList user, Lazy<AppList> machineWide)
@@ -67,7 +82,7 @@ public abstract class ScopedOperation(ITaskHandler handler) : ServiceProvider(ha
     protected internal virtual AppList LoadAppList(bool machineWide)
         => AppList.LoadSafe(machineWide);
 
-    private static FeedUri? TryResolveAlias(string uri, IEnumerable<AppList> appLists)
+    private static FeedUri? TryResolveApp(string uri, IEnumerable<AppList> appLists)
     {
         const string aliasPrefix = "alias:";
         if (uri.StartsWithIgnoreCase(aliasPrefix, out string? aliasName))
@@ -76,8 +91,15 @@ public abstract class ScopedOperation(ITaskHandler handler) : ServiceProvider(ha
                 ?? throw new UriFormatException(string.Format(Resources.AliasNotFound, aliasName));
         }
 
+        // Check both pet-names and aliases in one list before moving on to the next, so that per-user aliases take precedence over machine-wide pet-names
         foreach (var appList in appLists)
         {
+            if (SafeName.IsValid(uri) && appList.GetEntry(uri) is {} entry)
+            {
+                Log.Info(string.Format(Resources.ResolvedUsingAppName, uri, entry.InterfaceUri.ToStringRfc()));
+                return entry.InterfaceUri;
+            }
+
             if (appList.ResolveAlias(uri) is {} result)
             {
                 Log.Info(string.Format(Resources.ResolvedUsingAlias, uri, result));
@@ -86,6 +108,16 @@ public abstract class ScopedOperation(ITaskHandler handler) : ServiceProvider(ha
         }
         return null;
     }
+
+    /// <summary>
+    /// Gets the <see cref="AppEntry"/> for a named app from the per-user or machine-wide <see cref="AppList"/>.
+    /// </summary>
+    /// <param name="uri">A <see cref="FeedUri"/> with <see cref="FeedUri.IsPetName"/> set.</param>
+    /// <exception cref="UriFormatException">No app with the specified pet-name was found.</exception>
+    protected AppEntry GetNamedApp(FeedUri uri)
+        => LoadAppList(machineWide: false).GetEntry(uri)
+        ?? LoadAppList(machineWide: true).GetEntry(uri)
+        ?? throw new UriFormatException(string.Format(Resources.AppNameNotFound, uri.PetName));
 
     private FeedUri? TryResolveCatalog(string shortName)
     {

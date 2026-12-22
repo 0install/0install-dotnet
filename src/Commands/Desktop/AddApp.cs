@@ -58,7 +58,7 @@ public class AddApp : AppCommand
             if (AdditionalArgs is [var alias, _])
                 CreateAlias(appEntry, alias, _command);
 
-            if (_version != null) PinVersion(_version);
+            if (_version != null) SetVersion(appEntry, _version);
 
             var catalog = CatalogManager.TryGetCached() ?? new();
             if (WindowsUtils.IsWindows && !catalog.ContainsFeed(appEntry.EffectiveRequirements.InterfaceUri))
@@ -75,6 +75,19 @@ public class AddApp : AppCommand
             return ExitCode.NoChanges;
         }
         #endregion
+    }
+
+    /// <summary>
+    /// Restricts the versions of an existing app. Updates the <see cref="Requirements"/> of named apps and pins the version of the feed otherwise.
+    /// </summary>
+    private void SetVersion(AppEntry appEntry, VersionRange versions)
+    {
+        if (appEntry is {PetName: not null, Requirements: {} requirements})
+        {
+            requirements.Versions = versions;
+            IntegrationManager.UpdateApp(appEntry, FeedManager[requirements.InterfaceUri], requirements);
+        }
+        else PinVersion(versions);
     }
 
     /// <summary>

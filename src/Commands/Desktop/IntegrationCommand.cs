@@ -67,6 +67,15 @@ public abstract class IntegrationCommand : CliCommand
         if (interfaceUri == null) throw new ArgumentNullException(nameof(interfaceUri));
         #endregion
 
+        if (interfaceUri.IsPetName)
+        {
+            var namedEntry = integrationManager.AppList.GetEntry(interfaceUri)
+                          ?? throw new UriFormatException(string.Format(Resources.AppNameNotFound, interfaceUri.PetName));
+            EnsureAllowed(namedEntry.EffectiveRequirements.InterfaceUri);
+            Handler.FeedUri = namedEntry.EffectiveRequirements.InterfaceUri;
+            return namedEntry;
+        }
+
         var existingEntry = integrationManager.AppList.GetEntry(interfaceUri);
 
         EnsureAllowed(interfaceUri);
