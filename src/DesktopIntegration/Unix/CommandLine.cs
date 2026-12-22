@@ -46,11 +46,11 @@ internal static class CommandLine
     /// <summary>
     /// Returns the arguments to pass to <c>0install</c> to run a verb.
     /// </summary>
-    /// <param name="uri">The URI of the application to run.</param>
+    /// <param name="target">The application to run.</param>
     /// <param name="verb">The verb to run.</param>
     /// <returns>The arguments, with <see cref="Item"/> in place of the file or URL to be opened.</returns>
-    public static IReadOnlyList<string> GetRunArguments(FeedUri uri, Verb verb)
-        => [..GetRunArguments(uri, verb.Command), ..GetVerbArguments(verb)];
+    public static IReadOnlyList<string> GetRunArguments(FeedTarget target, Verb verb)
+        => [..GetRunArguments(target.Uri, verb.Command), ..GetVerbArguments(verb)];
 
     private static IEnumerable<string> GetVerbArguments(Verb verb)
     {

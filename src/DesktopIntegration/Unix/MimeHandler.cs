@@ -70,7 +70,7 @@ internal static class MimeHandler
         var claim = new Claim(capabilityID, isDefault, mimeTypes.Distinct().ToList());
         if (claim.MimeTypes.Count == 0) return;
 
-        var arguments = CommandLine.GetRunArguments(target.Uri, verb);
+        var arguments = CommandLine.GetRunArguments(target, verb);
 
         // Exclude launcher path from hash, so that the ID remains the same if the launcher moves
         string desktopID = $"{FilePrefix}{arguments.ToExec(fieldCode).HashSha256()[..16]}.desktop";

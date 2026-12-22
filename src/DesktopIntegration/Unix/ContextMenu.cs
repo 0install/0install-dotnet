@@ -101,7 +101,7 @@ public static class ContextMenu
             file.Group($"Desktop Action verb{i}")
                 .Add("Name", GetLabel(target, contextMenu, verb))
                 .Add("Icon", icon)
-                .Add("Exec", CommandLine.GetRunArguments(target.Uri, verb).Prepend(launcher).ToExec(MimeHandler.FieldCodeFile));
+                .Add("Exec", CommandLine.GetRunArguments(target, verb).Prepend(launcher).ToExec(MimeHandler.FieldCodeFile));
         }
 
         return file;
@@ -112,7 +112,7 @@ public static class ContextMenu
     /// </summary>
     internal static KeyFile GetNemoAction(FeedTarget target, Model.Capabilities.ContextMenu contextMenu, Verb verb, string? icon, string launcher, bool terminal)
     {
-        var arguments = CommandLine.GetRunArguments(target.Uri, verb);
+        var arguments = CommandLine.GetRunArguments(target, verb);
         bool supportsMultiple = !verb.SingleElementOnly && arguments.Contains(CommandLine.Item) && arguments.CountItems() == 1;
 
         var file = new KeyFile()

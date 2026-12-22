@@ -11,7 +11,7 @@ namespace ZeroInstall.DesktopIntegration.Unix;
 public class CommandLineTest
 {
     private static string GetExec(Verb verb)
-        => CommandLine.GetRunArguments(new("http://example.com/a.xml"), verb).ToExec("%f");
+        => CommandLine.GetRunArguments(new FeedTarget(new("http://example.com/a.xml"), Fake.Feed), verb).ToExec("%f");
 
     [Fact]
     public void ToExecEscaping()
