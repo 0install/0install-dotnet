@@ -140,6 +140,17 @@ partial class SelfManager
             RemoveAlias("0install");
             RemoveAlias("0install-gui");
 
+            try
+            {
+                RemoveLibraryLinkToTarget();
+            }
+            #region Error handling
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                Log.Warn("Unable to remove link to Zero Install", ex);
+            }
+            #endregion
+
             if (!UnixUtils.IsMacOSX)
             {
                 try

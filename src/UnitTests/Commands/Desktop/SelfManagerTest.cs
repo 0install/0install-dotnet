@@ -315,6 +315,43 @@ public class SelfManagerTest : DirectoryOperationTestBase
         return targetDir;
     }
 
+    [Fact]
+    public void ReplaceWithLink()
+    {
+        Assert.SkipUnless(UnixUtils.IsUnix, "Only used on Unix");
+
+        Deploy();
+        string newDir = Path.Combine(_targetParent, "new");
+        using (var manager = new TestSelfManager(newDir, new SilentTaskHandler(), portable: true))
+            manager.Deploy();
+        File.WriteAllText(Path.Combine(newDir, "file1"), "new");
+
+        using (var manager = CreateManager())
+            manager.ReplaceWithLink(newDir);
+
+        FileUtils.IsSymlink(_targetDir, out string? target).Should().BeTrue();
+        target.Should().Be(newDir);
+        File.ReadAllText(InTarget("file1")).Should().Be("new", because: "The old location should lead to the new instance.");
+        Directory.GetFileSystemEntries(_targetParent).Should().BeEquivalentTo([_targetDir, newDir], because: "The old files should be gone.");
+        ShouldHaveReleasedUpdateMutex();
+    }
+
+    [Fact]
+    public void ReplaceWithLinkFromWithin()
+    {
+        Assert.SkipUnless(UnixUtils.IsUnix, "Only used on Unix");
+
+        Deploy();
+        Locations.OverrideInstallBase(TempDir);
+
+        using (var manager = new TestSelfManager(TempDir, new SilentTaskHandler(), portable: true))
+            manager.ReplaceWithLink(_targetDir);
+
+        File.Exists(File1Path).Should().BeTrue(because: "Files of the running instance should remain accessible via the link.");
+        File.Delete(TempDir); // Remove link, so that cleaning up does not affect the target
+        Directory.CreateDirectory(TempDir);
+    }
+
     [Fact, UnsupportedOSPlatform("windows")]
     public void DeployExecutableAndSymlink()
     {

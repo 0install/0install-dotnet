@@ -42,11 +42,13 @@ partial class Self
         public override ExitCode Execute()
         {
             string targetDir = GetTargetDir();
+            string? libraryDir = _portable || _library ? null : GetSeparateLibraryDir(_machineWide);
             if (_machineWide && !OSUtils.IsAdmin)
                 throw new NotAdminException(Resources.MustBeAdminForMachineWide);
             if (!_portable && !_library)
             {
-                if (ZeroInstallInstance.FindOtherDeployment(_machineWide) is {} existing && existing != targetDir)
+                if (ZeroInstallInstance.FindOtherDeployment(_machineWide) is {} existing && existing != targetDir
+                 && !(libraryDir != null && Paths.AreEqual(existing, libraryDir))) // Will be moved rather than kept in parallel
                 {
                     string hint = string.Format(Resources.ExistingInstance, existing);
                     if (!Handler.Ask(string.Format(Resources.AskDeployNewTarget, targetDir) + Environment.NewLine + hint, defaultAnswer: true, alternateMessage: hint))
@@ -58,6 +60,8 @@ partial class Self
 
             bool newDirectory = !Directory.Exists(targetDir);
             PerformDeploy(targetDir);
+            if (libraryDir != null && !Paths.AreEqual(libraryDir, targetDir))
+                ReplaceLibrary(libraryDir, targetDir);
 
             if (_restartCentral)
                 RestartCentral(targetDir);
@@ -79,7 +83,7 @@ partial class Self
                     Log.Info($"Detected that '{ZeroInstallInstance.DeploymentRoot}' is an unregistered instance of Zero Install in the default machine-wide location.");
                     _machineWide = true;
                 }
-                return GetDefaultTargetDir(_machineWide);
+                return GetDefaultTargetDir(_machineWide, _library);
             }
             else return GetCustomTargetDir();
         }
@@ -88,11 +92,31 @@ partial class Self
         /// Gets the directory the current Zero Install instance is deployed to if no explicit target is specified.
         /// </summary>
         /// <param name="machineWide"><c>true</c> for a machine-wide deployment; <c>false</c> for a user-specific deployment.</param>
-        /// <returns>The directory of an existing registered deployment; the default location if there is none.</returns>
+        /// <param name="libraryMode"><c>true</c> to deploy as a library for use by other applications.</param>
+        /// <returns>The directory of an existing registered deployment, unless it needs to be moved because it is no longer used in library mode; the default location otherwise.</returns>
         /// <exception cref="PlatformNotSupportedException">The current platform is not supported.</exception>
-        public static string GetDefaultTargetDir(bool machineWide)
-            => ZeroInstallDeployment.GetPath(machineWide)
-            ?? ZeroInstallDeployment.GetDefaultPath(machineWide, appBundle: ZeroInstallInstance.IsAppBundle);
+        public static string GetDefaultTargetDir(bool machineWide, bool libraryMode = false)
+            => ZeroInstallDeployment.GetPath(machineWide) is {} existing
+            && (libraryMode || !IsInSeparateLibraryDir(existing, machineWide))
+                ? existing
+                : ZeroInstallDeployment.GetDefaultPath(machineWide, appBundle: ZeroInstallInstance.IsAppBundle, libraryMode);
+
+        /// <summary>
+        /// Gets the default directory for library mode if it differs from the one for normal deployments.
+        /// </summary>
+        /// <returns>The directory; <c>null</c> if library mode uses the same directory as normal deployments.</returns>
+        private static string? GetSeparateLibraryDir(bool machineWide)
+            => ZeroInstallInstance.IsAppBundle
+                ? ZeroInstallDeployment.GetDefaultPath(machineWide, appBundle: true, libraryMode: true)
+                : null;
+
+        /// <summary>
+        /// Indicates whether an existing registered deployment was made in library mode and is located in the directory reserved for that.
+        /// </summary>
+        private static bool IsInSeparateLibraryDir(string existing, bool machineWide)
+            => GetSeparateLibraryDir(machineWide) is {} libraryDir
+            && Paths.AreEqual(existing, libraryDir)
+            && ZeroInstallDeployment.IsLibraryMode(machineWide);
 
         /// <summary>
         /// Indicates whether the current Zero Install instance is located in the default machine-wide location without being registered.
@@ -143,6 +167,28 @@ partial class Self
             using var manager = new SelfManager(targetDir, Handler, _machineWide, _portable);
             Log.Info($"Deploying Zero Install from '{ZeroInstallInstance.DeploymentRoot}' to '{targetDir}'");
             manager.Deploy(_library);
+        }
+
+        /// <summary>
+        /// Replaces a library mode deployment that was superseded by a normal deployment.
+        /// </summary>
+        private void ReplaceLibrary(string libraryDir, string targetDir)
+        {
+            try
+            {
+                if (!Directory.Exists(libraryDir) || FileUtils.IsSymlink(libraryDir)) return;
+
+                Log.Info($"Replacing library mode instance in '{libraryDir}' with link to '{targetDir}'");
+                using var manager = new SelfManager(libraryDir, Handler, _machineWide);
+                manager.ReplaceWithLink(targetDir);
+            }
+            #region Error handling
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                // The new deployment is already in place and the next one will try again
+                Log.Warn($"Unable to remove previous Zero Install instance in '{libraryDir}'", ex);
+            }
+            #endregion
         }
 
         private void RestartCentral(string targetDir)

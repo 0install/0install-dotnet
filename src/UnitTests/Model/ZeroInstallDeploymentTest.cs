@@ -193,6 +193,22 @@ public class ZeroInstallDeploymentTest : IDisposable
         else appBundlePath.Should().Be(path, because: "App bundles only exist on macOS.");
     }
 
+    [Theory, InlineData(false), InlineData(true)]
+    public void GetDefaultPathLibraryMode(bool machineWide)
+    {
+        ZeroInstallDeployment.GetDefaultPath(machineWide, libraryMode: true)
+                             .Should().Be(ZeroInstallDeployment.GetDefaultPath(machineWide), because: "Only app bundles need a separate location.");
+
+        string appBundlePath = ZeroInstallDeployment.GetDefaultPath(machineWide, appBundle: true, libraryMode: true);
+        if (UnixUtils.IsMacOSX)
+        {
+            appBundlePath.Should().Be(machineWide
+                ? "/Library/Application Support/0install.net/Zero Install.app"
+                : Path.Combine(Locations.HomeDir, "Library/Application Support/0install.net/Zero Install.app"));
+        }
+        else appBundlePath.Should().Be(ZeroInstallDeployment.GetDefaultPath(machineWide), because: "App bundles only exist on macOS.");
+    }
+
     [Fact]
     public void FindExecutableWindowsIgnoresAppBundle()
     {

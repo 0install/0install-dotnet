@@ -193,8 +193,9 @@ public static class ZeroInstallDeployment
     /// </summary>
     /// <param name="machineWide"><c>true</c> to get a machine-wide location; <c>false</c> to get a user-specific location.</param>
     /// <param name="appBundle">Whether the deployment is a macOS app bundle. Ignored on other platforms.</param>
+    /// <param name="libraryMode">Whether Zero Install is deployed as a library for use by other applications.</param>
     /// <exception cref="PlatformNotSupportedException">The current platform is not supported.</exception>
-    public static string GetDefaultPath(bool machineWide, bool appBundle = false)
+    public static string GetDefaultPath(bool machineWide, bool appBundle = false, bool libraryMode = false)
     {
         if (WindowsUtils.IsWindows)
         {
@@ -205,8 +206,10 @@ public static class ZeroInstallDeployment
         }
         else if (UnixUtils.IsMacOSX && appBundle)
         {
-            string applications = machineWide ? "/Applications" : Paths.Combine(Locations.HomeDir, "Applications");
-            return Paths.Combine(applications, "Zero Install.app");
+            string root = machineWide ? "/" : Locations.HomeDir;
+            return libraryMode
+                ? Paths.Combine(root, "Library", "Application Support", AppName, "Zero Install.app")
+                : Paths.Combine(root, "Applications", "Zero Install.app");
         }
         else if (UnixUtils.IsUnix)
             return machineWide ? "/usr/local/lib/zero-install" : Paths.Combine(Locations.HomeDir, ".zero-install");

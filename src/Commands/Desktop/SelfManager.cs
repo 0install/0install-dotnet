@@ -82,6 +82,8 @@ public partial class SelfManager : ManagerBase
             if (!ZeroInstallInstance.IsAppBundle && targetIsAppBundle) throw new NotSupportedException("Deployment target must not end with '.app'.");
         }
 
+        if (libraryMode) RemoveLibraryLinkAtTarget();
+
         var newManifest = LoadManifest(ZeroInstallInstance.DeploymentRoot);
         var oldManifest = LoadManifest(TargetDir);
 
@@ -186,6 +188,64 @@ public partial class SelfManager : ManagerBase
         {
            MutexRelease();
         }
+    }
+
+    /// <summary>
+    /// Replaces the Zero Install instance at <see cref="TargetDir"/> with a symbolic link to an instance that supersedes it.
+    /// This keeps existing references to the old location working, including those in the desktop integration of other users.
+    /// </summary>
+    /// <param name="newDir">The full path to the directory containing the new Zero Install instance.</param>
+    /// <remarks>If the current process is running from <see cref="TargetDir"/>, <paramref name="newDir"/> must contain the same files, because they may still be loaded via the link.</remarks>
+    /// <exception cref="UnauthorizedAccessException">Access to a resource was denied.</exception>
+    /// <exception cref="IOException">An IO operation failed.</exception>
+    internal void ReplaceWithLink(string newDir)
+    {
+        string oldDir = Paths.Combine(Path.GetDirectoryName(TargetDir)!, $".old.{Guid.NewGuid():N}");
+
+        try
+        {
+            MutexAcquire();
+
+            Directory.Move(TargetDir, oldDir);
+            try
+            {
+                FileUtils.CreateSymlink(TargetDir, newDir);
+            }
+            catch
+            {
+                Directory.Move(oldDir, TargetDir);
+                throw;
+            }
+            Directory.Delete(oldDir, recursive: true);
+        }
+        finally
+        {
+            MutexRelease();
+        }
+    }
+
+    /// <summary>
+    /// Removes a link created by <see cref="ReplaceWithLink"/> that points to <see cref="TargetDir"/>, if present.
+    /// </summary>
+    private void RemoveLibraryLinkToTarget()
+        => RemoveLibraryLink((_, linkTarget) => Paths.AreEqual(linkTarget, TargetDir));
+
+    /// <summary>
+    /// Removes a link created by <see cref="ReplaceWithLink"/> that is located at <see cref="TargetDir"/>, if present.
+    /// This prevents a new deployment from following the link.
+    /// </summary>
+    private void RemoveLibraryLinkAtTarget()
+        => RemoveLibraryLink((path, _) => Paths.AreEqual(path, TargetDir));
+
+    private void RemoveLibraryLink(Func<string, string, bool> predicate)
+    {
+#if NET
+        if (!UnixUtils.IsMacOSX) return;
+
+        string path = ZeroInstallDeployment.GetDefaultPath(MachineWide, appBundle: true, libraryMode: true);
+        if (new FileInfo(path).LinkTarget is {} linkTarget && predicate(path, linkTarget))
+            File.Delete(path);
+#endif
     }
 
 #if NET
