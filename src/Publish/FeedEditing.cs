@@ -24,7 +24,12 @@ public class FeedEditing : CommandManager<Feed>
     /// <summary>
     /// Indicates whether there are changes to the feed that have not yet been saved to a file.
     /// </summary>
-    public bool UnsavedChanges => UndoEnabled || GeneratedProgrammatically;
+    public bool UnsavedChanges => UndoEnabled || GeneratedProgrammatically || SignedFeed.SecretKey != _savedSecretKey;
+
+    /// <summary>
+    /// The <see cref="Publish.SignedFeed.SecretKey"/> when the feed was opened or last saved.
+    /// </summary>
+    private OpenPgpSecretKey? _savedSecretKey;
 
     private bool GeneratedProgrammatically => string.IsNullOrEmpty(Path) && Target?.Elements.Count != 0;
 
@@ -36,6 +41,7 @@ public class FeedEditing : CommandManager<Feed>
         : base(signedFeed.Feed)
     {
         SignedFeed = signedFeed ?? throw new ArgumentNullException(nameof(signedFeed));
+        _savedSecretKey = signedFeed.SecretKey;
 
         // Keep Target and SignedFeed in sync even if Target is replaced with a new object
         TargetUpdated += _ => SignedFeed = new SignedFeed(Target!, SignedFeed.SecretKey);
@@ -84,6 +90,7 @@ public class FeedEditing : CommandManager<Feed>
         SignedFeed.Save(path, Passphrase);
 
         Path = path;
+        _savedSecretKey = SignedFeed.SecretKey;
         ClearUndo();
     }
 
