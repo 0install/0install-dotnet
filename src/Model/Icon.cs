@@ -52,18 +52,9 @@ public partial class Icon : FeedElement, ICloneable<Icon>
     /// The URL used to locate the icon.
     /// </summary>
     [Browsable(false)]
-    [XmlIgnore]
+    [Description("The URL used to locate the icon.")]
+    [XmlStringAttribute("href", ShowInPropertyGrid = true)]
     public required Uri Href { get; set; }
-
-    #region XML serialization
-    /// <summary>Used for XML serialization and PropertyGrid.</summary>
-    /// <seealso cref="Href"/>
-    [SuppressMessage("Microsoft.Design", "CA1056:UriPropertiesShouldNotBeStrings", Justification = "Used for XML serialization")]
-    [DisplayName(@"Href"), Description("The URL used to locate the icon.")]
-    [XmlAttribute("href"), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden), EditorBrowsable(EditorBrowsableState.Never), IgnoreEquality]
-    // ReSharper disable once ConditionalAccessQualifierIsNonNullableAccordingToAPIContract
-    public string HrefString { get => Href?.ToStringRfc()!; set => Href = new(value, UriKind.Absolute); }
-    #endregion
 
     /// <summary>
     /// The MIME type of the icon. This value is case-insensitive.

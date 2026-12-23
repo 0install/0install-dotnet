@@ -16,17 +16,9 @@ public closed partial class DownloadRetrievalMethod : RetrievalMethod, IRecipeSt
     /// The URL to download the file from. Relative URLs are only allowed in local feed files.
     /// </summary>
     [Browsable(false)]
-    [XmlIgnore]
+    [Description("The URL to download the file from. Relative URLs are only allowed in local feed files.")]
+    [XmlStringAttribute("href", UriKind = UriKind.RelativeOrAbsolute, ShowInPropertyGrid = true)]
     public required Uri Href { get; set; }
-
-    #region XML serialization
-    /// <summary>Used for XML serialization and PropertyGrid.</summary>
-    /// <seealso cref="Href"/>
-    [DisplayName(@"Href"), Description("The URL to download the file from. Relative URLs are only allowed in local feed files.")]
-    [XmlAttribute("href"), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden), EditorBrowsable(EditorBrowsableState.Never), IgnoreEquality]
-    // ReSharper disable once ConditionalAccessQualifierIsNonNullableAccordingToAPIContract
-    public string HrefString { get => Href?.ToStringRfc()!; set => Href = new(value, UriKind.RelativeOrAbsolute); }
-    #endregion
 
     /// <summary>
     /// The size of the file in bytes. The file must have the given size or it will be rejected.

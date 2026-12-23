@@ -23,7 +23,7 @@ public partial record Requirements
     /// The URI or local path (must be absolute) to the interface to solve the dependencies for.
     /// </summary>
     [Description("The URI or local path (must be absolute) to the interface to solve the dependencies for.")]
-    [XmlIgnore]
+    [XmlStringAttribute("interface")]
 #if NET
     [JsonPropertyName("interface_uri")]
 #else
@@ -78,16 +78,6 @@ public partial record Requirements
     public string? Message { get; set; }
 
     #region XML/JSON serialization
-    /// <summary>Used for XML serialization.</summary>
-    /// <seealso cref="InterfaceUri"/>
-    [SuppressMessage("Microsoft.Design", "CA1056:UriPropertiesShouldNotBeStrings", Justification = "Used for XML serialization")]
-    [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden), EditorBrowsable(EditorBrowsableState.Never), IgnoreEquality]
-    [XmlAttribute("interface")]
-    [JsonIgnore]
-    // ReSharper disable once ConditionalAccessQualifierIsNonNullableAccordingToAPIContract
-    // ReSharper disable once ConstantConditionalAccessQualifier
-    public string InterfaceUriString { get => InterfaceUri?.ToStringRfc()!; set => InterfaceUri = new(value); }
-
     /// <summary>Used for XML and JSON serialization.</summary>
     /// <seealso cref="Languages"/>
     [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden), EditorBrowsable(EditorBrowsableState.Never), IgnoreEquality]

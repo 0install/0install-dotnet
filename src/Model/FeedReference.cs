@@ -16,16 +16,8 @@ public sealed partial class FeedReference : TargetBase, ICloneable<FeedReference
     /// The URL or local path used to locate the feed.
     /// </summary>
     [Description("The URL or local path used to locate the feed.")]
-    [XmlIgnore]
+    [XmlStringAttribute("src")]
     public required FeedUri Source { get; set; }
-
-    #region XML serialization
-    /// <summary>Used for XML serialization.</summary>
-    /// <seealso cref="Source"/>
-    [XmlAttribute("src"), Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden), EditorBrowsable(EditorBrowsableState.Never), IgnoreEquality]
-    // ReSharper disable once ConditionalAccessQualifierIsNonNullableAccordingToAPIContract
-    public string SourceString { get => Source?.ToStringRfc()!; set => Source = new(value); }
-    #endregion
 
     #region Normalize
     /// <summary>

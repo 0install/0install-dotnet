@@ -14,18 +14,9 @@ public sealed partial class InterfacePreferences : XmlUnknown, ICloneable<Interf
     /// The URI of the interface to be configured.
     /// </summary>
     [Browsable(false)]
-    [XmlIgnore]
+    [Description("The URI of the interface to be configured.")]
+    [XmlStringAttribute("uri", ShowInPropertyGrid = true)]
     public required FeedUri Uri { get; set; }
-
-    #region XML serialization
-    /// <summary>Used for XML serialization and PropertyGrid.</summary>
-    /// <seealso cref="Uri"/>
-    [SuppressMessage("Microsoft.Design", "CA1056:UriPropertiesShouldNotBeStrings", Justification = "Used for XML serialization")]
-    [DisplayName(@"Uri"), Description("The URI of the interface to be configured.")]
-    [XmlAttribute("uri"), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden), EditorBrowsable(EditorBrowsableState.Never), IgnoreEquality]
-    // ReSharper disable once ConditionalAccessQualifierIsNonNullableAccordingToAPIContract
-    public string UriString { get => Uri?.ToStringRfc()!; set => Uri = new(value); }
-    #endregion
 
     /// <summary>
     /// Implementations at this stability level or higher are preferred. Lower levels are used only if there is no other choice.

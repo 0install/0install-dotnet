@@ -21,17 +21,8 @@ public sealed partial class Selections : XmlUnknown, IInterfaceUri, ICloneable<S
     /// The URI or local path of the interface this selection is based on.
     /// </summary>
     [Description("The URI or local path of the interface this selection is based on.")]
-    [XmlIgnore]
+    [XmlStringAttribute("interface")]
     public required FeedUri InterfaceUri { get; set; }
-
-    #region XML serialization
-    /// <summary>Used for XML serialization.</summary>
-    /// <seealso cref="InterfaceUri"/>
-    [SuppressMessage("Microsoft.Design", "CA1056:UriPropertiesShouldNotBeStrings", Justification = "Used for XML serialization")]
-    [XmlAttribute("interface"), Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden), EditorBrowsable(EditorBrowsableState.Never), IgnoreEquality]
-    // ReSharper disable once ConditionalAccessQualifierIsNonNullableAccordingToAPIContract
-    public string InterfaceUriString { get => InterfaceUri?.ToStringRfc()!; set => InterfaceUri = new(value); }
-    #endregion
 
     /// <summary>
     /// The name specified by the feed at <see cref="InterfaceUri"/>.

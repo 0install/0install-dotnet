@@ -17,7 +17,7 @@ public sealed partial class ImplementationSelection : ImplementationBase, IInter
     /// The URI or local path of the interface this implementation is for.
     /// </summary>
     [Description("The URI or local path of the interface this implementation is for.")]
-    [XmlIgnore]
+    [XmlStringAttribute("interface")]
     public required FeedUri InterfaceUri { get; set; }
 
     /// <summary>
@@ -26,22 +26,10 @@ public sealed partial class ImplementationSelection : ImplementationBase, IInter
     /// If <c>null</c> or <see cref="string.Empty"/> use <see cref="InterfaceUri"/> instead.
     /// </summary>
     [Description("""The URL or local path of the feed that contains this implementation. "distribution:" is prepended if data is pulled from a native package manager. If null or empty use InterfaceUri instead.""")]
-    [XmlIgnore]
+    [XmlStringAttribute("from-feed")]
     public FeedUri? FromFeed { get; set; }
 
     #region XML serialization
-    /// <summary>Used for XML serialization.</summary>
-    /// <seealso cref="InterfaceUri"/>
-    [SuppressMessage("Microsoft.Design", "CA1056:UriPropertiesShouldNotBeStrings", Justification = "Used for XML serialization")]
-    [XmlAttribute("interface"), Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden), EditorBrowsable(EditorBrowsableState.Never), IgnoreEquality]
-    // ReSharper disable once ConditionalAccessQualifierIsNonNullableAccordingToAPIContract
-    public string InterfaceUriString { get => InterfaceUri?.ToStringRfc()!; set => InterfaceUri = new(value); }
-
-    /// <summary>Used for XML serialization.</summary>
-    /// <seealso cref="FromFeed"/>
-    [XmlAttribute("from-feed"), DefaultValue(""), Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden), EditorBrowsable(EditorBrowsableState.Never), IgnoreEquality]
-    public string? FromFeedString { get => FromFeed?.ToStringRfc(); set => FromFeed = value?.To(x => new FeedUri(x)); }
-
     /// <summary>
     /// Used for XML serialization.
     /// </summary>

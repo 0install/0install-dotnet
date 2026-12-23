@@ -33,7 +33,9 @@ public sealed partial class PackageImplementation : Element
     /// </summary>
     /// <seealso cref="KnownDistributions"/>
     [Browsable(false)]
-    [XmlIgnore]
+    [Category("Identity"), Description("A space-separated list of distribution names (e.g. Debian, RPM) where Package applies. Applies everywhere if empty.")]
+    [TypeConverter(typeof(DistributionNameConverter))]
+    [XmlStringAttribute("distributions", ShowInPropertyGrid = true)]
     [OrderedEquality]
     public List<string> Distributions { get; } = [];
 
@@ -41,32 +43,8 @@ public sealed partial class PackageImplementation : Element
     /// The range of versions to accept for the specified <see cref="Package"/>.
     /// </summary>
     [Category("Release"), Description("The range of versions to accept for the specified Package.")]
-    [XmlIgnore]
+    [XmlStringAttribute("version")]
     public new VersionRange? Version { get; set; }
-
-    #region XML serialization
-    /// <summary>Used for XML serialization.</summary>
-    /// <seealso cref="Distributions"/>
-    [Category("Identity"), DisplayName(@"Distributions"), Description("A space-separated list of distribution names (e.g. Debian, RPM) where Package applies. Applies everywhere if empty.")]
-    [TypeConverter(typeof(DistributionNameConverter))]
-    [XmlAttribute("distributions"), DefaultValue("")]
-    [IgnoreEquality]
-    public string DistributionsString
-    {
-        get => string.Join(" ", Distributions);
-        set
-        {
-            Distributions.Clear();
-            if (string.IsNullOrEmpty(value)) return;
-            Distributions.Add(value.Split(' '));
-        }
-    }
-
-    /// <summary>Used for XML serialization.</summary>
-    /// <seealso cref="Version"/>
-    [XmlAttribute("version"), DefaultValue(""), Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden), EditorBrowsable(EditorBrowsableState.Never), IgnoreEquality]
-    public override string? VersionString { get => Version?.ToString(); set => Version = value?.To(x => new VersionRange(x)); }
-    #endregion
 
     #region Normalize
     /// <inheritdoc/>

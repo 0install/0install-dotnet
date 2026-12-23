@@ -23,6 +23,7 @@
   <!-- Dependencies -->
   <ItemGroup>
     <ProjectReference Include="..\Model\Model.csproj" />
+    <ProjectReference Include="..\Model.Generators\Model.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="False" PrivateAssets="All" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="ini-parser-netstandard" Version="2.5.3" />

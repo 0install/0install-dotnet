@@ -25,6 +25,9 @@
 
   <!-- Dependencies -->
   <ItemGroup>
+    <ProjectReference Include="..\Model.Generators\Model.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="False" PrivateAssets="All" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="NanoByte.Common" Version="3.8.2" />
     <PackageReference Include="Generator.Equals.Runtime" Version="3.3.0" />
   </ItemGroup>

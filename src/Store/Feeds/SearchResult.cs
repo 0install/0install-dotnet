@@ -14,17 +14,8 @@ public partial class SearchResult
     /// The URI of the feed.
     /// </summary>
     [DisplayName("URI")]
-    [XmlIgnore]
+    [XmlStringAttribute("uri")]
     public required FeedUri Uri { get; set; }
-
-    #region XML serialization
-    /// <summary>Used for XML serialization.</summary>
-    /// <seealso cref="Uri"/>
-    [SuppressMessage("Microsoft.Design", "CA1056:UriPropertiesShouldNotBeStrings", Justification = "Used for XML serialization")]
-    [Browsable(false)]
-    [XmlAttribute("uri"), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden), EditorBrowsable(EditorBrowsableState.Never), IgnoreEquality]
-    public string UriString { get => Uri.ToStringRfc(); set => Uri = new(value); }
-    #endregion
 
     /// <summary>
     /// A short name to identify the interface (e.g. "Foo").

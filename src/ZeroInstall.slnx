@@ -5,6 +5,7 @@
     <File Path="XmlSerializer.Generator.props" />
   </Folder>
   <Project Path="Model/Model.csproj" />
+  <Project Path="Model.Generators/Model.Generators.csproj" />
   <Project Path="Store/Store.csproj" />
   <Project Path="Archives/Archives.csproj" />
   <Project Path="Services/Services.csproj" />

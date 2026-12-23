@@ -30,26 +30,11 @@ public sealed partial class BrowserNativeMessaging : Capability
     /// </summary>
     /// <seealso cref="KnownBrowsers"/>
     [Browsable(false)]
-    [XmlIgnore]
+    [Description("Space-separated list of browsers the native messaging host can be registered in.")]
+    [TypeConverter(typeof(BrowserNameConverter))]
+    [XmlStringAttribute("browser", ShowInPropertyGrid = true)]
     [OrderedEquality]
     public List<string> Browsers { get; } = [];
-
-    /// <summary>Used for XML serialization.</summary>
-    /// <seealso cref="Browsers"/>
-    [TypeConverter(typeof(BrowserNameConverter))]
-    [DisplayName(@"Browsers"), Description("Space-separated list of browsers the native messaging host can be registered in.")]
-    [XmlAttribute("browser"), DefaultValue("")]
-    [IgnoreEquality]
-    public string BrowsersString
-    {
-        get => string.Join(" ", Browsers);
-        set
-        {
-            Browsers.Clear();
-            if (string.IsNullOrEmpty(value)) return;
-            Browsers.Add(value.Split(' '));
-        }
-    }
 
     /// <summary>
     /// The name of the command in the <see cref="Feed"/> to use; leave <c>null</c> for <see cref="Model.Command.NameRun"/>.

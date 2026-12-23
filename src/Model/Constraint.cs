@@ -15,27 +15,15 @@ public partial class Constraint : FeedElement, ICloneable<Constraint>
     /// This is the lowest-numbered version that can be chosen.
     /// </summary>
     [Description("This is the lowest-numbered version that can be chosen.")]
-    [XmlIgnore]
+    [XmlStringAttribute("not-before")]
     public ImplementationVersion? NotBefore { get; set; }
 
     /// <summary>
     /// This version and all later versions are unsuitable.
     /// </summary>
     [Description("This version and all later versions are unsuitable.")]
-    [XmlIgnore]
+    [XmlStringAttribute("before")]
     public ImplementationVersion? Before { get; set; }
-
-    #region XML serialization
-    /// <summary>Used for XML serialization.</summary>
-    /// <seealso cref="NotBefore"/>
-    [XmlAttribute("not-before"), DefaultValue(""), Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden), EditorBrowsable(EditorBrowsableState.Never), IgnoreEquality]
-    public string? NotBeforeString { get => NotBefore?.ToString(); set => NotBefore = value?.To(x => new ImplementationVersion(x)); }
-
-    /// <summary>Used for XML serialization.</summary>
-    /// <seealso cref="Before"/>
-    [XmlAttribute("before"), DefaultValue(""), Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden), EditorBrowsable(EditorBrowsableState.Never), IgnoreEquality]
-    public string? BeforeString { get => Before?.ToString(); set => Before = value?.To(x => new ImplementationVersion(x)); }
-    #endregion
 
     #region Conversion
     /// <summary>

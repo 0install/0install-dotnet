@@ -16,18 +16,9 @@ public sealed partial class InterfaceReference : FeedElement, ICloneable<Interfa
     /// <summary>
     /// The URI used to locate the interface.
     /// </summary>
-    [XmlIgnore, Browsable(false)]
+    [Description("The URI used to locate the interface.")]
+    [XmlStringAttribute("interface", ShowInPropertyGrid = true), Browsable(false)]
     public required FeedUri Target { get; set; }
-
-    #region XML serialization
-    /// <summary>Used for XML serialization and PropertyGrid.</summary>
-    /// <seealso cref="Target"/>
-    [SuppressMessage("Microsoft.Design", "CA1056:UriPropertiesShouldNotBeStrings", Justification = "Used for XML serialization")]
-    [DisplayName(@"Target"), Description("The URI used to locate the interface.")]
-    [XmlAttribute("interface"), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden), EditorBrowsable(EditorBrowsableState.Never), IgnoreEquality]
-    // ReSharper disable once ConditionalAccessQualifierIsNonNullableAccordingToAPIContract
-    public string TargetString { get => Target?.ToStringRfc()!; set => Target = new(value); }
-    #endregion
 
     #region Normalize
     /// <summary>

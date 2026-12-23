@@ -46,13 +46,14 @@ public partial class Feed : XmlUnknown, IElementContainer, ISummaryContainer, II
     /// This attribute is only needed for remote feeds (fetched via HTTP). The value must exactly match the expected URL, to prevent an attacker replacing one correctly-signed feed with another (e.g., returning a feed for the shred program when the user asked for the backup program).
     /// </summary>
     [Browsable(false)]
-    [XmlIgnore]
+    [Category("Feed"), Description("This attribute is only needed for remote feeds (fetched via HTTP). The value must exactly match the expected URL, to prevent an attacker replacing one correctly-signed feed with another (e.g., returning a feed for the shred program when the user asked for the backup program).")]
+    [XmlStringAttribute("uri", ShowInPropertyGrid = true)]
     public FeedUri? Uri { get; set; }
 
     /// <summary>
     /// The URI of the <see cref="Catalog"/> this feed was stored within. Used as an implementation detail; not part of the regular feed format!
     /// </summary>
-    [Browsable(false), XmlIgnore, IgnoreEquality]
+    [Browsable(false), XmlStringAttribute("catalog-uri"), IgnoreEquality]
     public FeedUri? CatalogUri { get; set; }
 
     /// <summary>
@@ -60,7 +61,7 @@ public partial class Feed : XmlUnknown, IElementContainer, ISummaryContainer, II
     /// </summary>
     //[Category("Feed"), Description("This attribute gives the oldest version of the injector that can read this file. Older versions will tell the user to upgrade if they are asked to read the file. Versions prior to 0.20 do not perform this check, however. If the attribute is not present, the file can be read by all versions.")]
     [Browsable(false)]
-    [XmlIgnore]
+    [XmlStringAttribute("min-injector-version")]
     public ImplementationVersion? MinInjectorVersion { get; set; }
 
     /// <summary>
@@ -129,26 +130,6 @@ public partial class Feed : XmlUnknown, IElementContainer, ISummaryContainer, II
     public bool NeedsTerminal { get; set; }
 
     #region XML serialization
-    /// <summary>Used for XML serialization and PropertyGrid.</summary>
-    /// <seealso cref="Uri"/>
-    [SuppressMessage("Microsoft.Design", "CA1056:UriPropertiesShouldNotBeStrings", Justification = "Used for XML serialization")]
-    [DisplayName(@"Uri"), Category("Feed"), Description("This attribute is only needed for remote feeds (fetched via HTTP). The value must exactly match the expected URL, to prevent an attacker replacing one correctly-signed feed with another (e.g., returning a feed for the shred program when the user asked for the backup program).")]
-    [XmlAttribute("uri"), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden), EditorBrowsable(EditorBrowsableState.Never), IgnoreEquality]
-    // ReSharper disable once ConditionalAccessQualifierIsNonNullableAccordingToAPIContract
-    public string UriString { get => Uri?.ToStringRfc()!; set => Uri = new(value); }
-
-    /// <summary>Used for XML serialization and PropertyGrid.</summary>
-    /// <seealso cref="CatalogUri"/>
-    [SuppressMessage("Microsoft.Design", "CA1056:UriPropertiesShouldNotBeStrings", Justification = "Used for XML serialization")]
-    [Browsable(false)]
-    [XmlAttribute("catalog-uri"), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden), EditorBrowsable(EditorBrowsableState.Never), IgnoreEquality]
-    public string? CatalogUriString { get => CatalogUri?.ToStringRfc(); set => CatalogUri = string.IsNullOrEmpty(value) ? null : new(value); }
-
-    /// <summary>Used for XML serialization.</summary>
-    /// <seealso cref="MinInjectorVersion"/>
-    [XmlAttribute("min-injector-version"), Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden), EditorBrowsable(EditorBrowsableState.Never), IgnoreEquality]
-    public string? MinInjectorVersionString { get => MinInjectorVersion?.ToString(); set => MinInjectorVersion = string.IsNullOrEmpty(value) ? null : new(value); }
-
     /// <summary>Used for XML serialization and PropertyGrid.</summary>
     /// <seealso cref="Homepage"/>
     [DisplayName(@"Homepage"), Category("Interface"), Description("The main website of the application.")]

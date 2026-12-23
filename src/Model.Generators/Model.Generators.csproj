@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Project properties -->
+  <PropertyGroup>
+    <AssemblyName>ZeroInstall.Model.Generators</AssemblyName>
+    <RootNamespace>ZeroInstall.Model.Generators</RootNamespace>
+    <Description>Roslyn source generator for properties used for XML serialization.</Description>
+    <TargetFrameworks></TargetFrameworks>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <IsRoslynComponent>True</IsRoslynComponent>
+    <EnforceExtendedAnalyzerRules>True</EnforceExtendedAnalyzerRules>
+    <GeneratePackageOnBuild>False</GeneratePackageOnBuild>
+    <IsPackable>False</IsPackable>
+    <NoWarn>$(NoWarn);RS2008</NoWarn><!-- No analyzer release tracking -->
+  </PropertyGroup>
+
+  <!-- Prevent polyfills from becoming visible to unit tests -->
+  <ItemGroup>
+    <InternalsVisibleTo Remove="@(InternalsVisibleTo)" />
+  </ItemGroup>
+
+  <!-- Dependencies -->
+  <ItemGroup>
+    <PackageReference Remove="Generator.Equals" />
+    <PackageReference Remove="NanoByte.CloneGenerator" />
+    <!-- Keep this at the oldest Roslyn version the generator actually needs, to remain compatible with older compiler hosts. -->
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.8.0" PrivateAssets="All" />
+  </ItemGroup>
+
+  <!-- Global usings -->
+  <ItemGroup>
+    <Using Remove="@(Using)" />
+    <Using Include="System" />
+    <Using Include="System.Collections.Generic" />
+    <Using Include="System.Linq" />
+    <Using Include="Microsoft.CodeAnalysis" />
+    <Using Include="Microsoft.CodeAnalysis.CSharp" />
+  </ItemGroup>
+
+</Project>

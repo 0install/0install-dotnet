@@ -64,16 +64,8 @@ public closed partial class Element : TargetBase, IBindingContainer, IDependency
     /// The version number of the implementation.
     /// </summary>
     [Category("Release"), Description("The version number of the implementation.")]
-    [XmlIgnore]
+    [XmlStringAttribute("version")]
     public virtual ImplementationVersion? Version { get; set; }
-
-    #region XML serialization
-    /// <summary>Used for XML serialization.</summary>
-    /// <seealso cref="Version"/>
-    [XmlAttribute("version"), Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden), EditorBrowsable(EditorBrowsableState.Never), IgnoreEquality]
-    // ReSharper disable once ConditionalAccessQualifierIsNonNullableAccordingToAPIContract
-    public virtual string? VersionString { get => Version?.ToString(); set => Version = (value == null) ? null: new(value); }
-    #endregion
 
     /// <summary>
     /// A string to be appended to the version. The purpose of this is to allow complex version numbers (such as "1.0-rc2") in older versions of the injector.

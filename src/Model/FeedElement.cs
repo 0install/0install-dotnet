@@ -14,15 +14,8 @@ public abstract partial class FeedElement : XmlUnknown
     /// Only process this element if the current Zero Install version matches the range.
     /// </summary>
     [Browsable(false)]
-    [XmlIgnore]
+    [XmlStringAttribute("if-0install-version")]
     public VersionRange? IfZeroInstallVersion { get; set; }
-
-    #region XML serialization
-    /// <summary>Used for XML serialization.</summary>
-    /// <seealso cref="IfZeroInstallVersion"/>
-    [XmlAttribute("if-0install-version"), Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden), EditorBrowsable(EditorBrowsableState.Never), IgnoreEquality]
-    public string? IfZeroInstallVersionString { get => IfZeroInstallVersion?.ToString(); set => IfZeroInstallVersion = string.IsNullOrEmpty(value) ? null : new VersionRange(value); }
-    #endregion
 
     #region Filter
     /// <summary>

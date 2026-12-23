@@ -17,7 +17,7 @@ public abstract partial class TargetBase : FeedElement
     /// <example>For example, the value "en_GB fr" would be used for a package supporting British English and French.</example>
     [SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly", Justification = "Complete set can be replaced by PropertyGrid.")]
     [Category("Release"), Description("The natural language(s) which an implementation supports.")]
-    [XmlIgnore]
+    [XmlStringAttribute("langs", DefaultValue = "")]
     [SetEquality]
     public LanguageSet Languages { get; set; } = [];
 
@@ -26,20 +26,6 @@ public abstract partial class TargetBase : FeedElement
     /// </summary>
     /// <remarks>The injector knows that certain platforms are backwards-compatible with others, so binaries with arch="Linux-i486" will still be available on Linux-i686 machines, for example.</remarks>
     [Category("Release"), Description("For platform-specific binaries, the platform for which an implementation was compiled, in the form os-cpu.")]
-    [XmlIgnore]
+    [XmlStringAttribute("arch", DefaultValue = "*-*")]
     public Architecture Architecture { get; set; }
-
-    #region XML serialization
-    /// <summary>Used for XML serialization.</summary>
-    /// <seealso cref="Languages"/>
-    [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden), EditorBrowsable(EditorBrowsableState.Never), IgnoreEquality]
-    [XmlAttribute("langs"), DefaultValue("")]
-    public string LanguagesString { get => Languages.ToString(); set => Languages = new LanguageSet(value); }
-
-    /// <summary>Used for XML serialization.</summary>
-    /// <seealso cref="Architecture"/>
-    [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden), EditorBrowsable(EditorBrowsableState.Never), IgnoreEquality]
-    [XmlAttribute("arch"), DefaultValue("*-*")]
-    public string ArchitectureString { get => Architecture.ToString(); set => Architecture = new(value); }
-    #endregion
 }
