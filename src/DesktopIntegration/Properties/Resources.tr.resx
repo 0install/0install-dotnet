@@ -63,7 +63,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="AccessPointInnerConflict" xml:space="preserve">
-    <value>{0} uygulaması için var olan şu erişim noktaları birbiri ile çakışıyor:</value>
+    <value>{0} uygulaması için şu erişim noktaları birbiri ile çakışıyor:</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="AccessPointNewConflict" xml:space="preserve">

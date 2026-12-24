@@ -105,8 +105,8 @@ Anda dapat menjalankan '{2}' untuk memulai program tanpa Zero Install, bahkan se
     <comment>Manually overriden.</comment>
   </data>
   <data name="AskDeployNewTarget" xml:space="preserve">
-    <value>Apakah Anda yakin ingin menginstal salinan baru Zero Install ke '{0}'?</value>
-    <comment>Automatically translated.</comment>
+    <value>Apakah Anda yakin ingin memasang salinan baru Zero Install ke '{0}'?</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="AskDeployZeroInstall" xml:space="preserve">
     <value>Ini akan menambahkan Zero Install ke menu Mulai dan baris perintah. Lanjutkan?</value>
@@ -180,9 +180,9 @@ Berkas-berkas ini dapat diunduh kembali jika diperlukan.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="ConfirmRemoveAll" xml:space="preserve">
-    <value>Apakah Anda ingin menghapus semua aplikasi dari daftar 'Aplikasi Saya'? Hal ini mencegah tersisa entri menu setelah menghapus Zero Install.
+    <value>Apakah Anda ingin menghapus semua aplikasi dari daftar 'Aplikasi saya'? Hal ini mencegah entri menu tertinggal setelah Zero Install dihapus.
 Anda dapat membuat cadangan daftar ini dengan menggunakan '0install sync'.</value>
-    <comment>Automatically translated.</comment>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DataGridCommandAccessPointHelp" xml:space="preserve">
     <value>Mulailah mengetik teks di baris terakhir untuk membuat entri baru.
@@ -350,8 +350,8 @@ Mengembalikan status keluar 0 jika berhasil memilih sekumpulan versi, dan status
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionSelfUpdate" xml:space="preserve">
-    <value>Memperbarui Zero Install sendiri ke versi terbaru.</value>
-    <comment>Automatically translated.</comment>
+    <value>Memperbarui Zero Install itu sendiri ke versi terbaru.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionStoreAdd" xml:space="preserve">
     <value>Menambahkan isi direktori atau arsip ke dalam cache.</value>
@@ -367,9 +367,9 @@ Argumen tambahan menentukan lokasi cache khusus.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionStoreCopy" xml:space="preserve">
-    <value>Menyalin implementasi ke dalam cache. Mirip dengan perintah '0install store add', tetapi ringkasan (digest) diekstraksi dari nama direktori.
-Argumen tambahan menentukan lokasi cache tujuan yang disesuaikan.</value>
-    <comment>Automatically translated.</comment>
+    <value>Menyalin implementasi ke dalam cache. Mirip dengan perintah '0install store add', tetapi intisari (digest) diekstraksi dari nama direktori.
+Argumen tambahan menentukan lokasi cache tujuan khusus.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionStoreExport" xml:space="preserve">
     <value>Mengekspor implementasi yang disimpan dalam cache sebagai arsip (ZIP, TAR, dll.). Hasilnya dapat diimpor ke mesin lain menggunakan perintah '0install store add'.</value>
@@ -467,8 +467,8 @@ Ini mirip dengan perintah '0install download --refresh', kecuali bahwa perintah 
     <comment>Manually overriden.</comment>
   </data>
   <data name="EnterCatalogUrl" xml:space="preserve">
-    <value>Silakan masukkan URL atau jalur file lokal dari katalog feed yang akan ditambahkan:</value>
-    <comment>Automatically translated.</comment>
+    <value>Silakan masukkan URL atau jalur berkas lokal dari katalog feed yang akan ditambahkan:</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="EnterFeedUrl" xml:space="preserve">
     <value>Silakan masukkan URL sumber implementasi baru untuk antarmuka ini:</value>
@@ -568,16 +568,16 @@ Tag &lt;feed-for&gt; mengindikasikan kompatibilitas feed.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="InvalidFeedUri" xml:space="preserve">
-    <value>'{0}' bukanlah URI feed atau jalur file yang valid.</value>
-    <comment>Automatically translated.</comment>
+    <value>'{0}' bukanlah URI feed atau jalur berkas yang valid.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="KioskModeNotInCatalog" xml:space="preserve">
     <value>Mode kiosk diaktifkan dan " {0} " tidak tercantum dalam katalog.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="LaterVersionNotSelected" xml:space="preserve">
-    <value>Tersedia versi yang lebih baru ({0}), tetapi tidak dipilih. Sebagai gantinya, menggunakan {1}.</value>
-    <comment>Automatically translated.</comment>
+    <value>Tersedia versi yang lebih baru ({0}), tetapi tidak dipilih. Versi {1} digunakan sebagai gantinya.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="LicenseInfo" xml:space="preserve">
     <value>Program ini hadir tanpa jaminan sama sekali, sejauh diizinkan oleh hukum.
@@ -589,8 +589,8 @@ Anda dapat menyebarluaskan salinan program ini di bawah persyaratan GNU Lesser G
     <comment>Automatically translated.</comment>
   </data>
   <data name="MaterializeComplete" xml:space="preserve">
-    <value>Penerapan telah selesai.</value>
-    <comment>Automatically translated.</comment>
+    <value>Penyalinan selesai.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="MissingArguments" xml:space="preserve">
     <value>Argumen tidak lengkap.</value>
@@ -629,25 +629,25 @@ Anda dapat menyebarluaskan salinan program ini di bawah persyaratan GNU Lesser G
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoIntegrationDeployRequired" xml:space="preserve">
-    <value>Zero Install perlu diinstal pada sistem Anda agar integrasi desktop dapat berfungsi.</value>
-    <comment>Automatically translated.</comment>
+    <value>Zero Install perlu dipasang pada sistem Anda agar integrasi desktop dapat berfungsi.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="NoIntegrationFromPortable" xml:space="preserve">
-    <value>Zero Install sedang berjalan dalam mode portabel. Aplikasi ini perlu dipasang di lokasi permanen agar integrasi desktop dapat berfungsi.
+    <value>Zero Install sedang berjalan dalam mode portabel. Zero Install perlu dipasang di lokasi permanen agar integrasi desktop dapat berfungsi.
 Anda dapat melakukannya dengan menggunakan perintah '{0}'. Hal ini akan sepenuhnya terpisah dari salinan portabel Anda.</value>
-    <comment>Automatically translated.</comment>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="NoMachineWideIntegrationFromPerUser" xml:space="preserve">
-    <value>Zero Install berjalan dari direktori khusus pengguna. Untuk memastikan integrasi desktop di seluruh sistem berfungsi, Zero Install perlu ditempatkan di direktori yang dapat diakses oleh semua pengguna.</value>
-    <comment>Automatically translated.</comment>
+    <value>Zero Install berjalan dari direktori khusus pengguna. Zero Install perlu dipasang ke direktori yang dapat diakses oleh semua pengguna agar integrasi desktop di seluruh sistem dapat berfungsi.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="NoRunWithEmptyCommand" xml:space="preserve">
     <value>Saat menjalankan implementasi, perintah tersebut tidak boleh kosong.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoSelectionsDocumentUpdate" xml:space="preserve">
-    <value>Hanya dapat memperbarui menggunakan Feed URI, bukan dengan dokumen pilihan.</value>
-    <comment>Automatically translated.</comment>
+    <value>Hanya dapat memperbarui menggunakan URI feed, bukan dengan dokumen pilihan.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="NotAvailableInPortableMode" xml:space="preserve">
     <value>Operasi ini tidak tersedia dalam mode portabel.</value>
@@ -670,8 +670,8 @@ Anda dapat melakukannya dengan menggunakan perintah '{0}'. Hal ini akan sepenuhn
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionAlgorithm" xml:space="preserve">
-    <value>Algoritma {HASH} yang akan digunakan untuk menghasilkan digest.</value>
-    <comment>Automatically translated.</comment>
+    <value>Algoritma {HASH} yang akan digunakan untuk menghasilkan intisari.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionAliasRemove" xml:space="preserve">
     <value>Hapus alias yang sudah ada.</value>
@@ -743,24 +743,24 @@ Atur ke kosong ("") untuk mengabaikan perintah selama pemilihan.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionIntegrateAdd" xml:space="preserve">
-    <value>Tambahkan semua titik akses dari {CATEGORY} tertentu.</value>
-    <comment>Automatically translated.</comment>
+    <value>Tambahkan semua jalur akses dari {CATEGORY} tertentu.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionIntegrateAddAll" xml:space="preserve">
-    <value>Tambahkan semua titik akses yang tersedia.</value>
-    <comment>Automatically translated.</comment>
+    <value>Tambahkan semua jalur akses yang tersedia.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionIntegrateAddStandard" xml:space="preserve">
-    <value>Tambahkan titik akses standar yang direkomendasikan.</value>
-    <comment>Automatically translated.</comment>
+    <value>Tambahkan jalur akses standar yang direkomendasikan.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionIntegrateRemove" xml:space="preserve">
-    <value>Menghapus semua titik akses dari {CATEGORY} tertentu.</value>
-    <comment>Automatically translated.</comment>
+    <value>Hapus semua jalur akses dari {CATEGORY} tertentu.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionIntegrateRemoveAll" xml:space="preserve">
-    <value>Hapus semua titik akses.</value>
-    <comment>Automatically translated.</comment>
+    <value>Hapus semua jalur akses.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionLanguage" xml:space="preserve">
     <value>Menentukan bahasa yang diinginkan untuk implementasi. Gunakan kode bahasa singkat ISO (misalnya en atau en-US).
@@ -802,8 +802,8 @@ Tidak boleh mengandung argumen baris perintah! Spasi kosong tidak perlu di-escap
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionNoPackages" xml:space="preserve">
-    <value>Jangan pilih paket bawaan apa pun (implementasi yang disediakan oleh pengelola paket sistem operasi).</value>
-    <comment>Automatically translated.</comment>
+    <value>Jangan pilih paket native apa pun (implementasi yang disediakan oleh pengelola paket sistem operasi).</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionNotBefore" xml:space="preserve">
     <value>Membutuhkan versi program utama yang tidak lebih lama dari {VERSION}. Misalnya, jika Anda ingin menjalankan versi 2.0 atau yang lebih baru, gunakan opsi --not-before=2.0.</value>
@@ -867,11 +867,11 @@ Dalam mode offline, antarmuka tidak akan diperbarui meskipun sudah kedaluwarsa, 
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionVersionRange" xml:space="preserve">
-    <value>Memerlukan versi program utama yang berada dalam rentang yang ditentukan {RANGE}.
+    <value>Memerlukan versi program utama yang berada dalam rentang {RANGE} yang ditentukan.
 Rentang dipisahkan oleh tanda pipa (|).
 Setiap rentang berbentuk "START..!END". Rentang tersebut cocok dengan versi di mana START &lt;= VERSION &lt; END. Nilai awal atau akhir dapat dihilangkan.
 Nomor versi tunggal dapat digunakan sebagai pengganti rentang untuk mencocokkan hanya versi tersebut, atau !VERSION untuk mencocokkan semua versi kecuali versi tersebut.</value>
-    <comment>Automatically translated.</comment>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionVersionRangeFor" xml:space="preserve">
     <value>Untuk setiap pustaka atau subkomponen dengan {0:URI} yang diberikan, menentukan {1:RANGE} versi (seperti pada --version).</value>
@@ -941,8 +941,8 @@ Dapat berisi argumen baris perintah. Spasi kosong harus di-escape!</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="SelectedImplementations" xml:space="preserve">
-    <value>Contoh implementasi</value>
-    <comment>Automatically translated.</comment>
+    <value>Implementasi yang dipilih</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="SelfRemoveNotDeployed" xml:space="preserve">
     <value>Instance Zero Install ini belum dipasang. Tidak ada yang perlu dihapus.</value>
@@ -1002,9 +1002,9 @@ Jalankan perintah '0install config self_update_uri default' untuk mengaktifkanny
     <comment>Automatically translated.</comment>
   </data>
   <data name="SyncCryptoKeyDescription" xml:space="preserve">
-    <value>Kunci enkripsi ini digunakan untuk mengenkripsi data Anda secara lokal sebelum mengirimkannya ke server.
+    <value>Kunci kripto ini digunakan untuk mengenkripsi data Anda secara lokal sebelum mengirimkannya ke server.
 Jaga kerahasiaan kunci ini dan gunakan kata sandi yang berbeda. Dengan cara ini, tidak ada yang dapat mengakses data Anda, bahkan jika server diretas.</value>
-    <comment>Automatically translated.</comment>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="TooManyArguments" xml:space="preserve">
     <value>Terlalu banyak argumen atau opsi yang tidak dikenal.</value>

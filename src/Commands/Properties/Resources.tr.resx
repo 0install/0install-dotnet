@@ -85,7 +85,6 @@ Bu dosyaları başka bir bilgisayara aktarmak için '{1}' konumundaki içe aktar
   </data>
   <data name="AllComponentsMaterialized" xml:space="preserve">
     <value>{0} çalıştırmak için gereken tüm bileşenler '{1}' içine kopyalandı.
-
 Programı klasörü taşıdıktan sonra da Zero Install olmadan başlatmak için '{2}' komutunu yürütebilirsiniz.</value>
     <comment>Manually overriden.</comment>
   </data>
@@ -279,7 +278,7 @@ Seçilmiş sürümler uygun ve ön belleğe indirilmiş ise çıkış durumu 0 o
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionExport" xml:space="preserve">
-    <value>Bir adres ile belirtilen uygulamayı başlatmak için gereken tüm akışları ve uyarlamaları bir KLASÖRE dışa aktarır.</value>
+    <value>Bir adres ile belirtilen uygulamayı başlatmak için gereken tüm akışları ve uyarlamaları bir DIRECTORY klasörüne dışa aktarır.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionImport" xml:space="preserve">
@@ -300,7 +299,7 @@ Ağdan alınırken olduğu gibi, dosya güvenilen bir sayısal imza ile imzalanm
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionListApps" xml:space="preserve">
-    <value>Uygulama listenizdeki tüm uygulamaları listeler. Bir adres yazdıysanız, yalnızca bu akış adresini kullanan uygulama görüntülenir. Bir model yazdıysanız, yalnızca adında bu dizge bulunan uygulamalar görüntülenir (büyük/küçük harfe duyarlı değildir).</value>
+    <value>Uygulama listenizdeki tüm uygulamaları listeler. Bir adres yazdıysanız, yalnızca bu akış adresini kullanan uygulama görüntülenir. Bir PATTERN yazdıysanız, yalnızca adında bu dizge bulunan uygulamalar görüntülenir (büyük/küçük harfe duyarlı değildir).</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionListFeeds" xml:space="preserve">
@@ -308,7 +307,7 @@ Ağdan alınırken olduğu gibi, dosya güvenilen bir sayısal imza ile imzalanm
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionMaintenanceDeploy" xml:space="preserve">
-    <value>Zero Install uygulamasını belirtilen HEDEF klasöründe ya da varsayılan uygulamalar klasöründe hazırlar ve sistem ile bütünleştirir.</value>
+    <value>Zero Install uygulamasını belirtilen TARGET klasöründe ya da varsayılan uygulamalar klasöründe hazırlar ve sistem ile bütünleştirir.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionMaintenanceRemove" xml:space="preserve">
@@ -316,9 +315,8 @@ Ağdan alınırken olduğu gibi, dosya güvenilen bir sayısal imza ile imzalanm
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionMaterialize" xml:space="preserve">
-    <value>Bir adres ile belirtilen programı ve tüm bağımlılıklarını, programı Zero Install olmadan başlatan bir başlatıcı betiği ile bir KLASÖRE kopyalar.
-
-Bu komutu aynı KLASÖRDEN yeniden yürütmek içeriğini günceller.</value>
+    <value>Bir adres ile belirtilen programı ve tüm bağımlılıklarını, programı Zero Install olmadan başlatan bir başlatıcı betiği ile bir DIRECTORY klasörüne kopyalar.
+Bu komutu aynı DIRECTORY ile yeniden yürütmek içeriğini günceller.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionRemoveAllApps" xml:space="preserve">
@@ -424,15 +422,15 @@ Ek değişkenler ile özel ön bellek konumları belirtilebilir.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionTrustAdd" xml:space="preserve">
-    <value>Belirli bir ETKİ ALANINDAN gelen ve belirli bir PARMAK İZİ ile imzalanmış akışlara güvenir.</value>
+    <value>Belirli bir DOMAIN etki alanından gelen ve belirli bir FINGERPRINT parmak izi ile imzalanmış akışlara güvenir.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionTrustList" xml:space="preserve">
-    <value>Akışları imzalamak için güvenilen anahtarları listeler. Belirtilmiş ise yalnızca belirli bir PARMAK İZİNE güvenilmiş etki alanlarını listeler.</value>
+    <value>Akışları imzalamak için güvenilen anahtarları listeler. Belirtilmiş ise yalnızca belirli bir FINGERPRINT parmak izine güvenilmiş etki alanlarını listeler.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionTrustRemove" xml:space="preserve">
-    <value>Belirli bir PARMAK İZİ ile imzalanmış akışlara güvenmeyi bırakır. Belirtilmiş ise güvenmeyi yalnızca belirli bir ETKİ ALANI için bırakır.</value>
+    <value>Belirli bir FINGERPRINT parmak izi ile imzalanmış akışlara güvenmeyi bırakır. Belirtilmiş ise güvenmeyi yalnızca belirli bir DOMAIN etki alanı için bırakır.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionUpdate" xml:space="preserve">
@@ -469,7 +467,7 @@ Ek değişkenler ile özel ön bellek konumları belirtilebilir.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="EnterCatalogUrl" xml:space="preserve">
-    <value>Akış kataloğuna eklenecek adresi ya da yerel dosya yolunu yazın:</value>
+    <value>Eklenecek akış kataloğunun adresini ya da yerel dosya yolunu yazın:</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="EnterFeedUrl" xml:space="preserve">
@@ -550,7 +548,7 @@ Akış uyumluluğu için bir &lt;feed-for&gt; kodu bulunmalıdır.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="Integrate" xml:space="preserve">
-    <value>{0} ile bütünleştir</value>
+    <value>{0} uygulamasını bütünleştir</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="IntegrateAppInvalid" xml:space="preserve">
@@ -774,8 +772,7 @@ Birden çok dil için bu seçenek birden çok kez kullanılabilir.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionLink" xml:space="preserve">
-    <value>Uygulama ön belleğindeki bileşenleri kopyalamak yerine bağlantılar oluşturun.
-
+    <value>Uyarlama ön belleğindeki bileşenleri kopyalamak yerine bağlantılar oluşturun.
 Bu daha hızlıdır ve disk alanından kazandırır. Ancak bileşenler ön bellekten kaldırıldığında program çalışmayı durdurur.</value>
     <comment>Manually overriden.</comment>
   </data>
@@ -805,11 +802,11 @@ Komut satırı değişkenleri içeremez! Boşlukların tırnak ve bölü simgele
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionNoPackages" xml:space="preserve">
-    <value>Herhangi bir doğal paket seçmeyin (işletim sisteminin paket yöneticisi tarafından sağlanan uygulamalar).</value>
+    <value>Herhangi bir doğal paket seçmeyin (işletim sisteminin paket yöneticisi tarafından sağlanan uyarlamalar).</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionNotBefore" xml:space="preserve">
-    <value>Ana uygulamanın belirtilenden sonraki bir sürümü {VERSION} istenir. Örneğin bir uygulamanın 2.0 üzeri sürümlerini kullanmak istediğinizde --not-before=2.0 yazın.</value>
+    <value>Ana uygulamanın belirtilen sürümden {VERSION} daha eski olmayan bir sürümü istenir. Örneğin bir uygulamanın 2.0 ve üzeri sürümlerini kullanmak istediğinizde --not-before=2.0 yazın.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionNoWait" xml:space="preserve">
@@ -872,7 +869,7 @@ Komut satırı değişkenleri içeremez! Boşlukların tırnak ve bölü simgele
   <data name="OptionVersionRange" xml:space="preserve">
     <value>Ana uygulamanın belirtilen aralıktaki {RANGE} bir sürümünü ister.
 Aralıklar çubuk (|) simgesi ile ayrılır.
-Her aralık "BAŞLANGIÇ..!BİTİŞ" biçimindedir. Aralığa uyan sürümler BAŞLANGIÇ &lt;= SÜRÜM &lt; BİTİŞ şeklindedir. Başlangıç ya da bitiş yok sayılabilir.
+Her aralık "START..!END" biçimindedir. Aralığa uyan sürümler START &lt;= VERSION &lt; END şeklindedir. Başlangıç ya da bitiş belirtilmeyebilir.
 Bir aralık yerine tek bir sürüm rakamı kullanılarak, belirli bir sürüm istenebilir ya da !VERSION kullanılarak bu sürüm dışındaki tüm sürümler istenebilir.</value>
     <comment>Manually overriden.</comment>
   </data>
@@ -1014,7 +1011,7 @@ Bu anahtarı gizleyin ve parolanızdan farklı olmasına özen gösterin. Böyle
     <comment>Manually overriden.</comment>
   </data>
   <data name="TrustedForDomains" xml:space="preserve">
-    <value>{0} etki alanları için güvenilir</value>
+    <value>{0} anahtarına güvenilen etki alanları</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="TrustedKeys" xml:space="preserve">

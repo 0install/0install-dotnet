@@ -107,16 +107,16 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="MustBeDottedList" xml:space="preserve">
-    <value>La lista separada por puntos solo puede contener números decimales.</value>
-    <comment>Automatically translated.</comment>
+    <value>La lista separada por puntos solo puede contener números enteros.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="MustBeValidVersionPart" xml:space="preserve">
-    <value>El número de versión solo puede contener decimales separados por puntos y cadenas modificadoras.</value>
-    <comment>Automatically translated.</comment>
+    <value>El número de versión solo puede contener números enteros separados por puntos y cadenas modificadoras.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="MustStartWithDottedList" xml:space="preserve">
-    <value>El número de versión debe comenzar con una lista de decimales separados por puntos.</value>
-    <comment>Automatically translated.</comment>
+    <value>El número de versión debe comenzar con una lista de números enteros separados por puntos.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="NoKnownDigestMethod" xml:space="preserve">
     <value>No se ha especificado ningún método de digest conocido.</value>
@@ -155,8 +155,8 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="SelectionCandidateNoteSource" xml:space="preserve">
-    <value>Implementación del código fuente no ejecutable</value>
-    <comment>Automatically translated.</comment>
+    <value>Implementación de código fuente (no ejecutable)</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="SelectionCandidateNoteVersionMismatch" xml:space="preserve">
     <value>Versión de la implementación demasiado antigua o demasiado nueva</value>

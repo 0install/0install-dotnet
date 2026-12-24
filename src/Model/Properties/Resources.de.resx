@@ -91,7 +91,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="InvalidFeedUri" xml:space="preserve">
-    <value>'{0}' ist keine gültige 'http(s):' URI und auch kein gültiger lokaler Pfad.</value>
+    <value>'{0}' ist keine gültige 'http(s):'-URI und auch kein gültiger lokaler Pfad.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="InvalidXmlAttributeOnTag" xml:space="preserve">

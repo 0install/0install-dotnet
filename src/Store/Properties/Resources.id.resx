@@ -59,8 +59,8 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="CheckingForDamagedFiles" xml:space="preserve">
-    <value>Memeriksa adanya file yang rusak</value>
-    <comment>Automatically translated.</comment>
+    <value>Memeriksa adanya berkas yang rusak</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="CopyFiles" xml:space="preserve">
     <value>Menyalin berkas</value>
@@ -124,9 +124,9 @@ Jika Anda ingin menghapus keseluruhan direktori ini tanpa menggunakan Zero Insta
     <comment>Manually overriden.</comment>
   </data>
   <data name="FeedMirrorDisabled" xml:space="preserve">
-    <value>Penggunaan feed mirror, yang diperlukan untuk pencarian, dinonaktifkan.
+    <value>Penggunaan cermin feed, yang diperlukan untuk pencarian, dinonaktifkan.
 Jalankan perintah '0install config feed_mirror default' untuk mengaktifkannya.</value>
-    <comment>Automatically translated.</comment>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="FileOrDirNotFound" xml:space="preserve">
     <value>Tidak dapat menemukan berkas atau direktori '{0}'.</value>
@@ -145,8 +145,8 @@ Jalankan perintah '0install config feed_mirror default' untuk mengaktifkannya.</
     <comment>Manually overriden.</comment>
   </data>
   <data name="FindingDuplicateFiles" xml:space="preserve">
-    <value>Mencari file duplikat di '{0}'</value>
-    <comment>Automatically translated.</comment>
+    <value>Mencari berkas duplikat di '{0}'</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="IllegalFileType" xml:space="preserve">
     <value>Berkas '{0}' bukanlah tautan simbolik maupun berkas biasa.</value>
@@ -270,8 +270,8 @@ Anda dapat menghapus berkas '{1}' untuk memperbaiki masalah. Pengaturan lainnya 
     <comment>Manually overriden.</comment>
   </data>
   <data name="SignatureAlreadyExists" xml:space="preserve">
-    <value>File tanda tangan sudah ada.</value>
-    <comment>Automatically translated.</comment>
+    <value>Berkas tanda tangan sudah ada.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="StoreServiceCommunicationProblem" xml:space="preserve">
     <value>Tidak dapat membuat koneksi dengan StoreService.</value>
@@ -294,8 +294,8 @@ Anda dapat menghapus berkas '{1}' untuk memperbaiki masalah. Pengaturan lainnya 
     <comment>Automatically translated.</comment>
   </data>
   <data name="WrongPassphrase" xml:space="preserve">
-    <value>Kata sandi yang Anda masukkan salah.</value>
-    <comment>Automatically translated.</comment>
+    <value>Frasa sandi yang Anda masukkan salah.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="XmlSignatureInvalidEnd" xml:space="preserve">
     <value>Baris terakhir dari berkas bukanlah akhir dari blok tanda tangan.</value>

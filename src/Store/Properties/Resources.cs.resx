@@ -67,7 +67,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="DeleteInfoFileContent" xml:space="preserve">
-    <value>Tento adresář je mezipaměť dané implementace. Soubory jsou určeny pouze pro čtení na základě nastavení přístupu k souborovému systému, aby je nebylo možné odstranit jako obvykle.
+    <value>Tento adresář je mezipaměť implementací. Soubory jsou určeny pouze pro čtení na základě nastavení přístupu k souborovému systému, aby je nebylo možné odstranit jako obvykle.
 
 Pokud chcete odstranit jednotlivou implementaci, použijte tento příkazový řádek:
 {0}
@@ -235,8 +235,8 @@ Nastaveno v konfiguračním souboru „{1} “.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoStoreSelfRemove" xml:space="preserve">
-    <value>Zero Install se nedokáže sám odstranit z implementační mezipaměti.</value>
-    <comment>Automatically translated.</comment>
+    <value>Zero Install se nedokáže sám odstranit z mezipaměti implementací.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="NumberTooLarge" xml:space="preserve">
     <value>Číselná hodnota je příliš velká.</value>
@@ -251,9 +251,9 @@ Nastaveno v konfiguračním souboru „{1} “.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="ProblemAccessingStore" xml:space="preserve">
-    <value>Došlo k problému při přístupu k úložišti implementací „{0} “.
-Spusťte příkaz „{1} “, abyste jej odstranili ze seznamu registrovaných adresářů.</value>
-    <comment>Automatically translated.</comment>
+    <value>Došlo k problému při přístupu k mezipaměti implementací „{0}“.
+Spusťte příkaz „{1}“, abyste ji odstranili ze seznamu registrovaných adresářů.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="ProblemLoadingConfigFile" xml:space="preserve">
     <value>Došlo k problému při načítání konfiguračního souboru.

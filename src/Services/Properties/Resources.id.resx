@@ -115,16 +115,16 @@ Apakah Anda ingin mempercayai kunci ini untuk menandatangani feed dari '{3}'?
     <comment>Automatically translated.</comment>
   </data>
   <data name="DiagUserRequestedVersion" xml:space="preserve">
-    <value>Versi yang diminta pengguna {0}</value>
-    <comment>Automatically translated.</comment>
+    <value>Pengguna meminta versi {0}</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DiscoveringImplementation" xml:space="preserve">
     <value>Mencari di jaringan lokal</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="EnvironmentBindingValueInvalid" xml:space="preserve">
-    <value>&lt;environment&gt; binding harus berisi atribut 'value' atau 'insert'.</value>
-    <comment>Automatically translated.</comment>
+    <value>Pengikatan &lt;environment&gt; harus berisi atribut 'value' atau 'insert'.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="ErrorLoadingCatalog" xml:space="preserve">
     <value>Terjadi kesalahan saat memuat katalog</value>
@@ -163,28 +163,28 @@ Apakah Anda ingin mempercayai kunci ini untuk menandatangani feed dari '{3}'?
     <comment>Automatically translated.</comment>
   </data>
   <data name="FeedUriMismatch" xml:space="preserve">
-    <value>Atribut URI &lt;interface&gt; ('{0}') tidak sesuai dengan URL tempat feed tersebut diunduh ('{1}').</value>
-    <comment>Automatically translated.</comment>
+    <value>Atribut uri pada &lt;interface&gt; ('{0}') tidak sesuai dengan URL tempat feed tersebut diunduh ('{1}').</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="FeedUriMissing" xml:space="preserve">
-    <value>Atribut URI &lt;interface&gt; tidak ada. Seharusnya '{0}'.</value>
-    <comment>Automatically translated.</comment>
+    <value>Atribut uri pada &lt;interface&gt; tidak ada. Seharusnya '{0}'.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="FetcherProblem" xml:space="preserve">
     <value>Ada masalah saat mengambil '{0}'.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="IllegalCharInBindingName" xml:space="preserve">
-    <value>Terdapat karakter yang tidak sah dalam nama pengikat ` {0} `.</value>
-    <comment>Automatically translated.</comment>
+    <value>Terdapat karakter yang tidak sah dalam nama pengikatan {0}.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="ImportNoSource" xml:space="preserve">
     <value>Feed harus menentukan URI asalnya agar dapat diimpor.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="MissingBindingName" xml:space="preserve">
-    <value>Nama yang hilang dalam pengikatan {0}.</value>
-    <comment>Automatically translated.</comment>
+    <value>Nama tidak ada dalam pengikatan {0}.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="MissingInterfaceUri" xml:space="preserve">
     <value>Tidak ada antarmuka yang ditentukan.</value>
@@ -207,8 +207,8 @@ Apakah Anda ingin mempercayai kunci ini untuk menandatangani feed dari '{3}'?
     <comment>Automatically translated.</comment>
   </data>
   <data name="ReplayAttack" xml:space="preserve">
-    <value>Feed diunduh lebih tua dari versi yang sudah ada di cache. Kami akan terus menggunakan versi yang lebih baru.
-Feed URI: {0}
+    <value>Feed yang diunduh lebih tua dari versi yang sudah ada di cache. Kami akan terus menggunakan versi yang lebih baru.
+URI feed: {0}
 Tanggal sebelumnya: {1}
 Tanggal baru: {2}</value>
     <comment>Manually overriden.</comment>

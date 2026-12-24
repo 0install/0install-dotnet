@@ -69,15 +69,15 @@
   <data name="DeleteInfoFileContent" xml:space="preserve">
     <value>Αυτός ο κατάλογος αποτελεί προσωρινή μνήμη υλοποίησης. Τα αρχεία εδώ έχουν οριστεί ως μόνο για ανάγνωση μέσω των δικαιωμάτων του συστήματος αρχείων. Αυτό εμποδίζει τη συνήθη διαγραφή τους.
 
-Αν θέλετε να διαγράψετε μια μεμονωμένη υλοποίηση, μπορείτε να χρησιμοποιήσετε την ακόλουθη εντολή γραμμής εντολών:
+Αν θέλετε να διαγράψετε μια μεμονωμένη υλοποίηση, μπορείτε να χρησιμοποιήσετε την ακόλουθη γραμμή εντολών:
 {0}
 
-Αν θέλετε να διαγράψετε ολόκληρο αυτόν τον κατάλογο, μπορείτε να χρησιμοποιήσετε την ακόλουθη εντολή γραμμής εντολών:
+Αν θέλετε να διαγράψετε ολόκληρο αυτόν τον κατάλογο, μπορείτε να χρησιμοποιήσετε την ακόλουθη γραμμή εντολών:
 {1}
 
-Αν θέλετε να διαγράψετε ολόκληρο αυτόν τον κατάλογο χωρίς να χρησιμοποιήσετε το Zero Install, μπορείτε να χρησιμοποιήσετε την ακόλουθη εντολή γραμμής εντολών:
+Αν θέλετε να διαγράψετε ολόκληρο αυτόν τον κατάλογο χωρίς να χρησιμοποιήσετε το Zero Install, μπορείτε να χρησιμοποιήσετε την ακόλουθη γραμμή εντολών:
 {2}</value>
-    <comment>Automatically translated.</comment>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DeleteInfoFileName" xml:space="preserve">
     <value>Πώς να διαγράψετε</value>
@@ -92,7 +92,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="DeletingObsoleteFiles" xml:space="preserve">
-    <value>Διαγραφή παλιων αρχείων</value>
+    <value>Διαγραφή παλιών αρχείων</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DigestMismatch" xml:space="preserve">
@@ -104,7 +104,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="DigestMismatchActualManifest" xml:space="preserve">
-    <value>Πραγματικο Δηλωτικό: {0}</value>
+    <value>Πραγματικό manifest: {0}</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DigestMismatchExpectedDigest" xml:space="preserve">
@@ -112,16 +112,16 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="DigestMismatchExpectedManifest" xml:space="preserve">
-    <value>Αναμενόμενο Δηλωτικό: {0}</value>
+    <value>Αναμενόμενο manifest: {0}</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="ErrorLoadingKeyBundle" xml:space="preserve">
-    <value>Σφάλμα κατά τη φόρτωση του πακέτου κλειδιών OpenPGP από τη διεύθυνση «{0} »</value>
-    <comment>Automatically translated.</comment>
+    <value>Σφάλμα κατά τη φόρτωση του πακέτου κλειδιών OpenPGP από «{0}»</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="FailedToUnlockFiles" xml:space="preserve">
-    <value>Δεν ήταν δυνατή η απεμπλοκή των αρχείων που βρίσκονται σε χρήση στο «{0} »</value>
-    <comment>Automatically translated.</comment>
+    <value>Δεν ήταν δυνατό το ξεκλείδωμα των αρχείων που βρίσκονται σε χρήση στο «{0}»</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="FeedMirrorDisabled" xml:space="preserve">
     <value>Η χρήση του καθρέφτη τροφοδοσιών, ο οποίος απαιτείται για την αναζήτηση, είναι απενεργοποιημένη.
@@ -173,13 +173,13 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="InsufficientFSTimeAccuracy" xml:space="preserve">
-    <value>Το υποκείμενικο σύστημα αρχείων δεν αποθηκεύει χρόνους αλλαγής αρχείου με επαρκή ακρίβεια.
-Εάν χρησιμοποιείτε έναν διαμορφωμένο με FAT σκληρο δίσκο παρακαλουμε να τον μετατρέψετε σε NTFS.</value>
+    <value>Το υποκείμενο σύστημα αρχείων δεν αποθηκεύει χρόνους αλλαγής αρχείου με επαρκή ακρίβεια.
+Εάν χρησιμοποιείτε έναν διαμορφωμένο με FAT σκληρό δίσκο, παρακαλούμε να τον μετατρέψετε σε NTFS.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="InvalidIcon" xml:space="preserve">
-    <value>Το εικονίδιο που φορτώθηκε από τη διεύθυνση {0} δεν είναι έγκυρο {1}.</value>
-    <comment>Automatically translated.</comment>
+    <value>Το εικονίδιο που φορτώθηκε από τη διεύθυνση {0} δεν είναι έγκυρο αρχείο {1}.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="InvalidIconUrl" xml:space="preserve">
     <value>Δεν είναι δυνατή η λήψη του εικονιδίου από τη διεύθυνση {0}, καθώς υποστηρίζονται μόνο διευθύνσεις URL τύπου HTTP και HTTPS.</value>
@@ -226,12 +226,12 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="NonRootedPathInConfig" xml:space="preserve">
-    <value>Η διαδρομή '{0}' δεν είναι μια απόλυτη διαδρομή. Οι σχετικές διαδρομές επιτρέπονται μόνο στην φορητη κατάσταση.
+    <value>Η διαδρομή '{0}' δεν είναι μια απόλυτη διαδρομή. Οι σχετικές διαδρομές επιτρέπονται μόνο σε φορητή λειτουργία.
 Καθορίζεται στο αρχείο ρυθμίσεων '{1}'.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="NoSelectedVersion" xml:space="preserve">
-    <value>Καμμια επιλεγμενη έκδοση</value>
+    <value>Καμία επιλεγμένη έκδοση</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="NoStoreSelfRemove" xml:space="preserve">
@@ -286,7 +286,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="UnableToWriteProtect" xml:space="preserve">
-    <value>Δεν είναι δυνατή η ενεργοποιήση της προστασίας εγγραφής για '{0}'.</value>
+    <value>Δεν είναι δυνατή η ενεργοποίηση της προστασίας εγγραφής για '{0}'.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="UnknownInterface" xml:space="preserve">

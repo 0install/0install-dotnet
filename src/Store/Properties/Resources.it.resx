@@ -235,8 +235,8 @@ Specificato nel file di configurazione '{1}'.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoStoreSelfRemove" xml:space="preserve">
-    <value>Zero Install non può rimuovere se stesso dalla cache di implementazione.</value>
-    <comment>Automatically translated.</comment>
+    <value>Zero Install non può rimuovere se stesso dalla cache delle implementazioni.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="NumberTooLarge" xml:space="preserve">
     <value>Il valore numerico è troppo grande.</value>
@@ -247,8 +247,8 @@ Specificato nel file di configurazione '{1}'.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="PathCaseCollision" xml:space="preserve">
-    <value>Il percorso "{0}" fa riferimento al file o alla cartella esistente "{1}". I nomi che differiscono solo per l'uso delle maiuscole e delle minuscole non sono supportati su Windows.</value>
-    <comment>Automatically translated.</comment>
+    <value>Il percorso "{0}" fa riferimento al file o alla directory esistente "{1}". I nomi che differiscono solo per l'uso delle maiuscole e delle minuscole non sono supportati su Windows.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="ProblemAccessingStore" xml:space="preserve">
     <value>Si è verificato un problema di accesso all'archivio delle implementazioni '{0}'.

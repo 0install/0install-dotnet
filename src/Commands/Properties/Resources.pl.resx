@@ -84,9 +84,9 @@ Aby zaimportować te pliki na inny komputer, możesz użyć skryptu importu albo
     <comment>Manually overriden.</comment>
   </data>
   <data name="AllComponentsMaterialized" xml:space="preserve">
-    <value>Wszystkie elementy niezbędne do działania programu „ {0} ” zostały skopiowane do katalogu „{1} ”.
-Możesz uruchomić plik „{2} ”, aby uruchomić program bez korzystania z Zero Install, nawet po przeniesieniu katalogu.</value>
-    <comment>Automatically translated.</comment>
+    <value>Wszystkie komponenty wymagane do uruchomienia {0} zostały skopiowane do katalogu „{1}”.
+Możesz użyć pliku „{2}”, aby uruchomić program bez korzystania z Zero Install, nawet po przeniesieniu katalogu.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="AlreadyInImplDirs" xml:space="preserve">
     <value>„{0} ” znajduje się już na liście niestandardowych pamięci podręcznych implementacji.</value>
@@ -203,9 +203,9 @@ Odznacz pole wyboru, aby usunąć status domyślny danej funkcji (pozostaje ona 
     <comment>Automatically translated.</comment>
   </data>
   <data name="DeployedPortable" xml:space="preserve">
-    <value>Przenośna wersja Zero Install została umieszczona pod adresem „{0} ”.
+    <value>Przenośna wersja Zero Install została wdrożona w katalogu „{0}”.
 Aby z niej skorzystać, należy uruchomić plik ZeroInstall.exe znajdujący się w tym katalogu.</value>
-    <comment>Automatically translated.</comment>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DeployMissingTargetForPortable" xml:space="preserve">
     <value>W przypadku korzystania z opcji „ {0} ” należy wyraźnie określić katalog docelowy.</value>
@@ -265,8 +265,8 @@ Aby z niej skorzystać, należy uruchomić plik ZeroInstall.exe znajdujący się
   </data>
   <data name="DescriptionConfig" xml:space="preserve">
     <value>Wyświetla lub zmienia ustawienia konfiguracyjne.
-Bez argumentów wyświetla wszystkie ustawienia i ich aktualne wartości. Z jednym argumentem wyświetla aktualną wartość podanego ustawienia. Z dwoma argumentami ustawia ustawienie na podaną wartość lub resetuje je do wartości domyślnej, jeśli podano wartość „{0} ”.</value>
-    <comment>Automatically translated.</comment>
+Bez argumentów wyświetla wszystkie ustawienia i ich aktualne wartości. Z jednym argumentem wyświetla aktualną wartość podanego ustawienia. Z dwoma argumentami przypisuje ustawieniu podaną wartość lub przywraca wartość domyślną, jeśli podano wartość „{0}”.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionDigest" xml:space="preserve">
     <value>Oblicza skrót manifestu katalogu lub archiwum.</value>
@@ -287,8 +287,8 @@ Plik musi posiadać zaufany podpis cyfrowy, tak samo jak w przypadku pobierania 
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionImportApps" xml:space="preserve">
-    <value>Importuje zestaw aplikacji i integracji pulpitu z istniejącego pliku app-list.xml.</value>
-    <comment>Automatically translated.</comment>
+    <value>Importuje zestaw aplikacji i integracji z pulpitem z istniejącego pliku app-list.xml.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionIntegrateApp" xml:space="preserve">
     <value>Dodaje aplikację do listy aplikacji (jeśli jej tam nie ma) i integruje ją ze środowiskiem pulpitu.</value>
@@ -332,8 +332,8 @@ Ponowne uruchomienie tego polecenia z tym samym katalogiem DIRECTORY powoduje ak
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionRepairApps" xml:space="preserve">
-    <value>Ponownie stosuje wszystkie integracje aplikacji z pulpitem znajdujące się na liście aplikacji.</value>
-    <comment>Automatically translated.</comment>
+    <value>Ponownie stosuje wszystkie integracje z pulpitem aplikacji znajdujących się na liście aplikacji.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionRun" xml:space="preserve">
     <value>Działa podobnie jak polecenie „0install download”, z tą różnicą, że uruchamia również program po upewnieniu się, że znajduje się on w pamięci podręcznej.
@@ -426,8 +426,8 @@ Dodatkowe argumenty określają niestandardowe lokalizacje pamięci podręcznej.
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionTrustList" xml:space="preserve">
-    <value>Lista kluczy zaufanych do podpisywania kanałów. Jeśli podano, należy wyświetlić wyłącznie domeny, dla których określony FINGERPRINT jest zaufany.</value>
-    <comment>Automatically translated.</comment>
+    <value>Wyświetla listę kluczy zaufanych do podpisywania kanałów. Jeśli podano odcisk FINGERPRINT, wyświetla tylko domeny, dla których klucz o tym odcisku jest zaufany.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionTrustRemove" xml:space="preserve">
     <value>Przestaje ufać kanałom podpisanym kluczem o określonym odcisku FINGERPRINT. Jeśli podano domenę DOMAIN, przestaje ufać tylko w jej obrębie.</value>
@@ -507,8 +507,8 @@ Działa to podobnie jak polecenie „0install download --refresh”, z tą róż
     <comment>Automatically translated.</comment>
   </data>
   <data name="FeedReplacedAsk" xml:space="preserve">
-    <value>Kanał „{0} ” ({1}) został zastąpiony przez „{2} ”. Czy chcesz korzystać z nowego kanału?</value>
-    <comment>Automatically translated.</comment>
+    <value>Kanał aplikacji „{0}” ({1}) został zastąpiony przez „{2}”. Czy chcesz zamiast niego korzystać z nowego kanału?</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="FeedsCached" xml:space="preserve">
     <value>Kanały w pamięci podręcznej</value>
@@ -589,8 +589,8 @@ Możesz rozpowszechniać kopie tego programu na warunkach określonych w licencj
     <comment>Automatically translated.</comment>
   </data>
   <data name="MaterializeComplete" xml:space="preserve">
-    <value>Realizacja zakończona.</value>
-    <comment>Automatically translated.</comment>
+    <value>Kopiowanie zakończone.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="MissingArguments" xml:space="preserve">
     <value>Brakujące argumenty.</value>
@@ -642,12 +642,12 @@ Można to zrobić za pomocą polecenia „{0} ”. Będzie to całkowicie niezal
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoRunWithEmptyCommand" xml:space="preserve">
-    <value>Podczas uruchamiania implementacji pole polecenia nie może być puste.</value>
-    <comment>Automatically translated.</comment>
+    <value>Podczas uruchamiania implementacji polecenie nie może być puste.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="NoSelectionsDocumentUpdate" xml:space="preserve">
-    <value>Może aktualizować wyłącznie za pomocą adresów URI kanałów, a nie za pomocą dokumentów z wyborami.</value>
-    <comment>Automatically translated.</comment>
+    <value>Aktualizacja jest możliwa tylko dla adresów URI kanałów, a nie dla dokumentów z wybranymi implementacjami.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="NotAvailableInPortableMode" xml:space="preserve">
     <value>Ta operacja nie jest dostępna w trybie przenośnym.</value>
@@ -703,7 +703,7 @@ Można to zrobić za pomocą polecenia „{0} ”. Będzie to całkowicie niezal
   </data>
   <data name="OptionCommand" xml:space="preserve">
     <value>Zamiast domyślnego polecenia wykonaj polecenie {COMMAND}. Prawidłowe nazwy poleceń są określone w kanale programu.
-Ustaw wartość pustą („”), aby pominąć polecenie podczas wyboru.</value>
+Ustaw wartość pustą (""), aby pominąć polecenie podczas wyboru.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionConfigTab" xml:space="preserve">
@@ -815,8 +815,8 @@ Nie może zawierać argumentów wiersza poleceń! Spacje nie wymagają znaków e
   </data>
   <data name="OptionOffline" xml:space="preserve">
     <value>Działa w trybie offline, zastępując ustawienia domyślne.
-W trybie offline interfejsy nie są odświeżane, nawet jeśli są nieaktualne, a nowsze wersje programów nie będą pobierane, nawet jeśli moduł instalacyjny już o nich wie (np. z poprzedniego odświeżenia).</value>
-    <comment>Automatically translated.</comment>
+W trybie offline interfejsy nie są odświeżane, nawet jeśli są nieaktualne, a nowsze wersje programów nie będą pobierane, nawet jeśli Zero Install już o nich wie (np. z poprzedniego odświeżenia).</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionOS" xml:space="preserve">
     <value>Wymusza na solwerze wybór implementacji dla systemu operacyjnego {OS}.</value>
@@ -874,13 +874,13 @@ Pojedynczy numer wersji może być użyty zamiast zakresu, aby dopasować tylko 
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionVersionRangeFor" xml:space="preserve">
-    <value>Dla każdej biblioteki lub podkomponentu z podanym parametrem {0:URI} określa wersję {1:RANGE} (tak jak w przypadku opcji --version).</value>
-    <comment>Automatically translated.</comment>
+    <value>Dla dowolnej biblioteki lub podkomponentu o podanym adresie {0:URI} określa wersję {1:RANGE} (tak jak w przypadku opcji --version).</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionWithStore" xml:space="preserve">
     <value>Dodaj katalog {DIR} do listy pamięci podręcznych implementacji, które mają być przeszukiwane.
-Jednak nowe pliki pobrane nie będą zapisywane w tym katalogu.</value>
-    <comment>Automatically translated.</comment>
+Jednak nowo pobrane pliki nie będą zapisywane w tym katalogu.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionWrapper" xml:space="preserve">
     <value>Zamiast uruchamiać wybrany program bezpośrednio, uruchom {COMMAND} PROGRAM ARGS. Jest to przydatne do uruchamiania debuggerów i narzędzi śledzących w samym programie (a nie w Zero Install!).

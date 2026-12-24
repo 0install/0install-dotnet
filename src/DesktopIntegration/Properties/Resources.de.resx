@@ -71,7 +71,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="AliasFileNotOwned" xml:space="preserve">
-    <value>Die Datei "{0}"“ wurde nicht von Zero Install erstellt. Bitte löschen Sie diese manuell.</value>
+    <value>Die Datei '{0}' wurde nicht von Zero Install erstellt. Bitte löschen Sie diese manuell.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="AppAlreadyInList" xml:space="preserve">
@@ -128,7 +128,7 @@
   </data>
   <data name="SyncCryptoKeyInvalid" xml:space="preserve">
     <value>Der Kryptoschlüssel, den Sie für die Synchronisierung eingegeben haben, ist falsch. Bitte überprüfen Sie Ihre Synchronisierungsoptionen.
-Sie können den auf dem Server verwendeten Krypto-Schlüssel ändern, indem Sie den Problembehebungs-Assistenten ausführen (klicken Sie mit der rechten Maustaste auf die Schaltfläche "Sync", um dorthin zu gelangen) oder indem Sie '0install sync --reset=server' ausführen.</value>
+Sie können den auf dem Server verwendeten Kryptoschlüssel ändern, indem Sie den Problembehebungs-Assistenten ausführen (klicken Sie mit der rechten Maustaste auf die Schaltfläche "Sync", um dorthin zu gelangen) oder indem Sie '0install sync --reset=server' ausführen.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="SyncDownloading" xml:space="preserve">

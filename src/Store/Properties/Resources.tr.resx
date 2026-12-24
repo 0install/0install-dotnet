@@ -100,11 +100,11 @@ Zero Install kullanmadan bu klasörün tümünü silmek isterseniz şu komut sat
     <comment>Manually overriden.</comment>
   </data>
   <data name="DigestMismatchActualDigest" xml:space="preserve">
-    <value>Güncel değer: {0}</value>
+    <value>Gerçek değer: {0}</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DigestMismatchActualManifest" xml:space="preserve">
-    <value>Güncel öge listesi: {0}</value>
+    <value>Gerçek öge listesi: {0}</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DigestMismatchExpectedDigest" xml:space="preserve">

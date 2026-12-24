@@ -120,8 +120,8 @@ Dacă doriți să ștergeți întregul director fără a utiliza Zero Install, p
     <comment>Automatically translated.</comment>
   </data>
   <data name="FailedToUnlockFiles" xml:space="preserve">
-    <value>Nu s-a putut debloca fișierele aflate în uz din „{0} ”</value>
-    <comment>Automatically translated.</comment>
+    <value>Nu s-au putut debloca fișierele aflate în uz din „{0}”</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="FeedMirrorDisabled" xml:space="preserve">
     <value>Utilizarea oglinzii de feed, necesară pentru căutare, este dezactivată.

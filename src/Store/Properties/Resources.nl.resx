@@ -69,13 +69,13 @@
   <data name="DeleteInfoFileContent" xml:space="preserve">
     <value>Deze map is een implementatiecache. De bestanden die zich hier bevinden hebben de status "alleen-lezen" gekregen met behulp van bestandssysteem-machtigingen. Dit voorkomt dat ze normaal kunnen worden verwijderd.
 
-Als u één enkele implementatie wilt verwijderen, kunt u deze opdrachtprompt gebruiken:
+Als u één enkele implementatie wilt verwijderen, kunt u deze opdrachtregel gebruiken:
 {0}
 
-Als u de hele map wilt verwijderen, kunt u deze opdrachtprompt gebruiken:
+Als u de hele map wilt verwijderen, kunt u deze opdrachtregel gebruiken:
 {1}
 
-Als u de hele map wilt verwijderen zonder Zero Install te gebruiken, kunt u deze opdrachtprompt gebruiken:
+Als u de hele map wilt verwijderen zonder Zero Install te gebruiken, kunt u deze opdrachtregel gebruiken:
 {2}</value>
     <comment>Manually overriden.</comment>
   </data>

@@ -97,16 +97,16 @@ U kunt '{2}' uitvoeren om het programma zonder Zero Install te starten, ook nada
     <comment>Automatically translated.</comment>
   </data>
   <data name="AppList" xml:space="preserve">
-    <value>Lijst met applicaties</value>
-    <comment>Automatically translated.</comment>
+    <value>Applicatielijst</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="AskDeployMachineWide" xml:space="preserve">
     <value>Zero Install instellen voor alle gebruikers (op de hele computer) in plaats van alleen voor de huidige gebruiker?</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="AskDeployNewTarget" xml:space="preserve">
-    <value>Weet u zeker dat u een nieuwe kopie van Zero Install wilt installeren op '{0}'?</value>
-    <comment>Automatically translated.</comment>
+    <value>Weet u zeker dat u een nieuwe kopie van Zero Install wilt installeren in '{0}'?</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="AskDeployZeroInstall" xml:space="preserve">
     <value>Hierdoor wordt Zero Install toegevoegd aan het startmenu en de opdrachtregel. Doorgaan?</value>
@@ -123,8 +123,8 @@ U kunt '{2}' uitvoeren om het programma zonder Zero Install te starten, ook nada
   <data name="AskUpdateCapabilities" xml:space="preserve">
     <value>Wilt u bestaande desktopintegraties aanpassen zodat ze hiermee overeenkomen?
 Als u 'Ja' selecteert, worden mogelijk incompatibele integraties verwijderd.
-Als u 'Nee' selecteert, blijft Zero Install de oude functies gebruiken.</value>
-    <comment>Automatically translated.</comment>
+Als u 'Nee' selecteert, blijft Zero Install de oude mogelijkheden gebruiken.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="CachedImplementations" xml:space="preserve">
     <value>Implementaties in de cache</value>
@@ -147,8 +147,8 @@ Als u 'Nee' selecteert, blijft Zero Install de oude functies gebruiken.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="CatalogSources" xml:space="preserve">
-    <value>Bronnen van de catalogus</value>
-    <comment>Automatically translated.</comment>
+    <value>Catalogusbronnen</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="Change" xml:space="preserve">
     <value>Wijzigen</value>
@@ -190,9 +190,9 @@ Selecteer een hele regel door in de eerste kolom te klikken en druk vervolgens o
     <comment>Automatically translated.</comment>
   </data>
   <data name="DataGridDefaultAccessPointHelp" xml:space="preserve">
-    <value>Vink een selectievakje aan om een functie als uw gewenste standaardhandler in te stellen.
-Verwijder het vinkje uit een selectievakje om de standaardstatus van een functie ongedaan te maken (de functie blijft wel beschikbaar).</value>
-    <comment>Automatically translated.</comment>
+    <value>Vink een selectievakje aan om een mogelijkheid als uw gewenste standaardhandler in te stellen.
+Verwijder het vinkje uit een selectievakje om de standaardstatus van een mogelijkheid ongedaan te maken (de mogelijkheid blijft wel beschikbaar).</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DeleteCheckedEntries" xml:space="preserve">
     <value>Wilt u de {0} aangevinkte element(en) uit de cache verwijderen?</value>
@@ -252,8 +252,8 @@ U kunt deze gebruiken door het bestand ZeroInstall.exe in de map uit te voeren.<
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionCatalogReset" xml:space="preserve">
-    <value>Stelt de lijst met catalogi terug naar de standaardbron.</value>
-    <comment>Automatically translated.</comment>
+    <value>Zet de lijst met catalogi terug naar de standaardbron.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionCatalogSearch" xml:space="preserve">
     <value>Zoekt in geregistreerde catalogi naar applicaties die overeenkomen met de opgegeven zoekopdracht. Als er geen zoekopdracht wordt opgegeven, worden alle applicaties in de catalogi weergegeven.</value>
@@ -291,8 +291,8 @@ Het bestand moet een vertrouwde digitale handtekening hebben, net als bij het op
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionIntegrateApp" xml:space="preserve">
-    <value>Voegt een toepassing toe aan de lijst met toepassingen (indien deze nog niet aanwezig is) en integreert deze in de desktopomgeving.</value>
-    <comment>Automatically translated.</comment>
+    <value>Voegt een applicatie toe aan de applicatielijst (indien deze nog niet aanwezig is) en integreert deze in de desktopomgeving.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionList" xml:space="preserve">
     <value>Geeft een overzicht van alle lokaal bekende feed-URI's. Als er een zoekterm wordt opgegeven, worden alleen URI's weergegeven die die tekenreeks bevatten (niet hoofdlettergevoelig).</value>
@@ -316,16 +316,16 @@ Het bestand moet een vertrouwde digitale handtekening hebben, net als bij het op
   </data>
   <data name="DescriptionMaterialize" xml:space="preserve">
     <value>Kopieert het programma dat door een URI wordt gespecificeerd en alle bijbehorende afhankelijkheden naar een DIRECTORY, samen met een opstartscript dat het programma start zonder Zero Install.
-Als je dit commando nogmaals uitvoert met dezelfde DIRECTORY, wordt de inhoud ervan bijgewerkt.</value>
-    <comment>Automatically translated.</comment>
+Als u dit commando nogmaals uitvoert met dezelfde DIRECTORY, wordt de inhoud ervan bijgewerkt.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionRemoveAllApps" xml:space="preserve">
     <value>Verwijdert alle applicaties uit de applicatielijst en maakt eventuele integratie met de desktopomgeving ongedaan. Gebruik deze opdracht om het systeem op te schonen voordat u Zero Install verwijdert.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionRemoveApp" xml:space="preserve">
-    <value>Verwijdert een toepassing uit de lijst met toepassingen en maakt eventuele integratie met de desktopomgeving ongedaan.</value>
-    <comment>Automatically translated.</comment>
+    <value>Verwijdert een applicatie uit de applicatielijst en maakt eventuele integratie met de desktopomgeving ongedaan.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionRemoveFeed" xml:space="preserve">
     <value>Maakt de registratie van een feed ongedaan, waarmee het effect van '0install add-feed' wordt teruggedraaid.</value>
@@ -336,18 +336,18 @@ Als je dit commando nogmaals uitvoert met dezelfde DIRECTORY, wordt de inhoud er
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionRun" xml:space="preserve">
-    <value>Werkt op dezelfde manier als '0install download', behalve dat het programma ook wordt gestart nadat is gecontroleerd of het in de cache staat.
+    <value>Werkt op dezelfde manier als '0install download', behalve dat het programma ook wordt gestart nadat ervoor is gezorgd dat het in de cache staat.
 Geeft een exitstatus van 1 terug als de downloadstap is mislukt. Anders is de exitstatus gelijk aan de exitstatus van het programma dat wordt uitgevoerd.</value>
-    <comment>Automatically translated.</comment>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionSearch" xml:space="preserve">
     <value>Zoekt naar feeds die door de mirrorserver zijn geïndexeerd en die overeenkomen met opgegeven trefwoorden. Let op: de standaard mirrorserver indexeert alle bekende feeds, ongeacht de kwaliteit; u moet zelf beslissen of u de programma's vertrouwt voordat u ze uitvoert.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionSelect" xml:space="preserve">
-    <value>Selecteert een versie van het programma die wordt geïdentificeerd door een URI, en compatibele versies van alle bijbehorende afhankelijkheden.
-Geeft een afsluitstatus van 0 terug als er een set versies is geselecteerd, en een status van 1 als er geen consistente set kon worden gevonden.</value>
-    <comment>Automatically translated.</comment>
+    <value>Selecteert een versie van het door URI geïdentificeerde programma, en compatibele versies van alle bijbehorende afhankelijkheden.
+Geeft een exitstatus van 0 terug als er een set versies is geselecteerd, en een status van 1 als er geen consistente set kon worden gevonden.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionSelfUpdate" xml:space="preserve">
     <value>Werkt Zero Install zelf bij naar de meest recente versie.</value>
@@ -426,12 +426,12 @@ Met aanvullende argumenten kunt u aangepaste cachelocaties opgeven.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionTrustList" xml:space="preserve">
-    <value>Geeft een lijst weer van sleutels die vertrouwd zijn voor het ondertekenen van feeds. Geef, indien opgegeven, alleen domeinen weer waarvoor een specifieke FINGERPRINT als vertrouwd wordt beschouwd.</value>
-    <comment>Automatically translated.</comment>
+    <value>Geeft een lijst weer van sleutels die vertrouwd zijn voor het ondertekenen van feeds. Als er een specifieke FINGERPRINT is opgegeven, worden alleen de domeinen weergegeven waarvoor deze wordt vertrouwd.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionTrustRemove" xml:space="preserve">
-    <value>Vertrouwt feeds die met een specifieke FINGERPRINT zijn ondertekend niet meer. Vertrouwt deze alleen niet meer voor een specifiek DOMAIN, indien opgegeven.</value>
-    <comment>Automatically translated.</comment>
+    <value>Vertrouwt feeds die met een specifieke FINGERPRINT zijn ondertekend niet meer. Als er een specifiek DOMAIN is opgegeven, wordt het vertrouwen alleen voor dat domein ingetrokken.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionUpdate" xml:space="preserve">
     <value>Controleert of er updates voor het programma beschikbaar zijn en downloadt deze indien gevonden.
@@ -519,8 +519,8 @@ Dit is vergelijkbaar met '0install download --refresh', behalve dat er informati
     <comment>Manually overriden.</comment>
   </data>
   <data name="FeedUnregistered" xml:space="preserve">
-    <value>De feed is met succes verwijderd voor de volgende interfaces:</value>
-    <comment>Automatically translated.</comment>
+    <value>De registratie van de feed is ongedaan gemaakt voor de volgende interfaces:</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="FileCheckComplete" xml:space="preserve">
     <value>Bestandscontrole voltooid</value>
@@ -589,8 +589,8 @@ Je mag kopieën van dit programma verspreiden onder de voorwaarden van de GNU Le
     <comment>Automatically translated.</comment>
   </data>
   <data name="MaterializeComplete" xml:space="preserve">
-    <value>Realisatie voltooid.</value>
-    <comment>Automatically translated.</comment>
+    <value>Kopiëren voltooid.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="MissingArguments" xml:space="preserve">
     <value>Ontbrekende argumenten.</value>
@@ -646,8 +646,8 @@ U kunt dit doen met '{0}'. Dit zal volledig onafhankelijk zijn van uw draagbare 
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoSelectionsDocumentUpdate" xml:space="preserve">
-    <value>Kan alleen worden bijgewerkt met Feed-URI's, niet met selectiedocumenten.</value>
-    <comment>Automatically translated.</comment>
+    <value>Bijwerken kan alleen met feed-URI's, niet met selectiedocumenten.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="NotAvailableInPortableMode" xml:space="preserve">
     <value>Deze bewerking is niet beschikbaar in de draagbare modus.</value>
@@ -670,8 +670,8 @@ U kunt dit doen met '{0}'. Dit zal volledig onafhankelijk zijn van uw draagbare 
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionAlgorithm" xml:space="preserve">
-    <value>Het algoritme {HASH} dat voor de digest moet worden gebruikt.</value>
-    <comment>Automatically translated.</comment>
+    <value>Het {HASH}-algoritme dat voor de digest moet worden gebruikt.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionAliasRemove" xml:space="preserve">
     <value>Een bestaande alias verwijderen.</value>
@@ -690,8 +690,8 @@ U kunt dit doen met '{0}'. Dit zal volledig onafhankelijk zijn van uw draagbare 
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionBefore" xml:space="preserve">
-    <value>Vereist een versie van het hoofdprogramma die ouder is dan {VERSION}, d.w.z. het gebruik van een oudere versie van het programma afdwingen.</value>
-    <comment>Automatically translated.</comment>
+    <value>Vereist een versie van het hoofdprogramma die ouder is dan {VERSION}, d.w.z. dwingt het gebruik van een oude versie van het programma af.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionCatalogAddSkipVerify" xml:space="preserve">
     <value>Sla het downloaden van de catalogus over om te controleren of deze geldig is voordat deze aan de lijst wordt toegevoegd.</value>
@@ -711,8 +711,8 @@ Stel deze in op leeg ("") om het commando tijdens de selectie te negeren.</value
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionCpu" xml:space="preserve">
-    <value>Dwingt de solver om een specifieke {CPU} te gebruiken.</value>
-    <comment>Automatically translated.</comment>
+    <value>Dwingt de solver om zich te richten op een specifieke {CPU}.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionCustomize" xml:space="preserve">
     <value>Toon de grafische beleidseditor. Hiermee kunt u instellen welke versie van een programma of bibliotheek u wilt gebruiken.</value>
@@ -735,8 +735,8 @@ Stel deze in op leeg ("") om het commando tijdens de selectie te negeren.</value
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionForceSelfUpdate" xml:space="preserve">
-    <value>Voer de update uit, zelfs als de momenteel geïnstalleerde versie hetzelfde of nieuwer is.</value>
-    <comment>Automatically translated.</comment>
+    <value>Voer de update uit, zelfs als de momenteel geïnstalleerde versie dezelfde of nieuwer is.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionHelp" xml:space="preserve">
     <value>Toont de ingebouwde helptekst.</value>
@@ -913,8 +913,8 @@ Mag opdrachtregelargumenten bevatten. Spaties moeten worden geëscapet!</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="RemovingApplications" xml:space="preserve">
-    <value>Toepassingen verwijderen</value>
-    <comment>Automatically translated.</comment>
+    <value>Applicaties verwijderen</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="RemovingOutdated" xml:space="preserve">
     <value>Verouderde implementaties worden verwijderd</value>
@@ -957,9 +957,9 @@ Mag opdrachtregelargumenten bevatten. Spaties moeten worden geëscapet!</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="SelfUpdateDisabled" xml:space="preserve">
-    <value>Zelfupdatering is uitgeschakeld.
+    <value>Zelfupdate is uitgeschakeld.
 Voer '0install config self_update_uri default' uit om deze in te schakelen.</value>
-    <comment>Automatically translated.</comment>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="ServingImplementations" xml:space="preserve">
     <value>Implementaties worden beschikbaar gesteld via poort {0}</value>

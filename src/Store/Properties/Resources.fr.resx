@@ -222,8 +222,8 @@ Si vous utilisez un disque formaté en FAT, veuillez le convertir en NTFS.</valu
     <comment>Manually overriden.</comment>
   </data>
   <data name="NoKnownDigestMethod" xml:space="preserve">
-    <value>Aucune méthode de hachage n'a été spécifiée.</value>
-    <comment>Automatically translated.</comment>
+    <value>Aucune méthode d'empreinte connue n'a été spécifiée.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="NonRootedPathInConfig" xml:space="preserve">
     <value>Le chemin «{0} » n'est pas un chemin absolu. Les chemins relatifs ne sont autorisés qu'en mode portable.
@@ -235,8 +235,8 @@ Spécifié dans le fichier de configuration «{1} ».</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoStoreSelfRemove" xml:space="preserve">
-    <value>Zero Install ne peut pas se désinstaller lui-même d'un cache d'implémentation.</value>
-    <comment>Automatically translated.</comment>
+    <value>Zero Install ne peut pas se supprimer lui-même d'un cache d'implémentation.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="NumberTooLarge" xml:space="preserve">
     <value>La valeur numérique est trop grande.</value>

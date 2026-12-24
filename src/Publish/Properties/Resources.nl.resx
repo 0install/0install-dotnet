@@ -161,8 +161,8 @@ Probeer deze handmatig op te geven.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoTestingImplementations" xml:space="preserve">
-    <value>Er is momenteel geen implementatie gemarkeerd als 'in testfase'.</value>
-    <comment>Automatically translated.</comment>
+    <value>Er is momenteel geen implementatie gemarkeerd als 'testing'.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OnlyAvailableOnWindows" xml:space="preserve">
     <value>Deze methode is momenteel alleen beschikbaar op Windows.</value>

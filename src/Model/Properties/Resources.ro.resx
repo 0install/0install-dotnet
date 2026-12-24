@@ -107,16 +107,16 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="MustBeDottedList" xml:space="preserve">
-    <value>Lista separată prin puncte poate conține numai numere zecimale.</value>
-    <comment>Automatically translated.</comment>
+    <value>Lista separată prin puncte poate conține numai numere întregi.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="MustBeValidVersionPart" xml:space="preserve">
-    <value>Numărul versiunii poate conține doar zecimale separate prin punct și șiruri de caractere modificatoare.</value>
-    <comment>Automatically translated.</comment>
+    <value>Numărul versiunii poate conține doar numere întregi separate prin puncte și șiruri de caractere modificatoare.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="MustStartWithDottedList" xml:space="preserve">
-    <value>Numărul versiunii trebuie să înceapă cu o listă de zecimale separate prin punct.</value>
-    <comment>Automatically translated.</comment>
+    <value>Numărul versiunii trebuie să înceapă cu o listă de numere întregi separate prin puncte.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="NoKnownDigestMethod" xml:space="preserve">
     <value>Nu a fost specificată nicio metodă de digest cunoscută.</value>

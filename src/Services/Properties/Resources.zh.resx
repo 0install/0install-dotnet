@@ -71,8 +71,8 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="CommandNotSpecified" xml:space="preserve">
-    <value>未指定“{0} ”命令。</value>
-    <comment>Automatically translated.</comment>
+    <value>未指定“{0}”的命令。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DiagCantFindImplementations" xml:space="preserve">
     <value>无法找到所有必需的实现：</value>

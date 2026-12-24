@@ -128,7 +128,7 @@
   </data>
   <data name="SyncCryptoKeyInvalid" xml:space="preserve">
     <value>同期に入力した暗号キーが間違っています。同期オプションを確認してください。
-トラブルシューティングウィザード（"Sync "ボタンを右クリック）を実行するか、'0install sync --reset=server'を実行することで、サーバーで使用する暗号キーを変更できます。</value>
+トラブルシューティングウィザード（"同期"ボタンを右クリック）を実行するか、'0install sync --reset=server'を実行することで、サーバーで使用する暗号キーを変更できます。</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="SyncDownloading" xml:space="preserve">
@@ -137,7 +137,7 @@
   </data>
   <data name="SyncServerDataDamaged" xml:space="preserve">
     <value>現在 Sync サーバーに保存されているデータが破損しています。
-トラブルシューティングウィザード（"Sync "ボタンを右クリック）を実行するか、'0install sync --reset=server'を実行することで、サーバーに保存されているデータを置き換えることができます。</value>
+トラブルシューティングウィザード（"同期"ボタンを右クリック）を実行するか、'0install sync --reset=server'を実行することで、サーバーに保存されているデータを置き換えることができます。</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="SyncUploading" xml:space="preserve">

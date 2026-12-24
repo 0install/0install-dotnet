@@ -79,9 +79,9 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="AllComponentsExported" xml:space="preserve">
-    <value>Toate componentele necesare pentru rularea {0} au fost exportate în „{1} ”.
-Puteți utiliza scriptul de import sau fișierul executabil Bootstrap din „{1} ” pentru a importa aceste fișiere pe un alt computer.</value>
-    <comment>Automatically translated.</comment>
+    <value>Toate componentele necesare pentru a rula {0} au fost exportate în „{1}”.
+Puteți utiliza scriptul de import sau fișierul executabil Bootstrap din „{1}” pentru a importa aceste fișiere pe un alt computer.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="AllComponentsMaterialized" xml:space="preserve">
     <value>Toate componentele necesare pentru rularea programului „ {0} ” au fost copiate în directorul „{1} ”.
@@ -97,8 +97,8 @@ Puteți rula „{2} ” pentru a porni programul fără Zero Install, chiar și 
     <comment>Automatically translated.</comment>
   </data>
   <data name="AppList" xml:space="preserve">
-    <value>Lista aplicațiilor</value>
-    <comment>Automatically translated.</comment>
+    <value>Lista de aplicații</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="AskDeployMachineWide" xml:space="preserve">
     <value>Doriți să configurați Zero Install pentru toți utilizatorii (la nivel de sistem), nu doar pentru utilizatorul curent?</value>
@@ -548,12 +548,12 @@ O etichetă &lt;feed-for&gt; indică compatibilitatea feed-ului.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="Integrate" xml:space="preserve">
-    <value>Integrare {0}</value>
-    <comment>Automatically translated.</comment>
+    <value>Integrează {0}</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="IntegrateAppInvalid" xml:space="preserve">
-    <value>Opțiunile dvs. de integrare cu desktopul nu pot fi aplicate.</value>
-    <comment>Automatically translated.</comment>
+    <value>Selecțiile dvs. de integrare cu desktopul nu pot fi aplicate.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="IntegrateAppRetry" xml:space="preserve">
     <value>Doriți să modificați selecția și să încercați din nou?</value>
@@ -621,8 +621,8 @@ Puteți redistribui copii ale acestui program în conformitate cu termenii Licen
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoAddCommandWithoutAlias" xml:space="preserve">
-    <value>{0} poate fi specificată numai împreună cu un nume de alias.</value>
-    <comment>Automatically translated.</comment>
+    <value>Opțiunea {0} poate fi specificată numai împreună cu un nume de alias.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="NoCustomizeSelectionsInCli" xml:space="preserve">
     <value>Editorul grafic de politici nu este disponibil în modul linie de comandă.</value>
@@ -698,13 +698,13 @@ Puteți face acest lucru folosind comanda „{0} ”. Aceasta va fi complet inde
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionClean" xml:space="preserve">
-    <value>Eliminați implementările care nu mai sunt necesare după actualizare.</value>
-    <comment>Automatically translated.</comment>
+    <value>Elimină implementările care nu mai sunt necesare după actualizare.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionCommand" xml:space="preserve">
     <value>În loc să execute comanda implicită, utilizează {COMMAND}. Numele de comenzi valide sunt specificate în feed-ul programului.
-Setează la gol („”) pentru a ignora comanda în timpul selecției.</value>
-    <comment>Automatically translated.</comment>
+Setați la gol ("") pentru a ignora comanda în timpul selecției.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionConfigTab" xml:space="preserve">
     <value>Comută la o filă specifică din interfața grafică de configurare.</value>
@@ -727,8 +727,8 @@ Setează la gol („”) pentru a ignora comanda în timpul selecției.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionExportIncludeZeroInstall" xml:space="preserve">
-    <value>Includeți chiar și Zero Install în export, alături de aplicație.</value>
-    <comment>Automatically translated.</comment>
+    <value>Include în export și Zero Install, alături de aplicație.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionExportNoImplementations" xml:space="preserve">
     <value>Nu includeți arhivele de implementare în export. Exportați numai feed-urile.</value>
@@ -743,16 +743,16 @@ Setează la gol („”) pentru a ignora comanda în timpul selecției.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionIntegrateAdd" xml:space="preserve">
-    <value>Adăugați toate punctele de acces ale unui anumit {CATEGORY}.</value>
-    <comment>Automatically translated.</comment>
+    <value>Adaugă toate punctele de acces ale unui anumit {CATEGORY}.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionIntegrateAddAll" xml:space="preserve">
-    <value>Adăugați toate punctele de acces disponibile.</value>
-    <comment>Automatically translated.</comment>
+    <value>Adaugă toate punctele de acces disponibile.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionIntegrateAddStandard" xml:space="preserve">
-    <value>Adăugați punctele de acces standard recomandate.</value>
-    <comment>Automatically translated.</comment>
+    <value>Adaugă punctele de acces standard recomandate.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionIntegrateRemove" xml:space="preserve">
     <value>Elimină toate punctele de acces ale unui anumit {CATEGORY}.</value>
@@ -827,16 +827,16 @@ Nu poate conține argumente de linie de comandă! Spațiile nu trebuie să fie e
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionPortable" xml:space="preserve">
-    <value>Creați o instalare portabilă care poate fi mutată (de exemplu, pe un stick USB).</value>
-    <comment>Automatically translated.</comment>
+    <value>Creează o instalare portabilă care poate fi mutată (de exemplu, pe un stick USB).</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionRefresh" xml:space="preserve">
     <value>Obțineți copii proaspete ale tuturor feed-urilor utilizate.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionRestartCentral" xml:space="preserve">
-    <value>Reporniți interfața grafică „0install central” după actualizare.</value>
-    <comment>Automatically translated.</comment>
+    <value>Repornește interfața grafică „0install central” după actualizare.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="Options" xml:space="preserve">
     <value>Opțiuni:</value>
@@ -847,8 +847,8 @@ Nu poate conține argumente de linie de comandă! Spațiile nu trebuie să fie e
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionSource" xml:space="preserve">
-    <value>Selectați codul sursă în locul fișierului binar. Acesta este utilizat intern de către „0compile”.</value>
-    <comment>Automatically translated.</comment>
+    <value>Selectează codul sursă în locul fișierului binar. Această opțiune este utilizată intern de către „0compile”.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionSyncReset" xml:space="preserve">
     <value>Resetează datele de sincronizare. Modurile {MODE} valide sunt 'none' (fuzionează datele din client și server în mod normal), 'client' (înlocuiește toate datele de pe client cu datele de pe server) și 'server' (înlocuiește toate datele de pe server cu datele de pe client).</value>
@@ -878,15 +878,15 @@ Se poate utiliza un singur număr de versiune în locul unui interval pentru a c
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionWithStore" xml:space="preserve">
-    <value>Adăugați {DIR} la lista cache-urilor de implementare care urmează să fie căutate.
+    <value>Adaugă {DIR} la lista cache-urilor de implementare care urmează să fie căutate.
 Cu toate acestea, noile descărcări nu vor fi salvate în acest director.</value>
-    <comment>Automatically translated.</comment>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionWrapper" xml:space="preserve">
-    <value>În loc să executați direct programul ales, rulați {COMMAND} PROGRAM ARGS. Acest lucru este util pentru rularea unor debuggere și instrumente de urmărire asupra programului (mai degrabă decât asupra Zero Install!).
+    <value>În loc să execute direct programul ales, rulează {COMMAND} PROGRAM ARGS. Acest lucru este util pentru rularea unor debuggere și instrumente de urmărire asupra programului (mai degrabă decât asupra Zero Install!).
 Rețineți că wrapper-ul este executat în mediul selectat de program; prin urmare, acest mecanism nu poate fi utilizat pentru sandboxing.
 Poate conține argumente de linie de comandă. Spațiile trebuie să fie escapate!</value>
-    <comment>Automatically translated.</comment>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionXml" xml:space="preserve">
     <value>Scrie rezultatul pe consolă sub formă de XML lizibil de către mașină.</value>
@@ -913,8 +913,8 @@ Poate conține argumente de linie de comandă. Spațiile trebuie să fie escapat
     <comment>Manually overriden.</comment>
   </data>
   <data name="RemovingApplications" xml:space="preserve">
-    <value>Dezinstalarea aplicațiilor</value>
-    <comment>Automatically translated.</comment>
+    <value>Eliminarea aplicațiilor</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="RemovingOutdated" xml:space="preserve">
     <value>Eliminarea implementărilor învechite</value>
@@ -1011,8 +1011,8 @@ Păstrați această cheie secretă și folosiți o parolă diferită. Astfel, ni
     <comment>Automatically translated.</comment>
   </data>
   <data name="TrustedForDomains" xml:space="preserve">
-    <value>{0} de încredere pentru domenii</value>
-    <comment>Automatically translated.</comment>
+    <value>Domenii pentru care {0} este de încredere</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="TrustedKeys" xml:space="preserve">
     <value>Chei de încredere</value>
@@ -1043,8 +1043,8 @@ Păstrați această cheie secretă și folosiți o parolă diferită. Astfel, ni
     <comment>Automatically translated.</comment>
   </data>
   <data name="UseDefaultSetting" xml:space="preserve">
-    <value>Utilizează setările implicite</value>
-    <comment>Automatically translated.</comment>
+    <value>Utilizează setarea implicită</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="UseInstead" xml:space="preserve">
     <value>Utilizați în schimb „{0} ”.</value>

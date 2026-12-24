@@ -111,12 +111,12 @@ Czy chcesz zezwolić temu kluczowi na podpisywanie kanałów z „{3}”?
     <comment>Automatically translated.</comment>
   </data>
   <data name="DiagUnsuitable" xml:space="preserve">
-    <value>Nieodpowiednie</value>
-    <comment>Automatically translated.</comment>
+    <value>Nieodpowiednia</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DiagUserRequestedVersion" xml:space="preserve">
-    <value>Wersja wybrana przez użytkownika {0}</value>
-    <comment>Automatically translated.</comment>
+    <value>Użytkownik zażądał wersji {0}</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DiscoveringImplementation" xml:space="preserve">
     <value>Wyszukiwanie w sieci lokalnej</value>

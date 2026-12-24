@@ -59,8 +59,8 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Added0installToPath" xml:space="preserve">
-    <value>Команда «0install» добавлена в путь PATH командной строки.</value>
-    <comment>Automatically translated.</comment>
+    <value>Команда «0install» добавлена в переменную PATH вашей командной строки.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="AliasCreated" xml:space="preserve">
     <value>Был создан псевдоним «{0} » для «{1} ».</value>
@@ -84,13 +84,13 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="AllComponentsMaterialized" xml:space="preserve">
-    <value>Все компоненты, необходимые для работы программы « {0} », были скопированы в папку «{1} ».
-Вы можете запустить файл «{2} », чтобы запустить программу без использования Zero Install, в том числе после перемещения каталога.</value>
-    <comment>Automatically translated.</comment>
+    <value>Все компоненты, необходимые для работы программы «{0}», были скопированы в каталог «{1}».
+Запустив «{2}», можно пользоваться программой без Zero Install, в том числе после перемещения этого каталога.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="AlreadyInImplDirs" xml:space="preserve">
-    <value>«{0} » уже находится в списке пользовательских кэшей реализации.</value>
-    <comment>Automatically translated.</comment>
+    <value>«{0}» уже находится в списке пользовательских кэшей реализаций.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="AppAlias" xml:space="preserve">
     <value>Псевдоним приложения</value>
@@ -203,9 +203,9 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DeployedPortable" xml:space="preserve">
-    <value>Портативная версия Zero Install размещена по адресу «{0} ».
+    <value>Портативная версия Zero Install развёрнута в каталоге «{0}».
 Чтобы воспользоваться ею, запустите файл ZeroInstall.exe, находящийся в этом каталоге.</value>
-    <comment>Automatically translated.</comment>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DeployMissingTargetForPortable" xml:space="preserve">
     <value>При использовании параметра « {0} » необходимо явно указать целевой каталог.</value>
@@ -216,8 +216,8 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DeprecatedOption" xml:space="preserve">
-    <value>Устаревшая опция. Вместо неё используйте «{0} ».</value>
-    <comment>Automatically translated.</comment>
+    <value>Устаревший параметр. Вместо него используйте «{0}».</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="Description" xml:space="preserve">
     <value>Описание</value>
@@ -265,8 +265,8 @@
   </data>
   <data name="DescriptionConfig" xml:space="preserve">
     <value>Просмотр или изменение настроек конфигурации.
-Без аргументов отображает все настройки и их текущие значения. С одним аргументом отображает текущее значение указанной настройки. С двумя аргументами устанавливает значение настройки, указанное в аргументах, или сбрасывает её к значению по умолчанию, если указан аргумент «{0} ».</value>
-    <comment>Automatically translated.</comment>
+Без аргументов отображает все настройки и их текущие значения. С одним аргументом отображает текущее значение указанной настройки. С двумя аргументами присваивает настройке заданное значение или восстанавливает значение по умолчанию, если задано значение «{0}».</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionDigest" xml:space="preserve">
     <value>Вычисляет хэш-дайджест манифеста директории или архива.</value>
@@ -332,8 +332,8 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionRepairApps" xml:space="preserve">
-    <value>Повторно применяет все настройки интеграции приложений с рабочим столом из списка приложений.</value>
-    <comment>Automatically translated.</comment>
+    <value>Повторно применяет все интеграции с рабочим столом для приложений из списка приложений.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionRun" xml:space="preserve">
     <value>Работает аналогично команде «0install download», за исключением того, что также запускает программу после проверки её наличия в кэше.
@@ -358,8 +358,8 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionStoreAddDir" xml:space="preserve">
-    <value>Добавляет каталог в список пользовательских кэшей реализации.</value>
-    <comment>Automatically translated.</comment>
+    <value>Добавляет каталог в список пользовательских кэшей реализаций.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionStoreAudit" xml:space="preserve">
     <value>Проверяет, что все реализации в кэше не повреждены.
@@ -380,8 +380,8 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionStoreList" xml:space="preserve">
-    <value>Отображает список всех каталогов кэша реализации.</value>
-    <comment>Automatically translated.</comment>
+    <value>Отображает список всех каталогов кэша реализаций.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionStoreListImplementations" xml:space="preserve">
     <value>Отображает список всех кэшированных реализаций. Если указан URI фида, отображаются только реализации для этого конкретного фида.</value>
@@ -589,8 +589,8 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="MaterializeComplete" xml:space="preserve">
-    <value>Реализация завершена.</value>
-    <comment>Automatically translated.</comment>
+    <value>Копирование завершено.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="MissingArguments" xml:space="preserve">
     <value>Отсутствуют аргументы.</value>
@@ -654,8 +654,8 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="NotInImplDirs" xml:space="preserve">
-    <value>«{0} » отсутствует в списке пользовательских кэшей реализации.</value>
-    <comment>Automatically translated.</comment>
+    <value>«{0}» отсутствует в списке пользовательских кэшей реализаций.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="NoUpdatesFound" xml:space="preserve">
     <value>Обновления не найдены</value>
@@ -670,8 +670,8 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionAlgorithm" xml:space="preserve">
-    <value>Для вычисления дайджеста следует использовать алгоритм « {HASH} ».</value>
-    <comment>Automatically translated.</comment>
+    <value>Алгоритм {HASH}, используемый для вычисления дайджеста.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionAliasRemove" xml:space="preserve">
     <value>Удалить существующий псевдоним.</value>
@@ -703,7 +703,7 @@
   </data>
   <data name="OptionCommand" xml:space="preserve">
     <value>Вместо выполнения команды по умолчанию используйте {COMMAND}. Допустимые имена команд указаны в фиде программы.
-Установите значение empty (""), чтобы игнорировать команду при выборе.</value>
+Задайте пустое значение (""), чтобы игнорировать команду при выборе.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionConfigTab" xml:space="preserve">
@@ -772,9 +772,9 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionLink" xml:space="preserve">
-    <value>Создавайте ссылки на компоненты в кэше реализации вместо их копирования.
-Это быстрее и экономит место на диске, но программа перестает работать, когда компоненты удаляются из кэша.</value>
-    <comment>Automatically translated.</comment>
+    <value>Создаёт ссылки на компоненты в кэше реализаций вместо их копирования.
+Это быстрее и экономит место на диске, но программа перестанет работать, если компоненты будут удалены из кэша.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionMachine" xml:space="preserve">
     <value>Применить настройки ко всему компьютеру, а не только к текущему пользователю.</value>
@@ -802,21 +802,21 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionNoPackages" xml:space="preserve">
-    <value>Не выбирайте никаких нативных пакетов (реализации, предоставляемые менеджером пакетов операционной системы).</value>
-    <comment>Automatically translated.</comment>
+    <value>Не выбирать нативные пакеты (реализации, предоставляемые менеджером пакетов операционной системы).</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionNotBefore" xml:space="preserve">
-    <value>Требуется версия основной программы не ниже {VERSION}. Например, если вы хотите запустить версию 2.0 или более позднюю, используйте опцию --not-before=2.0.</value>
-    <comment>Automatically translated.</comment>
+    <value>Требуется версия основной программы не ниже {VERSION}. Например, если вы хотите запустить версию 2.0 или более позднюю, используйте параметр --not-before=2.0.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionNoWait" xml:space="preserve">
-    <value>Немедленно возвращается после запуска выбранной программы, не дожидаясь завершения её выполнения. В Windows кодом завершения является идентификатор процесса запущенной программы.</value>
-    <comment>Automatically translated.</comment>
+    <value>Возвращает управление сразу после запуска выбранной программы, не дожидаясь завершения её выполнения. В Windows кодом завершения является идентификатор процесса запущенной программы.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionOffline" xml:space="preserve">
-    <value>Работает в автономном режиме, переопределяя настройки по умолчанию.
-В автономном режиме интерфейсы не обновляются, даже если они устарели, и более новые версии программ не будут загружаться, даже если инжектор уже знает о них (например, из предыдущего обновления).</value>
-    <comment>Automatically translated.</comment>
+    <value>Работает в офлайн-режиме, переопределяя настройки по умолчанию.
+В офлайн-режиме интерфейсы не обновляются, даже если они устарели, и более новые версии программ не будут загружаться, даже если инжектор уже знает о них (например, из предыдущего обновления).</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionOS" xml:space="preserve">
     <value>Заставляет решатель ориентироваться на операционную систему {OS}.</value>
@@ -874,8 +874,8 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionVersionRangeFor" xml:space="preserve">
-    <value>Для любой библиотеки или подкомпонента с заданным параметром {0:URI} указывает версию {1:RANGE} (так же, как и при использовании параметра --version).</value>
-    <comment>Automatically translated.</comment>
+    <value>Для любой библиотеки или подкомпонента с заданным {0:URI} указывает версию {1:RANGE} (так же, как и при использовании параметра --version).</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionWithStore" xml:space="preserve">
     <value>Добавляет {DIR} в список кэшей реализаций для поиска.

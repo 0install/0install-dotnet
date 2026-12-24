@@ -107,7 +107,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="MustBeDottedList" xml:space="preserve">
-    <value>Η λίστα διαχωρισμένη με τελείες μπορεί να περιέχει μόνο δεκαδικούς αριθμούς.</value>
+    <value>Η λίστα διαχωρισμένη με τελείες μπορεί να περιέχει μόνο ακέραιους αριθμούς.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="MustBeValidVersionPart" xml:space="preserve">
@@ -115,7 +115,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="MustStartWithDottedList" xml:space="preserve">
-    <value>Ο αριθμός έκδοσης πρέπει να αρχίζει με μια λίστα διαχωρισμένη με τελείες δεκαδικά ψηφία.</value>
+    <value>Ο αριθμός έκδοσης πρέπει να αρχίζει με μια λίστα αριθμών διαχωρισμένων με τελείες.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="NoKnownDigestMethod" xml:space="preserve">
@@ -131,7 +131,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="RolloutPercentageOnlyValidWhenStabilityTesting" xml:space="preserve">
-    <value>το χαρακτηριστικό 'rollout-percentage' στο {0} μπορεί να οριστεί μόνο όταν το 'stability' είναι 'testing' ή δεν έχει οριστεί.</value>
+    <value>Το χαρακτηριστικό 'rollout-percentage' στο {0} μπορεί να οριστεί μόνο όταν το 'stability' είναι 'testing' ή δεν έχει οριστεί.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="SelectionCandidateNoteBuggy" xml:space="preserve">

@@ -137,8 +137,8 @@ Puedes cambiar la clave de cifrado utilizada en el servidor ejecutando el asiste
   </data>
   <data name="SyncServerDataDamaged" xml:space="preserve">
     <value>Los datos almacenados actualmente en el servidor Sync están dañados.
-Puedes sustituir los datos almacenados en el servidor ejecutando el asistente de resolución de problemas (haz clic con el botón derecho del ratón en el botón «Sync» para acceder a él) o ejecutando «0install sync --reset=server».</value>
-    <comment>Automatically translated.</comment>
+Puedes sustituir los datos almacenados en el servidor ejecutando el asistente de resolución de problemas (haz clic con el botón derecho del ratón en el botón «Sincronizar» para acceder a él) o ejecutando «0install sync --reset=server».</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="SyncUploading" xml:space="preserve">
     <value>Subiendo datos de sincronización</value>

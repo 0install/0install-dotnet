@@ -79,8 +79,8 @@ Chcete tomuto klíči důvěřovat při podepisování kanálů z ‚‚{3}‘�
     <comment>Automatically translated.</comment>
   </data>
   <data name="DiagCpuMismatch" xml:space="preserve">
-    <value>Nelze použít {0} při výběru {1} ({2})</value>
-    <comment>Automatically translated.</comment>
+    <value>Nelze použít {0} spolu s vybraným {1} ({2})</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DiagIncompatibleWithRestriction" xml:space="preserve">
     <value>Nekompatibilní s omezením: {0}</value>
@@ -115,8 +115,8 @@ Chcete tomuto klíči důvěřovat při podepisování kanálů z ‚‚{3}‘�
     <comment>Automatically translated.</comment>
   </data>
   <data name="DiagUserRequestedVersion" xml:space="preserve">
-    <value>Verze požadovaná uživatelem {0}</value>
-    <comment>Automatically translated.</comment>
+    <value>Uživatel požadoval verzi {0}</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DiscoveringImplementation" xml:space="preserve">
     <value>Vyhledávání v lokální síti</value>
@@ -163,12 +163,12 @@ Chcete tomuto klíči důvěřovat při podepisování kanálů z ‚‚{3}‘�
     <comment>Automatically translated.</comment>
   </data>
   <data name="FeedUriMismatch" xml:space="preserve">
-    <value>Atribut URI &lt;interface&gt; („{0} “) neodpovídá URL adrese, ze které byl zdroj stažen („{1} “).</value>
-    <comment>Automatically translated.</comment>
+    <value>Atribut uri prvku &lt;interface&gt; („{0}“) neodpovídá URL adrese, ze které byl kanál stažen („{1}“).</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="FeedUriMissing" xml:space="preserve">
-    <value>Chybí atribut URI &lt;interface&gt;. Měl by být „{0} “.</value>
-    <comment>Automatically translated.</comment>
+    <value>Chybí atribut uri prvku &lt;interface&gt;. Měl by být „{0}“.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="FetcherProblem" xml:space="preserve">
     <value>Problém s načítáním ‚‚{0}‘‘.</value>

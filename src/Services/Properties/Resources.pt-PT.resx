@@ -115,15 +115,15 @@ Quer confiar nesta chave para assinar feeds de "{3}"?
     <comment>Automatically translated.</comment>
   </data>
   <data name="DiagUserRequestedVersion" xml:space="preserve">
-    <value>Versão solicitada pelo utilizador {0}</value>
-    <comment>Automatically translated.</comment>
+    <value>O utilizador solicitou a versão {0}</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DiscoveringImplementation" xml:space="preserve">
     <value>A pesquisar na rede local</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="EnvironmentBindingValueInvalid" xml:space="preserve">
-    <value>as ligações &lt;environment&gt; devem conter um atributo 'value' ou 'insert'.</value>
+    <value>As ligações &lt;environment&gt; devem conter um atributo 'value' ou 'insert'.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="ErrorLoadingCatalog" xml:space="preserve">

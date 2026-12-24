@@ -115,8 +115,8 @@ Doriți să aveți încredere în această cheie pentru semnarea feed-urilor de 
     <comment>Automatically translated.</comment>
   </data>
   <data name="DiagUserRequestedVersion" xml:space="preserve">
-    <value>Versiunea solicitată de utilizator {0}</value>
-    <comment>Automatically translated.</comment>
+    <value>Utilizatorul a solicitat versiunea {0}</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DiscoveringImplementation" xml:space="preserve">
     <value>Căutare în rețeaua locală</value>
@@ -139,12 +139,12 @@ Doriți să aveți încredere în această cheie pentru semnarea feed-urilor de 
     <comment>Automatically translated.</comment>
   </data>
   <data name="FailedToSolve" xml:space="preserve">
-    <value>Nu s-au găsit versiuni adecvate ale {0} și ale dependențelor sale.</value>
-    <comment>Automatically translated.</comment>
+    <value>Nu s-au găsit versiuni adecvate pentru {0} și dependențele sale.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="FailedToSolveForArchitecture" xml:space="preserve">
-    <value>Nu s-a găsit o versiune a {0} compatibilă cu {1}.</value>
-    <comment>Automatically translated.</comment>
+    <value>Nu s-a găsit o versiune pentru {0} compatibilă cu {1}.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="FeedNotCachedOffline" xml:space="preserve">
     <value>Feed-ul „{0}” nu este stocat în cache, iar Zero Install se află în prezent în modul offline.</value>
@@ -203,8 +203,8 @@ Doriți să aveți încredere în această cheie pentru semnarea feed-urilor de 
     <comment>Manually overriden.</comment>
   </data>
   <data name="NoRetrievalMethod" xml:space="preserve">
-    <value>Nu s-a găsit nicio metodă de recuperare pentru implementarea „{0} ”.</value>
-    <comment>Automatically translated.</comment>
+    <value>Nu s-a găsit nicio metodă de preluare pentru implementarea „{0}”.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="ReplayAttack" xml:space="preserve">
     <value>Feed-ul descărcat este mai vechi decât versiunea aflată deja în cache. Vom continua să folosim versiunea mai nouă.

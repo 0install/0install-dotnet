@@ -99,8 +99,8 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="NameReserved" xml:space="preserve">
-    <value>Το όνομα «{0} » είναι κατοχυρωμένο και δεν μπορεί να χρησιμοποιηθεί.</value>
-    <comment>Automatically translated.</comment>
+    <value>Το όνομα «{0}» είναι δεσμευμένο και δεν μπορεί να χρησιμοποιηθεί.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="PathAddedToProfile" xml:space="preserve">
     <value>Προστέθηκε η διαδρομή «{0} » στη διαδρομή αναζήτησης (PATH) στο αρχείο «{1} ». Αποσυνδεθείτε και συνδεθείτε ξανά για να εφαρμοστούν οι αλλαγές.</value>
@@ -123,29 +123,29 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="SyncCredentialsInvalid" xml:space="preserve">
-    <value>Το όνομα χρήστη και/ή ο κωδικός πρόσβασης που τέθηκε για το διακομιστή συγχρονισμού είναι λαθος. Παρακαλείστε να ελέγξετε τις επιλογές συγχρονισμού σας.</value>
+    <value>Το όνομα χρήστη και/ή ο κωδικός πρόσβασης που τέθηκε για το διακομιστή συγχρονισμού είναι λάθος. Παρακαλείστε να ελέγξετε τις επιλογές συγχρονισμού σας.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="SyncCryptoKeyInvalid" xml:space="preserve">
     <value>Το κρυπτογραφικό κλειδί που εισαγάγατε για τον Συγχρονισμό είναι λανθασμένο. Παρακαλείστε να ελέγξετε τις επιλογές Συγχρονισμού σας.
-Μπορείτε να αλλάξετε το κρυπτογραφικό κλειδί που χρησιμοποιείται στον διακομιστή εκτελώντας τον οδηγό αντιμετώπισης προβλημάτων (κάντε δεξί κλικ στο κουμπί «Sync» για να φτάσετε εκεί) ή εκτελώντας το '0install sync --reset=server'.</value>
+Μπορείτε να αλλάξετε το κρυπτογραφικό κλειδί που χρησιμοποιείται στον διακομιστή εκτελώντας τον οδηγό αντιμετώπισης προβλημάτων (κάντε δεξί κλικ στο κουμπί «Συγχρονισμός» για να φτάσετε εκεί) ή εκτελώντας το '0install sync --reset=server'.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="SyncDownloading" xml:space="preserve">
-    <value>Λήψη συγχρονισμενων δεδομένων</value>
+    <value>Λήψη δεδομένων συγχρονισμού</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="SyncServerDataDamaged" xml:space="preserve">
     <value>Τα δεδομένα που είναι αποθηκευμένα στον διακομιστή Sync είναι κατεστραμμένα.
-Μπορείτε να αντικαταστήσετε τα δεδομένα που είναι αποθηκευμένα στον διακομιστή εκτελώντας τον οδηγό αντιμετώπισης προβλημάτων (κάντε δεξί κλικ στο κουμπί «Sync» για να φτάσετε εκεί) ή εκτελώντας το '0install sync --reset=server'.</value>
+Μπορείτε να αντικαταστήσετε τα δεδομένα που είναι αποθηκευμένα στον διακομιστή εκτελώντας τον οδηγό αντιμετώπισης προβλημάτων (κάντε δεξί κλικ στο κουμπί «Συγχρονισμός» για να φτάσετε εκεί) ή εκτελώντας το '0install sync --reset=server'.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="SyncUploading" xml:space="preserve">
-    <value>Αποστολή δεδομένων συγχρονισμου</value>
+    <value>Αποστολή δεδομένων συγχρονισμού</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="UnableToFindTypeID" xml:space="preserve">
-    <value>Αδυναμία εύρεσης {0} με τον αριθμό '{1}'.</value>
+    <value>Αδυναμία εύρεσης {0} με το αναγνωριστικό '{1}'.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="UnableToReplaceStub" xml:space="preserve">

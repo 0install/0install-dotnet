@@ -91,8 +91,8 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="InvalidFeedUri" xml:space="preserve">
-    <value>'{0}'는 유효한 'http(s):' URI가 아니며, 유효한 로컬 경로도 아닙니다.</value>
-    <comment>Automatically translated.</comment>
+    <value>'{0}'은(는) 유효한 'http(s):' URI가 아니며, 유효한 로컬 경로도 아닙니다.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="InvalidXmlAttributeOnTag" xml:space="preserve">
     <value>{1} 에서 '{0}' 속성이 유효하지 않습니다.</value>
@@ -123,12 +123,12 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="RelativePathUnresolvable" xml:space="preserve">
-    <value>상대 경로 '{0}'을 확인할 수 없습니다. 상대 경로는 로컬 파일로 저장된 피드에만 포함될 수 있습니다.</value>
-    <comment>Automatically translated.</comment>
+    <value>상대 경로 '{0}'을(를) 확인할 수 없습니다. 상대 경로는 로컬 파일로 저장된 피드에만 포함될 수 있습니다.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="RelativeUriUnresolvable" xml:space="preserve">
-    <value>상대 URI '{0}'를 확인할 수 없습니다. 로컬 파일로 저장된 피드에만 상대 URI를 포함할 수 있습니다.</value>
-    <comment>Automatically translated.</comment>
+    <value>상대 URI '{0}'을(를) 확인할 수 없습니다. 로컬 파일로 저장된 피드에만 상대 URI를 포함할 수 있습니다.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="RolloutPercentageOnlyValidWhenStabilityTesting" xml:space="preserve">
     <value>{0} 의 'rollout-percentage' 속성은 'stability'가 'testing'이거나 설정되지 않은 경우에만 설정할 수 있습니다.</value>
@@ -171,8 +171,8 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="UnableToResolveRecipeReference" xml:space="preserve">
-    <value>'{1}' 구현체의 '{0}' 레시피 단계에 잘못된 구현체 참조가 있습니다.</value>
-    <comment>Automatically translated.</comment>
+    <value>'{1}' 구현의 '{0}' 레시피 단계에 잘못된 구현 참조가 있습니다.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="UnknownArchiveType" xml:space="preserve">
     <value>'{0}' 파일 확장자는 알려진 압축 파일 형식과 일치하지 않습니다.</value>

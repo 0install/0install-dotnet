@@ -63,8 +63,8 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="ArchiveContainsSingleTopLevelDirectory" xml:space="preserve">
-    <value>El archivo contiene únicamente un único directorio de nivel superior: «{0} ». Probablemente deberías establecer el atributo «{1} » en «{0} » para evitar un nivel adicional de anidación.</value>
-    <comment>Automatically translated.</comment>
+    <value>El archivo comprimido contiene un único directorio de nivel superior: «{0}». Probablemente deberías establecer el atributo «{1}» en «{0}» para evitar un nivel adicional de anidación.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="ArchiveFileNotFound" xml:space="preserve">
     <value>No existe la copia local del archivo «{0} ». Utiliza la opción «{1} » para especificar una ruta diferente.</value>

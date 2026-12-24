@@ -103,8 +103,8 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="MissingXmlTagInsideTag" xml:space="preserve">
-    <value>Отсутствует тег ` {0} ` внутри тега ` {1}`.</value>
-    <comment>Automatically translated.</comment>
+    <value>В {1} отсутствует тег {0}.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="MustBeDottedList" xml:space="preserve">
     <value>Список, разделенный точками, может содержать только десятичные числа.</value>
@@ -139,8 +139,8 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="SelectionCandidateNoteCommand" xml:space="preserve">
-    <value>Не поддерживает команду «{0} ».</value>
-    <comment>Automatically translated.</comment>
+    <value>Не предоставляет команду «{0}».</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="SelectionCandidateNoteIncompatibleArchitecture" xml:space="preserve">
     <value>Несовместимая операционная система или процессор</value>
@@ -151,12 +151,12 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="SelectionCandidateNoteNotCached" xml:space="preserve">
-    <value>Реализация не в кэше (в настоящее время в автономном режиме)</value>
-    <comment>Automatically translated.</comment>
+    <value>Реализация не в кэше (в настоящее время в офлайн-режиме)</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="SelectionCandidateNoteSource" xml:space="preserve">
-    <value>Неисполняемая реализация исходного кода</value>
-    <comment>Automatically translated.</comment>
+    <value>Неисполняемая реализация с исходным кодом</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="SelectionCandidateNoteVersionMismatch" xml:space="preserve">
     <value>Версия реализации слишком старая или слишком новая</value>

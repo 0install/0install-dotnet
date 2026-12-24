@@ -75,8 +75,8 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="ErrorLoadingTrustDB" xml:space="preserve">
-    <value>Erro ao carregar a base de dados de confiança. A reverter para os valores predefinidos.</value>
-    <comment>Automatically translated.</comment>
+    <value>Erro ao carregar a base de dados de confiança. A repor os valores predefinidos.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="FeedNotInCatalog" xml:space="preserve">
     <value>Não foi possível encontrar o feed «{0} » no catálogo.</value>

@@ -182,8 +182,8 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="InvalidIconUrl" xml:space="preserve">
-    <value>Не удалось загрузить значок с сайта {0}, так как поддерживаются только URL-адреса в формате HTTP и HTTPS.</value>
-    <comment>Automatically translated.</comment>
+    <value>Не удалось загрузить значок по адресу {0}, так как поддерживаются только URL-адреса в формате HTTP и HTTPS.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="InvalidLinesInManifest" xml:space="preserve">
     <value>Файл манифеста содержит недопустимые строки.</value>

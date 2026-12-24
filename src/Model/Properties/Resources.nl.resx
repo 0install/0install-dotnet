@@ -103,32 +103,32 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="MissingXmlTagInsideTag" xml:space="preserve">
-    <value>Er ontbreekt een ` {0} `-tag in ` {1}`.</value>
-    <comment>Automatically translated.</comment>
+    <value>Er ontbreekt een {0}-tag in {1}.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="MustBeDottedList" xml:space="preserve">
-    <value>De door punten gescheiden lijst mag alleen decimale getallen bevatten.</value>
-    <comment>Automatically translated.</comment>
+    <value>De door punten gescheiden lijst mag alleen gehele getallen bevatten.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="MustBeValidVersionPart" xml:space="preserve">
-    <value>Het versienummer mag alleen door punten gescheiden decimale getallen en modificatiestrings bevatten.</value>
-    <comment>Automatically translated.</comment>
+    <value>Het versienummer mag alleen door punten gescheiden gehele getallen en modificatiestrings bevatten.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="MustStartWithDottedList" xml:space="preserve">
-    <value>Het versienummer moet beginnen met een reeks decimale getallen, gescheiden door punten.</value>
-    <comment>Automatically translated.</comment>
+    <value>Het versienummer moet beginnen met een reeks gehele getallen, gescheiden door punten.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="NoKnownDigestMethod" xml:space="preserve">
     <value>Er is geen bekende digest-methode opgegeven.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="RelativePathUnresolvable" xml:space="preserve">
-    <value>Het relatieve pad '{0}' kon niet worden gevonden. Alleen feeds die als lokale bestanden zijn opgeslagen, mogen relatieve paden bevatten.</value>
-    <comment>Automatically translated.</comment>
+    <value>Het relatieve pad '{0}' kon niet worden herleid. Alleen feeds die als lokale bestanden zijn opgeslagen, mogen relatieve paden bevatten.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="RelativeUriUnresolvable" xml:space="preserve">
-    <value>De relatieve URI '{0}' kon niet worden gevonden. Alleen feeds die als lokale bestanden zijn opgeslagen, mogen relatieve URI's bevatten.</value>
-    <comment>Automatically translated.</comment>
+    <value>De relatieve URI '{0}' kon niet worden herleid. Alleen feeds die als lokale bestanden zijn opgeslagen, mogen relatieve URI's bevatten.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="RolloutPercentageOnlyValidWhenStabilityTesting" xml:space="preserve">
     <value>'rollout-percentage' attribuut op {0} mag alleen worden ingesteld als 'stability' is ingesteld op 'testing' of niet is ingesteld.</value>
@@ -159,8 +159,8 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="SelectionCandidateNoteVersionMismatch" xml:space="preserve">
-    <value>De geïmplementeerde versie is te oud of te nieuw</value>
-    <comment>Automatically translated.</comment>
+    <value>Implementatieversie te oud of te nieuw</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="ShouldBeMimeType" xml:space="preserve">
     <value>Moet een geldig MIME-type zijn.</value>

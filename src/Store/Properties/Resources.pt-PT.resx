@@ -214,8 +214,8 @@ Se estiver a utilizar um disco formatado para FAT, converta-o para NTFS.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="NewlineInName" xml:space="preserve">
-    <value>O nome do ficheiro ou diretório não pode conter um caractere de nova linha.</value>
-    <comment>Automatically translated.</comment>
+    <value>O nome do ficheiro ou diretório não pode conter um carácter de nova linha.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="NoDownloadInOfflineMode" xml:space="preserve">
     <value>Não foi possível transferir {0} porque o Zero Install está no modo offline.</value>

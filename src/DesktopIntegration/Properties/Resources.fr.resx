@@ -128,7 +128,7 @@
   </data>
   <data name="SyncCryptoKeyInvalid" xml:space="preserve">
     <value>La clé de chiffrement définie pour la synchronisation est incorrecte. Merci de vérifier vos options de synchronisation.
-Vous pouvez modifier la clé de chiffrement utilisée sur le serveur en exécutant l'assistant de dépannage (via un clic-droit sur le bouton "Sync") ou en exécutant '0install sync --reset=server'.</value>
+Vous pouvez modifier la clé de chiffrement utilisée sur le serveur en exécutant l'assistant de dépannage (via un clic-droit sur le bouton "Synchroniser") ou en exécutant '0install sync --reset=server'.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="SyncDownloading" xml:space="preserve">
@@ -137,7 +137,7 @@ Vous pouvez modifier la clé de chiffrement utilisée sur le serveur en exécuta
   </data>
   <data name="SyncServerDataDamaged" xml:space="preserve">
     <value>Les données actuellement sauvegardées sur le serveur de synchronisation sont endommagées.
-Vous pouvez remplacer les données sauvegardées sur le serveur en exécutant l'assistant de dépannage (via un clic-droit sur le bouton "Sync") ou en exécutant '0install sync --reset=server'.</value>
+Vous pouvez remplacer les données sauvegardées sur le serveur en exécutant l'assistant de dépannage (via un clic-droit sur le bouton "Synchroniser") ou en exécutant '0install sync --reset=server'.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="SyncUploading" xml:space="preserve">

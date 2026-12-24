@@ -107,16 +107,16 @@ Vuoi considerare attendibile questa chiave per firmare i feed da '{3}'?
     <comment>Automatically translated.</comment>
   </data>
   <data name="DiagRequires" xml:space="preserve">
-    <value>Requisiti</value>
-    <comment>Automatically translated.</comment>
+    <value>richiede</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DiagUnsuitable" xml:space="preserve">
     <value>Non idoneo</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DiagUserRequestedVersion" xml:space="preserve">
-    <value>Versione richiesta dall'utente {0}</value>
-    <comment>Automatically translated.</comment>
+    <value>L'utente ha richiesto la versione {0}</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DiscoveringImplementation" xml:space="preserve">
     <value>Ricerca nella rete locale</value>

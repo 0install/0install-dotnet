@@ -139,8 +139,8 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="SelectionCandidateNoteCommand" xml:space="preserve">
-    <value>Nepodporuje příkaz „{0} “.</value>
-    <comment>Automatically translated.</comment>
+    <value>Neposkytuje příkaz „{0}“.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="SelectionCandidateNoteIncompatibleArchitecture" xml:space="preserve">
     <value>Nekompatibilní operační systém nebo procesor</value>

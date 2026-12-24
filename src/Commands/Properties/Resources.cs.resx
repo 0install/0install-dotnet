@@ -89,8 +89,8 @@ Program můžete spustit pomocí příkazu „{2} “ i bez použití Zero Insta
     <comment>Automatically translated.</comment>
   </data>
   <data name="AlreadyInImplDirs" xml:space="preserve">
-    <value>„{0} “ je již v seznamu vlastních implementačních mezipamětí.</value>
-    <comment>Automatically translated.</comment>
+    <value>„{0}“ je již v seznamu vlastních mezipamětí implementací.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="AppAlias" xml:space="preserve">
     <value>Alias aplikace</value>
@@ -121,10 +121,10 @@ Program můžete spustit pomocí příkazu „{2} “ i bez použití Zero Insta
     <comment>Automatically translated.</comment>
   </data>
   <data name="AskUpdateCapabilities" xml:space="preserve">
-    <value>Chcete aktualizovat nějakou stávající integraci do pracovního prostředí, aby tomu odpovídala?
+    <value>Chcete aktualizovat nějakou stávající integraci do pracovní plochy, aby tomu odpovídala?
 Pokud vyberete „Ano“, budou odstraněny potenciálně nekompatibilní integrace.
 Pokud vyberete „Ne“, Zero Install bude i nadále používat staré funkce.</value>
-    <comment>Automatically translated.</comment>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="CachedImplementations" xml:space="preserve">
     <value>Implementace v mezipaměti</value>
@@ -203,9 +203,9 @@ Odškrtnutím políčka zrušíte výchozí nastavení dané funkce (ta však z�
     <comment>Automatically translated.</comment>
   </data>
   <data name="DeployedPortable" xml:space="preserve">
-    <value>Přenosná verze Zero Install byla nasazena na adresě „{0} “.
+    <value>Přenosná verze Zero Install byla nasazena do adresáře „{0}“.
 Můžete ji spustit pomocí souboru ZeroInstall.exe v daném adresáři.</value>
-    <comment>Automatically translated.</comment>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DeployMissingTargetForPortable" xml:space="preserve">
     <value>Při použití volby „ {0} “ musíte výslovně zadat cílový adresář.</value>
@@ -287,8 +287,8 @@ Soubor musí mít důvěryhodný digitální podpis, stejně jako při stahován
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionImportApps" xml:space="preserve">
-    <value>Importuje sadu aplikací a integrací na plochu ze stávajícího souboru app-list.xml.</value>
-    <comment>Automatically translated.</comment>
+    <value>Importuje sadu aplikací a integrací do pracovní plochy ze stávajícího souboru app-list.xml.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionIntegrateApp" xml:space="preserve">
     <value>Přidá aplikaci do seznamu aplikací (pokud tam ještě není) a integruje ji do prostředí pracovní plochy.</value>
@@ -332,8 +332,8 @@ Opětovné spuštění tohoto příkazu se stejným adresářem DIRECTORY aktual
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionRepairApps" xml:space="preserve">
-    <value>Znovu aplikuje všechny integrace aplikací na plochu v seznamu aplikací.</value>
-    <comment>Automatically translated.</comment>
+    <value>Znovu použije všechny integrace do pracovní plochy u aplikací v seznamu aplikací.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionRun" xml:space="preserve">
     <value>Funguje podobně jako příkaz „0install download“, s tím rozdílem, že po ověření, že se program nachází v mezipaměti, jej také spustí.
@@ -358,8 +358,8 @@ Vrátí stav ukončení 0, pokud byla vybrána sada verzí, a stav 1, pokud neby
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionStoreAddDir" xml:space="preserve">
-    <value>Přidá adresář do seznamu vlastních implementačních mezipamětí.</value>
-    <comment>Automatically translated.</comment>
+    <value>Přidá adresář do seznamu vlastních mezipamětí implementací.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionStoreAudit" xml:space="preserve">
     <value>Zkontroluje, zda jsou všechny implementace v mezipaměti nepoškozené.
@@ -380,8 +380,8 @@ Další argument určuje vlastní umístění cílové mezipaměti.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionStoreList" xml:space="preserve">
-    <value>Zobrazuje seznam všech adresářů s implementačními mezipaměťmi.</value>
-    <comment>Automatically translated.</comment>
+    <value>Zobrazuje seznam všech adresářů mezipamětí implementací.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionStoreListImplementations" xml:space="preserve">
     <value>Zobrazuje seznam všech implementací uložených v mezipaměti. Je-li zadána adresa URI kanálu, zobrazí se pouze implementace pro tento konkrétní kanál.</value>
@@ -406,8 +406,8 @@ Další argumenty určují vlastní umístění mezipaměti.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionStoreRemoveDir" xml:space="preserve">
-    <value>Odebere adresář ze seznamu vlastních implementačních mezipamětí.</value>
-    <comment>Automatically translated.</comment>
+    <value>Odebere adresář ze seznamu vlastních mezipamětí implementací.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionStoreServe" xml:space="preserve">
     <value>Poskytuje implementace z mezipaměti jako archivy prostřednictvím protokolu HTTP.</value>
@@ -443,15 +443,15 @@ Funguje to podobně jako příkaz „0install download --refresh“, s tím rozd
     <comment>Automatically translated.</comment>
   </data>
   <data name="DesktopIntegration" xml:space="preserve">
-    <value>Zástupce na ploše</value>
+    <value>Integrace do pracovní plochy</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DesktopIntegrationApply" xml:space="preserve">
-    <value>Vytvářím zástupce na ploše</value>
+    <value>Provádění integrace do pracovní plochy</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DesktopIntegrationRemove" xml:space="preserve">
-    <value>Odstraňuju zástupce na ploše</value>
+    <value>Odstraňování integrace do pracovní plochy</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DiscoveringImplementation" xml:space="preserve">
@@ -499,12 +499,12 @@ Funguje to podobně jako příkaz „0install download --refresh“, s tím rozd
     <comment>Manually overriden.</comment>
   </data>
   <data name="FeedRegistered" xml:space="preserve">
-    <value>Kanal byl úspěšně zaregistrován pro následující rozhraní:</value>
-    <comment>Automatically translated.</comment>
+    <value>Kanál byl úspěšně zaregistrován pro následující rozhraní:</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="FeedReplaced" xml:space="preserve">
-    <value>„{0} “ bylo nahrazeno „{1} “. Zvažte aktualizaci.</value>
-    <comment>Automatically translated.</comment>
+    <value>Kanál „{0}“ byl nahrazen kanálem „{1}“. Zvažte aktualizaci.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="FeedReplacedAsk" xml:space="preserve">
     <value>Kanál pro „{0}“ ({1}) byl nahrazen kanálem „{2}“. Chcete místo něj používat nový kanál?</value>
@@ -552,8 +552,8 @@ Značka &lt;feed-for&gt; označuje kompatibilitu kanálu.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="IntegrateAppInvalid" xml:space="preserve">
-    <value>Vaše volby integrace na ploše nelze použít.</value>
-    <comment>Automatically translated.</comment>
+    <value>Vaše volby integrace do pracovní plochy nelze použít.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="IntegrateAppRetry" xml:space="preserve">
     <value>Chcete změnit výběr a zkusit to znovu?</value>
@@ -589,8 +589,8 @@ Kopie tohoto programu můžete šířit v souladu s podmínkami licence GNU Less
     <comment>Automatically translated.</comment>
   </data>
   <data name="MaterializeComplete" xml:space="preserve">
-    <value>Realizace dokončena.</value>
-    <comment>Automatically translated.</comment>
+    <value>Kopírování dokončeno.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="MissingArguments" xml:space="preserve">
     <value>Chybějící argumenty.</value>
@@ -629,8 +629,8 @@ Kopie tohoto programu můžete šířit v souladu s podmínkami licence GNU Less
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoIntegrationDeployRequired" xml:space="preserve">
-    <value>Aby integrace do pracovního prostředí fungovala, je nutné ve vašem systému nainstalovat Zero Install.</value>
-    <comment>Automatically translated.</comment>
+    <value>Aby integrace do pracovní plochy fungovala, je nutné ve vašem systému nainstalovat Zero Install.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="NoIntegrationFromPortable" xml:space="preserve">
     <value>Zero Install běží v přenosném režimu. Aby fungovala integrace do pracovní plochy, je třeba jej nainstalovat do trvalého umístění.
@@ -638,8 +638,8 @@ To můžete provést pomocí příkazu „{0} “. Tato instalace bude zcela nez
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoMachineWideIntegrationFromPerUser" xml:space="preserve">
-    <value>Zero Install běží z adresáře specifického pro daného uživatele. Aby fungovala integrace na pracovní plochu v rámci celého počítače, je třeba jej nasadit do adresáře přístupného všem uživatelům.</value>
-    <comment>Automatically translated.</comment>
+    <value>Zero Install běží z adresáře specifického pro daného uživatele. Aby fungovala integrace do pracovní plochy v rámci celého počítače, je třeba jej nasadit do adresáře přístupného všem uživatelům.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="NoRunWithEmptyCommand" xml:space="preserve">
     <value>Při spuštění implementace nesmí být příkaz prázdný.</value>
@@ -654,8 +654,8 @@ To můžete provést pomocí příkazu „{0} “. Tato instalace bude zcela nez
     <comment>Automatically translated.</comment>
   </data>
   <data name="NotInImplDirs" xml:space="preserve">
-    <value>„{0} “ není v seznamu vlastních implementačních mezipamětí.</value>
-    <comment>Automatically translated.</comment>
+    <value>„{0}“ není v seznamu vlastních mezipamětí implementací.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="NoUpdatesFound" xml:space="preserve">
     <value>Nebyly nalezeny žádné aktualizace</value>
@@ -678,8 +678,8 @@ To můžete provést pomocí příkazu „{0} “. Tato instalace bude zcela nez
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionAliasResolve" xml:space="preserve">
-    <value>Vytiskne URI rozhraní pro daný alias.</value>
-    <comment>Automatically translated.</comment>
+    <value>Vypíše URI rozhraní pro daný alias.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionBackground" xml:space="preserve">
     <value>Skryje grafické uživatelské rozhraní a místo toho použije například ikonu v systémové liště.</value>
@@ -772,9 +772,9 @@ Tuto možnost můžete použít vícekrát a určit tak více přijatelných jaz
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionLink" xml:space="preserve">
-    <value>Vytváří odkazy na komponenty v implementační mezipaměti namísto jejich kopírování.
+    <value>Vytváří odkazy na komponenty v mezipaměti implementací namísto jejich kopírování.
 Toto řešení je rychlejší a šetří místo na disku, ale program přestane fungovat, jakmile jsou komponenty z mezipaměti odstraněny.</value>
-    <comment>Automatically translated.</comment>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionMachine" xml:space="preserve">
     <value>Použije konfiguraci pro celý počítač, nikoli pouze pro aktuálního uživatele.</value>
@@ -802,8 +802,8 @@ Nesmí obsahovat argumenty příkazového řádku! Mezery není nutné escapovat
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionNoPackages" xml:space="preserve">
-    <value>Nevybírejte žádné nativní balíčky (implementace poskytované správcem balíčků operačního systému).</value>
-    <comment>Automatically translated.</comment>
+    <value>Nevybírá žádné nativní balíčky (implementace poskytované správcem balíčků operačního systému).</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionNotBefore" xml:space="preserve">
     <value>Vyžaduje verzi hlavního programu nejméně {VERSION}. Např. pokud chcete spustit verzi 2.0 nebo novější, použijte --not-before=2.0.</value>

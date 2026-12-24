@@ -67,8 +67,8 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="AccessPointNewConflict" xml:space="preserve">
-    <value>기존 액세스 포인트 {0} 가 새로운 액세스 포인트 {1} 와 충돌하고 있습니다.</value>
-    <comment>Automatically translated.</comment>
+    <value>기존 액세스 포인트 {0}이(가) 새로운 액세스 포인트 {1}와(과) 충돌하고 있습니다.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="AliasFileNotOwned" xml:space="preserve">
     <value>'{0}' 파일은 Zero Install에 의해 생성된 것이 아닙니다. 수동으로 삭제해 주십시오.</value>
@@ -99,12 +99,12 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="NameReserved" xml:space="preserve">
-    <value>'{0}'라는 이름은 예약되어 있으므로 사용할 수 없습니다.</value>
-    <comment>Automatically translated.</comment>
+    <value>'{0}'(이)라는 이름은 예약되어 있으므로 사용할 수 없습니다.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="PathAddedToProfile" xml:space="preserve">
-    <value>'{1}'의 검색 경로(PATH)에 '{0}'를 추가했습니다. 변경 사항을 적용하려면 로그아웃 후 다시 로그인하십시오.</value>
-    <comment>Automatically translated.</comment>
+    <value>'{1}'의 검색 경로(PATH)에 '{0}'을(를) 추가했습니다. 변경 사항을 적용하려면 로그아웃 후 다시 로그인하십시오.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="PleaseConfigSync" xml:space="preserve">
     <value>동기화를 설정하려면 '0install central' 또는 '0install config'를 사용하세요.</value>
@@ -128,8 +128,8 @@
   </data>
   <data name="SyncCryptoKeyInvalid" xml:space="preserve">
     <value>동기화(Sync)에 입력한 암호화 키가 잘못되었습니다. 동기화 옵션을 확인해 주십시오.
-서버에서 사용되는 암호화 키는 문제 해결 마법사(‘Sync’ 버튼을 마우스 오른쪽 버튼으로 클릭하면 실행됩니다)를 실행하거나 ‘0install sync --reset=server’ 명령을 실행하여 변경할 수 있습니다.</value>
-    <comment>Automatically translated.</comment>
+서버에서 사용되는 암호화 키는 문제 해결 마법사(‘동기화’ 버튼을 마우스 오른쪽 버튼으로 클릭하면 실행됩니다)를 실행하거나 ‘0install sync --reset=server’ 명령을 실행하여 변경할 수 있습니다.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="SyncDownloading" xml:space="preserve">
     <value>동기화 데이터 다운로드 중</value>
@@ -137,19 +137,19 @@
   </data>
   <data name="SyncServerDataDamaged" xml:space="preserve">
     <value>현재 Sync 서버에 저장된 데이터가 손상되었습니다.
-서버에 저장된 데이터를 교체하려면 문제 해결 마법사를 실행하거나(‘Sync’ 버튼을 마우스 오른쪽 버튼으로 클릭하여 실행) ‘0install sync --reset=server’ 명령을 실행하십시오.</value>
-    <comment>Automatically translated.</comment>
+서버에 저장된 데이터를 교체하려면 문제 해결 마법사를 실행하거나(‘동기화’ 버튼을 마우스 오른쪽 버튼으로 클릭하여 실행) ‘0install sync --reset=server’ 명령을 실행하십시오.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="SyncUploading" xml:space="preserve">
     <value>동기화 데이터 업로드 중</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="UnableToFindTypeID" xml:space="preserve">
-    <value>ID '{1}'를 가진 {0} 를 찾을 수 없습니다.</value>
-    <comment>Automatically translated.</comment>
+    <value>ID가 '{1}'인 {0}을(를) 찾을 수 없습니다.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="UnableToReplaceStub" xml:space="preserve">
-    <value>오래된 스텁 실행 파일 '{0}'을 교체할 수 없습니다.</value>
-    <comment>Automatically translated.</comment>
+    <value>오래된 스텁 실행 파일 '{0}'을(를) 교체할 수 없습니다.</value>
+    <comment>Manually overriden.</comment>
   </data>
 </root>

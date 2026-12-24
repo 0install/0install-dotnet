@@ -84,9 +84,9 @@ Puedes utilizar el script de importación o el ejecutable de Bootstrap en «{1}�
     <comment>Manually overriden.</comment>
   </data>
   <data name="AllComponentsMaterialized" xml:space="preserve">
-    <value>Todos los componentes necesarios para ejecutar « {0} » se han copiado en «{1} ».
-Puedes ejecutar «{2} » para iniciar el programa sin Zero Install, incluso después de haber cambiado de directorio.</value>
-    <comment>Automatically translated.</comment>
+    <value>Todos los componentes necesarios para ejecutar «{0}» se han copiado en «{1}».
+Puedes ejecutar «{2}» para iniciar el programa sin Zero Install, incluso después de mover el directorio.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="AlreadyInImplDirs" xml:space="preserve">
     <value>«{0} » ya figura en la lista de cachés de implementación personalizadas.</value>
@@ -105,8 +105,8 @@ Puedes ejecutar «{2} » para iniciar el programa sin Zero Install, incluso desp
     <comment>Manually overriden.</comment>
   </data>
   <data name="AskDeployNewTarget" xml:space="preserve">
-    <value>¿Estás seguro de que quieres instalar una nueva copia de Zero Install en «{0} »?</value>
-    <comment>Automatically translated.</comment>
+    <value>¿Estás seguro de que quieres desplegar una nueva copia de Zero Install en «{0}»?</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="AskDeployZeroInstall" xml:space="preserve">
     <value>Esto añadirá Zero Install al menú de inicio y a la línea de comandos. ¿Continuar?</value>
@@ -143,8 +143,8 @@ Si selecciona "No", Zero Install seguirá utilizando las capacidades antiguas.</
     <comment>Automatically translated.</comment>
   </data>
   <data name="CatalogNotRegistered" xml:space="preserve">
-    <value>La URI del catálogo {0} no está registrada.</value>
-    <comment>Automatically translated.</comment>
+    <value>El URI del catálogo {0} no está registrado.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="CatalogSources" xml:space="preserve">
     <value>Fuentes del catálogo</value>
@@ -278,8 +278,8 @@ Devuelve un estado de salida de 0 si se ha seleccionado un conjunto adecuado de 
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionExport" xml:space="preserve">
-    <value>Exporta a un DIRECTORIO todos los feeds y las implementaciones necesarias para ejecutar el programa especificado mediante un URI.</value>
-    <comment>Automatically translated.</comment>
+    <value>Exporta a DIRECTORY todos los feeds y las implementaciones necesarias para ejecutar el programa especificado mediante un URI.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionImport" xml:space="preserve">
     <value>Importa un feed desde un archivo local, como si se hubiera descargado de la red. Esto es útil cuando se prueba un archivo de feed, para evitar subirlo a un servidor remoto con el fin de descargarlo de nuevo.
@@ -299,7 +299,7 @@ El archivo debe tener una firma digital de confianza, como cuando se obtiene de 
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionListApps" xml:space="preserve">
-    <value>Enumera todas las aplicaciones actualmente en su lista de aplicaciones. Si se da un URI, sólo se muestra la aplicación con ese URI de feed. Si se indica un PATRÓN, sólo se mostrarán las aplicaciones que contengan esa cadena en su nombre (sin distinguir mayúsculas de minúsculas).</value>
+    <value>Enumera todas las aplicaciones actualmente en su lista de aplicaciones. Si se da un URI, sólo se muestra la aplicación con ese URI de feed. Si se indica un PATTERN, sólo se mostrarán las aplicaciones que contengan esa cadena en su nombre (sin distinguir mayúsculas de minúsculas).</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionListFeeds" xml:space="preserve">
@@ -307,17 +307,17 @@ El archivo debe tener una firma digital de confianza, como cuando se obtiene de 
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionMaintenanceDeploy" xml:space="preserve">
-    <value>Instala Zero Install en el directorio TARGET especificado o en el directorio predeterminado para programas y lo integra en el sistema.</value>
-    <comment>Automatically translated.</comment>
+    <value>Despliega Zero Install en el directorio TARGET especificado o en el directorio predeterminado para programas y lo integra en el sistema.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionMaintenanceRemove" xml:space="preserve">
     <value>Elimina la instancia actual de Zero Install del sistema.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionMaterialize" xml:space="preserve">
-    <value>Copia el programa especificado por un URI y todas sus dependencias en un DIRECTORIO, junto con un script de inicio que ejecuta el programa sin Zero Install.
-Al volver a ejecutar este comando con el mismo DIRECTORIO, se actualiza su contenido.</value>
-    <comment>Automatically translated.</comment>
+    <value>Copia el programa especificado por un URI y todas sus dependencias en DIRECTORY, junto con un script de inicio que ejecuta el programa sin Zero Install.
+Al volver a ejecutar este comando con el mismo DIRECTORY, se actualiza su contenido.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionRemoveAllApps" xml:space="preserve">
     <value>Elimina todas las aplicaciones de la lista de aplicaciones y deshace cualquier integración con el entorno de escritorio. Utilice este comando para limpiar el sistema antes de eliminar Zero Install.</value>
@@ -422,15 +422,15 @@ Los argumentos adicionales especifican ubicaciones de caché personalizadas.</va
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionTrustAdd" xml:space="preserve">
-    <value>Confía en los feeds procedentes de un DOMINIO específico cuando están firmados con una HUELLA digital específica.</value>
+    <value>Confía en los feeds procedentes de un DOMAIN específico cuando están firmados con una FINGERPRINT específica.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionTrustList" xml:space="preserve">
-    <value>Enumera las claves de confianza para firmar feeds. Solo enumera los dominios para los que se considera de confianza una HUELLA digital específica, si se ha especificado.</value>
+    <value>Enumera las claves de confianza para firmar feeds. Solo enumera los dominios para los que se considera de confianza una FINGERPRINT específica, si se ha especificado.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionTrustRemove" xml:space="preserve">
-    <value>Deja de considerar fiables los feeds firmados con una HUELLA digital específica. Solo deja de considerarlos fiables para un DOMINIO específico, si se ha especificado.</value>
+    <value>Deja de considerar fiables los feeds firmados con una FINGERPRINT específica. Solo deja de considerarlos fiables para un DOMAIN específico, si se ha especificado.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionUpdate" xml:space="preserve">
@@ -539,9 +539,9 @@ Esto es similar a «0install download --refresh», salvo que muestra informació
     <comment>Manually overriden.</comment>
   </data>
   <data name="IgnoreMissingFeedFor" xml:space="preserve">
-    <value>Esta fuente no parece corresponder a la misma aplicación. ¿La añades de todos modos?
-Una etiqueta &lt;feed-for&gt; indica la compatibilidad de la fuente.</value>
-    <comment>Automatically translated.</comment>
+    <value>Este feed no parece corresponder a la misma aplicación. ¿Quieres añadirlo de todos modos?
+Una etiqueta &lt;feed-for&gt; indica la compatibilidad del feed.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="InstallService" xml:space="preserve">
     <value>Instalando Zero Install Store Service</value>
@@ -629,17 +629,17 @@ Puedes redistribuir copias de este programa bajo los términos de la Licencia P�
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoIntegrationDeployRequired" xml:space="preserve">
-    <value>Es necesario instalar Zero Install en tu sistema para que funcione la integración en el escritorio.</value>
-    <comment>Automatically translated.</comment>
+    <value>Es necesario desplegar Zero Install en tu sistema para que funcione la integración en el escritorio.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="NoIntegrationFromPortable" xml:space="preserve">
-    <value>Zero Install se está ejecutando en modo portátil. Es necesario instalarlo en una ubicación permanente para que funcione la integración en el escritorio.
-Puedes hacerlo utilizando «{0} ». Esta instalación será totalmente independiente de tu copia portátil.</value>
-    <comment>Automatically translated.</comment>
+    <value>Zero Install se está ejecutando en modo portátil. Es necesario desplegarlo en una ubicación permanente para que funcione la integración en el escritorio.
+Puedes hacerlo utilizando «{0}». Este despliegue será totalmente independiente de tu copia portátil.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="NoMachineWideIntegrationFromPerUser" xml:space="preserve">
-    <value>Zero Install se ejecuta desde un directorio específico del usuario. Es necesario instalarlo en un directorio accesible para todos los usuarios para que funcione la integración en el escritorio de todo el equipo.</value>
-    <comment>Automatically translated.</comment>
+    <value>Zero Install se ejecuta desde un directorio específico del usuario. Es necesario desplegarlo en un directorio accesible para todos los usuarios para que funcione la integración en el escritorio de todo el equipo.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="NoRunWithEmptyCommand" xml:space="preserve">
     <value>Al ejecutar una implementación, el comando no puede estar vacío.</value>
@@ -678,8 +678,8 @@ Puedes hacerlo utilizando «{0} ». Esta instalación será totalmente independi
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionAliasResolve" xml:space="preserve">
-    <value>Imprime la URI de la interfaz correspondiente al alias indicado.</value>
-    <comment>Automatically translated.</comment>
+    <value>Imprime el URI de la interfaz correspondiente al alias indicado.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionBackground" xml:space="preserve">
     <value>Ocultar la interfaz gráfica de usuario y utilizar, en su lugar, algo como un icono de la bandeja del sistema.</value>
@@ -703,8 +703,8 @@ Puedes hacerlo utilizando «{0} ». Esta instalación será totalmente independi
   </data>
   <data name="OptionCommand" xml:space="preserve">
     <value>En lugar de ejecutar el comando predeterminado, utiliza {COMMAND}. Los nombres de comando válidos se especifican en el feed del programa.
-Déjalo en blanco («») para ignorar el comando durante la selección.</value>
-    <comment>Automatically translated.</comment>
+Déjalo en blanco ("") para ignorar el comando durante la selección.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionConfigTab" xml:space="preserve">
     <value>Pasar a una pestaña concreta en la interfaz gráfica de configuración.</value>
@@ -731,8 +731,8 @@ Déjalo en blanco («») para ignorar el comando durante la selección.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionExportNoImplementations" xml:space="preserve">
-    <value>No incluyas los archivos de implementación en la exportación. Exporta únicamente los feeds.</value>
-    <comment>Automatically translated.</comment>
+    <value>No incluye los archivos de implementación en la exportación. Exporta únicamente los feeds.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionForceSelfUpdate" xml:space="preserve">
     <value>Realiza la actualización incluso si la versión instalada actualmente es la misma o más reciente.</value>
@@ -743,8 +743,8 @@ Déjalo en blanco («») para ignorar el comando durante la selección.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionIntegrateAdd" xml:space="preserve">
-    <value>Añade todos los puntos de acceso de un {CATEGORY} específico.</value>
-    <comment>Automatically translated.</comment>
+    <value>Añade todos los puntos de acceso de una {CATEGORY} específica.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionIntegrateAddAll" xml:space="preserve">
     <value>Añade todos los puntos de acceso disponibles.</value>
@@ -755,8 +755,8 @@ Déjalo en blanco («») para ignorar el comando durante la selección.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionIntegrateRemove" xml:space="preserve">
-    <value>Elimina todos los puntos de acceso de un {CATEGORY} específico.</value>
-    <comment>Automatically translated.</comment>
+    <value>Elimina todos los puntos de acceso de una {CATEGORY} específica.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionIntegrateRemoveAll" xml:space="preserve">
     <value>Elimina todos los puntos de acceso.</value>
@@ -798,12 +798,12 @@ Esto es más rápido y ahorra espacio en disco, pero el programa deja de funcion
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionNoDownload" xml:space="preserve">
-    <value>No descargues todavía la aplicación en sí. Se descargará automáticamente la primera vez que la utilices.</value>
-    <comment>Automatically translated.</comment>
+    <value>No descarga todavía la aplicación en sí. En su lugar, se descargará automáticamente la primera vez que se utilice.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionNoPackages" xml:space="preserve">
-    <value>No selecciones ningún paquete nativo (implementaciones proporcionadas por el gestor de paquetes del sistema operativo).</value>
-    <comment>Automatically translated.</comment>
+    <value>No selecciona ningún paquete nativo (implementaciones proporcionadas por el gestor de paquetes del sistema operativo).</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionNotBefore" xml:space="preserve">
     <value>Requiere una versión del programa principal no anterior a {VERSION}. Por ejemplo, si quieres ejecutar la versión 2.0 o posterior, utiliza --not-before=2.0.</value>

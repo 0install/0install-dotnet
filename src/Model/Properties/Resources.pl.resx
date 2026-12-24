@@ -79,8 +79,8 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="FeedNotInCatalog" xml:space="preserve">
-    <value>Nie można znaleźć źródła „{0} ” w katalogu.</value>
-    <comment>Automatically translated.</comment>
+    <value>Nie można znaleźć kanału „{0}” w katalogu.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="FoundInstead" xml:space="preserve">
     <value>Znaleziono zamiast tego:</value>

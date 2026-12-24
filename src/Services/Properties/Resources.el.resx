@@ -115,8 +115,8 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DiagUserRequestedVersion" xml:space="preserve">
-    <value>Έκδοση που ζήτησε ο χρήστης {0}</value>
-    <comment>Automatically translated.</comment>
+    <value>Ο χρήστης ζήτησε την έκδοση {0}</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DiscoveringImplementation" xml:space="preserve">
     <value>Αναζήτηση στο τοπικό δίκτυο</value>
@@ -167,19 +167,19 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="FeedUriMissing" xml:space="preserve">
-    <value>Λείπει το χαρακτηριστικό uri της &lt;interface&gt;. Θα πρέπει να είναι «{0} ».</value>
-    <comment>Automatically translated.</comment>
+    <value>Λείπει το χαρακτηριστικό uri του &lt;interface&gt;. Θα πρέπει να είναι «{0}».</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="FetcherProblem" xml:space="preserve">
-    <value>Πρόβλημα κατά τη λήψη του αρχείου «{0} ».</value>
-    <comment>Automatically translated.</comment>
+    <value>Πρόβλημα κατά τη λήψη του «{0}».</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="IllegalCharInBindingName" xml:space="preserve">
-    <value>Παράνομος χαρακτήρας στο {0} όνομα σύνδεσης.</value>
+    <value>Παράνομος χαρακτήρας στο όνομα της σύνδεσης {0}.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="ImportNoSource" xml:space="preserve">
-    <value>Τροφοδοσίες πρέπει να καθορίζουν το URI απο που προέρχονται προκειμένου να εισάγονται</value>
+    <value>Οι τροφοδοσίες πρέπει να καθορίζουν το URI από το οποίο προέρχονται, προκειμένου να μπορούν να εισαχθούν.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="MissingBindingName" xml:space="preserve">

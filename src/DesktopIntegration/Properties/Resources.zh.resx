@@ -103,8 +103,8 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="PathAddedToProfile" xml:space="preserve">
-    <value>在“{1} ”文件中，将“{0} ”添加到搜索路径中。请注销并重新登录以使更改生效。</value>
-    <comment>Automatically translated.</comment>
+    <value>已将“{0}”添加到“{1}”中的搜索路径 PATH。请注销并重新登录以使更改生效。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="PleaseConfigSync" xml:space="preserve">
     <value>请使用“0install central”或“0install config”来配置同步功能。</value>

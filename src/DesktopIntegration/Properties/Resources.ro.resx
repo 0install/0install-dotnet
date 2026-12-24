@@ -128,7 +128,7 @@
   </data>
   <data name="SyncCryptoKeyInvalid" xml:space="preserve">
     <value>Cheia criptografică introdusă pentru sincronizare este incorectă. Vă rugăm să verificați opțiunile de sincronizare.
-Puteți schimba cheia criptografică utilizată pe server executând expertul de depanare (faceți clic dreapta pe butonul "Sync" pentru a ajunge acolo) sau executând '0install sync --reset=server'.</value>
+Puteți schimba cheia criptografică utilizată pe server executând expertul de depanare (faceți clic dreapta pe butonul "Sincronizare" pentru a ajunge acolo) sau executând '0install sync --reset=server'.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="SyncDownloading" xml:space="preserve">
@@ -137,7 +137,7 @@ Puteți schimba cheia criptografică utilizată pe server executând expertul de
   </data>
   <data name="SyncServerDataDamaged" xml:space="preserve">
     <value>Datele stocate în prezent pe serverul Sync sunt deteriorate.
-Puteți înlocui datele stocate pe server executând expertul de depanare (faceți clic dreapta pe butonul "Sync" pentru a ajunge acolo) sau executând "0install sync --reset=server".</value>
+Puteți înlocui datele stocate pe server executând expertul de depanare (faceți clic dreapta pe butonul "Sincronizare" pentru a ajunge acolo) sau executând "0install sync --reset=server".</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="SyncUploading" xml:space="preserve">

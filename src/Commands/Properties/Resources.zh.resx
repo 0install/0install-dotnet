@@ -232,8 +232,8 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionAddFeed" xml:space="preserve">
-    <value>注册该程序的额外实现源（版本）。</value>
-    <comment>Automatically translated.</comment>
+    <value>为程序注册额外的实现（版本）来源。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionCatalogAdd" xml:space="preserve">
     <value>将一个 URI 添加到目录列表中。</value>
@@ -307,17 +307,17 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionMaintenanceDeploy" xml:space="preserve">
-    <value>将 Zero Install 部署到指定的 TARGET 目录或程序的默认目录，并将其集成到系统中。</value>
-    <comment>Automatically translated.</comment>
+    <value>将 Zero Install 部署到指定的 TARGET 目录或默认的程序目录，并将其集成到系统中。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionMaintenanceRemove" xml:space="preserve">
     <value>从系统中移除当前的 Zero Install 实例。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionMaterialize" xml:space="preserve">
-    <value>将由 URI 指定的程序及其所有依赖项复制到一个目录中，并附带一个启动脚本，该脚本可在不使用 Zero Install 的情况下启动该程序。
-再次使用该命令并指定相同的目录，即可更新该目录的内容。</value>
-    <comment>Automatically translated.</comment>
+    <value>将由 URI 指定的程序及其所有依赖项复制到 DIRECTORY 中，并附带一个启动脚本，该脚本可在不使用 Zero Install 的情况下启动该程序。
+使用相同的 DIRECTORY 再次运行此命令，即可更新其内容。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionRemoveAllApps" xml:space="preserve">
     <value>从应用程序列表中移除所有应用程序，并撤销任何桌面环境集成。在卸载 Zero Install 之前，请使用此命令清理系统。</value>
@@ -589,8 +589,8 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="MaterializeComplete" xml:space="preserve">
-    <value>实现完成。</value>
-    <comment>Automatically translated.</comment>
+    <value>复制完成。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="MissingArguments" xml:space="preserve">
     <value>缺少参数。</value>
@@ -617,8 +617,8 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="NeedsGui" xml:space="preserve">
-    <value>请使用 Zero Install 的图形界面（GUI）版本来实现此功能。</value>
-    <comment>Automatically translated.</comment>
+    <value>要使用此功能，请使用 Zero Install 的图形界面（GUI）版本。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="NoAddCommandWithoutAlias" xml:space="preserve">
     <value>{0} 只能与别名一起指定。</value>
@@ -662,7 +662,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="OpenInFileManager" xml:space="preserve">
-    <value>&amp;在文件管理器中打开</value>
+    <value>在文件管理器中打开(&amp;O)</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptimiseComplete" xml:space="preserve">
@@ -735,8 +735,8 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionForceSelfUpdate" xml:space="preserve">
-    <value>即使当前已安装的版本与更新版本相同或更新，仍会执行更新。</value>
-    <comment>Automatically translated.</comment>
+    <value>即使当前已安装的版本相同或更新，也执行更新。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionHelp" xml:space="preserve">
     <value>显示内置帮助文本。</value>
@@ -802,8 +802,8 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionNoPackages" xml:space="preserve">
-    <value>请勿选择任何原生软件包（即由操作系统软件包管理器提供的实现）。</value>
-    <comment>Automatically translated.</comment>
+    <value>不选择任何原生软件包（即由操作系统软件包管理器提供的实现）。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionNotBefore" xml:space="preserve">
     <value>要求主程序版本不低于{VERSION} 。例如，若要运行2.0及更高版本，请使用 --not-before=2.0。</value>
@@ -827,8 +827,8 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionPortable" xml:space="preserve">
-    <value>创建一个便携式安装包，可随身携带（例如存放在U盘中）。</value>
-    <comment>Automatically translated.</comment>
+    <value>创建可随身携带（例如存放在U盘中）的便携式安装。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionRefresh" xml:space="preserve">
     <value>获取所有使用的 feed 的新副本。</value>
@@ -859,8 +859,8 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionVerbose" xml:space="preserve">
-    <value>显示更详细的输出信息。若需显示更详细的输出信息，请重复执行两次。</value>
-    <comment>Automatically translated.</comment>
+    <value>显示更详细的输出信息。使用两次该选项可显示更加详细的输出信息。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionVersion" xml:space="preserve">
     <value>显示版本信息。</value>
@@ -883,10 +883,10 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionWrapper" xml:space="preserve">
-    <value>不要直接执行所选程序，而应运行 `{COMMAND} PROGRAM ARGS`。这对于在程序上（而非在 Zero Install 上！）运行调试器和跟踪工具非常有用。
+    <value>不直接执行所选程序，而是运行 {COMMAND} PROGRAM ARGS。这对于在程序上（而非在 Zero Install 上！）运行调试器和跟踪工具非常有用。
 请注意，该包装程序是在程序所选的环境中执行的；因此，此机制不能用于沙箱隔离。
-可能包含命令行参数。空格必须进行转义！</value>
-    <comment>Automatically translated.</comment>
+可以包含命令行参数。空格必须进行转义！</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionXml" xml:space="preserve">
     <value>将输出以机器可读的XML格式写入控制台。</value>
@@ -913,8 +913,8 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="RemovingApplications" xml:space="preserve">
-    <value>卸载应用程序</value>
-    <comment>Automatically translated.</comment>
+    <value>移除应用程序</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="RemovingOutdated" xml:space="preserve">
     <value>删除过时的实现</value>
@@ -953,8 +953,8 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="SelfUpdateBlocked" xml:space="preserve">
-    <value>此 Zero Install 实例尚未部署，因此无法自动更新。</value>
-    <comment>Automatically translated.</comment>
+    <value>此 Zero Install 实例尚未部署，因此无法自行更新。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="SelfUpdateDisabled" xml:space="preserve">
     <value>自我更新功能已禁用。
@@ -1011,8 +1011,8 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="TrustedForDomains" xml:space="preserve">
-    <value>{0} 受信任的域名</value>
-    <comment>Automatically translated.</comment>
+    <value>信任 {0} 的域名</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="TrustedKeys" xml:space="preserve">
     <value>受信任的密钥</value>

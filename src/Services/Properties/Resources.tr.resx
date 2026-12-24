@@ -79,7 +79,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="DiagCpuMismatch" xml:space="preserve">
-    <value>{0}, {1} ({2}) seçeneği ile kullanılamaz</value>
+    <value>{0}, {1} ({2}) seçimi ile kullanılamaz</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DiagIncompatibleWithRestriction" xml:space="preserve">

@@ -71,7 +71,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="CommandPathNotFound" xml:space="preserve">
-    <value>Der Befehl '{0}' gibt den Pfad '{1}' an, aber diese Datei existiert nicht im Archiv.</value>
+    <value>Der Command '{0}' gibt den Pfad '{1}' an, aber diese Datei existiert nicht im Archiv.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DetectingCandidates" xml:space="preserve">

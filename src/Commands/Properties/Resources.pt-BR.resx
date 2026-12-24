@@ -59,7 +59,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Added0installToPath" xml:space="preserve">
-    <value>O comando '0install' foi adicionado ao CAMINHO da sua linha de comando.</value>
+    <value>O comando '0install' foi adicionado ao PATH da sua linha de comando.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="AliasCreated" xml:space="preserve">
@@ -105,7 +105,7 @@ Você pode executar '{2}' para iniciar o programa sem o Zero Install, mesmo apó
     <comment>Manually overriden.</comment>
   </data>
   <data name="AskDeployNewTarget" xml:space="preserve">
-    <value>Deseja realmente implementar uma nova cópia do Zero Install em '{0}'?</value>
+    <value>Deseja realmente implantar uma nova cópia do Zero Install em '{0}'?</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="AskDeployZeroInstall" xml:space="preserve">
@@ -203,7 +203,7 @@ Remova uma caixa de seleção para remover o status padrão de um recurso (ele a
     <comment>Manually overriden.</comment>
   </data>
   <data name="DeployedPortable" xml:space="preserve">
-    <value>Uma versão portátil do Zero Install foi implementada em '{0}'.
+    <value>Uma versão portátil do Zero Install foi implantada em '{0}'.
 Você pode usá-la executando o arquivo ZeroInstall.exe na pasta.</value>
     <comment>Manually overriden.</comment>
   </data>
@@ -278,7 +278,7 @@ Retorna um status de saída 0 se ele selecionou um conjunto adequado de versões
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionExport" xml:space="preserve">
-    <value>Exporta todos os feeds e implementações necessários para iniciar o programa especificado por um URI para uma PASTA.</value>
+    <value>Exporta todos os feeds e implementações necessários para iniciar o programa especificado por um URI para um DIRECTORY.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionImport" xml:space="preserve">
@@ -307,7 +307,7 @@ O arquivo deve ter uma assinatura digital confiável, como ao buscar na rede.</v
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionMaintenanceDeploy" xml:space="preserve">
-    <value>Implementa o Zero Install na pasta de DESTINO especificada ou na pasta padrão para programas e integra-o ao sistema.</value>
+    <value>Implanta o Zero Install na pasta TARGET especificada ou na pasta padrão para programas e integra-o ao sistema.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionMaintenanceRemove" xml:space="preserve">
@@ -315,8 +315,8 @@ O arquivo deve ter uma assinatura digital confiável, como ao buscar na rede.</v
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionMaterialize" xml:space="preserve">
-    <value>Copia o programa especificado por um URI e todas as suas dependências para um DIRETÓRIO, juntamente com um script de inicialização que inicia o programa sem o Zero Install.
-Executar este comando novamente com o mesmo DIRETÓRIO atualiza seu conteúdo.</value>
+    <value>Copia o programa especificado por um URI e todas as suas dependências para um DIRECTORY, juntamente com um script de inicialização que inicia o programa sem o Zero Install.
+Executar este comando novamente com o mesmo DIRECTORY atualiza seu conteúdo.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionRemoveAllApps" xml:space="preserve">
@@ -345,7 +345,7 @@ Retorna um status de saída 1 se a etapa de download falhou. Caso contrário, o 
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionSelect" xml:space="preserve">
-    <value>Seleciona uma versão do programa identificada pelo URI e versões compatíveis de todas as suas dependências.
+    <value>Seleciona uma versão do programa identificado pelo URI e versões compatíveis de todas as suas dependências.
 Retorna um status de saída 0 se tiver selecionado um conjunto de versões e um status 1 se não encontrar um conjunto consistente.</value>
     <comment>Manually overriden.</comment>
   </data>
@@ -422,7 +422,7 @@ Argumentos adicionais especificam locais de cache personalizados.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionTrustAdd" xml:space="preserve">
-    <value>Confia em feeds de um DOMAIN específico quando assinado com uma FINGERPRINT específica.</value>
+    <value>Confia em feeds de um DOMAIN específico quando assinados com uma FINGERPRINT específica.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionTrustList" xml:space="preserve">
@@ -467,7 +467,7 @@ Isso é semelhante a '0install download --refresh', exceto que exibe informaçõ
     <comment>Manually overriden.</comment>
   </data>
   <data name="EnterCatalogUrl" xml:space="preserve">
-    <value>Digite o URL ou caminho do arquivo local do catálogo do feed para adicionar:</value>
+    <value>Digite o URL ou caminho do arquivo local do catálogo de feeds a adicionar:</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="EnterFeedUrl" xml:space="preserve">

@@ -256,7 +256,7 @@ Vous pouvez l'utiliser en exécutant le fichier ZeroInstall.exe situé dans ce r
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionCatalogSearch" xml:space="preserve">
-    <value>Recherche des mots correspondants à la demande dans les catalogues enregistrés. Si aucune demande n'est formulée, montre toutes les applications dans les catalogues enregistrés.</value>
+    <value>Recherche dans les catalogues enregistrés les applications correspondant à la demande. Si aucune demande n'est formulée, montre toutes les applications dans les catalogues enregistrés.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionCentral" xml:space="preserve">
@@ -315,9 +315,9 @@ Le fichier doit posséder une signature digitale de confiance, comme s'il était
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionMaterialize" xml:space="preserve">
-    <value>Copie le programme spécifié par une URI et toutes ses dépendances dans un RÉPERTOIRE, ainsi qu'un script de lancement qui démarre le programme sans passer par Zero Install.
-L'exécution de cette commande à nouveau avec le même RÉPERTOIRE met à jour son contenu.</value>
-    <comment>Automatically translated.</comment>
+    <value>Copie le programme spécifié par une URI et toutes ses dépendances dans un répertoire DIRECTORY, ainsi qu'un script de lancement qui démarre le programme sans passer par Zero Install.
+L'exécution de cette commande à nouveau avec le même DIRECTORY met à jour son contenu.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionRemoveAllApps" xml:space="preserve">
     <value>Supprime toutes les applications de la liste des applications et annule toute intégration à l'environnement de bureau. Utilisez cette commande pour nettoyer le système avant de désinstaller Zero Install.</value>
@@ -605,8 +605,8 @@ Vous pouvez redistribuer des copies de ce programme suivant les termes de la “
     <comment>Manually overriden.</comment>
   </data>
   <data name="MustBeAdminForMachineWide" xml:space="preserve">
-    <value>Vous devez disposer des droits d'administrateur pour effectuer des opérations à l'échelle de l'ordinateur.</value>
-    <comment>Automatically translated.</comment>
+    <value>Vous devez disposer des droits d'administrateur pour effectuer des opérations à l'échelle de la machine.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="MutexWait" xml:space="preserve">
     <value>En attente de la fin de toutes les instances de Zero Install</value>
@@ -629,8 +629,8 @@ Vous pouvez redistribuer des copies de ce programme suivant les termes de la “
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoIntegrationDeployRequired" xml:space="preserve">
-    <value>Zero Install doit être installé sur votre système pour que l'intégration au bureau fonctionne.</value>
-    <comment>Automatically translated.</comment>
+    <value>Zero Install doit être déployé sur votre système pour que l'intégration au bureau fonctionne.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="NoIntegrationFromPortable" xml:space="preserve">
     <value>Zero Install fonctionne en mode portable. Il doit être déployé vers un emplacement permanent pour que l'intégration au bureau fonctionne.
@@ -690,8 +690,8 @@ Vous pouvez le faire à l'aide de la commande «{0} ». Cette installation sera 
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionBefore" xml:space="preserve">
-    <value>Nécessite une version du programme principal antérieure à {VERSION}, c'est-à-dire qu'elle impose l'utilisation d'une ancienne version du programme.</value>
-    <comment>Automatically translated.</comment>
+    <value>Requiert une version du programme principal antérieure à {VERSION}, ce qui impose l'utilisation d'une ancienne version du programme.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionCatalogAddSkipVerify" xml:space="preserve">
     <value>Ne télécharge pas le catalogue pour vérifier sa validité avant de l'ajouter à la liste.</value>
@@ -707,8 +707,8 @@ Valoriser à vide ("") pour ignorer la commande durant la sélection.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionConfigTab" xml:space="preserve">
-    <value>Passer à un onglet spécifique dans l'interface graphique de configuration.</value>
-    <comment>Automatically translated.</comment>
+    <value>Bascule vers un onglet spécifique dans l'interface graphique de configuration.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionCpu" xml:space="preserve">
     <value>Force le ciblage d'un {CPU} spécifique.</value>
@@ -723,12 +723,12 @@ Valoriser à vide ("") pour ignorer la commande durant la sélection.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionDiscover" xml:space="preserve">
-    <value>Essaie de rechercher des implémentations sur d'autres machines du réseau local plutôt que de les récupérer depuis leur source d'origine.</value>
-    <comment>Automatically translated.</comment>
+    <value>Essaie de trouver des implémentations sur d'autres machines du réseau local plutôt que de les récupérer depuis leur source d'origine.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionExportIncludeZeroInstall" xml:space="preserve">
-    <value>Inclure Zero Install lui-même dans l'exportation, en plus de l'application.</value>
-    <comment>Automatically translated.</comment>
+    <value>Inclut Zero Install lui-même dans l'exportation, en plus de l'application.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionExportNoImplementations" xml:space="preserve">
     <value>N'inclut pas les archives d'implémentation dans l'exportation. Exporte uniquement les flux.</value>
@@ -802,8 +802,8 @@ Ne doit pas contenir d'arguments de ligne de commande ! Les espaces n'ont pas be
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionNoPackages" xml:space="preserve">
-    <value>Ne sélectionnez aucun paquet natif (implémentations fournies par le gestionnaire de paquets du système d'exploitation).</value>
-    <comment>Automatically translated.</comment>
+    <value>Ne sélectionne aucun paquet natif (implémentations fournies par le gestionnaire de paquets du système d'exploitation).</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionNotBefore" xml:space="preserve">
     <value>Requiert une version du programme principal non antérieure à {VERSION}. Par exemple, si vous souhaitez lancer la version 2.0 ou ultérieure, utilisez --not-before=2.0.</value>
@@ -835,7 +835,7 @@ En mode hors ligne, aucune interface n'est actualisée, même si elle est obsol�
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionRestartCentral" xml:space="preserve">
-    <value>Redémarrez le GUI '0install central' après la mise à jour.</value>
+    <value>Redémarre l'interface graphique '0install central' après la mise à jour.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="Options" xml:space="preserve">
@@ -883,10 +883,10 @@ Toutefois, les nouveaux téléchargements ne seront pas enregistrés dans ce ré
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionWrapper" xml:space="preserve">
-    <value>Au lieu d'exécuter directement le programme choisi, exécutez {COMMAND} PROGRAM ARGS. Cela est utile pour lancer des débogueurs et des outils de traçage sur le programme (plutôt que sur Zero Install !).
+    <value>Au lieu d'exécuter directement le programme choisi, exécute {COMMAND} PROGRAM ARGS. Cela est utile pour lancer des débogueurs et des outils de traçage sur le programme (plutôt que sur Zero Install !).
 Notez que le wrapper est exécuté dans l’environnement sélectionné par le programme ; par conséquent, ce mécanisme ne peut pas être utilisé pour le sandboxing.
 Peut contenir des arguments de ligne de commande. Les espaces doivent être échappés !</value>
-    <comment>Automatically translated.</comment>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionXml" xml:space="preserve">
     <value>Écrit les résultats sur la console sous forme de XML lisible par machine.</value>
@@ -1011,8 +1011,8 @@ Gardez cette clé secrète et utilisez autre chose comme mot de passe. De cette 
     <comment>Automatically translated.</comment>
   </data>
   <data name="TrustedForDomains" xml:space="preserve">
-    <value>{0} fiable pour les domaines</value>
-    <comment>Automatically translated.</comment>
+    <value>Domaines pour lesquels {0} est considérée comme fiable</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="TrustedKeys" xml:space="preserve">
     <value>Clés de confiance</value>

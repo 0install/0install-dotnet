@@ -265,8 +265,8 @@ Pode utilizá-la executando o ficheiro ZeroInstall.exe nesse diretório.</value>
   </data>
   <data name="DescriptionConfig" xml:space="preserve">
     <value>Visualiza ou altera as definições de configuração.
-Sem argumentos, apresenta todas as definições e os seus valores atuais. Com um argumento, apresenta o valor atual da definição indicada. Com dois argumentos, define a definição para o valor fornecido ou redefine-a para o valor predefinido, caso seja fornecido o valor «{0} ».</value>
-    <comment>Automatically translated.</comment>
+Sem argumentos, apresenta todas as definições e os seus valores atuais. Com um argumento, apresenta o valor atual da definição indicada. Com dois argumentos, altera a definição para o valor fornecido ou repõe o valor predefinido, caso seja fornecido o valor «{0}».</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionDigest" xml:space="preserve">
     <value>Calcula o resumo do manifesto de um diretório ou arquivo.</value>
@@ -336,18 +336,18 @@ A execução deste comando novamente com o mesmo DIRECTORY atualiza o seu conte�
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionRun" xml:space="preserve">
-    <value>Funciona de forma semelhante ao comando «0install download», com a diferença de que também executa o programa após verificar se este se encontra na cache.
+    <value>Funciona de forma semelhante ao comando «0install download», com a diferença de que também executa o programa após garantir que este se encontra na cache.
 Retorna um código de saída igual a 1 se a etapa de transferência falhar. Caso contrário, o código de saída será o código de saída do programa que está a ser executado.</value>
-    <comment>Automatically translated.</comment>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionSearch" xml:space="preserve">
     <value>Procura feeds indexados pelo servidor espelho que correspondam às palavras-chave especificadas. Note que o servidor espelho predefinido indexa todos os feeds conhecidos, independentemente da qualidade; deve decidir se confia nos programas antes de os executar.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionSelect" xml:space="preserve">
-    <value>Seleciona uma versão do programa identificada por URI e versões compatíveis de todas as suas dependências.
+    <value>Seleciona uma versão do programa identificado pelo URI e versões compatíveis de todas as suas dependências.
 Retorna um estado de saída igual a 0 se tiver selecionado um conjunto de versões e um estado igual a 1 se não tiver conseguido encontrar um conjunto consistente.</value>
-    <comment>Automatically translated.</comment>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionSelfUpdate" xml:space="preserve">
     <value>Atualiza o próprio Zero Install para a versão mais recente.</value>
@@ -384,8 +384,8 @@ Um argumento adicional especifica um local de cache de destino personalizado.</v
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionStoreListImplementations" xml:space="preserve">
-    <value>Apresenta uma lista de todas as implementações armazenadas em cache. Se for especificada uma URI de feed, apenas são apresentadas as implementações relativas a esse feed específico.</value>
-    <comment>Automatically translated.</comment>
+    <value>Apresenta uma lista de todas as implementações armazenadas em cache. Se for especificado um URI de feed, apenas são apresentadas as implementações relativas a esse feed específico.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionStoreManage" xml:space="preserve">
     <value>Apresenta uma interface gráfica de utilizador para a gestão de implementações na cache. Mostra associações com feeds armazenados na cache.</value>
@@ -426,8 +426,8 @@ Argumentos adicionais especificam localizações personalizadas para a cache.</v
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionTrustList" xml:space="preserve">
-    <value>Lista as chaves consideradas fiáveis para assinar feeds. Apenas lista os domínios para os quais uma determinada FINGERPRINT é considerada fiável, se especificado.</value>
-    <comment>Automatically translated.</comment>
+    <value>Lista as chaves consideradas fiáveis para assinar feeds. Se for especificada uma FINGERPRINT, apenas lista os domínios para os quais esta é considerada fiável.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionTrustRemove" xml:space="preserve">
     <value>Deixa de confiar em feeds assinados com uma FINGERPRINT específica. Se for especificado um DOMAIN, só deixa de confiar para esse domínio.</value>
@@ -519,8 +519,8 @@ Isto é semelhante ao comando «0install download --refresh», com a diferença 
     <comment>Automatically translated.</comment>
   </data>
   <data name="FeedUnregistered" xml:space="preserve">
-    <value>O feed foi desregistado com sucesso para as seguintes interfaces:</value>
-    <comment>Automatically translated.</comment>
+    <value>O registo do feed foi cancelado com sucesso para as seguintes interfaces:</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="FileCheckComplete" xml:space="preserve">
     <value>Verificação de ficheiros concluída</value>
@@ -576,8 +576,8 @@ Uma etiqueta &lt;feed-for&gt; indica a compatibilidade do feed.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="LaterVersionNotSelected" xml:space="preserve">
-    <value>Existe uma versão mais recente ({0}), mas não foi selecionada. Em vez disso, está a ser utilizado o {1}.</value>
-    <comment>Automatically translated.</comment>
+    <value>Existe uma versão mais recente ({0}), mas não foi selecionada. Em vez disso, está a ser utilizada a versão {1}.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="LicenseInfo" xml:space="preserve">
     <value>Este programa é fornecido SEM QUALQUER TIPO DE GARANTIA, na medida do permitido por lei.
@@ -698,13 +698,13 @@ Pode fazê-lo utilizando o comando «{0} ». Esta instalação será totalmente 
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionClean" xml:space="preserve">
-    <value>Remova as implementações que já não são necessárias após a atualização.</value>
-    <comment>Automatically translated.</comment>
+    <value>Remover as implementações que já não são necessárias após a atualização.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionCommand" xml:space="preserve">
-    <value>Em vez de executar o comando predefinido, utilize « {COMMAND} ». Os nomes de comandos válidos estão especificados no feed do programa.
-Defina como vazio («») para ignorar o comando durante a seleção.</value>
-    <comment>Automatically translated.</comment>
+    <value>Em vez de executar o comando predefinido, utilizar {COMMAND}. Os nomes de comandos válidos estão especificados no feed do programa.
+Defina como vazio ("") para ignorar o comando durante a seleção.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionConfigTab" xml:space="preserve">
     <value>Mudar para um separador específico na interface gráfica de configuração.</value>
@@ -731,8 +731,8 @@ Defina como vazio («») para ignorar o comando durante a seleção.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionExportNoImplementations" xml:space="preserve">
-    <value>Não inclua arquivos de implementação na exportação. Exporte apenas os feeds.</value>
-    <comment>Automatically translated.</comment>
+    <value>Não incluir arquivos de implementação na exportação. Exportar apenas os feeds.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionForceSelfUpdate" xml:space="preserve">
     <value>Efetua a atualização mesmo que a versão atualmente instalada seja a mesma ou mais recente.</value>
@@ -743,8 +743,8 @@ Defina como vazio («») para ignorar o comando durante a seleção.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionIntegrateAdd" xml:space="preserve">
-    <value>Adicionar todos os pontos de acesso de um {CATEGORY} específico.</value>
-    <comment>Automatically translated.</comment>
+    <value>Adicionar todos os pontos de acesso de uma {CATEGORY} específica.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionIntegrateAddAll" xml:space="preserve">
     <value>Adicionar todos os pontos de acesso disponíveis.</value>
@@ -755,8 +755,8 @@ Defina como vazio («») para ignorar o comando durante a seleção.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionIntegrateRemove" xml:space="preserve">
-    <value>Remover todos os pontos de acesso de um {CATEGORY} específico.</value>
-    <comment>Automatically translated.</comment>
+    <value>Remover todos os pontos de acesso de uma {CATEGORY} específica.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionIntegrateRemoveAll" xml:space="preserve">
     <value>Remover todos os pontos de acesso.</value>
@@ -768,8 +768,8 @@ Pode utilizar esta opção várias vezes para especificar vários idiomas aceit�
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionLibrary" xml:space="preserve">
-    <value>Implemente o Zero Install como uma biblioteca para utilização por outras aplicações sem integração própria no ambiente de trabalho.</value>
-    <comment>Automatically translated.</comment>
+    <value>Implementar o Zero Install como uma biblioteca para utilização por outras aplicações sem integração própria no ambiente de trabalho.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionLink" xml:space="preserve">
     <value>Cria ligações para os componentes na cache de implementação, em vez de os copiar.
@@ -790,8 +790,8 @@ Não pode conter argumentos de linha de comandos! Não é necessário escapar os
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionMaterializeClean" xml:space="preserve">
-    <value>Remova as implementações de execuções anteriores que já não sejam necessárias.</value>
-    <comment>Automatically translated.</comment>
+    <value>Remover as implementações de execuções anteriores que já não sejam necessárias.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionMessage" xml:space="preserve">
     <value>Mensagem a apresentar durante a interação com o utilizador.</value>
@@ -802,8 +802,8 @@ Não pode conter argumentos de linha de comandos! Não é necessário escapar os
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionNoPackages" xml:space="preserve">
-    <value>Não selecione quaisquer pacotes nativos (implementações fornecidas pelo gestor de pacotes do sistema operativo).</value>
-    <comment>Automatically translated.</comment>
+    <value>Não selecionar quaisquer pacotes nativos (implementações fornecidas pelo gestor de pacotes do sistema operativo).</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionNotBefore" xml:space="preserve">
     <value>Requer uma versão do programa principal não anterior a {VERSION}. Por exemplo, se pretender executar a versão 2.0 ou posterior, utilize --not-before=2.0.</value>
@@ -827,16 +827,16 @@ No modo offline, nenhuma interface é atualizada, mesmo que esteja desatualizada
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionPortable" xml:space="preserve">
-    <value>Crie uma instalação portátil que possa ser transportada (por exemplo, numa pen USB).</value>
-    <comment>Automatically translated.</comment>
+    <value>Criar uma instalação portátil que possa ser transportada (por exemplo, numa pen USB).</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionRefresh" xml:space="preserve">
     <value>Recupera cópias atualizadas de todos os feeds utilizados.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionRestartCentral" xml:space="preserve">
-    <value>Reinicie a interface gráfica do «0install central» após a atualização.</value>
-    <comment>Automatically translated.</comment>
+    <value>Reiniciar a interface gráfica do «0install central» após a atualização.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="Options" xml:space="preserve">
     <value>Opções:</value>
@@ -847,8 +847,8 @@ No modo offline, nenhuma interface é atualizada, mesmo que esteja desatualizada
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionSource" xml:space="preserve">
-    <value>Selecione o código-fonte em vez de um ficheiro binário. Este é utilizado internamente pelo «0compile».</value>
-    <comment>Automatically translated.</comment>
+    <value>Selecionar o código-fonte em vez de um ficheiro binário. Esta opção é utilizada internamente pelo «0compile».</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionSyncReset" xml:space="preserve">
     <value>Repor os dados de sincronização. Os valores válidos de {MODE} são «none» (combinar normalmente os dados do cliente e do servidor), «client» (substituir todos os dados no cliente pelos dados do servidor) e «server» (substituir todos os dados no servidor pelos dados do cliente).</value>
@@ -874,8 +874,8 @@ Um único número de versão pode ser usado em vez de um intervalo para correspo
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionVersionRangeFor" xml:space="preserve">
-    <value>Para qualquer biblioteca ou subcomponente com o {0:URI} especificado, indica a versão {1:RANGE} (tal como no comando --version).</value>
-    <comment>Automatically translated.</comment>
+    <value>Para qualquer biblioteca ou subcomponente com o {0:URI} especificado, indica a versão {1:RANGE} (tal como na opção --version).</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionWithStore" xml:space="preserve">
     <value>Adicione {DIR} à lista de caches de implementação a pesquisar.
@@ -883,22 +883,22 @@ No entanto, as novas transferências não serão gravadas neste diretório.</val
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionWrapper" xml:space="preserve">
-    <value>Em vez de executar diretamente o programa escolhido, execute {COMMAND} PROGRAM ARGS. Isto é útil para executar depuradores e ferramentas de rastreio no programa (em vez de no Zero Install!).
+    <value>Em vez de executar diretamente o programa escolhido, executar {COMMAND} PROGRAM ARGS. Isto é útil para executar depuradores e ferramentas de rastreio no programa (em vez de no Zero Install!).
 Note-se que o wrapper é executado no ambiente selecionado pelo programa; por isso, este mecanismo não pode ser utilizado para sandboxing.
 Pode conter argumentos de linha de comandos. Os espaços em branco têm de ser escapados!</value>
-    <comment>Automatically translated.</comment>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionXml" xml:space="preserve">
-    <value>Grava a saída na consola como XML legível por máquina.</value>
-    <comment>Automatically translated.</comment>
+    <value>Escreve a saída na consola como XML legível por máquina.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="PortableMode" xml:space="preserve">
     <value>Modo portátil</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="PropertiesFor" xml:space="preserve">
-    <value>Propriedades para {0}</value>
-    <comment>Automatically translated.</comment>
+    <value>Propriedades de {0}</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="Remove" xml:space="preserve">
     <value>Remover</value>
@@ -966,12 +966,12 @@ Execute «0install config self_update_uri default» para a ativar.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="StabilityPolicyAutoSet" xml:space="preserve">
-    <value>Definir uma política de estabilidade para o {0} de acordo com isso?</value>
-    <comment>Automatically translated.</comment>
+    <value>Definir a política de estabilidade de {0} em conformidade?</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="StabilityPolicyReset" xml:space="preserve">
-    <value>Redefinir a política de estabilidade do {0} para os valores predefinidos?</value>
-    <comment>Automatically translated.</comment>
+    <value>Repor a política de estabilidade de {0} para o valor predefinido?</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="StabilityPolicySuggested" xml:space="preserve">
     <value>A política de estabilidade necessária para selecionar implementações de {0} é «{1} ».</value>
@@ -1002,17 +1002,17 @@ Execute «0install config self_update_uri default» para a ativar.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="SyncCryptoKeyDescription" xml:space="preserve">
-    <value>A chave de encriptação é utilizada para encriptar os seus dados localmente antes de os transmitir para o servidor.
+    <value>A chave criptográfica é utilizada para encriptar os seus dados localmente antes de os transmitir para o servidor.
 Mantenha esta chave em segredo e utilize algo diferente como palavra-passe. Desta forma, ninguém poderá aceder aos seus dados, mesmo que o servidor venha a ser comprometido.</value>
-    <comment>Automatically translated.</comment>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="TooManyArguments" xml:space="preserve">
     <value>Existem demasiados argumentos ou opções desconhecidas.</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="TrustedForDomains" xml:space="preserve">
-    <value>{0} confiável para domínios</value>
-    <comment>Automatically translated.</comment>
+    <value>Domínios para os quais {0} é de confiança</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="TrustedKeys" xml:space="preserve">
     <value>Chaves de confiança</value>
@@ -1023,8 +1023,8 @@ Mantenha esta chave em segredo e utilize algo diferente como palavra-passe. Dest
     <comment>Manually overriden.</comment>
   </data>
   <data name="TryHelpWith" xml:space="preserve">
-    <value>Experimente o {0} com uma destas opções:</value>
-    <comment>Automatically translated.</comment>
+    <value>Experimente {0} com um dos seguintes:</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="TryRunAgain" xml:space="preserve">
     <value>Por favor, tente executar novamente o « {0} ».</value>

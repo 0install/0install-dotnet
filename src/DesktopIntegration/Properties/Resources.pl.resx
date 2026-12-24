@@ -137,7 +137,7 @@ Możesz zmienić klucz kryptograficzny używany na serwerze, uruchamiając kreat
   </data>
   <data name="SyncServerDataDamaged" xml:space="preserve">
     <value>Dane aktualnie przechowywane na serwerze Sync są uszkodzone.
-Możesz zastąpić dane przechowywane na serwerze, uruchamiając kreatora rozwiązywania problemów (kliknij prawym przyciskiem myszy przycisk "Sync", aby się tam dostać) lub wykonując polecenie "0install sync --reset=server".</value>
+Możesz zastąpić dane przechowywane na serwerze, uruchamiając kreatora rozwiązywania problemów (kliknij prawym przyciskiem myszy przycisk "Synchronizacja", aby się tam dostać) lub wykonując polecenie "0install sync --reset=server".</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="SyncUploading" xml:space="preserve">

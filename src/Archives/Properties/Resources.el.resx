@@ -75,7 +75,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="ExtractionOnlyOnWindows" xml:space="preserve">
-    <value>Η εξαγωγή αυτού του είδους αρχείων υποστηρίζεται μόνο στο Windows.</value>
+    <value>Η εξαγωγή αυτού του είδους αρχείων υποστηρίζεται μόνο στα Windows.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="UnsupportedArchiveMimeType" xml:space="preserve">

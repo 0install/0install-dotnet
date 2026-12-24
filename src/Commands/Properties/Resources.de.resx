@@ -84,7 +84,7 @@ Sie können das Importskript oder die ausführbare Bootstrap-Datei in '{1}' verw
     <comment>Manually overriden.</comment>
   </data>
   <data name="AllComponentsMaterialized" xml:space="preserve">
-    <value>Alle Komponenten, die erforderlich sind um {0} zu starten, wurden in den Ordner '{1}' kopiert.
+    <value>Alle Komponenten, die erforderlich sind, um {0} zu starten, wurden in den Ordner '{1}' kopiert.
 Sie können '{2}' ausführen, um das Programm ohne Zero Install zu starten, auch nachdem Sie den Ordner verschoben haben.</value>
     <comment>Manually overriden.</comment>
   </data>
@@ -224,7 +224,7 @@ Sie können sie verwenden, indem Sie die Datei ZeroInstall.exe in dem Verzeichni
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionAddAlias" xml:space="preserve">
-    <value>Erstellt einen Alias, um eine Anwendung über 0install zu starten, ohne immer den vollständigen URI eingeben zu müssen.</value>
+    <value>Erstellt einen Alias, um eine Anwendung über 0install zu starten, ohne immer die vollständige URI eingeben zu müssen.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionAddApp" xml:space="preserve">
@@ -278,7 +278,7 @@ Gibt einen Exit-Status von 0 zurück, wenn eine geeignete Gruppe von Versionen a
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionExport" xml:space="preserve">
-    <value>Exportiert alle Feeds und Implementierungen, die zum Starten des durch einen URI angegebenen Programms erforderlich sind, in ein DIRECTORY.</value>
+    <value>Exportiert alle Feeds und Implementierungen, die zum Starten des durch eine URI angegebenen Programms erforderlich sind, in ein DIRECTORY.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionImport" xml:space="preserve">
@@ -336,7 +336,7 @@ Wenn Sie diesen Befehl erneut mit demselben DIRECTORY ausführen, wird dessen In
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionRun" xml:space="preserve">
-    <value>Verhält sich ähnlich wie '0install download', mit dem Unterschied, dass es das Programm auch ausführt, nachdem es sich im Cache befindet.
+    <value>Verhält sich ähnlich wie '0install download', mit dem Unterschied, dass es das Programm auch ausführt, nachdem sichergestellt wurde, dass es sich im Cache befindet.
 Gibt einen Exit-Status von 1 zurück, wenn der Download-Schritt fehlgeschlagen ist. Andernfalls ist der Exit-Status der Exit-Status des ausgeführten Programms.</value>
     <comment>Manually overriden.</comment>
   </data>
@@ -426,7 +426,7 @@ Zusätzliche Argumente geben benutzerdefinierte Cache-Speicherorte an.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionTrustList" xml:space="preserve">
-    <value>Listet die Schlüssel auf, denen für die Signierung von Feeds vertraut wird. Listet nur Domains, für die ein bestimmter FINGERPRINT vertrauenswürdig ist, falls angegeben.</value>
+    <value>Listet die Schlüssel auf, denen für die Signierung von Feeds vertraut wird. Listet nur Domains auf, für die ein bestimmter FINGERPRINT vertrauenswürdig ist, falls angegeben.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionTrustRemove" xml:space="preserve">
@@ -434,7 +434,7 @@ Zusätzliche Argumente geben benutzerdefinierte Cache-Speicherorte an.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionUpdate" xml:space="preserve">
-    <value>Prüft, ob es Aktualisierungen für das Programm gibt und lädt sie herunter, wenn sie gefunden werden.
+    <value>Prüft, ob es Aktualisierungen für das Programm gibt, und lädt sie herunter, wenn sie gefunden werden.
 Dies ist vergleichbar mit '0install download --refresh', außer dass es Informationen darüber ausgibt, ob Änderungen gefunden wurden.</value>
     <comment>Manually overriden.</comment>
   </data>
@@ -735,7 +735,7 @@ Auf leer ("") setzen, um den Command bei der Auswahl zu ignorieren.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionForceSelfUpdate" xml:space="preserve">
-    <value>Führt das Update durch, auch wenn die derzeit installierte Version die gleiche oder neuer ist.</value>
+    <value>Führt das Update durch, auch wenn die derzeit installierte Version gleich oder neuer ist.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionHelp" xml:space="preserve">
@@ -859,7 +859,7 @@ Im Offline-Modus werden keine Feeds aktualisiert, selbst wenn sie veraltet sind,
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionVerbose" xml:space="preserve">
-    <value>Ausführlichere Ausgabe. Verwenden Sie zweimal, um eine noch ausführlichere Ausgabe zu erhalten.</value>
+    <value>Ausführlichere Ausgabe. Verwenden Sie die Option zweimal, um eine noch ausführlichere Ausgabe zu erhalten.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionVersion" xml:space="preserve">
@@ -867,9 +867,9 @@ Im Offline-Modus werden keine Feeds aktualisiert, selbst wenn sie veraltet sind,
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionVersionRange" xml:space="preserve">
-    <value>Erfordert eine Version des Hauptprogramms innerhalb des angegebenen {RANGE}.
+    <value>Erfordert eine Version des Hauptprogramms innerhalb der angegebenen {RANGE}.
 Ranges werden durch Pipes (|) getrennt.
-Jede Range ist in der Form "START..!ENDE". Die Ranges akzeptieren Versionen, bei denen gilt: START &lt;= VERSION &lt; ENDE. Der Start oder das Ende können weggelassen werden.
+Jede Range ist in der Form "START..!END". Die Ranges akzeptieren Versionen, bei denen gilt: START &lt;= VERSION &lt; END. Der Start oder das Ende können weggelassen werden.
 Eine einzelne Versionsnummer kann anstelle einer Range angegeben werden, um nur diese Version zu akzeptieren, oder !VERSION, um alles außer dieser Version zu akzeptieren.</value>
     <comment>Manually overriden.</comment>
   </data>
@@ -883,7 +883,7 @@ Neue Downloads werden jedoch nicht in diesem Verzeichnis gespeichert.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionWrapper" xml:space="preserve">
-    <value>Anstatt das gewählte Programm direkt auszuführen, wird {COMMAND} PROGRAM ARGS ausgeführt. Dies ist nützlich, um Debugger und Tracing-Tools auf dem Programm (und nicht auf Zero Install) auszuführen.
+    <value>Anstatt das gewählte Programm direkt auszuführen, wird {COMMAND} PROGRAM ARGS ausgeführt. Dies ist nützlich, um Debugger und Tracing-Tools auf das Programm (und nicht auf Zero Install) anzuwenden.
 Beachten Sie, dass der Wrapper in der vom Programm festgelegten Umgebung ausgeführt wird; daher ist dieser Mechanismus nicht für Sandboxing geeignet.
 Darf Befehlszeilenargumente enthalten. Leerzeichen müssen escaped werden!</value>
     <comment>Manually overriden.</comment>
@@ -1023,7 +1023,7 @@ Halten Sie diesen Schlüssel geheim und verwenden Sie für Ihr Passwort etwas an
     <comment>Manually overriden.</comment>
   </data>
   <data name="TryHelpWith" xml:space="preserve">
-    <value>Probieren Sie {0} mit einem der folgenden:</value>
+    <value>Probieren Sie {0} mit einem der Folgenden:</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="TryRunAgain" xml:space="preserve">

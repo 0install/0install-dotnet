@@ -79,9 +79,9 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="AllComponentsExported" xml:space="preserve">
-    <value>Όλα τα στοιχεία που απαιτούνται για την εκτέλεση του {0} έχουν εξαχθεί στο φάκελο «{1} ».
-Μπορείτε να χρησιμοποιήσετε το σενάριο εισαγωγής ή το εκτελέσιμο αρχείο Bootstrap που βρίσκεται στο φάκελο «{1} » για να εισαγάγετε αυτά τα αρχεία σε έναν άλλο υπολογιστή.</value>
-    <comment>Automatically translated.</comment>
+    <value>Όλα τα στοιχεία που απαιτούνται για την εκτέλεση του {0} έχουν εξαχθεί στον κατάλογο «{1}».
+Μπορείτε να χρησιμοποιήσετε το σενάριο εισαγωγής ή το εκτελέσιμο αρχείο Bootstrap που βρίσκεται στον κατάλογο «{1}» για να εισαγάγετε αυτά τα αρχεία σε έναν άλλο υπολογιστή.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="AllComponentsMaterialized" xml:space="preserve">
     <value>Όλα τα στοιχεία που απαιτούνται για την εκτέλεση του {0} έχουν αντιγραφεί στο '{1}'.
@@ -212,8 +212,8 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DeployTargetOutsideHome" xml:space="preserve">
-    <value>Ο καθορισμένος κατάλογος προορισμού ({0}) βρίσκεται εκτός του αρχικού σας καταλόγου.</value>
-    <comment>Automatically translated.</comment>
+    <value>Ο καθορισμένος κατάλογος προορισμού ({0}) βρίσκεται εκτός του προσωπικού σας καταλόγου.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DeprecatedOption" xml:space="preserve">
     <value>Απαρχαιωμένη επιλογή. Παρακαλώ χρησιμοποιήστε αντ' αυτού το «{0} ».</value>
@@ -256,8 +256,8 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionCatalogSearch" xml:space="preserve">
-    <value>Αναζητά στους καταχωρημένους καταλόγους εφαρμογές που αντιστοιχούν στην καθορισμένη αναζήτηση. Εάν δεν δοθεί καμία αναζήτηση, εμφανίζονται όλες οι εφαρμογές των καταλόγων.</value>
-    <comment>Automatically translated.</comment>
+    <value>Αναζητά στους καταχωρημένους καταλόγους εφαρμογές που αντιστοιχούν στο καθορισμένο ερώτημα. Εάν δεν δοθεί ερώτημα, εμφανίζονται όλες οι εφαρμογές των καταλόγων.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionCentral" xml:space="preserve">
     <value>Ανοίγει την κεντρική γραφική διεπαφή χρήστη για την εκκίνηση και τη διαχείριση εφαρμογών.</value>
@@ -287,7 +287,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionImportApps" xml:space="preserve">
-    <value>Εισάγει μια σειρά από εφαρμογές και desktop ενσωματώσεις από ένα υπάρχον αρχείο app-list.xml.</value>
+    <value>Εισάγει μια σειρά από εφαρμογές και ενσωματώσεις επιφάνειας εργασίας από ένα υπάρχον αρχείο app-list.xml.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionIntegrateApp" xml:space="preserve">
@@ -295,7 +295,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionList" xml:space="preserve">
-    <value>Λίστα με όλα τα γνωστά URIs τροφοδοσίας. Εάν δοθεί ένας όρος αναζήτησης, μόνο URIs που περιέχουν αυτό το αλφαριθμητικό θα εμφανιζονται (με πεζά ή κεφαλαία).</value>
+    <value>Λίστα με όλα τα γνωστά URIs τροφοδοσίας. Εάν δοθεί ένας όρος αναζήτησης, μόνο URIs που περιέχουν αυτό το αλφαριθμητικό θα εμφανίζονται (χωρίς διάκριση πεζών-κεφαλαίων).</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionListApps" xml:space="preserve">
@@ -315,9 +315,9 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionMaterialize" xml:space="preserve">
-    <value>Αντιγράφει το πρόγραμμα που καθορίζεται από ένα URI και όλες τις εξαρτήσεις του σε έναν DIRECTORY, μαζί με ένα σενάριο εκκίνησης που ξεκινά το πρόγραμμα χωρίς το Zero Install.
-Η εκ νέου εκτέλεση αυτής της εντολής με τον ίδιο DIRECTORY ενημερώνει το περιεχόμενό του.</value>
-    <comment>Automatically translated.</comment>
+    <value>Αντιγράφει το πρόγραμμα που καθορίζεται από ένα URI και όλες τις εξαρτήσεις του σε έναν κατάλογο DIRECTORY, μαζί με ένα σενάριο εκκίνησης που ξεκινά το πρόγραμμα χωρίς το Zero Install.
+Η εκ νέου εκτέλεση αυτής της εντολής με τον ίδιο κατάλογο DIRECTORY ενημερώνει το περιεχόμενό του.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionRemoveAllApps" xml:space="preserve">
     <value>Καταργεί όλες τις εφαρμογές από τη λίστα εφαρμογών και αναιρεί οποιαδήποτε ενοποίηση περιβάλλοντος επιφάνειας εργασίας. Χρησιμοποιήστε αυτή την εντολή για τον καθαρισμό του συστήματος πριν από την αφαίρεση του Zero Install.</value>
@@ -471,7 +471,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="EnterFeedUrl" xml:space="preserve">
-    <value>Παρακαλούμε εισάγετε το URL της νέας πηγής των εφαρμογών για τη διασύνδεση αυτή:</value>
+    <value>Παρακαλούμε εισάγετε το URL της νέας πηγής υλοποιήσεων για τη διασύνδεση αυτή:</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="ExclusiveOptions" xml:space="preserve">
@@ -487,7 +487,7 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="FeedAlreadyRegistered" xml:space="preserve">
-    <value>Η τροφοδοσία ήδη εγγραφεί για όλες τις κατάλληλες διασυνδέσεις.</value>
+    <value>Η τροφοδοσία έχει ήδη καταχωρηθεί για όλες τις κατάλληλες διασυνδέσεις.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="FeedManagement" xml:space="preserve">
@@ -495,11 +495,11 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="FeedNotRegistered" xml:space="preserve">
-    <value>Η τροφοδοσία δεν είχε καταχωρηθεί για τυχόν διασυνδέσεις.</value>
+    <value>Η τροφοδοσία δεν είχε καταχωρηθεί για καμία διασύνδεση.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="FeedRegistered" xml:space="preserve">
-    <value>Η τροφοδοσία καταχωρηθηκε με επιτυχία για τις ακόλουθες διεπαφές:</value>
+    <value>Η τροφοδοσία καταχωρήθηκε με επιτυχία για τις ακόλουθες διεπαφές:</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="FeedReplaced" xml:space="preserve">
@@ -507,19 +507,19 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="FeedReplacedAsk" xml:space="preserve">
-    <value>Η τροφοδοσία για '{0}' ({1}) έχει αντικατασταθεί από '{2}'. Θέλετε να χρησιμοποιήσετε τη νέα τροφοδοσία αντ 'αυτού;</value>
+    <value>Η τροφοδοσία για '{0}' ({1}) έχει αντικατασταθεί από '{2}'. Θέλετε να χρησιμοποιήσετε τη νέα τροφοδοσία αντ' αυτού;</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="FeedsCached" xml:space="preserve">
-    <value>Αποθηκευμένες τροφοδοσίας</value>
+    <value>Αποθηκευμένες τροφοδοσίες</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="FeedsRegistered" xml:space="preserve">
-    <value>Τροφοδοσίες καταχωριστηκαν για '{0}'</value>
+    <value>Καταχωρημένες τροφοδοσίες για '{0}'</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="FeedUnregistered" xml:space="preserve">
-    <value>Η τροφοδοσία αποκαταχωρηθηκε με επιτυχία για τις ακόλουθες διεπαφές:</value>
+    <value>Η τροφοδοσία αποκαταχωρήθηκε με επιτυχία για τις ακόλουθες διεπαφές:</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="FileCheckComplete" xml:space="preserve">
@@ -589,8 +589,8 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="MaterializeComplete" xml:space="preserve">
-    <value>Η υλοποίηση ολοκληρώθηκε.</value>
-    <comment>Automatically translated.</comment>
+    <value>Η αντιγραφή ολοκληρώθηκε.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="MissingArguments" xml:space="preserve">
     <value>Λείπουν ορίσματα.</value>
@@ -666,7 +666,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptimiseComplete" xml:space="preserve">
-    <value>Η βελτιστοποίηση ειναι πλήρης</value>
+    <value>Η βελτιστοποίηση ολοκληρώθηκε</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionAlgorithm" xml:space="preserve">
@@ -723,16 +723,16 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionDiscover" xml:space="preserve">
-    <value>Προσπαθήστε να εντοπίσετε υλοποιήσεις σε άλλους υπολογιστές του τοπικού δικτύου, αντί να τις ανακτήσετε από την αρχική τους πηγή.</value>
-    <comment>Automatically translated.</comment>
+    <value>Προσπάθεια εντοπισμού υλοποιήσεων σε άλλους υπολογιστές του τοπικού δικτύου, αντί για ανάκτησή τους από την αρχική τους πηγή.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionExportIncludeZeroInstall" xml:space="preserve">
-    <value>Συμπεριλάβετε το ίδιο το Zero Install στην εξαγωγή μαζί με την εφαρμογή.</value>
-    <comment>Automatically translated.</comment>
+    <value>Συμπερίληψη του ίδιου του Zero Install στην εξαγωγή μαζί με την εφαρμογή.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionExportNoImplementations" xml:space="preserve">
-    <value>Μην συμπεριλάβετε αρχεία υλοποίησης στην εξαγωγή. Εξαγάγετε μόνο τις ροές.</value>
-    <comment>Automatically translated.</comment>
+    <value>Χωρίς συμπερίληψη αρχείων υλοποίησης στην εξαγωγή. Εξαγωγή μόνο των τροφοδοσιών.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionForceSelfUpdate" xml:space="preserve">
     <value>Εκτέλεση της ενημέρωσης, ακόμη και αν η τρέχουσα εγκατεστημένη έκδοση είναι η ίδια ή νεότερη έκδοση.</value>
@@ -768,8 +768,8 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionLibrary" xml:space="preserve">
-    <value>Εγκαταστήστε το Zero Install ως βιβλιοθήκη για χρήση από άλλες εφαρμογές χωρίς δική του ενσωμάτωση στην επιφάνεια εργασίας.</value>
-    <comment>Automatically translated.</comment>
+    <value>Εγκατάσταση του Zero Install ως βιβλιοθήκης για χρήση από άλλες εφαρμογές χωρίς δική του ενσωμάτωση στην επιφάνεια εργασίας.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionLink" xml:space="preserve">
     <value>Δημιουργεί συνδέσμους προς τα στοιχεία στην προσωρινή μνήμη υλοποίησης αντί να τα αντιγράφει.
@@ -798,15 +798,15 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionNoDownload" xml:space="preserve">
-    <value>Μην κάνετε λήψη της εφαρμογής ακόμη. Θα μεταφορτωθεί αυτόματα κατά την πρώτη χρήση αντ 'αυτού.</value>
+    <value>Μην κάνετε λήψη της εφαρμογής ακόμη. Θα μεταφορτωθεί αυτόματα κατά την πρώτη χρήση αντ' αυτού.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionNoPackages" xml:space="preserve">
-    <value>Μην επιλέξετε κανένα εγγενές πακέτο (υλοποιήσεις που παρέχονται από τον διαχειριστή πακέτων του λειτουργικού συστήματος).</value>
-    <comment>Automatically translated.</comment>
+    <value>Χωρίς επιλογή εγγενών πακέτων (υλοποιήσεων που παρέχονται από τον διαχειριστή πακέτων του λειτουργικού συστήματος).</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionNotBefore" xml:space="preserve">
-    <value>Απαιτείται μια έκδοση του κύριου προγράμματος, οχι νωρίτερα απο {VERSION}. Π.χ., αν θέλετε να εκτελέσετε την έκδοση 2.0 ή νεότερη έκδοση, χρησιμοποιήστε  --not-before=2.0.</value>
+    <value>Απαιτείται μια έκδοση του κύριου προγράμματος, όχι νωρίτερα από {VERSION}. Π.χ., αν θέλετε να εκτελέσετε την έκδοση 2.0 ή νεότερη έκδοση, χρησιμοποιήστε --not-before=2.0.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionNoWait" xml:space="preserve">
@@ -827,11 +827,11 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionPortable" xml:space="preserve">
-    <value>Δημιουργήστε μια φορητή εγκατάσταση που μπορεί να μεταφερθεί (π.χ. σε ένα USB stick).</value>
-    <comment>Automatically translated.</comment>
+    <value>Δημιουργία φορητής εγκατάστασης που μπορεί να μεταφερθεί (π.χ. σε ένα USB stick).</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionRefresh" xml:space="preserve">
-    <value>Λήψη νέων αντίγραφων όλων των τροφοδοσίων που χρησιμοποιούνται.</value>
+    <value>Λήψη νέων αντιγράφων όλων των τροφοδοσιών που χρησιμοποιούνται.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionRestartCentral" xml:space="preserve">
@@ -855,8 +855,8 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionUnpin" xml:space="preserve">
-    <value>Απελευθερώνει εκδόσεις που είχαν προηγουμένως επισημανθεί ως προτιμώμενες.</value>
-    <comment>Automatically translated.</comment>
+    <value>Αναιρεί την επισήμανση εκδόσεων που είχαν προηγουμένως οριστεί ως προτιμώμενες.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionVerbose" xml:space="preserve">
     <value>Πιο αναλυτική έξοδος. Χρησιμοποιήστε το δύο φορές για ακόμα πιο αναλυτική έξοδο.</value>
@@ -909,7 +909,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="RemoveSelectedEntries" xml:space="preserve">
-    <value>Θέλετε να αφαιρέσετε τις {0} καταχωρήσεις από τη λίστα;</value>
+    <value>Θέλετε να αφαιρέσετε τις {0} επιλεγμένες καταχωρήσεις από τη λίστα;</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="RemovingApplications" xml:space="preserve">
@@ -921,7 +921,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="ReopenTerminal" xml:space="preserve">
-    <value>Μπορεί να χρειαστεί να κλείσετε και να ανοίξετε ξανά το τερματικό σας για να γίνει αυτό αποτελεσματικά.</value>
+    <value>Μπορεί να χρειαστεί να κλείσετε και να ανοίξετε ξανά το τερματικό σας για να τεθεί αυτό σε ισχύ.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="ResetList" xml:space="preserve">
@@ -1047,7 +1047,7 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="UseInstead" xml:space="preserve">
-    <value>Χρήση '{0}' αντ 'αυτού.</value>
+    <value>Χρήση '{0}' αντ' αυτού.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="UseSystemLanguage" xml:space="preserve">

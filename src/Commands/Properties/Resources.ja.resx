@@ -63,8 +63,8 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="AliasCreated" xml:space="preserve">
-    <value>「{1} 」というパスに対する「{0} 」というエイリアスが作成されました。</value>
-    <comment>Automatically translated.</comment>
+    <value>「{1}」に対する「{0}」という名前のエイリアスが作成されました。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="AliasNotFound" xml:space="preserve">
     <value>「{0} 」という名前のエイリアスは見つかりませんでした。</value>
@@ -121,10 +121,10 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="AskUpdateCapabilities" xml:space="preserve">
-    <value>これに合わせて、既存のデスクトップ統合機能を更新しますか？
-「はい」を選択すると、互換性がない可能性のある統合機能が削除されます。
-「いいえ」を選択すると、Zero Installは引き続き従来の機能を使用します。</value>
-    <comment>Automatically translated.</comment>
+    <value>これに合わせて、既存のデスクトップへの統合を更新しますか？
+「はい」を選択すると、互換性がない可能性のある統合は削除されます。
+「いいえ」を選択すると、Zero Installは引き続き以前の機能を使用します。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="CachedImplementations" xml:space="preserve">
     <value>キャッシュされた実装</value>
@@ -203,17 +203,17 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DeployedPortable" xml:space="preserve">
-    <value>Zero Installのポータブル版が「{0} 」に公開されました。
+    <value>Zero Installのポータブル版が「{0}」にデプロイされました。
 ディレクトリ内のZeroInstall.exeファイルを実行することで利用できます。</value>
-    <comment>Automatically translated.</comment>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DeployMissingTargetForPortable" xml:space="preserve">
     <value>「{0} 」オプションを使用する場合は、インストール先ディレクトリを明示的に指定する必要があります。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DeployTargetOutsideHome" xml:space="preserve">
-    <value>指定された保存先ディレクトリ（{0} ）は、ホームディレクトリの外側にあります。</value>
-    <comment>Automatically translated.</comment>
+    <value>指定されたデプロイ先ディレクトリ（{0}）は、ホームディレクトリの外側にあります。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DeprecatedOption" xml:space="preserve">
     <value>非推奨のオプションです。代わりに「{0} 」を使用してください。</value>
@@ -307,17 +307,17 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionMaintenanceDeploy" xml:space="preserve">
-    <value>Zero Installを指定されたTARGETディレクトリ、またはプログラムのデフォルトディレクトリに展開し、システムに統合します。</value>
-    <comment>Automatically translated.</comment>
+    <value>Zero Installを指定されたTARGETディレクトリ、またはプログラムのデフォルトディレクトリにデプロイし、システムに統合します。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionMaintenanceRemove" xml:space="preserve">
     <value>システムからZero Installの現在のインスタンスを削除します。</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="DescriptionMaterialize" xml:space="preserve">
-    <value>URIで指定されたプログラムとそのすべての依存関係を、Zero Installを使用せずにプログラムを起動するランチャースクリプトとともに、指定されたディレクトリにコピーします。
-同じディレクトリに対してこのコマンドを再度実行すると、その内容が更新されます。</value>
-    <comment>Automatically translated.</comment>
+    <value>URIで指定されたプログラムとそのすべての依存関係を、Zero Installを使用せずにプログラムを起動するランチャースクリプトとともに、DIRECTORYにコピーします。
+同じDIRECTORYに対してこのコマンドを再度実行すると、その内容が更新されます。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionRemoveAllApps" xml:space="preserve">
     <value>アプリケーションリストからすべてのアプリケーションを削除し、デスクトップ環境との統合設定をすべて解除します。Zero Install を削除する前に、このコマンドを使用してシステムをクリーンアップしてください。</value>
@@ -368,8 +368,8 @@
   </data>
   <data name="DescriptionStoreCopy" xml:space="preserve">
     <value>実装をキャッシュにコピーします。「0install store add」と似ていますが、ダイジェストはディレクトリ名から抽出されます。
-追加の引数を指定することで、キャッシュの保存先をカスタマイズできます。</value>
-    <comment>Automatically translated.</comment>
+追加の引数で、コピー先となるカスタムキャッシュの場所を指定できます。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionStoreExport" xml:space="preserve">
     <value>キャッシュされた実装をアーカイブ（ZIP、TARなど）としてエクスポートします。結果は、「0install store add」コマンドを使用して別のマシンにインポートできます。</value>
@@ -393,13 +393,13 @@
   </data>
   <data name="DescriptionStoreOptimise" xml:space="preserve">
     <value>同一のファイルをハードリンクで統合することで、ディスク容量を節約します。
-追加の引数を指定することで、キャッシュの保存場所をカスタマイズできます。</value>
-    <comment>Automatically translated.</comment>
+追加の引数で、カスタムキャッシュの保存場所を指定できます。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionStorePurge" xml:space="preserve">
     <value>キャッシュからすべての実装を削除します。Zero Install を削除する前に、システムをクリーンアップするにはこのコマンドを使用してください。実装が変更されないよう保護するために NTFS ACL が使用されているため、キャッシュディレクトリを手動で削除するのは困難な場合があります。
-追加の引数を指定することで、キャッシュの保存場所をカスタマイズできます。</value>
-    <comment>Automatically translated.</comment>
+追加の引数で、カスタムキャッシュの保存場所を指定できます。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionStoreRemove" xml:space="preserve">
     <value>キャッシュから実装を削除します。</value>
@@ -426,8 +426,8 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionTrustList" xml:space="preserve">
-    <value>フィードの署名に信頼される鍵を一覧表示します。指定されている場合は、特定のFINGERPRINTが信頼されるドメインのみを一覧表示します。</value>
-    <comment>Automatically translated.</comment>
+    <value>フィードの署名に信頼されるキーを一覧表示します。FINGERPRINTが指定されている場合は、そのキーが信頼されているドメインのみを一覧表示します。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DescriptionTrustRemove" xml:space="preserve">
     <value>特定のFINGERPRINTで署名されたフィードの信頼を停止します。DOMAINが指定されている場合は、そのDOMAINに対する信頼のみを停止します。</value>
@@ -589,8 +589,8 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="MaterializeComplete" xml:space="preserve">
-    <value>実装完了。</value>
-    <comment>Automatically translated.</comment>
+    <value>コピー完了。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="MissingArguments" xml:space="preserve">
     <value>引数が不足しています。</value>
@@ -629,17 +629,17 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="NoIntegrationDeployRequired" xml:space="preserve">
-    <value>デスクトップ統合機能を動作させるには、お使いのシステムにZero Installを導入する必要があります。</value>
-    <comment>Automatically translated.</comment>
+    <value>デスクトップへの統合を利用するには、お使いのシステムにZero Installをデプロイする必要があります。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="NoIntegrationFromPortable" xml:space="preserve">
-    <value>Zero Installはポータブルモードで実行されています。デスクトップへの統合を機能させるには、恒久的な場所に展開する必要があります。
-これを行うには、「{0} 」を使用します。これにより、ポータブル版とは完全に独立した環境が構築されます。</value>
-    <comment>Automatically translated.</comment>
+    <value>Zero Installはポータブルモードで実行されています。デスクトップへの統合を機能させるには、恒久的な場所にデプロイする必要があります。
+これを行うには、「{0}」を使用します。これにより、ポータブル版とは完全に独立した環境が構築されます。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="NoMachineWideIntegrationFromPerUser" xml:space="preserve">
-    <value>Zero Installはユーザー固有のディレクトリから実行されています。マシン全体のデスクトップ統合を機能させるには、すべてのユーザーがアクセス可能なディレクトリに展開する必要があります。</value>
-    <comment>Automatically translated.</comment>
+    <value>Zero Installはユーザー固有のディレクトリから実行されています。マシン全体のデスクトップへの統合を機能させるには、すべてのユーザーがアクセス可能なディレクトリにデプロイする必要があります。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="NoRunWithEmptyCommand" xml:space="preserve">
     <value>実装を実行する際、コマンドを空にしてはなりません。</value>
@@ -686,12 +686,12 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionBatch" xml:space="preserve">
-    <value>可能な場合はデフォルト値で自動的に質問に回答し、コンソール出力を簡略化する（表や進行状況バーは表示しない）。</value>
-    <comment>Automatically translated.</comment>
+    <value>可能な場合はデフォルト値で自動的に質問に回答し、コンソール出力を簡略化します（表や進行状況バーは表示しません）。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionBefore" xml:space="preserve">
-    <value>{VERSION} より前のバージョンのメインプログラムを必要とする。つまり、プログラムの古いバージョンの使用を強制する。</value>
-    <comment>Automatically translated.</comment>
+    <value>{VERSION}より前のバージョンのメインプログラムを要求します。つまり、プログラムの古いバージョンの使用を強制します。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionCatalogAddSkipVerify" xml:space="preserve">
     <value>リストに追加する前にカタログが有効かどうかを確認するためのダウンロードをスキップします。</value>
@@ -707,8 +707,8 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionConfigTab" xml:space="preserve">
-    <value>設定GUI内の特定のタブに切り替える。</value>
-    <comment>Automatically translated.</comment>
+    <value>設定GUI内の特定のタブに切り替えます。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionCpu" xml:space="preserve">
     <value>ソルバーに対し、特定の{CPU} をターゲットとするよう強制します。</value>
@@ -727,8 +727,8 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionExportIncludeZeroInstall" xml:space="preserve">
-    <value>アプリケーションとともに、Zero Install本体もエクスポートに含める。</value>
-    <comment>Automatically translated.</comment>
+    <value>アプリケーションとともに、Zero Install本体もエクスポートに含めます。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionExportNoImplementations" xml:space="preserve">
     <value>エクスポートに実装アーカイブを含めません。フィードのみをエクスポートします。</value>
@@ -768,8 +768,8 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionLibrary" xml:space="preserve">
-    <value>Zero Installをライブラリとして展開し、独自のデスクトップ統合機能を持たない他のアプリケーションから利用できるようにする。</value>
-    <comment>Automatically translated.</comment>
+    <value>独自のデスクトップへの統合を持たず、他のアプリケーションから利用するためのライブラリとしてZero Installをデプロイします。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionLink" xml:space="preserve">
     <value>コンポーネントをコピーする代わりに、実装キャッシュ内のコンポーネントへのリンクを作成します。
@@ -781,13 +781,13 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionMain" xml:space="preserve">
-    <value>デフォルトの代わりに、指定された実行ファイル `{MAIN} ` を実行します。ファイル名が「/」または「\」で始まる場合、そのパスは実装の最上位ディレクトリを基準とした相対パスとなります。それ以外の場合は、デフォルトのメインプログラムが含まれるディレクトリを基準とした相対パスとなります。
+    <value>デフォルトの代わりに、指定された実行ファイル{MAIN}を実行します。ファイル名が「/」または「\」で始まる場合、そのパスは実装の最上位ディレクトリを基準とした相対パスとなります。それ以外の場合は、デフォルトのメインプログラムが含まれるディレクトリを基準とした相対パスとなります。
 コマンドライン引数を含めてはいけません！ 空白文字はエスケープする必要はありません。</value>
-    <comment>Automatically translated.</comment>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionManifest" xml:space="preserve">
-    <value>マニフェスト自体を表示する（ファイルまたはディレクトリごとに1行ずつ）。</value>
-    <comment>Automatically translated.</comment>
+    <value>マニフェスト自体を表示します（ファイルまたはディレクトリごとに1行ずつ）。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionMaterializeClean" xml:space="preserve">
     <value>以前の実行で生成され、もはや不要になった実装を削除します。</value>
@@ -802,8 +802,8 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionNoPackages" xml:space="preserve">
-    <value>ネイティブパッケージ（オペレーティングシステムのパッケージマネージャーが提供する実装）は選択しないでください。</value>
-    <comment>Automatically translated.</comment>
+    <value>ネイティブパッケージ（オペレーティングシステムのパッケージマネージャーが提供する実装）を選択しません。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionNotBefore" xml:space="preserve">
     <value>{VERSION} 以降のバージョンのメイン・プログラムが必要。例えば、バージョン 2.0 以降を実行したい場合は、--not-before=2.0 を使用する。</value>
@@ -815,8 +815,8 @@
   </data>
   <data name="OptionOffline" xml:space="preserve">
     <value>デフォルト設定を上書きして、オフラインモードで実行します。
-オフラインモードでは、インターフェースが古くなっても更新されず、インジェクターが（前回の更新などで）すでに認識しているプログラムであっても、新しいバージョンはダウンロードされません。</value>
-    <comment>Automatically translated.</comment>
+オフラインモードでは、インターフェースが古くなっても更新されず、インジェクターが（前回の更新などで）新しいバージョンの存在をすでに認識していても、そのバージョンはダウンロードされません。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionOS" xml:space="preserve">
     <value>ソルバーに対し、オペレーティングシステム「{OS} 」をターゲットとするよう強制します。</value>
@@ -827,8 +827,8 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionPortable" xml:space="preserve">
-    <value>（USBメモリなど）持ち運び可能なポータブル版を作成する。</value>
-    <comment>Automatically translated.</comment>
+    <value>（USBメモリなどで）持ち運び可能なポータブル版を作成します。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionRefresh" xml:space="preserve">
     <value>使用中のすべてのフィードの最新版を取得します。</value>
@@ -863,8 +863,8 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="OptionVersion" xml:space="preserve">
-    <value>バージョン情報を表示する。</value>
-    <comment>Automatically translated.</comment>
+    <value>バージョン情報を表示します。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="OptionVersionRange" xml:space="preserve">
     <value>指定された{RANGE} の範囲内のメインプログラムのバージョンを必要とします。
@@ -889,16 +889,16 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="OptionXml" xml:space="preserve">
-    <value>コンソールに、機械可読なXML形式で出力を書き出す。</value>
-    <comment>Automatically translated.</comment>
+    <value>コンソールに、機械可読なXML形式で出力を書き出します。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="PortableMode" xml:space="preserve">
     <value>ポータブルモード</value>
     <comment>Automatically translated.</comment>
   </data>
   <data name="PropertiesFor" xml:space="preserve">
-    <value>プロパティ{0}</value>
-    <comment>Automatically translated.</comment>
+    <value>{0}のプロパティ</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="Remove" xml:space="preserve">
     <value>削除</value>
@@ -1055,8 +1055,8 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="Verify" xml:space="preserve">
-    <value>確認</value>
-    <comment>Automatically translated.</comment>
+    <value>検証</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="VerifyImplementation" xml:space="preserve">
     <value>実装の検証</value>

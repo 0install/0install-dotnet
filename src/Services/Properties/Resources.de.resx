@@ -87,7 +87,7 @@ Soll dieser Schlüssel Feeds von '{3}' signieren dürfen?
     <comment>Manually overriden.</comment>
   </data>
   <data name="DiagNoCommand" xml:space="preserve">
-    <value>Kein '{0}'-Befehl</value>
+    <value>Kein '{0}'-Command</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="DiagNoKnownImplementations" xml:space="preserve">
@@ -214,7 +214,7 @@ Neuer Zeitpunkt: {2}</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="TryingFeedMirror" xml:space="preserve">
-    <value>Der Download von {0} ist fehlgeschlagen. Es wird stattdessen versucht, den Feed vom Feed-Mirror herunterzuladen.</value>
+    <value>Der Download von {0} ist fehlgeschlagen. Es wird stattdessen versucht, die Datei vom Feed-Mirror herunterzuladen.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="UnableToCacheCatalog" xml:space="preserve">

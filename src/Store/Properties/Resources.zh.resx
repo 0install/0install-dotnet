@@ -226,9 +226,9 @@
     <comment>Automatically translated.</comment>
   </data>
   <data name="NonRootedPathInConfig" xml:space="preserve">
-    <value>路径“{0} ”不是绝对路径。相对路径仅在便携模式下允许使用。
-在配置文件“{1} ”中进行设置。</value>
-    <comment>Automatically translated.</comment>
+    <value>路径“{0}”不是绝对路径。相对路径仅在便携模式下允许使用。
+该路径在配置文件“{1}”中指定。</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="NoSelectedVersion" xml:space="preserve">
     <value>未选择版本</value>

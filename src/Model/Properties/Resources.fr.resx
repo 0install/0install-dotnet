@@ -119,8 +119,8 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="NoKnownDigestMethod" xml:space="preserve">
-    <value>Aucune méthode de hachage n'a été spécifiée.</value>
-    <comment>Automatically translated.</comment>
+    <value>Aucune méthode d'empreinte connue n'a été spécifiée.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="RelativePathUnresolvable" xml:space="preserve">
     <value>Le chemin relatif «{0} » n'a pas pu être résolu. Seuls les flux enregistrés sous forme de fichiers locaux peuvent contenir des chemins relatifs.</value>
@@ -139,8 +139,8 @@
     <comment>Manually overriden.</comment>
   </data>
   <data name="SelectionCandidateNoteCommand" xml:space="preserve">
-    <value>Ne prend pas en charge la commande «{0} ».</value>
-    <comment>Automatically translated.</comment>
+    <value>Ne fournit pas la commande « {0} ».</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="SelectionCandidateNoteIncompatibleArchitecture" xml:space="preserve">
     <value>Système d'exploitation ou processeur incompatible</value>

@@ -128,7 +128,7 @@
   </data>
   <data name="SyncCryptoKeyInvalid" xml:space="preserve">
     <value>De cryptosleutel die u hebt ingevoerd voor Synchronisatie is onjuist. Controleer uw synchronisatieopties.
-U kunt de cryptosleutel die op de server wordt gebruikt wijzigen door de wizard voor probleemoplossing uit te voeren (klik met de rechtermuisknop op de knop "Sync" om daar te komen) of door '0install sync --reset=server' uit te voeren.</value>
+U kunt de cryptosleutel die op de server wordt gebruikt wijzigen door de wizard voor probleemoplossing uit te voeren (klik met de rechtermuisknop op de knop "Synchroniseren" om daar te komen) of door '0install sync --reset=server' uit te voeren.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="SyncDownloading" xml:space="preserve">
@@ -137,7 +137,7 @@ U kunt de cryptosleutel die op de server wordt gebruikt wijzigen door de wizard 
   </data>
   <data name="SyncServerDataDamaged" xml:space="preserve">
     <value>De gegevens die momenteel zijn opgeslagen op de Sync-server zijn beschadigd.
-Je kunt de gegevens die op de server zijn opgeslagen vervangen door de wizard voor probleemoplossing uit te voeren (klik met de rechtermuisknop op de knop "Sync" om daar te komen) of door '0install sync --reset=server' uit te voeren.</value>
+U kunt de gegevens die op de server zijn opgeslagen vervangen door de wizard voor probleemoplossing uit te voeren (klik met de rechtermuisknop op de knop "Synchroniseren" om daar te komen) of door '0install sync --reset=server' uit te voeren.</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="SyncUploading" xml:space="preserve">

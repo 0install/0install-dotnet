@@ -79,8 +79,8 @@ Souhaitez-vous faire confiance à cette clé pour signer les flux de '{3}' ?
     <comment>Automatically translated.</comment>
   </data>
   <data name="DiagCpuMismatch" xml:space="preserve">
-    <value>Impossible d'utiliser {0} avec l'option « {1} » ({2})</value>
-    <comment>Automatically translated.</comment>
+    <value>Impossible d'utiliser {0} avec la sélection de {1} ({2})</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="DiagIncompatibleWithRestriction" xml:space="preserve">
     <value>Incompatible avec la restriction : {0}</value>
@@ -214,8 +214,8 @@ Nouvelle date : {2}</value>
     <comment>Manually overriden.</comment>
   </data>
   <data name="TryingFeedMirror" xml:space="preserve">
-    <value>Échec du téléchargement de {0}. Tentative de téléchargement à partir d'un miroir du flux à la place.</value>
-    <comment>Automatically translated.</comment>
+    <value>Échec du téléchargement de {0}. Tentative de téléchargement depuis le miroir de flux à la place.</value>
+    <comment>Manually overriden.</comment>
   </data>
   <data name="UnableToCacheCatalog" xml:space="preserve">
     <value>Impossible de mettre en cache le catalogue d'applications téléchargé.</value>
