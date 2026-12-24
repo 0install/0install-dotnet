@@ -276,6 +276,59 @@ public class BouncyCastleTest : OpenPgpTest, IDisposable
     }
 
     [Fact]
+    public void ForgedPrimaryKeyRevocationDoesNotAffectSubkeys()
+    {
+        PgpKeyPair primaryKey = GenerateKeyPair(), subkey = GenerateKeyPair();
+        var ring = GeneratePublicRing(primaryKey, subkey);
+        var generator = GetForgingGenerator(PgpSignature.KeyRevocation, claimedKeyID: primaryKey.KeyId);
+        ring = PgpPublicKeyRing.InsertPublicKey(ring, PgpPublicKey.AddCertification(
+            ring.GetPublicKey(), generator.GenerateCertification(primaryKey.PublicKey)));
+
+        var openPgp = new BouncyCastle(_homeDir);
+        ImportRing(openPgp, ring);
+
+        openPgp.Verify(_data, SignWith(subkey)).Single().Should().BeOfType<ValidSignature>();
+    }
+
+    [Theory, InlineData(PgpSignature.SubkeyRevocation), InlineData(PgpSignature.SubkeyBinding)]
+    public void ForgedSubkeySignatureIsIgnored(int signatureType)
+    {
+        PgpKeyPair primaryKey = GenerateKeyPair(), subkey = GenerateKeyPair();
+        var ring = GeneratePublicRing(primaryKey, subkey);
+        var generator = GetForgingGenerator(signatureType, claimedKeyID: primaryKey.KeyId);
+        ring = PgpPublicKeyRing.InsertPublicKey(ring, PgpPublicKey.AddCertification(
+            ring.GetPublicKey(subkey.KeyId), generator.GenerateCertification(primaryKey.PublicKey, subkey.PublicKey)));
+
+        var openPgp = new BouncyCastle(_homeDir);
+        ImportRing(openPgp, ring);
+
+        openPgp.Verify(_data, SignWith(subkey)).Single().Should().BeOfType<ValidSignature>();
+    }
+
+    [Fact]
+    public void SubkeyWithVersion3BindingIsRejected()
+    {
+        PgpKeyPair primaryKey = GenerateKeyPair(), subkey = GenerateKeyPair();
+        var ring = GeneratePublicRing(primaryKey, subkey);
+        var publicSubkey = ring.GetPublicKey(subkey.KeyId);
+        publicSubkey = PgpPublicKey.RemoveCertification(publicSubkey, publicSubkey.GetSignaturesOfType(PgpSignature.SubkeyBinding).Single());
+
+        var binding = GenerateVersion3Signature(PgpSignature.SubkeyBinding, primaryKey, primaryKey.PublicKey, publicSubkey);
+        binding.InitVerify(primaryKey.PublicKey);
+        binding.VerifyCertification(primaryKey.PublicKey, publicSubkey).Should().BeTrue(because: "otherwise this would not test what happens after verification");
+        ring = PgpPublicKeyRing.InsertPublicKey(ring, PgpPublicKey.AddCertification(publicSubkey, binding));
+
+        var openPgp = new BouncyCastle(_homeDir);
+        ImportRing(openPgp, ring);
+
+        openPgp.Verify(_data, SignWith(subkey)).Single().Should().Be(new ErrorSignature(subkey.KeyId));
+
+        using var deployDir = new TemporaryDirectory("0install-unit-test");
+        openPgp.DeployPublicKey(new ErrorSignature(primaryKey.KeyId), deployDir);
+        File.Exists(Path.Combine(deployDir, $"{primaryKey.KeyId:X16}.gpg")).Should().BeTrue();
+    }
+
+    [Fact]
     public void DeployPublicKeyUpdatesFilesOfRevokedSubkeys()
     {
         PgpKeyPair primaryKey = GenerateKeyPair(), subkey = GenerateKeyPair();
@@ -366,6 +419,21 @@ public class BouncyCastleTest : OpenPgpTest, IDisposable
         var generator = new PgpSignatureGenerator(PublicKeyAlgorithmTag.RsaGeneral, HashAlgorithmTag.Sha256);
         generator.InitSign(PgpSignature.KeyRevocation, revokeWith.PrivateKey);
         return PgpPublicKeyRing.InsertPublicKey(ring, PgpPublicKey.AddCertification(ring.GetPublicKey(), generator.GenerateCertification(ring.GetPublicKey())));
+    }
+
+    /// <summary>
+    /// Creates a generator for signatures that claim to be made by <paramref name="claimedKeyID"/> but are actually made by an unrelated key.
+    /// </summary>
+    private static PgpSignatureGenerator GetForgingGenerator(int signatureType, long claimedKeyID, long validSeconds = 0)
+    {
+        var generator = new PgpSignatureGenerator(PublicKeyAlgorithmTag.RsaGeneral, HashAlgorithmTag.Sha256);
+        generator.InitSign(signatureType, GenerateKeyPair().PrivateKey);
+        var subpackets = new PgpSignatureSubpacketGenerator();
+        subpackets.SetSignatureCreationTime(false, DateTime.UtcNow.AddMinutes(1)); // Newer than any genuine signature
+        subpackets.SetIssuerKeyID(false, claimedKeyID);
+        if (validSeconds != 0) subpackets.SetKeyExpirationTime(false, validSeconds);
+        generator.SetHashedSubpackets(subpackets.Generate());
+        return generator;
     }
 
     private static void ImportRing(IOpenPgp openPgp, PgpPublicKeyRing ring)

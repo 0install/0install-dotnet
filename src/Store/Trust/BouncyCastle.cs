@@ -158,11 +158,15 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
     private static bool IsValidSigningSubkey(PgpPublicKey primaryKey, PgpPublicKey subkey, DateTime time)
     {
         // A revoked or expired primary key invalidates all of its subkeys
-        if (primaryKey.HasRevocation()) return false;
+        if (primaryKey.GetSignaturesOfType(PgpSignature.KeyRevocation)
+                      .Any(x => IsSignedBy(x, primaryKey, () => x.VerifyCertification(primaryKey))))
+            return false;
         long primaryValidSeconds = primaryKey.GetValidSeconds();
         if (primaryValidSeconds != 0 && primaryKey.CreationTime.AddSeconds(primaryValidSeconds) < time) return false;
 
-        if (subkey.HasRevocation()) return false;
+        if (subkey.GetSignaturesOfType(PgpSignature.SubkeyRevocation)
+                  .Any(x => IsSignedBy(x, primaryKey, () => x.VerifyCertification(primaryKey, subkey))))
+            return false;
 
         if (GetSigningSubkeyBinding(primaryKey, subkey) is not {} binding) return false;
         long validSeconds = binding.GetHashedSubPackets().GetKeyExpirationTime();
@@ -181,23 +185,37 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
     private static PgpSignature? GetSigningSubkeyBinding(PgpPublicKey primaryKey, PgpPublicKey subkey)
     {
         var binding = subkey.GetSignaturesOfType(PgpSignature.SubkeyBinding)
-                            .Where(x => x.KeyId == primaryKey.KeyId)
                             .OrderByDescending(x => x.CreationTime)
-                            .FirstOrDefault();
-        if (binding == null) return null;
+                            .FirstOrDefault(x => IsSignedBy(x, primaryKey, () => x.VerifyCertification(primaryKey, subkey)));
+
+        // Version 3 signatures have no subpackets and therefore no key flags
+        return binding?.GetHashedSubPackets() is {} subpackets
+            && (subpackets.GetKeyFlags() & KeyFlags.SignData) != 0
+            && HasValidBackSignature(binding, primaryKey, subkey)
+            ? binding
+            : null;
+    }
+
+    /// <summary>
+    /// Determines whether a signature on a key was really made by <paramref name="signer"/>.
+    /// Needed because anybody can add arbitrary signatures to a public key before distributing it.
+    /// </summary>
+    /// <param name="signature">The signature to check.</param>
+    /// <param name="signer">The key that is supposed to have created the signature.</param>
+    /// <param name="verify">Verifies <paramref name="signature"/> against the signed data after it was initialized with <paramref name="signer"/>.</param>
+    private static bool IsSignedBy(PgpSignature signature, PgpPublicKey signer, Func<bool> verify)
+    {
+        if (signature.KeyId != signer.KeyId) return false;
 
         try
         {
-            binding.InitVerify(primaryKey);
-            return binding.VerifyCertification(primaryKey, subkey)
-                && (binding.GetHashedSubPackets().GetKeyFlags() & KeyFlags.SignData) != 0
-                && HasValidBackSignature(binding, primaryKey, subkey)
-                ? binding
-                : null;
+            signature.InitVerify(signer);
+            return verify();
         }
-        catch (PgpException)
+        catch (Exception ex) when (ex is PgpException or GeneralSecurityException or SecurityUtilityException)
         {
-            return null;
+            Log.Debug($"Unable to verify signature by {signer.KeyId:X16} on key", ex);
+            return false;
         }
     }
 
@@ -215,9 +233,9 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
 
         foreach (var backSig in EmbeddedSignatures(binding.GetHashedSubPackets()).Concat(EmbeddedSignatures(binding.GetUnhashedSubPackets())))
         {
-            if (backSig.SignatureType != PgpSignature.PrimaryKeyBinding || backSig.KeyId != subkey.KeyId) continue;
-            backSig.InitVerify(subkey);
-            if (backSig.VerifyCertification(primaryKey, subkey)) return true;
+            if (backSig.SignatureType == PgpSignature.PrimaryKeyBinding
+             && IsSignedBy(backSig, subkey, () => backSig.VerifyCertification(primaryKey, subkey)))
+                return true;
         }
         return false;
     }
