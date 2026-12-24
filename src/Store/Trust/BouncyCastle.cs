@@ -242,14 +242,45 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
     public void ImportKey(ArraySegment<byte> data)
     {
         var ring = ParseObject<PgpPublicKeyRing>(PgpUtilities.GetDecoderStream(data.ToStream()));
-        try
+        var bundle = PublicBundle;
+
+        if (bundle.GetKeyRings().FirstOrDefault(x => x.GetPublicKey().KeyId == ring.GetPublicKey().KeyId) is {} existingRing)
         {
-            PublicBundle = PgpPublicKeyRingBundle.AddPublicKeyRing(PublicBundle, ring);
+            // Add new subkeys, extended expiration times, revocations, etc. without losing any existing ones
+            try
+            {
+                ring = PgpPublicKeyRing.Join(existingRing, RemoveKnownVersion3Signatures(ring, existingRing));
+            }
+            catch (Exception ex) when (ex is ArgumentException or PgpException)
+            {
+                throw new InvalidDataException($"Unable to merge with existing key {existingRing.GetPublicKey().KeyId:X16}", ex);
+            }
+            if (ring.GetEncoded().SequenceEqual(existingRing.GetEncoded())) return;
+
+            bundle = PgpPublicKeyRingBundle.RemovePublicKeyRing(bundle, existingRing);
         }
-        catch (ArgumentException)
+
+        PublicBundle = PgpPublicKeyRingBundle.AddPublicKeyRing(bundle, ring);
+    }
+
+    /// <summary>
+    /// Removes version 3 signatures from <paramref name="ring"/> that are also present in <paramref name="existingRing"/>.
+    /// </summary>
+    /// <remarks><see cref="PgpPublicKeyRing.Join(PgpPublicKeyRing,PgpPublicKeyRing)"/> fails for version 3 signatures present in both rings, because it tries to merge their non-existent subpackets.</remarks>
+    private static PgpPublicKeyRing RemoveKnownVersion3Signatures(PgpPublicKeyRing ring, PgpPublicKeyRing existingRing)
+    {
+        foreach (var key in ring.GetPublicKeys().ToList())
         {
-            // Bundle already contains key
+            if (existingRing.GetPublicKey(key.KeyId) is not {} existingKey) continue;
+
+            var knownSignatures = key.GetSignatures()
+                                     .Where(x => x.Version < 4 && existingKey.GetSignatures().Any(y => PgpSignature.IsSignatureEncodingEqual(x, y)))
+                                     .ToList();
+            if (knownSignatures is []) continue;
+
+            ring = PgpPublicKeyRing.InsertPublicKey(ring, knownSignatures.Aggregate(key, PgpPublicKey.RemoveCertification));
         }
+        return ring;
     }
 
     /// <inheritdoc/>

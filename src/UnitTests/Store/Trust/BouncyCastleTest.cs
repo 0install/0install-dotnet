@@ -188,6 +188,63 @@ public class BouncyCastleTest : OpenPgpTest, IDisposable
     }
 
     [Fact]
+    public void ImportKeyAddsNewSubkeysToKnownKey()
+    {
+        PgpKeyPair primaryKey = GenerateKeyPair(), subkey = GenerateKeyPair();
+        var openPgp = new BouncyCastle(_homeDir);
+        ImportRing(openPgp, GeneratePublicRing(primaryKey));
+        ImportRing(openPgp, GeneratePublicRing(primaryKey, subkey));
+
+        var signature = SignWith(subkey);
+        openPgp.Verify(_data, signature).Single().Should().BeOfType<ValidSignature>()
+               .Which.KeyID.Should().Be(primaryKey.KeyId);
+        new BouncyCastle(_homeDir).Verify(_data, signature).Single().Should().BeOfType<ValidSignature>(because: "merged key should be persisted");
+
+        ImportRing(openPgp, GeneratePublicRing(primaryKey));
+        openPgp.Verify(_data, signature).Single().Should().BeOfType<ValidSignature>(because: "importing an outdated copy should not remove subkeys");
+    }
+
+    [Theory, InlineData(PgpSignature.SubkeyBinding), InlineData(PgpSignature.DefaultCertification), InlineData(PgpSignature.DirectKey)]
+    public void ImportKeyMergesKeyWithVersion3Signature(int signatureType)
+    {
+        PgpKeyPair primaryKey = GenerateKeyPair(), subkey = GenerateKeyPair();
+        var ring = GeneratePublicRing(primaryKey, subkey);
+        var publicKey = ring.GetPublicKey();
+        var version3Signature = GenerateVersion3Signature(signatureType, primaryKey, publicKey);
+        ring = PgpPublicKeyRing.InsertPublicKey(ring, signatureType switch
+        {
+            PgpSignature.SubkeyBinding => PgpPublicKey.AddCertification(ring.GetPublicKey(subkey.KeyId), version3Signature),
+            PgpSignature.DefaultCertification => PgpPublicKey.AddCertification(publicKey, publicKey.GetUserIds().Single(), version3Signature),
+            _ => PgpPublicKey.AddCertification(publicKey, version3Signature)
+        });
+
+        var openPgp = new BouncyCastle(_homeDir);
+        ImportRing(openPgp, ring);
+        ImportRing(openPgp, ring);
+        openPgp.Verify(_data, SignWith(subkey)).Single().Should().BeOfType<ValidSignature>();
+
+        ImportRing(openPgp, RevokePrimaryKey(ring, revokeWith: primaryKey));
+        openPgp.Verify(_data, SignWith(subkey)).Single().Should().Be(new ErrorSignature(subkey.KeyId), because: "the revocation should be merged");
+        ParseRing(openPgp.ExportKey(new ErrorSignature(primaryKey.KeyId))).GetPublicKeys()
+            .SelectMany(x => x.GetSignatures()).Count(x => x.Version == 3)
+            .Should().Be(1, because: "existing signatures should be neither lost nor duplicated");
+    }
+
+    [Fact]
+    public void ImportKeyAddsNewVersion3SignatureToKnownKey()
+    {
+        PgpKeyPair primaryKey = GenerateKeyPair(), subkey = GenerateKeyPair();
+        var ring = GeneratePublicRing(primaryKey, subkey);
+        var openPgp = new BouncyCastle(_homeDir);
+        ImportRing(openPgp, ring);
+
+        ImportRing(openPgp, PgpPublicKeyRing.InsertPublicKey(ring, PgpPublicKey.AddCertification(
+            ring.GetPublicKey(), GenerateVersion3Signature(PgpSignature.KeyRevocation, primaryKey, primaryKey.PublicKey))));
+
+        openPgp.Verify(_data, SignWith(subkey)).Single().Should().Be(new ErrorSignature(subkey.KeyId), because: "version 3 revocations should be merged");
+    }
+
+    [Fact]
     public void ExportKeyIgnoresForeignRingClaimingKey()
     {
         var primaryKey = GenerateKeyPair();
@@ -216,6 +273,25 @@ public class BouncyCastleTest : OpenPgpTest, IDisposable
         ImportRing(openPgp, GeneratePublicRing(primaryKey, subkey));
         openPgp.Verify(_data, SignWith(claimedKey)).Single().Should().BeOfType<ValidSignature>()
                .Which.KeyID.Should().Be(primaryKey.KeyId);
+    }
+
+    [Fact]
+    public void DeployPublicKeyUpdatesFilesOfRevokedSubkeys()
+    {
+        PgpKeyPair primaryKey = GenerateKeyPair(), subkey = GenerateKeyPair();
+        var ring = GeneratePublicRing(primaryKey, subkey);
+        var openPgp = new BouncyCastle(_homeDir);
+        ImportRing(openPgp, ring);
+        using var deployDir = new TemporaryDirectory("0install-unit-test");
+        openPgp.DeployPublicKey(new ErrorSignature(primaryKey.KeyId), deployDir);
+
+        ImportRing(openPgp, RevokePrimaryKey(ring, revokeWith: primaryKey));
+        openPgp.DeployPublicKey(new ErrorSignature(primaryKey.KeyId), deployDir);
+
+        using var verifyDir = new TemporaryDirectory("0install-unit-test");
+        var verifier = new BouncyCastle(verifyDir);
+        verifier.ImportKey(new(File.ReadAllBytes(Path.Combine(deployDir, $"{subkey.KeyId:X16}.gpg"))));
+        verifier.Verify(_data, SignWith(subkey)).Single().Should().Be(new ErrorSignature(subkey.KeyId), because: "clients download the file named after the subkey and need to learn about the revocation");
     }
 
     private static PgpKeyPair GenerateKeyPair()
@@ -268,6 +344,29 @@ public class BouncyCastleTest : OpenPgpTest, IDisposable
 
     private static PgpPublicKeyRing GeneratePublicRing(PgpKeyPair primaryKey, PgpKeyPair? signingSubkey = null, bool backSignature = true)
         => GetRingGenerator(primaryKey, signingSubkey, backSignature).GeneratePublicKeyRing();
+
+    /// <summary>
+    /// Creates a version 3 signature over one or more keys.
+    /// </summary>
+    private static PgpSignature GenerateVersion3Signature(int signatureType, PgpKeyPair signer, params PgpPublicKey[] signedKeys)
+    {
+        var generator = new PgpV3SignatureGenerator(PublicKeyAlgorithmTag.RsaGeneral, HashAlgorithmTag.Sha256);
+        generator.InitSign(signatureType, signer.PrivateKey);
+        foreach (var key in signedKeys)
+        {
+            byte[] body = key.PublicKeyPacket.GetEncodedContents();
+            generator.Update(0x99, (byte)(body.Length >> 8), (byte)body.Length);
+            generator.Update(body);
+        }
+        return generator.Generate();
+    }
+
+    private static PgpPublicKeyRing RevokePrimaryKey(PgpPublicKeyRing ring, PgpKeyPair revokeWith)
+    {
+        var generator = new PgpSignatureGenerator(PublicKeyAlgorithmTag.RsaGeneral, HashAlgorithmTag.Sha256);
+        generator.InitSign(PgpSignature.KeyRevocation, revokeWith.PrivateKey);
+        return PgpPublicKeyRing.InsertPublicKey(ring, PgpPublicKey.AddCertification(ring.GetPublicKey(), generator.GenerateCertification(ring.GetPublicKey())));
+    }
 
     private static void ImportRing(IOpenPgp openPgp, PgpPublicKeyRing ring)
         => openPgp.ImportKey(new(ring.GetEncoded()));
