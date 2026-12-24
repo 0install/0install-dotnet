@@ -36,7 +36,7 @@ partial class BouncyCastle
             }
             catch (IOException ex)
             {
-                Log.Warn(string.Format(Resources.ErrorLoadingKeyBundle, field), ex);
+                Log.Warn(string.Format(Resources.ErrorLoadingKeyBundle, _publicBundlePath), ex);
                 return new(Enumerable.Empty<PgpSecretKeyRing>());
             }
             #endregion
@@ -77,7 +77,7 @@ partial class BouncyCastle
             }
             catch (IOException ex)
             {
-                Log.Warn(string.Format(Resources.ErrorLoadingKeyBundle, field), ex);
+                Log.Warn(string.Format(Resources.ErrorLoadingKeyBundle, _secretBundlePath), ex);
                 return new(Enumerable.Empty<PgpSecretKeyRing>());
             }
             #endregion

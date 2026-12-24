@@ -84,7 +84,7 @@ public abstract class IntegrationCommand : CliCommand
         var feed = FeedManager[interfaceUri];
 
         if (feed.ReplacedBy?.Target != null
-         && Handler.Ask(string.Format(Resources.FeedReplacedAsk, feed.Name, feed.Uri, feed.ReplacedBy.Target), defaultAnswer: false, alternateMessage: Resources.FeedReplaced))
+         && Handler.Ask(string.Format(Resources.FeedReplacedAsk, feed.Name, feed.Uri, feed.ReplacedBy.Target), defaultAnswer: false, alternateMessage: string.Format(Resources.FeedReplaced, interfaceUri, feed.ReplacedBy.Target)))
         {
             interfaceUri = feed.ReplacedBy.Target;
             EnsureAllowed(interfaceUri);

@@ -28,7 +28,7 @@ public class TrustManager(TrustDB trustDB, Config config, IOpenPgp openPgp, IFee
     {
         if (uri == null) throw new ArgumentNullException(nameof(uri));
         if (data == null) throw new ArgumentNullException(nameof(data));
-        if (uri.IsFile) throw new UriFormatException(Resources.FeedUriLocal);
+        if (uri.IsFile) throw new UriFormatException(string.Format(Resources.FeedUriLocal, uri.ToStringRfc()));
 
         var domain = new Domain(uri.Host);
         var importedKeys = new HashSet<string>();
