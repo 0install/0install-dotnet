@@ -69,7 +69,7 @@ public class BouncyCastleTest : OpenPgpTest, IDisposable
 
         using var deployDir = new TemporaryDirectory("0install-unit-test");
         openPgp.DeployPublicKey(secretKey, deployDir);
-        File.Exists(Path.Combine(deployDir, $"{subkeyID:X16}.gpg")).Should().BeFalse(because: "the exported key should include the revocation");
+        File.ReadAllText(Path.Combine(deployDir, $"{subkeyID:X16}.gpg")).Should().Be(openPgp.ExportKey(secretKey), because: "clients need to be able to learn about the revocation");
     }
 
     [Fact]
