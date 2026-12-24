@@ -99,10 +99,11 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
     }
 
     /// <summary>
-    /// Returns the IDs of all signing subkeys in an ASCII-armored public key ring that are bound to the primary key and not revoked.
+    /// Returns the IDs of all signing subkeys in an ASCII-armored public key ring that are bound to the primary key.
     /// </summary>
     /// <remarks>
     /// Expired subkeys are included because they may have been used to sign feeds while they were still valid.
+    /// Revoked subkeys are included because clients need to be able to learn about the revocation.
     /// </remarks>
     /// <returns>The subkey IDs; empty if <paramref name="armoredKey"/> could not be parsed.</returns>
     internal static IEnumerable<long> GetSigningKeyIDs(string armoredKey)
@@ -112,7 +113,7 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
             var ring = ParseObject<PgpPublicKeyRing>(PgpUtilities.GetDecoderStream(new MemoryStream(Encoding.ASCII.GetBytes(armoredKey))));
             var primaryKey = ring.GetPublicKey();
             return ring.GetPublicKeys()
-                       .Where(x => !x.IsMasterKey && IsValidSigningSubkey(primaryKey, x))
+                       .Where(x => !x.IsMasterKey && GetSigningSubkeyBinding(primaryKey, x) != null)
                        .Select(x => x.KeyId)
                        .ToList();
         }
@@ -124,32 +125,29 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
     }
 
     /// <summary>
-    /// Determines whether <paramref name="subkey"/> is bound to <paramref name="primaryKey"/> for signing data and neither the subkey nor the primary key is revoked. Ignores expiration.
+    /// Returns the signature that binds <paramref name="subkey"/> to <paramref name="primaryKey"/> for signing data. Ignores revocation and expiration.
     /// </summary>
-    private static bool IsValidSigningSubkey(PgpPublicKey primaryKey, PgpPublicKey subkey)
+    /// <returns>The binding signature; <c>null</c> if the subkey is not validly bound for signing data.</returns>
+    private static PgpSignature? GetSigningSubkeyBinding(PgpPublicKey primaryKey, PgpPublicKey subkey)
     {
-        // A revoked primary key invalidates all of its subkeys
-        if (primaryKey.HasRevocation()) return false;
-
-        if (subkey.HasRevocation()) return false;
-
         var binding = subkey.GetSignaturesOfType(PgpSignature.SubkeyBinding)
                             .Where(x => x.KeyId == primaryKey.KeyId)
                             .OrderByDescending(x => x.CreationTime)
                             .FirstOrDefault();
-        if (binding == null) return false;
+        if (binding == null) return null;
 
         try
         {
             binding.InitVerify(primaryKey);
-            if (!binding.VerifyCertification(primaryKey, subkey)) return false;
+            return binding.VerifyCertification(primaryKey, subkey)
+                && (binding.GetHashedSubPackets().GetKeyFlags() & KeyFlags.SignData) != 0
+                ? binding
+                : null;
         }
         catch (PgpException)
         {
-            return false;
+            return null;
         }
-
-        return (binding.GetHashedSubPackets().GetKeyFlags() & KeyFlags.SignData) != 0;
     }
 
     /// <inheritdoc/>
