@@ -76,6 +76,19 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
     }
 
     /// <summary>
+    /// Returns the ring in the public keyring that a specific key belongs to.
+    /// </summary>
+    /// <remarks>Anybody can add somebody else's public key to their own ring, so rings that merely contain the key are only used as a last resort.</remarks>
+    /// <param name="keyID">The ID of a primary key or of a subkey.</param>
+    private PgpPublicKeyRing? FindPublicKeyRing(long keyID)
+    {
+        var rings = PublicBundle.GetKeyRings().Where(x => x.GetPublicKey(keyID) != null).ToList();
+        return rings.FirstOrDefault(x => x.GetPublicKey().KeyId == keyID)
+            ?? rings.FirstOrDefault(x => GetSigningSubkeyBinding(x.GetPublicKey(), x.GetPublicKey(keyID)) != null)
+            ?? rings.FirstOrDefault();
+    }
+
+    /// <summary>
     /// Returns the public key ring containing a specific key, combining data from the public and secret keyrings.
     /// </summary>
     /// <remarks>
@@ -86,9 +99,11 @@ public partial class BouncyCastle(string homeDir) : IOpenPgp
     /// <returns>The public key ring; <c>null</c> if the key was found in neither keyring.</returns>
     private PgpPublicKeyRing? GetPublicKeyRing(long keyID)
     {
-        var result = PublicBundle.GetPublicKeyRing(keyID);
+        var result = FindPublicKeyRing(keyID);
         if (SecretBundle.GetSecretKeyRing(keyID) is {} secretRing)
         {
+            if (result?.GetPublicKey().KeyId != secretRing.GetSecretKey().KeyId) result = null; // Ignore foreign rings
+
             foreach (var key in secretRing.GetPublicKeys())
             {
                 if (result == null) result = new PgpPublicKeyRing(key.GetEncoded()); // Primary key comes first
