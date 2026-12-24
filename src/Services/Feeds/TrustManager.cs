@@ -32,6 +32,10 @@ public class TrustManager(TrustDB trustDB, Config config, IOpenPgp openPgp, IFee
 
         var domain = new Domain(uri.Host);
         var importedKeys = new HashSet<string>();
+
+        void ImportKey(string id)
+            => openPgp.ImportKey(keyCallback?.Invoke(id) ?? DownloadKey(id, uri));
+
         lock (_lock)
         {
             KeyImported:
@@ -64,13 +68,35 @@ public class TrustManager(TrustDB trustDB, Config config, IOpenPgp openPgp, IFee
 
                 try
                 {
-                    openPgp.ImportKey(keyCallback?.Invoke(id) ?? DownloadKey(id, uri));
+                    ImportKey(id);
                 }
                 #region Error handling
                 catch (InvalidDataException ex)
                 {
                     // Wrap exception since only certain exception types are allowed
                     throw new SignatureException(ex.Message, ex);
+                }
+                #endregion
+                goto KeyImported;
+            }
+
+            // The local copy of a key may be outdated (e.g., expiration time extended or subkey added since).
+            // An updated key cannot fix bad signatures, since these indicate that the data was tampered with.
+            foreach (var signature in signatures.OfType<ErrorSignature>().Where(x => x is not BadSignature))
+            {
+                string id = signature.FormatKeyID();
+                if (!importedKeys.Add(id)) continue;
+
+                Log.Info($"Refreshing key for {id}");
+                try
+                {
+                    ImportKey(id);
+                }
+                #region Error handling
+                catch (Exception ex) when (ex is WebException or InvalidDataException)
+                {
+                    Log.Warn($"Failed to refresh key {id}", ex);
+                    continue;
                 }
                 #endregion
                 goto KeyImported;

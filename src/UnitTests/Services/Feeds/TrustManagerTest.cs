@@ -208,6 +208,55 @@ public class TrustManagerTest : TestWithMocks
         IsKeyTrusted().Should().BeTrue(because: "Key should be trusted");
     }
 
+    [Fact]
+    public void RefreshKeyOnErrorSignature()
+    {
+        _openPgpMock.SetupSequence(x => x.Verify(_feedBytes, _signatureBytes))
+                    .Returns([new ErrorSignature(OpenPgpUtilsTest.TestKeyID)])
+                    .Returns([OpenPgpUtilsTest.TestSignature]);
+        _openPgpMock.Setup(x => x.ImportKey(It.Is<ArraySegment<byte>>(segment => segment.SequenceEqual(_keyBytes))));
+        TrustKey();
+
+        using var server = new MicroServer($"{OpenPgpUtilsTest.TestKeyIDString}.gpg", KeyStream);
+        _trustManager.CheckTrust(_combinedBytes, new FeedUri($"{server.ServerUri}test.xml"))
+                     .Should().Be(OpenPgpUtilsTest.TestSignature, because: "the local copy of the key may be outdated");
+    }
+
+    [Fact]
+    public void RefreshKeyOnErrorSignatureUnsuccessful()
+    {
+        _openPgpMock.Setup(x => x.Verify(_feedBytes, _signatureBytes)).Returns([new ErrorSignature(OpenPgpUtilsTest.TestKeyID)]);
+        _openPgpMock.Setup(x => x.ImportKey(It.IsAny<ArraySegment<byte>>()));
+        TrustKey();
+
+        Assert.Throws<SignatureException>(() => _trustManager.CheckTrust(_combinedBytes, new("http://localhost/test.xml"), keyCallback: _ => new(_keyBytes)));
+        _openPgpMock.Verify(x => x.ImportKey(It.IsAny<ArraySegment<byte>>()), Times.Once);
+    }
+
+    [Fact]
+    public void RefreshKeyOnErrorSignatureOffline()
+    {
+        _config.NetworkUse = NetworkLevel.Offline;
+        _openPgpMock.Setup(x => x.Verify(_feedBytes, _signatureBytes)).Returns([new ErrorSignature(OpenPgpUtilsTest.TestKeyID)]);
+
+        Assert.Throws<SignatureException>(() => _trustManager.CheckTrust(_combinedBytes, new("http://localhost/test.xml")));
+    }
+
+    [Fact]
+    public void NoKeyRefreshOnBadSignature()
+    {
+        _openPgpMock.Setup(x => x.Verify(_feedBytes, _signatureBytes)).Returns([new BadSignature(OpenPgpUtilsTest.TestKeyID)]);
+        TrustKey();
+
+        bool keyRequested = false;
+        Assert.Throws<SignatureException>(() => _trustManager.CheckTrust(_combinedBytes, new("http://localhost/test.xml"), keyCallback: _ =>
+        {
+            keyRequested = true;
+            return null;
+        }));
+        keyRequested.Should().BeFalse(because: "an updated key cannot fix data that was tampered with");
+    }
+
     private void RegisterKey()
         => _openPgpMock.Setup(x => x.Verify(_feedBytes, _signatureBytes)).Returns([OpenPgpUtilsTest.TestSignature]);
 
