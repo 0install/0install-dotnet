@@ -88,6 +88,22 @@ public class BouncyCastleTest : OpenPgpTest, IDisposable
     }
 
     [Fact]
+    public void ExportKeyOmitsLocalSignatures()
+    {
+        PgpKeyPair primaryKey = GenerateKeyPair(), localSigner = GenerateKeyPair(), publicSigner = GenerateKeyPair();
+        var ring = GeneratePublicRing(primaryKey, GenerateKeyPair());
+        ring = CertifyUserID(ring, localSigner, exportable: false);
+        ring = CertifyUserID(ring, publicSigner, exportable: true);
+        var openPgp = new BouncyCastle(_homeDir);
+        ImportRing(openPgp, ring);
+
+        var exportedKey = ParseRing(openPgp.ExportKey(new ErrorSignature(primaryKey.KeyId))).GetPublicKey();
+
+        exportedKey.GetSignaturesForId(exportedKey.GetUserIds().Single()).Select(x => x.KeyId)
+                   .Should().BeEquivalentTo([primaryKey.KeyId, publicSigner.KeyId], because: "local signatures must not be published");
+    }
+
+    [Fact]
     public void DeployPublicKeyForSubkeys()
     {
         var (primaryKeyID, subkeyID) = GenerateKeyRing(KeyFlags.SignData);
@@ -128,6 +144,77 @@ public class BouncyCastleTest : OpenPgpTest, IDisposable
         File.Exists(Path.Combine(deployDir, $"{oldSubkeyID:X16}.gpg")).Should().BeTrue("files of rotated subkeys should be retained");
         File.Exists(Path.Combine(deployDir, $"{newSubkeyID:X16}.gpg")).Should().BeTrue();
     }
+
+    [Fact]
+    public void ExportKeyIgnoresForeignRingClaimingKey()
+    {
+        var primaryKey = GenerateKeyPair();
+        var ring = GeneratePublicRing(primaryKey);
+        var openPgp = new BouncyCastle(_homeDir);
+        ImportRing(openPgp, GeneratePublicRing(GenerateKeyPair(), primaryKey, backSignature: false));
+        ImportRing(openPgp, ring);
+
+        using var ownerDir = new TemporaryDirectory("0install-unit-test");
+        var ownerOnly = new BouncyCastle(ownerDir);
+        ImportRing(ownerOnly, ring);
+
+        var keyID = new ErrorSignature(primaryKey.KeyId);
+        openPgp.ExportKey(keyID).Should().Be(ownerOnly.ExportKey(keyID));
+    }
+
+    private static PgpKeyPair GenerateKeyPair()
+    {
+        var generator = new RsaKeyPairGenerator();
+        generator.Init(new RsaKeyGenerationParameters(BigInteger.ValueOf(0x10001), new SecureRandom(), 1024, 12));
+        return new(PublicKeyAlgorithmTag.RsaGeneral, generator.GenerateKeyPair(), DateTime.UtcNow.AddMinutes(-1));
+    }
+
+    private static PgpKeyRingGenerator GetRingGenerator(PgpKeyPair primaryKey, PgpKeyPair? signingSubkey = null, bool backSignature = true)
+    {
+        var primarySubpackets = new PgpSignatureSubpacketGenerator();
+        primarySubpackets.SetKeyFlags(false, KeyFlags.CertifyOther | KeyFlags.SignData);
+
+        var generator = new PgpKeyRingGenerator(
+            PgpSignature.PositiveCertification, primaryKey, "Test User <test@0install.de>",
+            SymmetricKeyAlgorithmTag.Aes256, "passphrase".ToCharArray(), true,
+            primarySubpackets.Generate(), null, new SecureRandom());
+        if (signingSubkey != null)
+        {
+            var subpackets = new PgpSignatureSubpacketGenerator();
+            subpackets.SetKeyFlags(false, KeyFlags.SignData);
+            if (backSignature) generator.AddSubKey(signingSubkey, subpackets.Generate(), null, HashAlgorithmTag.Sha256, HashAlgorithmTag.Sha256);
+            else generator.AddSubKey(signingSubkey, subpackets.Generate(), null, HashAlgorithmTag.Sha256);
+        }
+        return generator;
+    }
+
+    /// <summary>
+    /// Adds a certification of the primary key's user ID made by another key.
+    /// </summary>
+    /// <param name="ring">The ring containing the primary key to certify.</param>
+    /// <param name="signer">The key to create the certification with.</param>
+    /// <param name="exportable"><c>false</c> to create a local signature (like <c>gpg --lsign-key</c>).</param>
+    private static PgpPublicKeyRing CertifyUserID(PgpPublicKeyRing ring, PgpKeyPair signer, bool exportable)
+    {
+        var key = ring.GetPublicKey();
+        string userID = key.GetUserIds().Single();
+
+        var subpackets = new PgpSignatureSubpacketGenerator();
+        subpackets.SetExportable(true, exportable);
+        var generator = new PgpSignatureGenerator(PublicKeyAlgorithmTag.RsaGeneral, HashAlgorithmTag.Sha256);
+        generator.InitSign(PgpSignature.DefaultCertification, signer.PrivateKey);
+        generator.SetHashedSubpackets(subpackets.Generate());
+        return PgpPublicKeyRing.InsertPublicKey(ring, PgpPublicKey.AddCertification(key, userID, generator.GenerateCertification(userID, key)));
+    }
+
+    private static PgpPublicKeyRing ParseRing(string armoredKey)
+        => new(PgpUtilities.GetDecoderStream(Encoding.ASCII.GetBytes(armoredKey).ToStream()));
+
+    private static PgpPublicKeyRing GeneratePublicRing(PgpKeyPair primaryKey, PgpKeyPair? signingSubkey = null, bool backSignature = true)
+        => GetRingGenerator(primaryKey, signingSubkey, backSignature).GeneratePublicKeyRing();
+
+    private static void ImportRing(IOpenPgp openPgp, PgpPublicKeyRing ring)
+        => openPgp.ImportKey(new(ring.GetEncoded()));
 
     /// <summary>
     /// Generates a secret key ring with an RSA primary key and one RSA subkey and stores it in <see cref="_homeDir"/>.
