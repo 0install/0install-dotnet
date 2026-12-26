@@ -42,4 +42,26 @@ public class DotNetDllTest : CandidateTest
         Deploy(ReferenceAspNetCore.RelativePath!.Replace(".dll", ".runtimeconfig.json"));
         TestAnalyze(ReferenceAspNetCore);
     }
+
+    /// <summary>The configuration of an app that bundles the .NET Runtime.</summary>
+    internal const string SelfContainedRuntimeConfig = """
+        {
+          "runtimeOptions": {
+            "tfm": "net6.0",
+            "includedFrameworks": [
+              {
+                "name": "Microsoft.NETCore.App",
+                "version": "6.0.0"
+              }
+            ]
+          }
+        }
+        """;
+
+    [Fact]
+    public void SelfContained()
+    {
+        File.WriteAllText(Path.Combine(Directory.FullName, "dotnet.runtimeconfig.json"), SelfContainedRuntimeConfig);
+        new DotNetDll().Analyze(baseDirectory: Directory, file: Deploy(Reference)).Should().BeFalse();
+    }
 }

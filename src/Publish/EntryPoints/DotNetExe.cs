@@ -19,6 +19,10 @@ public partial class DotNetExe : WindowsExe
         try
         {
             var runtimeOptions = JsonStorage.LoadJson<RuntimeConfig>($"{file.FullName[..^4]}.runtimeconfig.json").RuntimeOptions;
+
+            // Self-contained apps bundle the runtime and are therefore treated as regular native executables
+            if (runtimeOptions?.IncludedFrameworks != null) return false;
+
             var frameworks = runtimeOptions?.Frameworks ?? [runtimeOptions?.Framework ?? new Framework(null, null)];
 
             RuntimeVersion = new(frameworks.FirstOrDefault(x => x.Name != null && x.Name.EndsWithOrdinal(".App"))?.Version ?? "1.0.0");
@@ -34,7 +38,7 @@ public partial class DotNetExe : WindowsExe
     }
 
     private record RuntimeConfig(RuntimeOptions? RuntimeOptions);
-    private record RuntimeOptions(Framework? Framework, List<Framework>? Frameworks);
+    private record RuntimeOptions(Framework? Framework, List<Framework>? Frameworks, List<Framework>? IncludedFrameworks);
     private record Framework(string? Name, string? Version);
 
     protected override bool Parse(PEHeader peHeader) => true;

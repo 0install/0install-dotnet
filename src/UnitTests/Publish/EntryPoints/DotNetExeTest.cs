@@ -69,4 +69,29 @@ public class DotNetExeTest : CandidateTest
         Deploy(ReferenceWindowsDesktop);
         TestAnalyze(ReferenceWindowsDesktop);
     }
+
+    [Theory]
+    [InlineData("dotnet", true)]
+    [InlineData("dotnet-windowsdesktop", false)]
+    public void SelfContained(string name, bool needsTerminal)
+    {
+        Deploy($"{name}.exe");
+        Deploy($"{name}.dll");
+        File.WriteAllText(Path.Combine(Directory.FullName, $"{name}.runtimeconfig.json"), DotNetDllTest.SelfContainedRuntimeConfig);
+
+        var detect = new DetectCandidates(Directory.FullName);
+        detect.Run(TestContext.Current.CancellationToken);
+
+        var candidate = detect.Candidates.Should().ContainSingle().Which;
+        candidate.Should().Be(new WindowsExe
+        {
+            RelativePath = $"{name}.exe",
+            Name = name,
+            Summary = "a Hello World application",
+            Version = new("1.2.3.0"),
+            Architecture = new(OS.Windows, Cpu.X64),
+            NeedsTerminal = needsTerminal
+        });
+        candidate.CreateCommand().Should().Be(new Command {Name = name, Path = $"{name}.exe"});
+    }
 }
