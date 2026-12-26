@@ -1,7 +1,6 @@
 // Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
-using System.Text.RegularExpressions;
 using ZeroInstall.DesktopIntegration;
 using ZeroInstall.Model.Selection;
 using ZeroInstall.Store.Implementations;
@@ -36,7 +35,7 @@ public class UpdateApps : IntegrationCommand
         if (_clean && ImplementationStore.NeedsAdminToRemove() && !ZeroInstallInstance.IsLibraryMode)
             throw new NotAdminException();
 
-        var apps = GetApps();
+        var (apps, skippedApps) = GetApps();
         if (apps is [var app]) Handler.FeedUri = app.InterfaceUri;
 
         var implementations = SolveAll(apps);
@@ -46,18 +45,22 @@ public class UpdateApps : IntegrationCommand
         if (_clean)
         {
             Handler.CancellationToken.ThrowIfCancellationRequested();
-            CleanImplementations(implementations);
+            CleanImplementations([..implementations, ..GetCachedImplementations(skippedApps)]);
         }
 
         return ExitCode.OK;
     }
 
-    private List<Requirements> GetApps()
-        => AppList.LoadSafe(MachineWide)
-                  .Entries
-                  .Where(entry => entry.AutoUpdate && (entry.Hostname == null || Regex.IsMatch(Environment.MachineName, entry.Hostname)))
-                  .Select(entry => entry.Requirements ?? entry.InterfaceUri)
-                  .ToList();
+    /// <summary>
+    /// Gets the apps to update and the apps to skip, because they have auto-update turned off or are restricted to other machines.
+    /// </summary>
+    private (List<Requirements> apps, List<Requirements> skippedApps) GetApps()
+    {
+        var entries = AppList.LoadSafe(MachineWide).Entries.ToLookup(
+            entry => entry.AutoUpdate && entry.IsForCurrentMachine(),
+            entry => entry.EffectiveRequirements);
+        return (entries[true].ToList(), entries[false].ToList());
+    }
 
     private ICollection<ImplementationSelection> SolveAll(IEnumerable<Requirements> apps)
     {
@@ -87,6 +90,19 @@ public class UpdateApps : IntegrationCommand
             Implementations = {uncachedImplementations}
         }, FeedManager);
         FetchAll(SelectionsManager.GetImplementations(uncachedImplementations));
+    }
+
+    /// <summary>
+    /// Gets the cached implementations used by <paramref name="apps"/> without downloading anything. Ignores apps that are not fully cached.
+    /// </summary>
+    private IEnumerable<ImplementationSelection> GetCachedImplementations(IEnumerable<Requirements> apps)
+    {
+        FeedManager.Refresh = false; // Refreshing would download feeds even when offline
+        SelectionCandidateProvider.Clear(); // Pick up newly downloaded implementations
+
+        return apps.Select(TrySolveOffline)
+                   .WhereNotNull()
+                   .SelectMany(selections => selections.Implementations);
     }
 
     private void CleanImplementations(IEnumerable<ImplementationSelection> implementations)

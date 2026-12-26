@@ -83,7 +83,7 @@ public sealed partial class AppEntry : XmlUnknown, IMergeable<AppEntry>, IClonea
     /// <summary>
     /// Determines whether <see cref="Hostname"/> allows this entry to be applied on the current machine.
     /// </summary>
-    internal bool IsForCurrentMachine()
+    public bool IsForCurrentMachine()
         => Hostname == null || Regex.IsMatch(Environment.MachineName, Hostname);
 
     /// <inheritdoc/>
