@@ -14,6 +14,11 @@ namespace ZeroInstall.Archives.Extractors;
 /// </summary>
 public class ZipExtractor(ITaskHandler handler) : ArchiveExtractor(handler)
 {
+    /// <summary>
+    /// Handles file names without the ZIP Unicode flag. Many tools (e.g., Info-ZIP on Linux) write UTF-8 without setting this flag.
+    /// </summary>
+    private static readonly StringCodec _stringCodec = StringCodec.FromEncoding(new Utf8OrLegacyEncoding(StringCodec.Default.LegacyEncoding));
+
     /// <inheritdoc/>
     public override void Extract(IBuilder builder, Stream stream, string? subDir = null)
     {
@@ -21,7 +26,7 @@ public class ZipExtractor(ITaskHandler handler) : ArchiveExtractor(handler)
 
         try
         {
-            ExtractFiles(new ZipInputStream(stream) { IsStreamOwner = false }, subDir, builder);
+            ExtractFiles(new ZipInputStream(stream, _stringCodec) { IsStreamOwner = false }, subDir, builder);
         }
         #region Error handling
         catch (Exception ex) when (ex is SharpZipBaseException or InvalidDataException or ArgumentOutOfRangeException or IndexOutOfRangeException)
@@ -33,7 +38,7 @@ public class ZipExtractor(ITaskHandler handler) : ArchiveExtractor(handler)
 
         try
         {
-            ApplyCentral(new ZipFile(stream, leaveOpen: true), subDir, builder);
+            ApplyCentral(new ZipFile(stream, leaveOpen: true, _stringCodec), subDir, builder);
         }
         catch (Exception ex)
         {

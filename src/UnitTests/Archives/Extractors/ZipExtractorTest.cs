@@ -1,6 +1,7 @@
 // Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
+using System.Text;
 using ICSharpCode.SharpZipLib.Zip;
 using NanoByte.Common.Streams;
 using ZeroInstall.Store.Manifests;
@@ -86,6 +87,42 @@ public class ZipExtractorTest : ArchiveExtractorTestBase
         manifest[""]["executable"].Should().BeOfType<ManifestExecutableFile>();
         manifest[""]["symlink"].Should().Be(Symlink("executable"));
         manifest[dir].Should().HaveCount(4000);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)] // Info-ZIP on Linux uses UTF-8 without setting the flag
+    public void ExtractUtf8Names(bool unicodeFlag)
+    {
+        const string name = "\u00fc\u4e2d.sh";
+        var manifest = ExtractZip(BuildZip(name, Encoding.UTF8, unicodeFlag));
+        manifest[""].Should().ContainSingle()
+                    .Which.Should().Match<KeyValuePair<string, ManifestElement>>(x => x.Key == name && x.Value is ManifestExecutableFile);
+    }
+
+    [Fact]
+    public void ExtractNonUtf8Names()
+    {
+        var encoding = Encoding.GetEncoding("iso-8859-1");
+        var manifest = ExtractZip(BuildZip("\u00fc.sh", encoding, unicodeFlag: false));
+        manifest[""].Keys.Should().Equal(Encoding.Default.GetString(encoding.GetBytes("\u00fc.sh")));
+    }
+
+    private static Stream BuildZip(string name, Encoding encoding, bool unicodeFlag)
+    {
+        var stream = new MemoryStream();
+        using (var zipStream = new ZipOutputStream(stream, StringCodec.FromEncoding(encoding)) {IsStreamOwner = false})
+        {
+            zipStream.PutNextEntry(new(name)
+            {
+                Size = 0,
+                IsUnicodeText = unicodeFlag,
+                HostSystem = (int)HostSystemID.Unix,
+                ExternalFileAttributes = ZipExtractor.DefaultAttributes | ZipExtractor.ExecuteAttributes
+            });
+        }
+        stream.Position = 0;
+        return stream;
     }
 
     private static Manifest ExtractZip(Stream stream)
