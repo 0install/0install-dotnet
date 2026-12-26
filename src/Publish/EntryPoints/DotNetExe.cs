@@ -63,7 +63,7 @@ public partial class DotNetExe : WindowsExe
                 Path = $"{RelativePath![..^4]}.dll",
                 Runner = new()
                 {
-                    InterfaceUri = new(NeedsAspNetCore ? "https://apps.0install.net/dotnet/apsnetcore-runtime.xml" : "https://apps.0install.net/dotnet/runtime.xml"),
+                    InterfaceUri = new(NeedsAspNetCore ? "https://apps.0install.net/dotnet/aspnetcore-runtime.xml" : "https://apps.0install.net/dotnet/runtime.xml"),
                     Versions = GetRuntimeVersionRange()
                 }
             }
