@@ -21,14 +21,14 @@ public class SatSolver(ISelectionCandidateProvider candidateProvider) : ISolver
         return new SolverRun(requirements, candidateProvider).Solve();
     }
 
-    /// <summary>Discriminated key for SAT variables: an implementation candidate or a CPU group sentinel.</summary>
+    /// <summary>Discriminated key for SAT variables: an implementation candidate, a command of an implementation candidate or a CPU group sentinel.</summary>
     private closed record NodeKey;
     private sealed record ImplNode(SelectionCandidate Candidate) : NodeKey;
+    private sealed record CommandNode(SelectionCandidate Candidate, string CommandName) : NodeKey;
     private sealed record CpuGroupNode(CpuGroup Group) : NodeKey;
 
     private sealed class RoleData
     {
-        public required FeedUri InterfaceUri { get; init; }
         public required Requirements BaselineRequirements { get; init; }
         public required IReadOnlyList<SelectionCandidate> Candidates { get; init; }
         public AtMostOneConstraint<NodeKey>? AtMostOne { get; set; }
@@ -79,20 +79,16 @@ public class SatSolver(ISelectionCandidateProvider candidateProvider) : ISolver
             }
             _problem.AddClause(rootMatching.Select(LitFor));
 
-            // Queue command-level encoding for the root requirement: each matching root candidate may contribute the requested command's deps/runner/restricts/bindings.
+            // The requested command must be active on the selected root candidate.
             if (!string.IsNullOrEmpty(rootDemand.Requirements.Command))
-            {
-                foreach (var candidate in rootMatching)
-                    EnqueueCommand(candidate, rootDemand.Requirements.Command);
-            }
+                _problem.AddClause(rootMatching.Select(x => CommandLitFor(x, rootDemand.Requirements.Command)));
 
-            // Drain both queues. Either may add work to the other (encoding deps visits new roles; command encoding for runners/bindings queues new commands).
+            // Drain both queues. Either may add work to the other (encoding deps visits new roles; encoding runners/bindings queues new commands).
             while (_encodingQueue.Count > 0 || _commandQueue.Count > 0)
             {
                 while (_encodingQueue.Count > 0)
                 {
-                    var iface = _encodingQueue.Dequeue();
-                    var role = _roles[iface];
+                    var role = _roles[_encodingQueue.Dequeue()];
                     foreach (var candidate in role.Candidates)
                         EncodeCandidateImplLevel(candidate, role.BaselineRequirements);
                 }
@@ -108,12 +104,33 @@ public class SatSolver(ISelectionCandidateProvider candidateProvider) : ISolver
                 _problem.AtMostOne(_cpuGroups.Select(g => Literal.Of<NodeKey>(new CpuGroupNode(g))));
         }
 
-        private void EnqueueCommand(SelectionCandidate candidate, string? commandName)
+        /// <summary>
+        /// Returns the literal indicating that a specific command of a candidate is active. Queues the command for encoding on first use.
+        /// </summary>
+        private Literal<NodeKey> CommandLitFor(SelectionCandidate candidate, string commandName)
         {
-            if (string.IsNullOrEmpty(commandName)) return;
-            var key = (candidate, commandName);
-            if (_encodedCommands.Add(key))
+            var literal = Literal.Of<NodeKey>(new CommandNode(candidate, commandName));
+            if (_encodedCommands.Add((candidate, commandName)))
+            {
+                _problem.AddVariable(new CommandNode(candidate, commandName));
+                _problem.Implies(literal, LitFor(candidate));
                 _commandQueue.Enqueue((candidate, commandName));
+            }
+            return literal;
+        }
+
+        /// <summary>
+        /// Ensures that if <paramref name="parent"/> is active and one of the <paramref name="candidates"/> is selected, then the command is active on that candidate.
+        /// </summary>
+        private void EncodeCommandUse(Literal<NodeKey> parent, IEnumerable<SelectionCandidate> candidates, string commandName)
+        {
+            foreach (var candidate in candidates)
+            {
+                if (candidate.Implementation.ContainsCommand(commandName))
+                    _problem.AddClause(parent.Negate(), LitFor(candidate).Negate(), CommandLitFor(candidate, commandName));
+                else
+                    _problem.AddClause(parent.Negate(), LitFor(candidate).Negate());
+            }
         }
 
         private RoleData VisitRole(Requirements reqs)
@@ -128,7 +145,6 @@ public class SatSolver(ISelectionCandidateProvider candidateProvider) : ISolver
 
             var role = new RoleData
             {
-                InterfaceUri = reqs.InterfaceUri,
                 BaselineRequirements = baseline,
                 Candidates = candidates
             };
@@ -168,24 +184,24 @@ public class SatSolver(ISelectionCandidateProvider candidateProvider) : ISolver
             foreach (var restriction in impl.Restrictions.Where(x => x.IsApplicable(roleReqs)))
                 EncodeRestriction(candidateLit, restriction);
             foreach (var binding in impl.Bindings.OfType<ExecutableInBinding>())
-                EncodeSelfBinding(candidateLit, roleReqs.InterfaceUri, binding);
+                EncodeSelfBinding(candidateLit, candidate, binding);
         }
 
         private void EncodeCandidateCommand(SelectionCandidate candidate, string commandName)
         {
-            if (!candidate.Implementation.ContainsCommand(commandName)) return;
             if (candidate.Implementation[commandName] is not {} command) return;
 
-            var candidateLit = LitFor(candidate);
-            var roleReqs = _candidateRole.TryGetValue(candidate, out var role) ? role.BaselineRequirements : _rootRequirements;
+            // Only apply the requirements of the command if it is actually used, rather than whenever the candidate is selected.
+            var commandLit = CommandLitFor(candidate, commandName);
+            var roleReqs = _candidateRole[candidate].BaselineRequirements;
 
-            if (command.Runner != null) EncodeRunner(candidateLit, command.Runner);
+            if (command.Runner != null) EncodeRunner(commandLit, command.Runner);
             foreach (var dependency in command.Dependencies.Where(x => x.IsApplicable(roleReqs)))
-                EncodeDependency(candidateLit, dependency);
+                EncodeDependency(commandLit, dependency);
             foreach (var restriction in command.Restrictions.Where(x => x.IsApplicable(roleReqs)))
-                EncodeRestriction(candidateLit, restriction);
+                EncodeRestriction(commandLit, restriction);
             foreach (var binding in command.Bindings.OfType<ExecutableInBinding>())
-                EncodeSelfBinding(candidateLit, role?.InterfaceUri ?? _rootRequirements.InterfaceUri, binding);
+                EncodeSelfBinding(commandLit, candidate, binding);
         }
 
         private void EncodeDependency(Literal<NodeKey> parent, Dependency dependency)
@@ -207,15 +223,12 @@ public class SatSolver(ISelectionCandidateProvider candidateProvider) : ISolver
             // ExecutableInBindings on the dependency require specific commands on the chosen dependency candidate.
             foreach (var binding in dependency.Bindings.OfType<ExecutableInBinding>())
             {
-                if (dependency.Importance != Importance.Essential) continue; // recommended-dependency command bindings not encoded; over-permissive but safe
-
                 string bindingCommand = binding.Command ?? Command.NameRun;
-                var matchingCommands = matching.Where(c => c.Implementation.ContainsCommand(bindingCommand)).ToList();
-                _problem.AddClause([parent.Negate(), ..matchingCommands.Select(LitFor)]);
+                if (dependency.Importance == Importance.Essential)
+                    _problem.AddClause([parent.Negate(), ..matching.Where(c => c.Implementation.ContainsCommand(bindingCommand)).Select(c => CommandLitFor(c, bindingCommand))]);
 
-                // The chosen dependency candidate's binding command is now active: queue it for command-level encoding.
-                foreach (var command in matchingCommands)
-                    EnqueueCommand(command, bindingCommand);
+                // A recommended dependency may be left unselected, but a candidate without the bound command must never be selected for it.
+                EncodeCommandUse(parent, matching, bindingCommand);
             }
         }
 
@@ -244,32 +257,14 @@ public class SatSolver(ISelectionCandidateProvider candidateProvider) : ISolver
             var role = VisitRole(runnerReqs);
             var matching = role.Candidates.Where(c => MatchesRequirements(c, runnerReqs)).ToList();
 
-            _problem.AddClause([parent.Negate(), ..matching.Select(LitFor)]);
+            _problem.AddClause([parent.Negate(), ..matching.Select(c => CommandLitFor(c, runnerCommand))]);
 
             foreach (var violator in role.Candidates.Except(matching))
                 _problem.AddClause(parent.Negate(), LitFor(violator).Negate());
-
-            // The chosen runner candidate's command is now active: queue it for command-level encoding so the runner's own deps/runner/bindings get encoded.
-            foreach (var candidate in matching)
-                EnqueueCommand(candidate, runnerCommand);
         }
 
-        private void EncodeSelfBinding(Literal<NodeKey> parent, FeedUri iface, ExecutableInBinding binding)
-        {
-            string commandName = binding.Command ?? Command.NameRun;
-
-            var role = VisitRole(Require(iface, command: ""));
-            var matching = role.Candidates.Where(c => c.Implementation.ContainsCommand(commandName)).ToList();
-
-            _problem.AddClause([parent.Negate(), ..matching.Select(LitFor)]);
-
-            foreach (var violator in role.Candidates.Except(matching))
-                _problem.AddClause(parent.Negate(), LitFor(violator).Negate());
-
-            // The bound command is now active on the chosen candidate: queue it for command-level encoding.
-            foreach (var candidate in matching)
-                EnqueueCommand(candidate, commandName);
-        }
+        private void EncodeSelfBinding(Literal<NodeKey> parent, SelectionCandidate candidate, ExecutableInBinding binding)
+            => EncodeCommandUse(parent, [candidate], binding.Command ?? Command.NameRun);
 
         // Walks the frontier between decided and undecided roles in the dependency tree from the root, then returns the best-undecided candidate of the most-constrained role (fewest remaining candidates). This matches the "best version for elements further up the dependency chain" heuristic from BacktrackingSolver / OCaml: a role that constrains another (e.g. via a version range on a transitive dep) ends up with fewer remaining candidates, so it gets picked first — locking in its best version before downstream choices over-constrain it.
         private Literal<NodeKey>? Decide()
@@ -316,7 +311,7 @@ public class SatSolver(ISelectionCandidateProvider candidateProvider) : ISolver
             foreach (var dependency in selected.Implementation.Dependencies.Where(x => x.IsApplicable(role.BaselineRequirements)))
                 CollectFrontier(dependency.InterfaceUri, seen, ref bestRole, ref bestCount);
 
-            foreach (var command in selected.Implementation.Commands)
+            foreach (var command in selected.Implementation.Commands.Where(x => _problem.GetValue(Literal.Of<NodeKey>(new CommandNode(selected, x.Name))) == true))
             {
                 if (command.Runner != null)
                     CollectFrontier(command.Runner.InterfaceUri, seen, ref bestRole, ref bestCount);

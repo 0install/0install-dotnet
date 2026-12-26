@@ -1,4 +1,4 @@
-// Copyright Bastian Eicher et al.
+﻿// Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
 using NanoByte.Common.Streams;
@@ -91,6 +91,61 @@ public abstract class SolverTest : TestWithRedirect
         });
     }
 
+    [Theory]
+    [InlineData(Importance.Essential)]
+    [InlineData(Importance.Recommended)]
+    public void DependenciesOfUnusedCommandIgnored(Importance importance)
+    {
+        FeedUri appUri = new("http://example.com/app.xml"), libUri = new("http://example.com/lib.xml"), otherUri = new("http://example.com/other.xml");
+        Dependency Unsatisfiable() => new() {InterfaceUri = otherUri, Versions = new("99.0..")};
+
+        var actual = Solve(
+            feeds:
+            [
+                new Feed
+                {
+                    Uri = appUri,
+                    Name = "app",
+                    Elements =
+                    {
+                        new Implementation
+                        {
+                            Version = new("2.0"),
+                            ID = "app2",
+                            Commands = {new() {Name = Command.NameRun, Path = "app"}},
+                            Dependencies =
+                            {
+                                Unsatisfiable(),
+                                new() {InterfaceUri = libUri, Importance = importance, Bindings = {new ExecutableInVar {Name = "TOOL", Command = "tool"}}}
+                            }
+                        },
+                        new Implementation
+                        {
+                            Version = new("1.0"),
+                            ID = "app1",
+                            Commands = {new() {Name = Command.NameRun, Path = "app"}},
+                            Dependencies = {new() {InterfaceUri = libUri}}
+                        }
+                    }
+                },
+                new Feed
+                {
+                    Uri = libUri,
+                    Name = "lib",
+                    Elements = {new Implementation {Version = new("1.0"), ID = "lib1", Commands = {new() {Name = "tool", Path = "tool", Dependencies = {Unsatisfiable()}}}}}
+                },
+                new Feed
+                {
+                    Uri = otherUri,
+                    Name = "other",
+                    Elements = {new Implementation {Version = new("1.0"), ID = "other1"}}
+                }
+            ],
+            requirements: new Requirements(appUri, Command.NameRun));
+
+        actual.Implementations.Select(x => x.ID).Should().BeEquivalentTo("app1", "lib1");
+    }
+
     [Fact]
     public void ExtraRestrictions()
     {
@@ -131,7 +186,7 @@ public abstract class SolverTest : TestWithRedirect
         });
     }
 
-    private Selections Solve(IEnumerable<Feed> feeds, Requirements requirements)
+    protected Selections Solve(IEnumerable<Feed> feeds, Requirements requirements)
     {
         var feedLookup = feeds.ToDictionary(
             keySelector: feed => feed.Uri,
