@@ -51,6 +51,24 @@ public class FeedBuilderTest : IDisposable
     }
 
     [Fact]
+    public void GenerateCommandsInSubdirectory()
+    {
+        string subDir = Path.Combine(_implementationDir, "sub", "dir");
+        Directory.CreateDirectory(subDir);
+        FileUtils.Touch(Path.Combine(subDir, "java.jar"));
+        FileUtils.Touch(Path.Combine(subDir, "python.py"));
+
+        _builder.ImplementationDirectory = _implementationDir;
+        _builder.DetectCandidates(new SilentTaskHandler());
+        _builder.GenerateCommands();
+        _builder.Commands.Select(x => x.Path).Should().BeEquivalentTo("sub/dir/java.jar", "sub/dir/python.py");
+
+        var jar = _builder.Candidates.OfType<JavaJar>().Single();
+        jar.ExternalDependencies = true;
+        jar.CreateCommand().Bindings.Should().Equal(new EnvironmentBinding {Name = "CLASSPATH", Insert = "sub/dir/java.jar"});
+    }
+
+    [Fact]
     public void Build()
     {
         GenerateDigest();

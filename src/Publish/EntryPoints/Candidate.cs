@@ -26,7 +26,7 @@ public abstract partial class Candidate
     internal virtual bool Analyze(DirectoryInfo baseDirectory, FileInfo file)
     {
         BaseDirectory = baseDirectory ?? throw new ArgumentNullException(nameof(baseDirectory));
-        RelativePath = (file ?? throw new ArgumentNullException(nameof(file))).RelativeTo(BaseDirectory);
+        RelativePath = Paths.ToUnix((file ?? throw new ArgumentNullException(nameof(file))).RelativeTo(BaseDirectory));
         return true;
     }
 
@@ -53,6 +53,7 @@ public abstract partial class Candidate
     /// <summary>
     /// The path of this entry point relative to <see cref="BaseDirectory"/>.
     /// </summary>
+    /// <remarks>Always uses Unix-style directory separators, as required by the feed format.</remarks>
     [Browsable(false)]
     public string? RelativePath { get; internal set; }
 
