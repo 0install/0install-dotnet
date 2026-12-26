@@ -76,14 +76,12 @@ public class TarBuilder(Stream stream) : IArchiveBuilder
         if (target == null) throw new ArgumentNullException(nameof(target));
         #endregion
 
-        var data = Paths.ToUnix(target).ToStream();
         _tarStream.PutNextEntry(new(new TarHeader
         {
             Name = Paths.ToUnix(path),
             TypeFlag = TarHeader.LF_SYMLINK,
-            Size = data.Length
+            LinkName = Paths.ToUnix(target)
         }));
-        data.WriteTo(_tarStream);
         _tarStream.CloseEntry();
     }
 

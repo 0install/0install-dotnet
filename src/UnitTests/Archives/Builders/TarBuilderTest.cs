@@ -47,6 +47,8 @@ public class TarBuilderTest : ArchiveBuilderTestBase
         var symlink = archive.GetNextEntry();
         symlink.Name.Should().Be("symlink");
         symlink.TarHeader.TypeFlag.Should().Be(TarHeader.LF_SYMLINK);
+        symlink.TarHeader.LinkName.Should().Be("normal");
+        symlink.Size.Should().Be(0);
 
         var hardlink = archive.GetNextEntry();
         hardlink.Name.Should().Be("hardlink");
