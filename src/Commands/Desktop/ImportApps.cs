@@ -28,6 +28,9 @@ public class ImportApps : IntegrationCommand
     {
         var importList = XmlStorage.LoadXml<AppList>(AdditionalArgs[0]);
 
+        if (importList.Entries.Any(x => x.AccessPoints != null))
+            EnsureIsDeployed();
+
         using var integrationManager = new IntegrationManager(Config, Handler, MachineWide);
         foreach (var importEntry in importList.Entries)
         {
