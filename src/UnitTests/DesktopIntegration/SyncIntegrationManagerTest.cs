@@ -3,6 +3,7 @@
 
 using NanoByte.Common.Net;
 using ZeroInstall.DesktopIntegration.AccessPoints;
+using ZeroInstall.Model.Capabilities;
 using ZeroInstall.Store.Configuration;
 
 namespace ZeroInstall.DesktopIntegration;
@@ -200,6 +201,105 @@ public sealed class SyncIntegrationManagerTest : TestWithRedirect
         apLocalNotApplied.Set.Should().BeTrue(because: "Outdated access point should be removed");
         apRemoteApplied.Set.Should().BeTrue(because: "New access point should be applied");
         apRemoteNotApplied.Set.Should().BeFalse(because: "New access point should not be not-applied");
+    }
+
+    [Fact]
+    public void ConflictChangesNothing()
+    {
+        using var ap1NotApplied = new TemporaryFlagFile("ap1-not-applied");
+        using var ap2Applied = new TemporaryFlagFile("ap2-applied");
+        using var ap2NotApplied = new TemporaryFlagFile("ap2-not-applied");
+        using var ap3Applied = new TemporaryFlagFile("ap3-applied");
+        using var ap3NotApplied = new TemporaryFlagFile("ap3-not-applied");
+        using var ap4Applied = new TemporaryFlagFile("ap4-applied");
+
+        static AppEntry CreateAppEntry(FeedUri uri, int year, MockAccessPoint accessPoint) => new()
+        {
+            InterfaceUri = uri,
+            Name = "Test",
+            Timestamp = new DateTime(year, 1, 1, 0, 0, 0, DateTimeKind.Utc),
+            CapabilityLists = {new CapabilityList {Entries = {new Model.Capabilities.FileType {ID = accessPoint.Capability}}}},
+            AccessPoints = new() {Entries = {accessPoint}}
+        };
+
+        var appListLocal = new AppList
+        {
+            Entries =
+            {
+                CreateAppEntry(FeedTest.Test1Uri, 2000, new() {ID = "id1", UnapplyFlagPath = ap1NotApplied}),
+                CreateAppEntry(FeedTest.Test2Uri, 2000, new() {ID = "id2", UnapplyFlagPath = ap2NotApplied})
+            }
+        };
+        var appListServer = new AppList
+        {
+            Entries =
+            {
+                CreateAppEntry(FeedTest.Test3Uri, 2001, new() {ID = "id3", ApplyFlagPath = ap3Applied, UnapplyFlagPath = ap3NotApplied}),
+                CreateAppEntry(FeedTest.Test2Uri, 2001, new() {ID = "id1", ApplyFlagPath = ap2Applied, UnapplyFlagPath = ap2NotApplied}), // Conflicts with test1
+                CreateAppEntry(new("http://example.com/test4.xml"), 2001, new() {ID = "id4", ApplyFlagPath = ap4Applied})
+            }
+        };
+
+        Assert.Throws<ConflictException>(() => TestSync(SyncResetMode.None, appListLocal, null, appListServer));
+
+        XmlStorage.LoadXml<AppList>(AppList.GetDefaultPath()).Should().Be(appListLocal);
+        ap1NotApplied.Set.Should().BeFalse(because: "Existing access point should not be removed");
+        ap2NotApplied.Set.Should().BeFalse(because: "Neither the existing nor the conflicting access point should be removed");
+        ap2Applied.Set.Should().BeFalse(because: "Conflicting access point should not be applied");
+        ap3Applied.Set.Should().BeFalse(because: "Conflict should be detected before applying anything");
+        ap3NotApplied.Set.Should().BeFalse(because: "Access point was never applied");
+        ap4Applied.Set.Should().BeFalse(because: "Conflict should be detected before applying anything");
+    }
+
+    [Fact]
+    public void FailureUndoesOnlyWhatWasApplied()
+    {
+        using var ap1NotApplied = new TemporaryFlagFile("ap1-not-applied");
+        using var ap2NotApplied = new TemporaryFlagFile("ap2-not-applied");
+        using var ap3NotApplied = new TemporaryFlagFile("ap3-not-applied");
+        using var ap4NotApplied = new TemporaryFlagFile("ap4-not-applied");
+        using var tempDir = new TemporaryDirectory("0install-test-dir");
+
+        var appListServer = new AppList
+        {
+            Entries =
+            {
+                new()
+                {
+                    InterfaceUri = FeedTest.Test1Uri,
+                    Name = "Test",
+                    AccessPoints = new() {Entries = {new MockAccessPoint {UnapplyFlagPath = ap1NotApplied}}}
+                },
+                new()
+                {
+                    InterfaceUri = FeedTest.Test2Uri,
+                    Name = "Test",
+                    AccessPoints = new()
+                    {
+                        Entries =
+                        {
+                            new MockAccessPoint {UnapplyFlagPath = ap2NotApplied},
+                            new MockAccessPoint {ApplyFlagPath = Path.Combine(tempDir, "missing", "flag")}, // Fails
+                            new MockAccessPoint {UnapplyFlagPath = ap3NotApplied}
+                        }
+                    }
+                },
+                new()
+                {
+                    InterfaceUri = FeedTest.Test3Uri,
+                    Name = "Test",
+                    AccessPoints = new() {Entries = {new MockAccessPoint {UnapplyFlagPath = ap4NotApplied}}}
+                }
+            }
+        };
+
+        Assert.ThrowsAny<IOException>(() => TestSync(SyncResetMode.None, new AppList(), null, appListServer));
+
+        XmlStorage.LoadXml<AppList>(AppList.GetDefaultPath()).Entries.Should().BeEmpty();
+        ap1NotApplied.Set.Should().BeTrue(because: "App was added before the failure");
+        ap2NotApplied.Set.Should().BeTrue(because: "Access point was applied before the failure");
+        ap3NotApplied.Set.Should().BeFalse(because: "Access point was never applied");
+        ap4NotApplied.Set.Should().BeFalse(because: "App was never added");
     }
 
     /// <summary>

@@ -267,9 +267,35 @@ public class SyncIntegrationManager : IntegrationManager
                 added: toAdd, removed: toRemove);
         }
 
+        CheckForConflicts(toAdd, toRemove);
+
         void AddAppHelper(AppEntry prototype) => AddAppInternal(prototype, _feedRetriever);
 
+        void UndoAddAppHelper(AppEntry prototype)
+        {
+            // An app that could not be added is not listed and its access points may belong to other apps
+            if (AppList.Entries.Contains(prototype)) RemoveAppInternal(prototype);
+        }
+
         Handler.RunTask(ForEachTask.Create(Resources.ApplyingChanges, toRemove, RemoveAppInternal, AddAppHelper));
-        Handler.RunTask(ForEachTask.Create(Resources.ApplyingChanges, toAdd, AddAppHelper, RemoveAppInternal));
+        Handler.RunTask(ForEachTask.Create(Resources.ApplyingChanges, toAdd, AddAppHelper, UndoAddAppHelper));
+    }
+
+    /// <summary>
+    /// Checks whether changes to the <see cref="AppList"/> would cause conflicts, without actually performing them yet.
+    /// </summary>
+    /// <param name="toAdd">The entries that will be added to the <see cref="AppList"/>.</param>
+    /// <param name="toRemove">The entries that will be removed from the <see cref="AppList"/> first.</param>
+    /// <exception cref="KeyNotFoundException">An <see cref="AccessPoint"/> reference to a <see cref="Capability"/> is invalid.</exception>
+    /// <exception cref="ConflictException">One or more of the <see cref="AccessPoint"/>s in <paramref name="toAdd"/> would cause a conflict.</exception>
+    private void CheckForConflicts(IEnumerable<AppEntry> toAdd, ICollection<AppEntry> toRemove)
+    {
+        var newAppList = new AppList {Entries = {AppList.Entries.Where(x => !toRemove.Contains(x))}};
+        foreach (var appEntry in toAdd)
+        {
+            if (appEntry.AccessPoints != null && IsForCurrentMachine(appEntry))
+                newAppList.CheckForConflicts(appEntry.AccessPoints.Entries, appEntry);
+            newAppList.Entries.Add(appEntry);
+        }
     }
 }

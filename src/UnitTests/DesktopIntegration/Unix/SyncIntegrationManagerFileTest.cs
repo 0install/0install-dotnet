@@ -52,4 +52,25 @@ public class SyncIntegrationManagerFileTest() : TestWithHome(macOS: false)
         File.Exists(HomeFile("updated")).Should().BeTrue(because: "Desktop environment should be told about newly applied access points");
         File.ReadAllLines(HomeFile("updated")).Should().Equal(applicationsDir);
     }
+
+    [Fact]
+    public void ConflictKeepsAliasOfExistingApp()
+    {
+        using (var integrationManager = ExceptionUtils.Retry<UnauthorizedAccessException, IntegrationManager>( // Other processes might be competing for IntegrationManager mutex
+            () => new(new Config(), new SilentTaskHandler())))
+        {
+            var appEntry = integrationManager.AddApp(new FeedTarget(FeedTest.Test1Uri, _feed));
+            integrationManager.AddAccessPoints(appEntry, _feed, [new AccessPoints.AppAlias {Name = "my-alias"}]);
+        }
+        string aliasPath = HomeFile(".local/bin/my-alias"), alias = File.ReadAllText(aliasPath);
+
+        Assert.Throws<ConflictException>(() => Sync(new()
+        {
+            Entries = {new() {InterfaceUri = FeedTest.Test2Uri, Name = "Test", AccessPoints = new() {Entries = {new AccessPoints.AppAlias {Name = "my-alias"}}}}}
+        }));
+
+        File.Exists(aliasPath).Should().BeTrue(because: "Alias belongs to app that was already there before the sync");
+        File.ReadAllText(aliasPath).Should().Be(alias);
+        XmlStorage.LoadXml<AppList>(AppList.GetDefaultPath()).Entries.Select(x => x.InterfaceUri).Should().Equal(FeedTest.Test1Uri);
+    }
 }
