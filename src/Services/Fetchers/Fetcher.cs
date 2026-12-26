@@ -43,7 +43,13 @@ public class Fetcher(Config config, IImplementationStore store, ITaskHandler han
         try
         {
             while (!mutex.WaitOne(100, exitContext: false)) // NOTE: Might be blocked more than once
-                handler.RunTask(new WaitTask(Resources.WaitingForDownload, mutex) {Tag = tag});
+            {
+                handler.RunTask(new ActionTask(Resources.WaitingForDownload, cancellationToken =>
+                {
+                    mutex.WaitOne(cancellationToken);
+                    mutex.ReleaseMutex(); // Do not keep ownership, because the task may run on a different thread
+                }) {Tag = tag});
+            }
         }
         #region Error handling
         catch (AbandonedMutexException)
