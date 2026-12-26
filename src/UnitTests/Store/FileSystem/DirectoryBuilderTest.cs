@@ -234,6 +234,47 @@ public class DirectoryBuilderTest : IDisposable
     }
 
     [Fact]
+    public void AddHardLinkOverwritesFile()
+    {
+        _builder.AddFile("file", DataStream, modifiedTime: 1337, executable: true);
+        _builder.AddFile("file2", "dummy".ToStream(), modifiedTime: 42);
+        _builder.AddHardlink("file2", "file");
+
+        Verify([
+            new TestFile("file") { Contents = Data, LastWrite = 1337, IsExecutable = true },
+            new TestFile("file2") { Contents = Data, LastWrite = 1337, IsExecutable = true }
+        ]);
+    }
+
+    [Fact]
+    public void AddHardLinkOverwritesSymlink()
+    {
+        _builder.AddFile("file", DataStream, modifiedTime: 1337);
+        _builder.AddSymlink("file2", "file");
+        _builder.AddHardlink("file2", "file");
+
+        Verify([
+            new TestFile("file") { Contents = Data, LastWrite = 1337 },
+            new TestFile("file2") { Contents = Data, LastWrite = 1337 }
+        ]);
+        ImplFileUtils.IsSymlink(Path.Combine(_tempDir, "file2"), out _).Should().BeFalse();
+    }
+
+    [Fact]
+    public void AddHardLinkKeepsSameFile()
+    {
+        _builder.AddFile("file", DataStream, modifiedTime: 1337);
+        _builder.AddHardlink("file", "file");
+        _builder.AddHardlink("file2", "file");
+        _builder.AddHardlink("file2", "file");
+
+        Verify([
+            new TestFile("file") { Contents = Data, LastWrite = 1337 },
+            new TestFile("file2") { Contents = Data, LastWrite = 1337 }
+        ]);
+    }
+
+    [Fact]
     public void AddHardLinkMissing()
     {
         _builder.Invoking(x => x.AddHardlink("file2", "file"))
@@ -454,6 +495,33 @@ public class DirectoryBuilderTest : IDisposable
 
         _builder.TryAddExternalHardlink("dest-file", new FileInfo(sourceFile))
                 .Should().BeFalse();
+    }
+
+    [Fact]
+    public void TryAddExternalHardlink_OverwritesFile()
+    {
+        string sourceFile = Path.Combine(_tempDir, "source-file");
+        File.WriteAllText(sourceFile, Data);
+        _builder.AddFile("dest-file", "dummy".ToStream(), modifiedTime: 42);
+
+        _builder.TryAddExternalHardlink("dest-file", new FileInfo(sourceFile))
+                .Should().BeTrue();
+        FileUtils.AreHardlinked(sourceFile, Path.Combine(_tempDir, "dest-file"))
+                 .Should().BeTrue();
+        File.ReadAllText(Path.Combine(_tempDir, "dest-file")).Should().Be(Data);
+    }
+
+    [Fact]
+    public void TryAddExternalHardlink_KeepsSameFile()
+    {
+        _builder.AddFile("file", DataStream, modifiedTime: 1337);
+
+        _builder.TryAddExternalHardlink("file", new FileInfo(Path.Combine(_tempDir, "file")))
+                .Should().BeTrue();
+
+        Verify([
+            new TestFile("file") { Contents = Data, LastWrite = 1337 }
+        ]);
     }
 
     [Fact]

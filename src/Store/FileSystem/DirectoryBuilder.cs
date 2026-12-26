@@ -126,7 +126,7 @@ public class DirectoryBuilder(string path, IBuilder? innerBuilder = null) : Mars
         // Do not trust the caller to provide the correct value for 'executable'
         executable = ImplFileUtils.IsExecutable(targetAbsolute);
 
-        FileUtils.CreateHardlink(sourceAbsolute, targetAbsolute);
+        CreateHardlink(sourceAbsolute, targetAbsolute);
         _listingCache.Added(sourceAbsolute, Path);
         if (executable) ImplFileUtils.SetExecutable(targetAbsolute);
 
@@ -146,7 +146,7 @@ public class DirectoryBuilder(string path, IBuilder? innerBuilder = null) : Mars
 
         try
         {
-            FileUtils.CreateHardlink(sourceAbsolute, target.FullName);
+            CreateHardlink(sourceAbsolute, target.FullName);
         }
         catch (Exception ex) when (ex is NotSupportedException or IOException or UnauthorizedAccessException)
         {
@@ -163,6 +163,25 @@ public class DirectoryBuilder(string path, IBuilder? innerBuilder = null) : Mars
         }
 
         return true;
+    }
+
+    /// <summary>
+    /// Creates a hardlink, replacing any preexisting file or link.
+    /// </summary>
+    /// <param name="sourcePath">The full path of the hardlink to create.</param>
+    /// <param name="targetPath">The full path of the existing regular file to point to.</param>
+    private static void CreateHardlink(string sourcePath, string targetPath)
+    {
+        if (TryGetAttributes(sourcePath) is {} attributes)
+        {
+            // Do not delete the only copy if both paths refer to the same file
+            if (!attributes.HasFlag(FileAttributes.ReparsePoint) && !attributes.HasFlag(FileAttributes.Directory)
+             && FileUtils.AreHardlinked(sourcePath, targetPath)) return;
+
+            ImplFileUtils.DeleteFileOrLink(sourcePath);
+        }
+
+        FileUtils.CreateHardlink(sourcePath, targetPath);
     }
 
     /// <inheritdoc/>
