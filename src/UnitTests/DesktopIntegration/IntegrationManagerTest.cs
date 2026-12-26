@@ -218,6 +218,36 @@ public sealed class IntegrationManagerTest : TestWithRedirect
     }
 
     [Fact]
+    public void UpdateAppForOtherMachine()
+    {
+        using var applyFlag = new TemporaryFlagFile("0install-test-flag");
+        using var unapplyFlag = new TemporaryFlagFile("0install-test-flag");
+        var compatible = new MockAccessPoint {ID = "id1", Capability = "my_ext1", ApplyFlagPath = applyFlag, UnapplyFlagPath = unapplyFlag};
+        var incompatible = new MockAccessPoint {ID = "id2", Capability = "my_ext2", ApplyFlagPath = applyFlag, UnapplyFlagPath = unapplyFlag};
+        var otherOS = Architecture.CurrentSystem.OS == OS.Windows ? OS.Linux : OS.Windows;
+
+        Feed CreateFeed(string name, params string[] capabilityIDs) => new()
+        {
+            Name = name,
+            CapabilityLists = {new CapabilityList {OS = otherOS, Entries = {capabilityIDs.Select(x => new Model.Capabilities.FileType {ID = x})}}}
+        };
+
+        var appEntry = _integrationManager.AddApp(new FeedTarget(FeedTest.Test1Uri, CreateFeed("Test 1", "my_ext1", "my_ext2")));
+        appEntry.Hostname = "^no-such-host$";
+        appEntry.AccessPoints = new() {Entries = {new CapabilityRegistration(), compatible, incompatible, new AppAlias {Name = "my-alias"}}};
+
+        var updatedFeed = CreateFeed("Test 2", "my_ext1");
+        _integrationManager.UpdateApp(appEntry, updatedFeed);
+
+        appEntry.Name.Should().Be("Test 2");
+        appEntry.CapabilityLists.Should().Equal(updatedFeed.CapabilityLists);
+        appEntry.AccessPoints.Entries.Should().Equal([new CapabilityRegistration(), compatible, new AppAlias {Name = "my-alias"}],
+            because: "Only access points that have become incompatible should be dropped");
+        applyFlag.Set.Should().BeFalse(because: "Access points should not be applied on this machine");
+        unapplyFlag.Set.Should().BeFalse(because: "Access points were never applied on this machine");
+    }
+
+    [Fact]
     public void Repair()
     {
         var target = new FeedTarget(FeedTest.Test1Uri, new Feed {Name = "Test"});

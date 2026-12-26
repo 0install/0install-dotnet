@@ -216,6 +216,12 @@ public class IntegrationManager : IntegrationManagerBase
         if (feed == null) throw new ArgumentNullException(nameof(feed));
         #endregion
 
+        if (!appEntry.IsForCurrentMachine())
+        {
+            UpdateAppForOtherMachine(appEntry, feed);
+            return;
+        }
+
         // Temporarily remove capability-based access points but remember them for later reapplication
         var toReapply = new List<AccessPoint>();
         if (appEntry.AccessPoints != null)
@@ -249,14 +255,9 @@ public class IntegrationManager : IntegrationManagerBase
         }
         catch
         {
-            bool isForCurrentMachine = appEntry.IsForCurrentMachine();
-
             // Unapply whatever was already reapplied using the new capabilities
-            if (isForCurrentMachine)
-            {
-                foreach (var accessPoint in toReapply.Where(x => appEntry.AccessPoints!.Entries.Contains(x)))
-                    TryRollback(accessPoint, () => accessPoint.Unapply(appEntry, MachineWide));
-            }
+            foreach (var accessPoint in toReapply.Where(x => appEntry.AccessPoints!.Entries.Contains(x)))
+                TryRollback(accessPoint, () => accessPoint.Unapply(appEntry, MachineWide));
 
             appEntry.Name = original.Name;
             appEntry.CapabilityLists.Clear();
@@ -269,14 +270,27 @@ public class IntegrationManager : IntegrationManagerBase
             appEntry.Timestamp = original.Timestamp;
 
             // Reapply using the original capabilities
-            if (isForCurrentMachine)
-            {
-                foreach (var accessPoint in toReapply)
-                    TryRollback(accessPoint, () => accessPoint.Apply(appEntry, feed, IconStores.DesktopIntegration(Config, Handler, MachineWide), MachineWide));
-            }
+            foreach (var accessPoint in toReapply)
+                TryRollback(accessPoint, () => accessPoint.Apply(appEntry, feed, IconStores.DesktopIntegration(Config, Handler, MachineWide), MachineWide));
 
             throw;
         }
+    }
+
+    /// <summary>
+    /// Updates an <see cref="AppEntry"/> that is not applied on this machine. Only affects the <see cref="AppList"/>.
+    /// </summary>
+    private void UpdateAppForOtherMachine(AppEntry appEntry, Feed feed)
+    {
+        UpdateMetadata(appEntry, feed);
+
+        // Dump access points that have become incompatible, considering capabilities for any OS
+        var capabilityIDs = appEntry.CapabilityLists.SelectMany(x => x.Entries).Select(x => x.ID).ToList();
+        appEntry.AccessPoints?.Entries.RemoveAll(x => x is DefaultAccessPoint accessPoint && !capabilityIDs.Contains(accessPoint.Capability));
+
+        WriteAppDir(appEntry);
+        appEntry.Timestamp = DateTime.UtcNow;
+        _appListChanged = true;
     }
 
     /// <summary>
@@ -298,7 +312,7 @@ public class IntegrationManager : IntegrationManagerBase
     /// <exception cref="ConflictException">One or more of the <paramref name="toReapply"/> would cause a conflict.</exception>
     private void CheckForUpdateConflicts(AppEntry appEntry, Feed feed, IReadOnlyCollection<AccessPoint> toReapply)
     {
-        if (toReapply.Count == 0 || !appEntry.IsForCurrentMachine()) return;
+        if (toReapply.Count == 0) return;
 
         var newAppEntry = appEntry.Clone();
         UpdateMetadata(newAppEntry, feed);
