@@ -17,6 +17,17 @@ public class ArchitectureTest
         new Architecture("Linux-i686").Should().Be(new Architecture(OS.Linux, Cpu.I686));
     }
 
+    [Theory]
+    [InlineData(Cpu.X64)]
+    [InlineData(Cpu.AArch64)]
+    [InlineData(Cpu.Arm64EC)]
+    [InlineData(Cpu.Source)]
+    public void StringRoundtrip(Cpu cpu)
+    {
+        var architecture = new Architecture(OS.Windows, cpu);
+        new Architecture(architecture.ToString()).Should().Be(architecture);
+    }
+
     [Fact]
     public void RunsOn()
     {

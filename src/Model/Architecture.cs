@@ -95,6 +95,7 @@ public record struct Architecture(
         "armv6l" or "armv6h" or "armhf" => Cpu.ArmV6L,
         "armv7l" => Cpu.ArmV7L,
         "aarch64" or "arm64" => Cpu.AArch64,
+        "arm64ec" => Cpu.Arm64EC,
         "src" => Cpu.Source,
         _ => Cpu.Unknown
     };
