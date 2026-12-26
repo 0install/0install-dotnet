@@ -27,7 +27,9 @@ public static class ConflictDataUtils
         #endregion
 
         var newConflictData = accessPoints.GetConflictData(appEntry);
-        var existingConflictData = appList.Entries.GetConflictData();
+        var existingConflictData = appList.Entries
+                                          .Where(x => x.IsForCurrentMachine()) // Access points for other machines are not applied here
+                                          .GetConflictData();
 
         foreach ((string conflictId, var newEntry) in newConflictData)
         {

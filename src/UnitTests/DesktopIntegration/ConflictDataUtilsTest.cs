@@ -28,6 +28,29 @@ public sealed class ConflictDataUtilsTest
     }
 
     [Fact]
+    public void NoConflictWithAppsForOtherMachines()
+    {
+        var accessPoint = new MockAccessPoint {ID = "a"};
+        AppEntry CreateAppEntry(FeedUri uri, string? hostname) => new()
+        {
+            Name = "App",
+            InterfaceUri = uri,
+            Hostname = hostname,
+            AccessPoints = new() {Entries = {accessPoint}}
+        };
+
+        var appList = new AppList
+        {
+            Entries =
+            {
+                CreateAppEntry(FeedTest.Test1Uri, "^no-such-host$"),
+                CreateAppEntry(FeedTest.Test2Uri, "^no-such-host2$")
+            }
+        };
+        appList.CheckForConflicts([accessPoint], CreateAppEntry(FeedTest.Test3Uri, hostname: null));
+    }
+
+    [Fact]
     public void ReApply()
     {
         var accessPointA = new MockAccessPoint {ID = "a"};
