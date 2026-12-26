@@ -146,7 +146,7 @@ public sealed partial class TrustDB : ICloneable<TrustDB>
 
     /// <summary>
     /// Loads the <see cref="TrustDB"/> from the default locations, merging multiple files if found.
-    /// Returns an empty <see cref="TrustDB"/> if no files were found.
+    /// Returns an empty <see cref="TrustDB"/> if no files were found. Will be saved to the user profile.
     /// </summary>
     /// <exception cref="IOException">A problem occurred while reading the file.</exception>
     /// <exception cref="UnauthorizedAccessException">Read access to the file is not permitted.</exception>
@@ -154,19 +154,26 @@ public sealed partial class TrustDB : ICloneable<TrustDB>
     [RequiresDynamicCode("XML serialization requires runtime code generation.")]
     public static TrustDB Load()
     {
-        var paths = Locations.GetLoadConfigPaths(AppName, true, _resource).ToList();
-        var trustDB = paths.FirstOrDefault() is {} firstPath ? Load(firstPath) : new();
+        var trustDB = new TrustDB(); // Always save to the user profile, even if there are only machine-wide files
 
-        // Merge additional files into first, keeping path of first one for future saving
-        foreach (string path in paths.Skip(1))
-        foreach (var key in Load(path).Keys)
-        foreach (var domain in key.Domains)
+        foreach (string path in Locations.GetLoadConfigPaths(AppName, true, _resource))
         {
-            if (key.Fingerprint != null)
-                trustDB.TrustKey(key.Fingerprint, domain);
+            var loaded = Load(path);
+            if (path == trustDB.FilePath) trustDB = loaded; // Listed before any machine-wide files
+            else trustDB.MergeFrom(loaded);
         }
 
         return trustDB;
+    }
+
+    private void MergeFrom(TrustDB other)
+    {
+        foreach (var key in other.Keys)
+        foreach (var domain in key.Domains)
+        {
+            if (key.Fingerprint != null)
+                TrustKey(key.Fingerprint, domain);
+        }
     }
 
     /// <summary>
