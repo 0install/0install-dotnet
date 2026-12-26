@@ -97,7 +97,7 @@ public closed partial class Element : TargetBase, IBindingContainer, IDependency
         get
         {
             if (ReleasedVerbatim != null) return ReleasedVerbatim;
-            else return (Released == default ? null : Released.ToString(ReleaseDateFormat));
+            else return (Released == default ? null : Released.ToString(ReleaseDateFormat, CultureInfo.InvariantCulture));
         }
         set
         {

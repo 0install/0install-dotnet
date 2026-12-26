@@ -156,6 +156,28 @@ public class ImplementationTest
     }
 
     /// <summary>
+    /// Ensures that <see cref="Element.ReleasedString"/> always uses the Gregorian calendar, regardless of the current culture.
+    /// </summary>
+    [Theory]
+    [InlineData("th-TH")] // Buddhist calendar
+    [InlineData("fa-IR")] // Persian calendar
+    [InlineData("ar-SA")] // Islamic calendar
+    public void ReleasedStringCultureIndependent(string culture)
+    {
+        var previousCulture = CultureInfo.CurrentCulture;
+        CultureInfo.CurrentCulture = new(culture);
+        try
+        {
+            new Implementation {ID = "abc", Version = new("1.0"), Released = new(2026, 12, 26)}.ReleasedString.Should().Be("2026-12-26");
+            new Implementation {ID = "abc", Version = new("1.0"), ReleasedString = "2026-12-26"}.Released.Should().Be(new DateTime(2026, 12, 26));
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = previousCulture;
+        }
+    }
+
+    /// <summary>
     /// Ensures that the class can be correctly cloned.
     /// </summary>
     [Fact]
