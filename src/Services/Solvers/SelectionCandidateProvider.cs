@@ -142,10 +142,16 @@ public class SelectionCandidateProvider : ISelectionCandidateProvider
         return dictionary;
     }
 
-    private static IEnumerable<string> GetNativeFeedPaths(FeedUri interfaceUri)
+    /// <summary>
+    /// Returns the paths of local feeds for a specific interface provided by native packages.
+    /// </summary>
+    public static IEnumerable<string> GetNativeFeedPaths(FeedUri interfaceUri)
         => Locations.GetLoadDataPaths("0install.net", true, "native_feeds", interfaceUri.PrettyEscape());
 
-    private static IEnumerable<string> GetSitePackagePaths(FeedUri interfaceUri)
+    /// <summary>
+    /// Returns the paths of local feeds for a specific interface located in site-packages directories.
+    /// </summary>
+    public static IEnumerable<string> GetSitePackagePaths(FeedUri interfaceUri)
         => Locations.GetLoadDataPaths("0install.net", isFile: false, resource: ["site-packages", ..interfaceUri.EscapeComponent()])
                     .SelectMany(Directory.GetDirectories)
                     .Select(dir => Paths.Combine(dir, "0install", "feed.xml"))
