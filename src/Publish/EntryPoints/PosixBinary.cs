@@ -2,6 +2,7 @@
 // Licensed under the GNU Lesser Public License
 
 using ELFSharp.ELF;
+using ELFSharp.ELF.Segments;
 using NanoByte.Common.Streams;
 
 namespace ZeroInstall.Publish.EntryPoints;
@@ -25,7 +26,7 @@ public sealed class PosixBinary : PosixExecutable
         {
             if (ELFReader.TryLoad(file.FullName, out elfData))
             {
-                if (elfData.Class == Class.NotELF || elfData.Type != FileType.Executable) return false;
+                if (elfData.Class == Class.NotELF || !HasExecutableType(elfData)) return false;
 
                 Architecture = new(OS.Linux, GetCpu(elfData));
             }
@@ -55,6 +56,15 @@ public sealed class PosixBinary : PosixExecutable
 
         return true;
     }
+
+    private static bool HasExecutableType(IELF elfData)
+        => elfData.Type switch
+        {
+            FileType.Executable => true,
+            // Position-independent executables have the same type as shared libraries, but specify a program interpreter (dynamic linker)
+            FileType.SharedObject => elfData.Segments.Any(x => x.Type == SegmentType.Interpreter),
+            _ => false
+        };
 
     private static Cpu GetCpu(IELF elfData)
         => elfData.Machine switch

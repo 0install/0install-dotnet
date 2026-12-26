@@ -18,6 +18,38 @@ public class PosixBinaryTest : CandidateTest
     public void Elf64() => TestAnalyze(Reference64, executable: true);
 
     [Fact]
+    public void PositionIndependentExecutable()
+    {
+        var file = Deploy(Reference64, xbit: true);
+        Patch(file, offset: ElfTypeOffset, value: ElfTypeDyn);
+
+        var candidate = new PosixBinary();
+        candidate.Analyze(baseDirectory: Directory, file).Should().BeTrue();
+        candidate.Should().Be(Reference64);
+    }
+
+    [Fact]
+    public void SharedLibrary()
+    {
+        var file = Deploy(Reference64, xbit: true);
+        Patch(file, offset: ElfTypeOffset, value: ElfTypeDyn);
+        Patch(file, offset: InterpreterHeaderOffset, value: 0); // Turn PT_INTERP into PT_NULL
+
+        new PosixBinary().Analyze(baseDirectory: Directory, file).Should().BeFalse();
+    }
+
+    private const int ElfTypeOffset = 16;
+    private const byte ElfTypeDyn = 3;
+    private const int InterpreterHeaderOffset = 64 + 56; // Second program header in elf64
+
+    private static void Patch(FileInfo file, int offset, byte value)
+    {
+        using var stream = file.OpenWrite();
+        stream.Position = offset;
+        stream.WriteByte(value);
+    }
+
+    [Fact]
     public void NotExecutable()
         => new PosixBinary().Analyze(baseDirectory: Directory, file: Deploy(Reference32, xbit: false))
                             .Should().BeFalse();
