@@ -15,7 +15,7 @@ namespace ZeroInstall.Commands.Basic;
 [SuppressMessage("ReSharper", "PossibleNullReferenceException")]
 [SuppressMessage("ReSharper", "AssignNullToNotNullAttribute")]
 #endif
-public sealed class Export : Download
+public class Export : Download
 {
     public new const string Name = "export";
     public override string Description => Resources.DescriptionExport;
@@ -58,15 +58,16 @@ public sealed class Export : Download
     {
         Solve();
 
+        // Download before exporting anything, because this may refresh the feeds and change the selections
+        if (!_noImplementations)
+            DownloadUncachedImplementations();
+
         var exporter = new Exporter(Selections, Requirements.ForCurrentSystem().Architecture, _outputPath ?? throw new InvalidOperationException($"Must run {nameof(Parse)}() first."));
 
         exporter.ExportFeeds(FeedCache, OpenPgp);
 
         if (!_noImplementations)
-        {
-            DownloadUncachedImplementations();
             exporter.ExportImplementations(ImplementationStore, Handler);
-        }
 
         if (FeedCache.GetFeed(Requirements.InterfaceUri) is {} feed)
         {
