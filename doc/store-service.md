@@ -213,8 +213,8 @@ The server enforces these limits for each connection. Exceeding one results in `
 | `MaxPreallocatedBytes`  | 64 MiB    | Largest declared file `length` used to preallocate disk space. Larger files are written without preallocation, so a client cannot reserve disk space without sending data. |
 | `MaxEntries`            | 1,000,000 | Number of operations, excluding `Commit`                                                                                                                                   |
 | `MaxTotalPathLength`    | 32 Mi     | Sum of the lengths of all paths and symlink targets, in UTF-16 code units. Bounds the memory the service needs for the manifest.                                           |
-| `IdleTimeout`           | 5 min     | Time without receiving data. Suspended while the server verifies and commits.                                                                                              |
-| `MaxSessionDuration`    | 1 h       | Wall-clock time from the start of handling the session, including verification                                                                                             |
+| `IdleTimeout`           | 1 h       | Time without receiving data. Clients may download entire archives while connected. Suspended while the server verifies and commits.                                        |
+| `MaxSessionDuration`    | 24 h      | Wall-clock time from the start of handling the session, including verification                                                                                             |
 | `MaxConcurrentSessions` | 8         | Up to two additional clients can connect and wait for a slot, without an idle timeout. Further clients get `ERROR_PIPE_BUSY` until a pipe instance becomes available.      |
 
 | Protocol constant         | Value                                                |

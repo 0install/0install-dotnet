@@ -22,11 +22,11 @@ internal sealed record StoreServiceLimits
     /// <summary>The maximum total length of all paths and symlink targets in a single implementation, in UTF-16 code units. Bounds the memory used to build the manifest.</summary>
     public long MaxTotalPathLength { get; init; } = 32 * 1024 * 1024;
 
-    /// <summary>The maximum time to wait for data from a client before disconnecting it.</summary>
-    public TimeSpan IdleTimeout { get; init; } = TimeSpan.FromMinutes(5);
+    /// <summary>The maximum time to wait for data from a client before disconnecting it. Must be long enough for clients to download an entire archive while connected.</summary>
+    public TimeSpan IdleTimeout { get; init; } = TimeSpan.FromHours(1);
 
     /// <summary>The maximum duration of a client session before disconnecting it.</summary>
-    public TimeSpan MaxSessionDuration { get; init; } = TimeSpan.FromHours(1);
+    public TimeSpan MaxSessionDuration { get; init; } = TimeSpan.FromHours(24);
 
     /// <summary>The maximum number of clients served concurrently.</summary>
     public int MaxConcurrentSessions { get; init; } = 8;
