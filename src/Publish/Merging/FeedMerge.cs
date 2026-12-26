@@ -9,7 +9,7 @@ namespace ZeroInstall.Publish.Merging;
 /// Merges <see cref="Implementation"/>s from one <see cref="Feed"/> into another.
 /// </summary>
 /// <remarks>
-/// Each incoming implementation is placed in the most sensible existing <see cref="Group"/>, so that <see cref="Dependency"/>s, <see cref="Command"/>s and attributes are not duplicated unnecessarily.
+/// Each incoming implementation is placed in the most sensible existing <see cref="Group"/>, so that <see cref="Dependency"/>s, <see cref="Binding"/>s, <see cref="Command"/>s and attributes are not duplicated unnecessarily.
 /// </remarks>
 public static class FeedMerge
 {
@@ -65,12 +65,16 @@ public static class FeedMerge
                 if (existing == null || !existing.Equals(command)) newCommands.Add(command.Clone());
             }
 
-            // If we bring additional requirements or commands we need a sub-group to put them in
-            if (context.Restrictions.Count > targetContext.Restrictions.Count || newCommands.Count != 0 || needNewGroupForMain)
+            // The target group's bindings are always the first of the implementation's inherited bindings
+            var newBindings = context.Bindings.Skip(targetContext.Bindings.Count).ToList();
+
+            // If we bring additional requirements, bindings or commands we need a sub-group to put them in
+            if (context.Restrictions.Count > targetContext.Restrictions.Count || newBindings.Count != 0 || newCommands.Count != 0 || needNewGroupForMain)
             {
                 var subGroup = new Group();
                 foreach (var restriction in context.Restrictions.Where(x => !targetContext.Restrictions.Any(x.Equals)))
                     subGroup.AddRestriction(restriction.Clone());
+                subGroup.Bindings.Add(newBindings.CloneElements());
                 subGroup.Commands.Add(newCommands);
                 // The now redundant copy on the implementation is removed further down
                 if (needNewGroupForMain) subGroup.Main = (string?)context.Attributes[ElementAttribute.MainName];
@@ -124,6 +128,8 @@ public static class FeedMerge
         // The group must not set anything the implementation does not want
         if (group.Attributes.Keys.Any(x => !implementation.Attributes.ContainsKey(x))) return MatchScore.NoMatch;
         if (group.Restrictions.Any(x => !implementation.Restrictions.Any(x.Equals))) return MatchScore.NoMatch;
+        // Bindings are applied in order and those of a sub-group can only be added after the group's
+        if (!group.Bindings.SequenceEqual(implementation.Bindings.Take(group.Bindings.Count))) return MatchScore.NoMatch;
 
         int matchingCommands = 0;
         foreach (var (name, command) in group.Commands)
@@ -133,10 +139,10 @@ public static class FeedMerge
             if (command.Equals(other)) matchingCommands++;
         }
 
-        // Prefer groups that share all requirements and commands, then those that share the most attributes
+        // Prefer groups that share all requirements, bindings and commands, then those that share the most attributes
         return new(
             Match: 1,
-            Specificity: group.Restrictions.Count + group.Commands.Count,
+            Specificity: group.Restrictions.Count + group.Bindings.Count + group.Commands.Count,
             Attributes: group.Attributes.Count + matchingCommands);
     }
 
@@ -168,6 +174,7 @@ public static class FeedMerge
             {
                 context.Restrictions.Add(group.Dependencies);
                 context.Restrictions.Add(group.Restrictions);
+                context.Bindings.InsertRange(0, group.Bindings); // Same order as Element.InheritFrom()
                 foreach (var command in group.Commands)
                 {
                     var name = new CommandKey(command.Name, command.IfZeroInstallVersionString);

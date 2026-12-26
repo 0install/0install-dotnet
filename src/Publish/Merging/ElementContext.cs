@@ -21,6 +21,11 @@ internal sealed class ElementContext
     public List<Restriction> Restrictions { get; } = [];
 
     /// <summary>
+    /// All <see cref="Binding"/>s from ancestor <see cref="Group"/>s, ordered outermost first.
+    /// </summary>
+    public List<Binding> Bindings { get; } = [];
+
+    /// <summary>
     /// All <c>&lt;command&gt;</c>s from ancestor <see cref="Group"/>s.
     /// </summary>
     public Dictionary<CommandKey, Command> Commands { get; } = new();

@@ -337,4 +337,93 @@ public class FeedMergeTest
 
         GetGroups(feed).SelectMany(x => x.Commands).Should().HaveCount(3, because: "Only the differing run-new.sh command needs to be added");
     }
+
+    private const string
+        BindingA = """<environment name="VAR" value="a"/>""",
+        BindingB = """<environment name="VAR" value="b"/>""",
+        BindingC = """<environment name="VAR" value="c"/>""";
+
+    [Theory]
+    [InlineData("", BindingA, "", 2)] // No group with bindings
+    [InlineData(BindingA, "", "", 1)] // Group with unwanted binding
+    [InlineData(BindingB, BindingA, "", 2)] // Group with different binding
+    [InlineData(BindingA, BindingA, "", 1)] // Group with same binding
+    [InlineData(BindingA, BindingA + BindingB, "", 2)] // Group with first of two bindings
+    [InlineData(BindingB, BindingA + BindingB, "", 2)] // Group with second of two bindings
+    [InlineData(BindingB + BindingA, BindingA + BindingB, "", 2)] // Group with same bindings in different order
+    [InlineData(BindingA + BindingB, BindingA, "", 2)] // Group with additional unwanted binding
+    [InlineData(BindingA, BindingA + BindingB, BindingC, 2)] // Implementation with own binding
+    [InlineData(BindingA, "", BindingA, 1)] // Implementation with own binding that is the same as the group's
+    public void MergeKeepsEffectiveBindings(string masterGroup, string localGroup, string localImplementation, int expectedGroups)
+    {
+        string masterBody = $"""<group>{masterGroup}<implementation id="sha1=001" version="1">{BindingC}</implementation></group>""";
+        string local = $"""
+            {Header}
+              <group>
+                {localGroup}
+                <implementation id="sha1=002" version="2">{localImplementation}</implementation>
+                <implementation id="sha1=003" version="3"/>
+              </group>
+            {Footer}
+            """;
+        MergeAndCompareBindings(masterBody, local)
+           .Should().HaveCount(expectedGroups);
+    }
+
+    [Fact]
+    public void MergeKeepsEffectiveBindingsOfNestedGroups()
+    {
+        const string masterBody = $"""
+            <group>
+              {BindingA}
+              <implementation id="sha1=001" version="1"/>
+              <group>
+                {BindingB}
+                <implementation id="sha1=002" version="2"/>
+              </group>
+            </group>
+            """;
+        const string local = $"""
+            {Header}
+              <group>
+                {BindingA}
+                <group>
+                  {BindingB}
+                  <implementation id="sha1=003" version="3">{BindingA}</implementation>
+                  <group>
+                    {BindingC}
+                    <implementation id="sha1=004" version="4"/>
+                  </group>
+                </group>
+              </group>
+            {Footer}
+            """;
+        MergeAndCompareBindings(masterBody, local)
+           .Should().HaveCount(3, because: "Only a group for the third binding needs to be added");
+    }
+
+    /// <summary>
+    /// Merges two feeds and ensures that the <see cref="Binding"/>s that apply to each <see cref="Implementation"/> after normalization stay the same.
+    /// </summary>
+    /// <returns>All <see cref="Group"/>s in the merged feed.</returns>
+    private static IEnumerable<Group> MergeAndCompareBindings(string masterBody, string local)
+    {
+        var expected = GetEffectiveBindings(XmlStorage.FromXmlString<Feed>($"{Header}{masterBody}{Footer}"))
+                      .Concat(GetEffectiveBindings(XmlStorage.FromXmlString<Feed>(local)))
+                      .ToDictionary(x => x.Key, x => x.Value);
+
+        var feed = Merge(masterBody, local);
+        GetEffectiveBindings(feed).Should().BeEquivalentTo(expected);
+        return GetGroups(feed);
+    }
+
+    /// <summary>
+    /// Maps <see cref="ImplementationBase.ID"/>s to the ordered values of the <see cref="EnvironmentBinding"/>s that apply after normalization.
+    /// </summary>
+    private static Dictionary<string, string> GetEffectiveBindings(Feed feed)
+    {
+        var normalized = feed.Clone();
+        normalized.Normalize();
+        return normalized.Implementations.ToDictionary(x => x.ID, x => string.Join(" ", x.Bindings.Cast<EnvironmentBinding>().Select(y => y.Value)));
+    }
 }
