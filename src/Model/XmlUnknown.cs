@@ -42,7 +42,7 @@ public abstract partial class XmlUnknown
             throw new InvalidDataException(string.Format(Resources.MissingXmlAttributeOnTag, attributeName, ToShortXml()));
     }
 
-    private const string SafeIdPattern = @"^[a-zA-Z0-9 ._+\-]+$";
+    private const string SafeIdPattern = @"^[a-zA-Z0-9 ._+\-]+\z";
 #if NET
     [GeneratedRegex(SafeIdPattern)]
     private static partial Regex SafeIdRegex();
