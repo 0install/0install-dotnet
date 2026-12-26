@@ -3,6 +3,7 @@
 
 using System.Diagnostics;
 using ZeroInstall.Model.Selection;
+using ZeroInstall.Services.Solvers;
 
 namespace ZeroInstall.Commands.Basic;
 
@@ -45,9 +46,17 @@ public class Update : Download
     /// </summary>
     private void OldSolve()
     {
-        using (PropertyPointer.For(() => FeedManager.Refresh).SetTemp(false))
-        using (PropertyPointer.ForNullable(() => Requirements.Versions).SetTemp(null))
-            _oldSelections = Solver.Solve(Requirements);
+        try
+        {
+            using (PropertyPointer.For(() => FeedManager.Refresh).SetTemp(false))
+            using (PropertyPointer.ForNullable(() => Requirements.Versions).SetTemp(null))
+                _oldSelections = Solver.Solve(Requirements);
+        }
+        catch (SolverException ex)
+        {
+            Log.Info("Solving with cached feeds failed, possibly because they are outdated; treating all selections as new", ex);
+            _oldSelections = new() {InterfaceUri = Requirements.InterfaceUri};
+        }
     }
 
     /// <summary>

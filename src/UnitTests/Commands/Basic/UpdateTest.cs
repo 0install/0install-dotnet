@@ -1,6 +1,7 @@
 // Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
+using ZeroInstall.Model.Selection;
 using ZeroInstall.Services.Feeds;
 using ZeroInstall.Services.Solvers;
 using ZeroInstall.Store.Feeds;
@@ -42,6 +43,21 @@ public class UpdateTest : SelectionTestBase<Update>
 
         RunAndAssert(diffNodes, 0,
             "http://example.com/test1.xml", "--command=command", "--os=Windows", "--cpu=i586", "--not-before=1.0", "--before=2.0", "--version-for=http://example.com/test2.xml", "2.0..!3.0");
+    }
+
+    [Fact] // Ensures outdated cached feeds that can't be solved don't prevent an update.
+    public void OldSolveFails()
+    {
+        var selections = Fake.Selections;
+        GetMock<ISolver>().Setup(x => x.Solve(new Requirements(Fake.Feed1Uri)))
+                          .Returns(() => Sut.FeedManager.Refresh ? selections : throw new SolverException("Outdated feed"));
+        GetMock<IFeedCache>().Setup(x => x.GetFeed(Fake.Feed1Uri)).Returns(Fake.Feed);
+        ExpectListUncached(selections);
+
+        var diffNodes = new[] {new SelectionsDiffNode(Fake.Feed1Uri, newVersion: new("1.0")), new SelectionsDiffNode(Fake.Feed2Uri, newVersion: new("1.0"))};
+        GetMock<ISelectionsManager>().Setup(x => x.GetDiff(It.Is<Selections>(y => y.Implementations.Count == 0), selections)).Returns(diffNodes);
+
+        RunAndAssert(diffNodes, ExitCode.OK, "http://example.com/test1.xml");
     }
 
     [Fact] // Ensures local Selections XMLs are rejected.
