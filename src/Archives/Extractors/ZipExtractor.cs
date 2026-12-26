@@ -17,7 +17,7 @@ public class ZipExtractor(ITaskHandler handler) : ArchiveExtractor(handler)
     /// <inheritdoc/>
     public override void Extract(IBuilder builder, Stream stream, string? subDir = null)
     {
-        stream = stream.WithSeekBuffer(bufferSize: 2 * 1024 * 1024);
+        stream = stream.WithSeekBuffer(bufferSize: 16 * 1024 * 1024); // Must be large enough for the central directory
 
         try
         {

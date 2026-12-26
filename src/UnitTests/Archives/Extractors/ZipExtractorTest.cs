@@ -68,6 +68,26 @@ public class ZipExtractorTest : ArchiveExtractorTestBase
         manifest[""]["file"].Should().BeOfType<ManifestNormalFile>();
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void ExtractLargeCentralDirectory(bool seekable)
+    {
+        string dir = string.Join("/", Enumerable.Repeat(new string('x', 200), 4));
+        var stream = BuildZip([
+            ("executable", "executable", Convert.ToInt32("100755", 8)),
+            ("symlink", "executable", Convert.ToInt32("120755", 8)),
+            ..Enumerable.Range(0, 4000).Select(i => ($"{dir}/{i}", "", Convert.ToInt32("100644", 8)))
+        ]);
+        stream.Length.Should().BeGreaterThan(2 * 3 * 1024 * 1024, because: "the central directory should be about half of the archive");
+
+        var manifest = ExtractZip(seekable ? stream : new NonSeekableStream(stream));
+
+        manifest[""]["executable"].Should().BeOfType<ManifestExecutableFile>();
+        manifest[""]["symlink"].Should().Be(Symlink("executable"));
+        manifest[dir].Should().HaveCount(4000);
+    }
+
     private static Manifest ExtractZip(Stream stream)
     {
         var builder = new ManifestBuilder(ManifestFormat.Sha1New);
