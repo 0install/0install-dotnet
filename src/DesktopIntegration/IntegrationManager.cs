@@ -171,13 +171,19 @@ public class IntegrationManager : IntegrationManagerBase
         #endregion
 
         var appEntry = prototype.Clone();
+
+        if (appEntry.AccessPoints != null && IsForCurrentMachine(appEntry))
+        {
+            // Only list access points as part of the app once they have actually been applied
+            var accessPoints = appEntry.AccessPoints.Entries.ToList();
+            appEntry.AccessPoints.Entries.Clear();
+            AddAccessPointsInternal(appEntry, feedRetriever(appEntry.EffectiveRequirements.InterfaceUri), accessPoints);
+        }
+
         AppList.Entries.Add(appEntry);
         _appListChanged = true;
 
         WriteAppDir(appEntry);
-
-        if (appEntry.AccessPoints != null)
-            AddAccessPointsInternal(appEntry, feedRetriever(appEntry.EffectiveRequirements.InterfaceUri), appEntry.AccessPoints.Clone().Entries);
     }
 
     /// <inheritdoc/>
@@ -243,6 +249,12 @@ public class IntegrationManager : IntegrationManagerBase
     #endregion
 
     #region AccessPoint
+    /// <summary>
+    /// Determines whether <see cref="AccessPoint"/>s of an <see cref="AppEntry"/> should be applied on this machine.
+    /// </summary>
+    private protected static bool IsForCurrentMachine(AppEntry appEntry)
+        => appEntry.Hostname == null || Regex.IsMatch(Environment.MachineName, appEntry.Hostname);
+
     /// <inheritdoc/>
     protected override void AddAccessPointsInternal(AppEntry appEntry, Feed feed, IReadOnlyCollection<AccessPoint> accessPoints)
     {
@@ -253,8 +265,7 @@ public class IntegrationManager : IntegrationManagerBase
         if (appEntry.AccessPoints != null && ReferenceEquals(appEntry.AccessPoints.Entries, accessPoints)) throw new ArgumentException("Must not be equal to appEntry.AccessPoints.Entries", nameof(accessPoints));
         #endregion
 
-        // Skip entries with mismatching hostname
-        if (appEntry.Hostname != null && !Regex.IsMatch(Environment.MachineName, appEntry.Hostname)) return;
+        if (!IsForCurrentMachine(appEntry)) return;
 
         appEntry.AccessPoints ??= new();
 
