@@ -38,9 +38,10 @@ public class CommandMapper
             string path = Paths.Combine(installationDir, Paths.ToNative(command.Path));
             string arguments = command.Arguments.Select(arg => arg.ToString()!).JoinEscapeArguments();
 
-            _commands.Add(((path.EscapeArgument() + " " + arguments).Trim(), command));
+            // Installers often quote the path even if it contains no whitespace
+            _commands.Add((($"\"{path}\" {arguments}").Trim(), command));
 
-            // Only add a version without escaping if it causes no ambiguities
+            // Only add a version without quotes if it causes no ambiguities
             if (!path.ContainsWhitespace() || string.IsNullOrEmpty(arguments))
                 _commands.Add(((path + " " + arguments).Trim(), command));
         }

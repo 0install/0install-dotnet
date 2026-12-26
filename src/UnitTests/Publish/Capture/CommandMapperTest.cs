@@ -49,4 +49,28 @@ public class CommandMapperTest
             """, out additionalArgs)
                 .Should().BeNull();
     }
+
+    /// <summary>
+    /// Ensures <see cref="CommandMapper.GetCommand"/> matches executable paths without whitespace both with and without quotes.
+    /// </summary>
+    [Fact]
+    public void GetCommandPathWithoutWhitespace()
+    {
+        Command
+            commandNoArgs = new() {Name = "no-args", Path = "entry.exe"},
+            commandArgs = new() {Name = "args", Path = "entry.exe", Arguments = {"--arg"}};
+        var provider = new CommandMapper("dir", [commandNoArgs, commandArgs]);
+
+        string path = Path.Combine("dir", "entry.exe");
+        foreach (string executable in new[] {path, $"\"{path}\""})
+        {
+            provider.GetCommand($"{executable} \"%1\"", out string additionalArgs)
+                    .Should().BeSameAs(commandNoArgs);
+            additionalArgs.Should().Be("\"%1\"");
+
+            provider.GetCommand($"{executable} --arg \"%1\"", out additionalArgs)
+                    .Should().BeSameAs(commandArgs);
+            additionalArgs.Should().Be("\"%1\"");
+        }
+    }
 }
