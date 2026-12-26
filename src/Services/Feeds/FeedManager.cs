@@ -185,6 +185,11 @@ public class FeedManager : IFeedManager
                 Log.Info($"Failed to download feed {feedUri} from feed mirror.", ex2);
                 throw ex.Rethrow(); // Report the original problem instead of mirror errors
             }
+            catch (ReplayAttackException ex2)
+            {
+                // Mirrors may lag behind the original server, so an older version is not an indication of an attack
+                Log.Warn(ex2.Message, ex);
+            }
         }
 
         return _feedCache.GetFeed(feedUri)

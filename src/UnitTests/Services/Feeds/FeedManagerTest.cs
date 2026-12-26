@@ -125,6 +125,51 @@ public class FeedManagerTest : TestWithMocksAndRedirect
     }
 
     [Fact]
+    public void KeepCachedIfMirrorIsOlder()
+    {
+        var feed = FeedTest.CreateTestFeed();
+        feed.Uri = new("http://invalid/directory/feed.xml");
+        var data = feed.ToXmlString().ToStream().ToArray();
+
+        _feedCacheMock.Setup(x => x.GetFeed(feed.Uri)).Returns(feed);
+        ExpectReplay(feed.Uri, data);
+
+        using var mirrorServer = new MicroServer("feeds/http/invalid/directory%23feed.xml/latest.xml", new MemoryStream(data));
+        _config.FeedMirror = new(mirrorServer.ServerUri);
+        _feedManager.Refresh = true;
+        _feedManager[feed.Uri].Should().Be(feed);
+
+        _feedCacheMock.Verify(x => x.Add(It.IsAny<FeedUri>(), It.IsAny<byte[]>()), Times.Never);
+        _feedManager.IsStale(feed.Uri).Should().BeFalse(because: "Next check should be delayed");
+        _feedManager.GetPreferences(feed.Uri).LastChecked.Should().Be(default, because: "Original server was not reached");
+    }
+
+    [Fact]
+    public void RejectReplayFromOriginalServer()
+    {
+        var feed = FeedTest.CreateTestFeed();
+        var feedStream = new MemoryStream();
+        using var server = new MicroServer("feed.xml", feedStream);
+        feed.Uri = new(server.FileUri);
+        feed.SaveXml(feedStream);
+        var data = feedStream.ToArray();
+        feedStream.Position = 0;
+
+        ExpectReplay(feed.Uri, data);
+
+        _feedManager.Refresh = true;
+        Assert.Throws<ReplayAttackException>(() => _feedManager[feed.Uri]);
+    }
+
+    private void ExpectReplay(FeedUri uri, byte[] data)
+    {
+        _trustManagerMock.Setup(x => x.CheckTrust(data, uri, It.IsAny<OpenPgpKeyCallback>())).Returns(OpenPgpUtilsTest.TestSignature);
+        _feedCacheMock.Setup(x => x.GetSignatures(uri)).Returns([
+            new ValidSignature(OpenPgpUtilsTest.TestKeyID, OpenPgpUtilsTest.TestFingerprint, OpenPgpUtilsTest.TestSignature.Timestamp.AddDays(1))
+        ]);
+    }
+
+    [Fact]
     public void DetectFreshCached()
     {
         _feedCacheMock.Setup(x => x.GetFeed(FeedTest.Test1Uri)).Returns(_feedPreNormalize);
