@@ -43,6 +43,17 @@ public class DotNetDllTest : CandidateTest
         TestAnalyze(ReferenceAspNetCore);
     }
 
+    [Fact]
+    public void WindowsDesktopWithoutExe()
+    {
+        Deploy("dotnet-windowsdesktop.runtimeconfig.json");
+
+        var candidate = new DotNetDll();
+        candidate.Analyze(baseDirectory: Directory, file: Deploy("dotnet-windowsdesktop.dll")).Should().BeTrue();
+        candidate.NeedsTerminal.Should().BeTrue();
+        candidate.Architecture.Should().Be(new Architecture());
+    }
+
     [Theory]
     [InlineData("8", "8..!8.1")]
     [InlineData("8.0", "8.0..!8.1")]

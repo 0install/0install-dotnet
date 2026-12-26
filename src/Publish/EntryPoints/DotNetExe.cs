@@ -28,6 +28,9 @@ public partial class DotNetExe : WindowsExe
             RuntimeVersion = new(frameworks.FirstOrDefault(x => x.Name != null && x.Name.EndsWithOrdinal(".App"))?.Version ?? "1.0.0");
             NeedsAspNetCore = frameworks.Any(x => x.Name == "Microsoft.AspNetCore.App");
             NeedsTerminal = frameworks.All(x => x.Name != "Microsoft.WindowsDesktop.App");
+
+            // Terminal apps are started via the platform-independent .dll instead of the .exe
+            if (NeedsTerminal) Architecture = default;
         }
         catch
         {
@@ -41,7 +44,11 @@ public partial class DotNetExe : WindowsExe
     private record RuntimeOptions(Framework? Framework, List<Framework>? Frameworks, List<Framework>? IncludedFrameworks);
     private record Framework(string? Name, string? Version);
 
-    protected override bool Parse(PEHeader peHeader) => true;
+    protected override bool Parse(PEHeader peHeader)
+    {
+        Architecture = new(OS.Windows, GetCpu(peHeader.FileHeader.Machine));
+        return true;
+    }
 
     /// <summary>
     /// The version of the .NET Runtime required by the application.

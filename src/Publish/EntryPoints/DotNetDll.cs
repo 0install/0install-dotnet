@@ -16,6 +16,7 @@ public sealed partial class DotNetDll : DotNetExe
 
         // GUI applications can only be started via .exe
         NeedsTerminal = true;
+        Architecture = default;
 
         return true;
     }

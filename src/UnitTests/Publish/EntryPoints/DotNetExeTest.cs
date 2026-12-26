@@ -34,6 +34,7 @@ public class DotNetExeTest : CandidateTest
     public static readonly DotNetExe ReferenceWindowsDesktop = new()
     {
         RelativePath = "dotnet-windowsdesktop.exe",
+        Architecture = new(OS.Windows, Cpu.X64),
         Name = "dotnet-windowsdesktop",
         Summary = "a Hello World application",
         Version = new("1.2.3.0"),
