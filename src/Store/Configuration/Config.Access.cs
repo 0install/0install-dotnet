@@ -30,8 +30,7 @@ partial class Config
         if (IsOptionLocked(key))
             throw new UnauthorizedAccessException(Resources.OptionLockedByPolicy);
 
-        _metaData[key].Value = value;
-        _explicitKeys.Add(key);
+        SetExplicitValue(key, value);
     }
 
     /// <summary>
@@ -41,9 +40,9 @@ partial class Config
     /// <exception cref="KeyNotFoundException"><paramref name="key"/> is invalid.</exception>
     public void UnsetOption(string key)
     {
-        if (!_metaData.ContainsKey(key)) throw new KeyNotFoundException();
-        _explicitKeys.Remove(key);
-        _metaData[key].Value = _metaData[key].DefaultValue;
+        var property = _metaData[key];
+        SetLoadedValue(key, property.DefaultValue);
+        _lastIniFromFile?[GlobalSection]?.RemoveKey(property.NeedsEncoding ? key + Base64Suffix : key);
     }
 
     /// <summary>
@@ -54,7 +53,8 @@ partial class Config
         var newConfig = new Config();
         foreach ((string key, var property) in _metaData)
             newConfig._metaData[key].Value = property.Value;
-        newConfig._explicitKeys.UnionWith(_explicitKeys);
+        newConfig._loadedValues = new(_loadedValues);
+        if (_lastIniFromFile != null) newConfig._lastIniFromFile = new(_lastIniFromFile);
         return newConfig;
     }
 

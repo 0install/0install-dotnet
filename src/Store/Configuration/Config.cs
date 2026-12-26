@@ -226,5 +226,6 @@ public sealed partial class Config : IEnumerable<KeyValuePair<string, string>>, 
             ["sync_crypto_key"] = ConfigProperty.For(() => SyncCryptoKey, defaultValue: "", needsEncoding: true),
             ["kiosk_mode"] = ConfigProperty.For(() => KioskMode),
         };
+        _loadedValues = _metaData.ToDictionary(x => x.Key, x => x.Value.DefaultValue);
     }
 }

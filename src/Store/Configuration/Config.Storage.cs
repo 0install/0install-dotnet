@@ -59,7 +59,14 @@ partial class Config
     {
         foreach (string path in Locations.GetLoadConfigPaths(AppName, isFile: true, Resource).Reverse()) // Revers order for precedence
             ReadFromFile(path);
+
+        // Do not use machine-wide files as a template for the user-specific file
+        if (!HasUserFile()) _lastIniFromFile = null;
     }
+
+    private static bool HasUserFile()
+        => Locations.IsPortable
+        || File.Exists(Paths.Combine([Locations.UserConfigDir, AppName, ..Resource]));
 
     /// <summary>
     /// Reads options from config files in machine-wide locations.
@@ -86,20 +93,39 @@ partial class Config
     }
 
     /// <summary>
-    /// Stores the last INI data loaded by <see cref="ReadFromFile"/>, so that unknown values can be preserved on re-saving.
+    /// Stores the last INI data loaded by <see cref="ReadFromFile"/>, so that unknown and unchanged values can be preserved on re-saving.
     /// </summary>
     [NonSerialized]
     private IniData? _lastIniFromFile;
 
     /// <summary>
-    /// Keys that have been explicitly set via <see cref="SetOption"/> and should be written to the config file even if they equal the compiled default.
+    /// The default values of options or the values they had when they were loaded from a config file or group policy. Used to only write options that were changed since then.
+    /// Does not contain options that were explicitly set via <see cref="SetOption"/> or <see cref="ReadFrom"/> and should therefore always be written.
     /// </summary>
     [NonSerialized]
-    private readonly HashSet<string> _explicitKeys = [];
+    private Dictionary<string, string> _loadedValues;
+
+    private void SetLoadedValue(string key, string value)
+    {
+        var property = _metaData[key];
+        property.Value = value;
+        _loadedValues[key] = property.Value; // Normalized representation
+    }
+
+    private void SetExplicitValue(string key, string value)
+    {
+        _metaData[key].Value = value;
+        _loadedValues.Remove(key);
+    }
+
+    private bool IsChanged(string key)
+        => !_loadedValues.TryGetValue(key, out string? loadedValue)
+        || _metaData[key].Value != loadedValue;
 
     /// <summary>
     /// Reads options from a config file and merges them into the config instance.
     /// </summary>
+    /// <remarks>If multiple files are read, options from all but the last one are only written by <see cref="Save(string)"/> if they are changed.</remarks>
     /// <param name="path">The path of the file to read.</param>
     /// <exception cref="IOException">A problem occurred while reading the file.</exception>
     /// <exception cref="UnauthorizedAccessException">Read access to the file is not permitted.</exception>
@@ -127,13 +153,14 @@ partial class Config
             #endregion
         }
 
-        ReadFrom(iniData, path);
+        ApplyIniData(iniData, path, SetLoadedValue);
         _lastIniFromFile = iniData;
     }
 
     /// <summary>
     /// Reads options from a config file stream and merges them into the config instance.
     /// </summary>
+    /// <remarks>The options are always written by <see cref="Save(string)"/>, even if they are not changed.</remarks>
     /// <param name="iniData">The parsed file.</param>
     /// <param name="path">The path of the file <paramref name="iniData"/> was read from. Used for logging.</param>
     /// <exception cref="InvalidDataException">The file contains invalid config values.</exception>
@@ -143,6 +170,11 @@ partial class Config
         if (iniData == null) throw new ArgumentNullException(nameof(iniData));
         #endregion
 
+        ApplyIniData(iniData, path, SetExplicitValue);
+    }
+
+    private void ApplyIniData(IniData iniData, string path, Action<string, string> setValue)
+    {
         Log.Debug($"Reading config from file: {path}");
 
         if (!iniData.Sections.ContainsSection(GlobalSection)) return;
@@ -157,9 +189,9 @@ partial class Config
             {
                 try
                 {
-                    property.Value = property.NeedsEncoding
+                    setValue(key, property.NeedsEncoding
                         ? global[effectiveKey].Base64Utf8Decode()
-                        : global[effectiveKey];
+                        : global[effectiveKey]);
                 }
                 #region Error handling
                 catch (FormatException ex)
@@ -197,13 +229,13 @@ partial class Config
             if (registryKey == null) return;
 
             Log.Debug($"Reading config from registry: {registryKey}");
-            foreach ((string key, var property) in _metaData)
+            foreach (string key in _metaData.Keys)
             {
                 if (registryKey.GetValue(key)?.ToString() is {} value)
                 {
                     try
                     {
-                        property.Value = value;
+                        SetLoadedValue(key, value);
                     }
                     #region Error handling
                     catch (FormatException ex)
@@ -290,18 +322,15 @@ partial class Config
 
         foreach ((string key, var property) in _metaData)
         {
+            if (!IsChanged(key)) continue; // Keep as is in file or keep inheriting
+
             string effectiveKey = property.NeedsEncoding
                 ? key + Base64Suffix
                 : key;
 
-            if (property.IsDefaultValue && !_explicitKeys.Contains(key))
-                global.RemoveKey(effectiveKey);
-            else
-            {
-                global[effectiveKey] = property.NeedsEncoding
-                    ? property.Value.Base64Utf8Encode()
-                    : property.Value;
-            }
+            global[effectiveKey] = property.NeedsEncoding
+                ? property.Value.Base64Utf8Encode()
+                : property.Value;
         }
 
         return iniData;

@@ -176,4 +176,90 @@ public class ConfigTest : TestWithRedirect
 
         File.ReadAllText(tempFile).Should().Contain("network_use");
     }
+
+    /// <summary>
+    /// Ensures an option explicitly set to the default value is kept when saving unrelated changes.
+    /// </summary>
+    [Fact]
+    public void ExplicitDefaultSurvivesUnrelatedChange()
+    {
+        using var machineWideFile = new TemporaryFile("0install-test-machine-config");
+        using var perUserFile = new TemporaryFile("0install-test-user-config");
+        File.WriteAllText(machineWideFile, "[global]\nnetwork_use = minimal\n");
+        File.WriteAllText(perUserFile, "[global]\nnetwork_use = full\n");
+
+        var config = LoadMerged(machineWideFile, perUserFile);
+        config.SetOption("help_with_testing", "true");
+        config.Save(perUserFile);
+
+        var reloaded = LoadMerged(machineWideFile, perUserFile);
+        reloaded.NetworkUse.Should().Be(NetworkLevel.Full);
+        reloaded.HelpWithTesting.Should().BeTrue();
+    }
+
+    /// <summary>
+    /// Ensures machine-wide options are not copied to the per-user file, so that later machine-wide changes still have an effect.
+    /// </summary>
+    [Theory, InlineData(false), InlineData(true)]
+    public void MachineWideChangeStillReachesUser(bool clone)
+    {
+        using var machineWideFile = new TemporaryFile("0install-test-machine-config");
+        using var perUserFile = new TemporaryFile("0install-test-user-config");
+        File.WriteAllText(machineWideFile, "[global]\nnetwork_use = off-line\n");
+        File.WriteAllText(perUserFile, "[global]\nfreshness = 10\n");
+
+        var config = LoadMerged(machineWideFile, perUserFile);
+        if (clone) config = config.Clone();
+        config.HelpWithTesting = true;
+        config.Save(perUserFile);
+
+        File.WriteAllText(machineWideFile, "[global]\nnetwork_use = minimal\n");
+        var reloaded = LoadMerged(machineWideFile, perUserFile);
+        reloaded.NetworkUse.Should().Be(NetworkLevel.Minimal);
+        reloaded.HelpWithTesting.Should().BeTrue();
+        reloaded.Freshness.Should().Be(TimeSpan.FromSeconds(10));
+    }
+
+    /// <summary>
+    /// Ensures that setting a property to the default value overrides a machine-wide setting.
+    /// </summary>
+    [Fact]
+    public void PropertyDefaultOverridesMachineWide()
+    {
+        using var machineWideFile = new TemporaryFile("0install-test-machine-config");
+        using var perUserFile = new TemporaryFile("0install-test-user-config");
+        File.WriteAllText(machineWideFile, "[global]\nnetwork_use = minimal\n");
+
+        var config = LoadMerged(machineWideFile, perUserFile);
+        config.NetworkUse = NetworkLevel.Full;
+        config.Save(perUserFile);
+
+        LoadMerged(machineWideFile, perUserFile).NetworkUse.Should().Be(NetworkLevel.Full);
+    }
+
+    /// <summary>
+    /// Ensures <see cref="Config.UnsetOption"/> makes an option inherit the machine-wide setting again.
+    /// </summary>
+    [Theory, InlineData("full"), InlineData("off-line")]
+    public void UnsetOptionRestoresMachineWide(string userValue)
+    {
+        using var machineWideFile = new TemporaryFile("0install-test-machine-config");
+        using var perUserFile = new TemporaryFile("0install-test-user-config");
+        File.WriteAllText(machineWideFile, "[global]\nnetwork_use = minimal\n");
+        File.WriteAllText(perUserFile, $"[global]\nnetwork_use = {userValue}\n");
+
+        var config = LoadMerged(machineWideFile, perUserFile);
+        config.UnsetOption("network_use");
+        config.Save(perUserFile);
+
+        LoadMerged(machineWideFile, perUserFile).NetworkUse.Should().Be(NetworkLevel.Minimal);
+    }
+
+    private static Config LoadMerged(string machineWideFile, string perUserFile)
+    {
+        var config = new Config();
+        config.ReadFromFile(machineWideFile);
+        config.ReadFromFile(perUserFile);
+        return config;
+    }
 }

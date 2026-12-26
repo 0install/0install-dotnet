@@ -16,11 +16,6 @@ internal class ConfigProperty : PropertyPointer<string>
     public string DefaultValue { get; }
 
     /// <summary>
-    /// <c>true</c> if <see cref="PropertyPointer{T}.Value"/> is equal to <see cref="DefaultValue"/>.
-    /// </summary>
-    public bool IsDefaultValue => Equals(Value, DefaultValue);
-
-    /// <summary>
     /// Indicates that this property needs to be encoded (e.g. as base64) before it can be stored in a file.
     /// </summary>
     public bool NeedsEncoding { get; }

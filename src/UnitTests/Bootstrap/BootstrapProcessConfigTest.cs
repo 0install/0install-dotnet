@@ -68,4 +68,15 @@ public class BootstrapProcessConfigTest : TestWithRedirect
         config.KioskMode.Should().BeTrue();
         config.SelfUpdateUri.Should().Be(_customSelfUpdateUri);
     }
+
+    [Fact]
+    public void SaveLetsBootstrapConfigResetUserOptionsToDefault()
+    {
+        new Config {KioskMode = true}.Save();
+        var bootstrap = BootstrapConfig.Parse("[global]\nkiosk_mode=false".ToStream());
+
+        BootstrapProcess.SaveBootstrapConfig(bootstrap.IniData, selfUpdateUri: null, machineWide: false);
+
+        LoadUserFile().KioskMode.Should().BeFalse();
+    }
 }
