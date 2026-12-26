@@ -2,7 +2,9 @@
 // Licensed under the GNU Lesser Public License
 
 using System.Diagnostics;
+using System.Runtime.Versioning;
 using NanoByte.Common.Native;
+using NanoByte.Common.Streams;
 using ZeroInstall.Model.Selection;
 using ZeroInstall.Store.Implementations;
 
@@ -405,6 +407,24 @@ public class EnvironmentBuilderTest : TestWithRedirect
         using var tempDir = new TemporaryDirectory("0install-test-runenv");
         RunRunEnvExecutable(tempDir, new ExecutableInPath {Name = "my töol's"}, "\"my töol's\" 'extra arg'")
            .Should().Equal(ExpectedRunEnvArgs);
+    }
+
+    [Theory, MemberData(nameof(LauncherTestUtils.TrickyArguments), MemberType = typeof(LauncherTestUtils))]
+    [SupportedOSPlatform("windows")]
+    public void RunEnvTemplatePassesArguments(string[] args)
+    {
+        Assert.SkipUnless(WindowsUtils.IsWindows, "Tests the run-environment executable used on Windows");
+
+        using var tempDir = new TemporaryDirectory("0install-test-runenv");
+        string echoPath = Path.Combine(tempDir, "echo.exe"), runEnvPath = Path.Combine(tempDir, "my-tool.exe");
+        LauncherTestUtils.CompileEcho(echoPath);
+        typeof(Executor).CopyEmbeddedToFile("runenv.exe.template", runEnvPath);
+
+        LauncherTestUtils.Run(runEnvPath, args, new Dictionary<string, string>
+        {
+            ["ZEROINSTALL_RUNENV_FILE_my-tool"] = echoPath,
+            ["ZEROINSTALL_RUNENV_ARGS_my-tool"] = "run"
+        }).Should().Be(string.Concat(args.Prepend("run").Select(x => $"[{x}]")));
     }
 
     [Fact]

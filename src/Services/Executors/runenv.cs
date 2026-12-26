@@ -28,6 +28,8 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 
+// Run runenv_build.cmd after changing this file. Limited to C# 5.
+
 /// <summary>
 /// This helper executable launches a command-line specified in specific environment variables.
 /// </summary>
@@ -63,8 +65,10 @@ public class RunEnv
             {
                 process = Process.Start(startInfo);
             }
-            catch (Win32Exception ex) when (ex.NativeErrorCode == Win32RequestedOperationRequiresElevation)
+            catch (Win32Exception ex)
             {
+                if (ex.NativeErrorCode != Win32RequestedOperationRequiresElevation) throw;
+
                 // UAC handling requires ShellExecute
                 startInfo.UseShellExecute = true;
                 process = Process.Start(startInfo);
@@ -72,8 +76,9 @@ public class RunEnv
 
             process.WaitForExit();
         }
-        catch (Win32Exception ex) when (ex.NativeErrorCode == Win32Cancelled)
+        catch (Win32Exception ex)
         {
+            if (ex.NativeErrorCode != Win32Cancelled) throw;
             return 100;
         }
         return process.ExitCode;
@@ -90,6 +95,7 @@ public class RunEnv
     private static string EscapeArgument(string value)
     {
         if (value == null) return null;
+        if (value.Length == 0) return "\"\"";
 
         // Add leading quotation mark if there are whitespaces
         bool containsWhitespace = ContainsWhitespace(value);
