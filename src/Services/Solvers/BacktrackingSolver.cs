@@ -40,7 +40,7 @@ public class BacktrackingSolver(ISelectionCandidateProvider candidateProvider) :
                 if (!existingSelection.ContainsCommand(demand.Requirements.Command ?? Command.NameRun))
                 { // Add additional command to selection if needed
                     var command = existingSelection.AddCommand(demand.Requirements, @from: CandidateProvider.LookupOriginalImplementation(existingSelection));
-                    return command == null || TryFulfillAll(DemandsFor(command, demand.Requirements.InterfaceUri));
+                    return command == null || TryFulfillAll(DemandsFor(command, demand.Requirements));
                 }
                 return true;
             }

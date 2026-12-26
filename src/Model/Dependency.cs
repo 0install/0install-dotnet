@@ -36,6 +36,13 @@ public partial class Dependency : Restriction, IInterfaceUriBindingContainer, IC
     public Importance Importance { get; set; }
 
     /// <summary>
+    /// Indicates that a source implementation (<see cref="Cpu.Source"/>) is needed rather than a binary.
+    /// </summary>
+    [Description("Indicates that a source implementation is needed rather than a binary.")]
+    [XmlAttribute("source"), DefaultValue(false)]
+    public bool Source { get; set; }
+
+    /// <summary>
     /// This can be used to indicate that this dependency is only needed in some cases. Deprecated; use <see cref="Command"/>s instead.
     /// </summary>
     [Description("This can be used to indicate that this dependency is only needed in some cases; depcreated use <command>s instead.")]

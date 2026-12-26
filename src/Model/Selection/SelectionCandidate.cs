@@ -123,7 +123,8 @@ public sealed class SelectionCandidate : IEquatable<SelectionCandidate>
 
         if (Implementation.Architecture.Cpu == Cpu.Source && requirements.Architecture.Cpu != Cpu.Source)
             Notes = Resources.SelectionCandidateNoteSource;
-        else if (!Implementation.Architecture.RunsOn(requirements.Architecture))
+        else if (!Implementation.Architecture.RunsOn(requirements.Architecture)
+              || (requirements.Architecture.Cpu == Cpu.Source && Implementation.Architecture.Cpu != Cpu.Source)) // Platform-neutral binaries are not source code
             Notes = Resources.SelectionCandidateNoteIncompatibleArchitecture;
         else if (!Match(requirements, Version))
             Notes = Resources.SelectionCandidateNoteVersionMismatch;

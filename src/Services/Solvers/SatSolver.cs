@@ -27,6 +27,9 @@ public class SatSolver(ISelectionCandidateProvider candidateProvider) : ISolver
     private sealed record CommandNode(SelectionCandidate Candidate, string CommandName) : NodeKey;
     private sealed record CpuGroupNode(CpuGroup Group) : NodeKey;
 
+    /// <summary>Identifies a role: an interface and whether a source implementation or a binary of it is needed.</summary>
+    private sealed record RoleKey(FeedUri InterfaceUri, bool Source);
+
     private sealed class RoleData
     {
         public required Requirements BaselineRequirements { get; init; }
@@ -38,9 +41,9 @@ public class SatSolver(ISelectionCandidateProvider candidateProvider) : ISolver
     {
         private readonly Requirements _rootRequirements = requirements.ForCurrentSystem();
         private readonly SatProblem<NodeKey> _problem = new();
-        private readonly Dictionary<FeedUri, RoleData> _roles = [];
+        private readonly Dictionary<RoleKey, RoleData> _roles = [];
         private readonly HashSet<CpuGroup> _cpuGroups = [];
-        private readonly Queue<FeedUri> _encodingQueue = new();
+        private readonly Queue<RoleKey> _encodingQueue = new();
         private readonly Queue<(SelectionCandidate Candidate, string CommandName)> _commandQueue = new();
         private readonly HashSet<(SelectionCandidate, string)> _encodedCommands = [];
         private readonly Dictionary<SelectionCandidate, RoleData> _candidateRole = [];
@@ -63,7 +66,8 @@ public class SatSolver(ISelectionCandidateProvider candidateProvider) : ISolver
         protected override string GetFailureDetails()
             => SolverDiagnostics.Build(
                 _rootRequirements,
-                _roles.ToDictionary(x => x.Key, x => x.Value.Candidates),
+                _roles.GroupBy(x => x.Key.InterfaceUri, x => x.Value.Candidates)
+                      .ToDictionary(x => x.Key, x => (IReadOnlyList<SelectionCandidate>)[..x.SelectMany(candidates => candidates)]),
                 CandidateProvider.FailedFeeds);
 
         private void BuildProblem(SolverDemand rootDemand)
@@ -102,6 +106,10 @@ public class SatSolver(ISelectionCandidateProvider candidateProvider) : ISolver
             // Cross-role CPU group constraint: e.g. AtMostOne(32, 64).
             if (_cpuGroups.Count >= 2)
                 _problem.AtMostOne(_cpuGroups.Select(g => Literal.Of<NodeKey>(new CpuGroupNode(g))));
+
+            // Selections can only hold a single implementation per interface, so source and binary implementations of the same interface are mutually exclusive.
+            foreach (var roles in _roles.GroupBy(x => x.Key.InterfaceUri, x => x.Value).Where(x => x.Count() > 1))
+                _problem.AtMostOne(roles.SelectMany(x => x.Candidates).Select(LitFor));
         }
 
         /// <summary>
@@ -135,10 +143,11 @@ public class SatSolver(ISelectionCandidateProvider candidateProvider) : ISolver
 
         private RoleData VisitRole(Requirements reqs)
         {
-            if (_roles.TryGetValue(reqs.InterfaceUri, out var existing)) return existing;
+            var key = new RoleKey(reqs.InterfaceUri, reqs.Source);
+            if (_roles.TryGetValue(key, out var existing)) return existing;
 
             // Use a baseline requirements with no command and no dependency-specific version restriction so we capture every candidate of the interface that's broadly suitable. Per-dependency filtering is applied via clauses, not via the candidate set.
-            var baseline = Require(reqs.InterfaceUri, command: "");
+            var baseline = Require(reqs.InterfaceUri, command: "", reqs.Source);
             var candidates = CandidateProvider.GetSortedCandidates(baseline)
                 .Where(c => c.IsSuitable)
                 .ToList();
@@ -148,7 +157,7 @@ public class SatSolver(ISelectionCandidateProvider candidateProvider) : ISolver
                 BaselineRequirements = baseline,
                 Candidates = candidates
             };
-            _roles[reqs.InterfaceUri] = role;
+            _roles[key] = role;
 
             foreach (var candidate in candidates)
             {
@@ -170,7 +179,7 @@ public class SatSolver(ISelectionCandidateProvider candidateProvider) : ISolver
                 }
             }
 
-            _encodingQueue.Enqueue(reqs.InterfaceUri);
+            _encodingQueue.Enqueue(key);
             return role;
         }
 
@@ -206,7 +215,7 @@ public class SatSolver(ISelectionCandidateProvider candidateProvider) : ISolver
 
         private void EncodeDependency(Literal<NodeKey> parent, Dependency dependency)
         {
-            var requirements = Require(dependency.InterfaceUri, command: "");
+            var requirements = Require(dependency.InterfaceUri, command: "", dependency.Source);
             requirements.Distributions.Add(dependency.Distributions);
             if (dependency.Versions != null) requirements.AddRestriction(dependency.InterfaceUri, dependency.Versions);
 
@@ -249,7 +258,7 @@ public class SatSolver(ISelectionCandidateProvider candidateProvider) : ISolver
         {
             // A <runner> on a command is essentially a dependency on a specific command of the runner interface.
             string runnerCommand = runner.Command ?? Command.NameRun;
-            var runnerReqs = Require(runner.InterfaceUri, command: runnerCommand);
+            var runnerReqs = Require(runner.InterfaceUri, command: runnerCommand, runner.Source);
             runnerReqs.Distributions.Add(runner.Distributions);
             if (runner.Versions != null)
                 runnerReqs.AddRestriction(runner.InterfaceUri, runner.Versions);
@@ -271,7 +280,7 @@ public class SatSolver(ISelectionCandidateProvider candidateProvider) : ISolver
         {
             RoleData? bestRole = null;
             int bestCount = int.MaxValue;
-            CollectFrontier(_rootRequirements.InterfaceUri, new HashSet<FeedUri>(), ref bestRole, ref bestCount);
+            CollectFrontier(new(_rootRequirements.InterfaceUri, _rootRequirements.Source), new HashSet<RoleKey>(), ref bestRole, ref bestCount);
             return bestRole == null ? null : BestUndecidedFor(bestRole);
         }
 
@@ -294,10 +303,10 @@ public class SatSolver(ISelectionCandidateProvider candidateProvider) : ISolver
             return count;
         }
 
-        private void CollectFrontier(FeedUri iface, HashSet<FeedUri> seen, ref RoleData? bestRole, ref int bestCount)
+        private void CollectFrontier(RoleKey key, HashSet<RoleKey> seen, ref RoleData? bestRole, ref int bestCount)
         {
-            if (!seen.Add(iface)) return;
-            if (!_roles.TryGetValue(iface, out var role)) return;
+            if (!seen.Add(key)) return;
+            if (!_roles.TryGetValue(key, out var role)) return;
 
             if (BestUndecidedFor(role) != null)
             {
@@ -309,16 +318,19 @@ public class SatSolver(ISelectionCandidateProvider candidateProvider) : ISolver
             if (role.Candidates.FirstOrDefault(c => _problem.GetValue(LitFor(c)) == true) is not { } selected) return;
 
             foreach (var dependency in selected.Implementation.Dependencies.Where(x => x.IsApplicable(role.BaselineRequirements)))
-                CollectFrontier(dependency.InterfaceUri, seen, ref bestRole, ref bestCount);
+                CollectFrontier(KeyFor(dependency), seen, ref bestRole, ref bestCount);
 
             foreach (var command in selected.Implementation.Commands.Where(x => _problem.GetValue(Literal.Of<NodeKey>(new CommandNode(selected, x.Name))) == true))
             {
                 if (command.Runner != null)
-                    CollectFrontier(command.Runner.InterfaceUri, seen, ref bestRole, ref bestCount);
+                    CollectFrontier(KeyFor(command.Runner), seen, ref bestRole, ref bestCount);
                 foreach (var dependency in command.Dependencies.Where(x => x.IsApplicable(role.BaselineRequirements)))
-                    CollectFrontier(dependency.InterfaceUri, seen, ref bestRole, ref bestCount);
+                    CollectFrontier(KeyFor(dependency), seen, ref bestRole, ref bestCount);
             }
         }
+
+        private RoleKey KeyFor(Dependency dependency)
+            => new(dependency.InterfaceUri, NeedsSource(dependency.InterfaceUri, dependency.Source));
 
         private void ExtractSelections(Model<NodeKey> model, Requirements rootRequirements)
         {
@@ -327,7 +339,7 @@ public class SatSolver(ISelectionCandidateProvider candidateProvider) : ISolver
             void Visit(SolverDemand demand)
             {
                 var iface = demand.Requirements.InterfaceUri;
-                if (!_roles.TryGetValue(iface, out var role)) return;
+                if (!_roles.TryGetValue(new(iface, demand.Requirements.Source), out var role)) return;
                 var selectedCandidate = role.Candidates.FirstOrDefault(c => model[new ImplNode(c)] == true);
                 if (selectedCandidate == null) return; // recommended dependency with no selection -> skip
 
