@@ -402,6 +402,29 @@ public class FeedMergeTest
            .Should().HaveCount(3, because: "Only a group for the third binding needs to be added");
     }
 
+    [Theory]
+    [InlineData("")] // All dependencies need to be added
+    [InlineData("""<requires interface="http://a"/>""")] // Group with first dependency
+    public void MergeKeepsDependencyOrderOfNestedGroups(string masterGroup)
+    {
+        const string local = $"""
+            {Header}
+              <group>
+                <requires interface="http://a"/>
+                <group>
+                  <requires interface="http://b"/>
+                  <requires interface="http://c"/>
+                  <implementation id="sha1=002" version="2"><requires interface="http://d"/></implementation>
+                </group>
+              </group>
+            {Footer}
+            """;
+        var feed = Merge($"""<group>{masterGroup}<implementation id="sha1=001" version="1"/></group>""", local);
+
+        feed.Normalize();
+        feed["sha1=002"].Dependencies.Select(x => x.InterfaceUri).Should().Equal(new("http://a"), new("http://b"), new("http://c"), new("http://d"));
+    }
+
     /// <summary>
     /// Merges two feeds and ensures that the <see cref="Binding"/>s that apply to each <see cref="Implementation"/> after normalization stay the same.
     /// </summary>

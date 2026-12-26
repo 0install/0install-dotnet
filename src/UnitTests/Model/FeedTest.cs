@@ -251,6 +251,39 @@ public class FeedTest
     }
 
     /// <summary>
+    /// Ensures that <see cref="Feed.Normalize"/> places inherited <see cref="Dependency"/>s before an element's own ones, so that the <see cref="Binding"/>s of the most specific one are applied last.
+    /// </summary>
+    [Fact]
+    public void NormalizeGroupDependencyOrder()
+    {
+        var feed = new Feed
+        {
+            Name = "Mock feed",
+            Elements =
+            {
+                new Group
+                {
+                    Dependencies = {new() {InterfaceUri = Test1Uri}, new() {InterfaceUri = Test2Uri}},
+                    Elements =
+                    {
+                        new Group
+                        {
+                            Dependencies = {new() {InterfaceUri = Test3Uri}},
+                            Elements =
+                            {
+                                new Implementation {ID = "nested", Version = new("1.0"), Dependencies = {new() {InterfaceUri = Sub1Uri}, new() {InterfaceUri = Sub2Uri}}}
+                            }
+                        }
+                    }
+                }
+            }
+        };
+        feed.Normalize(Test1Uri);
+
+        feed["nested"].Dependencies.Select(x => x.InterfaceUri).Should().Equal(Test1Uri, Test2Uri, Test3Uri, Sub1Uri, Sub2Uri);
+    }
+
+    /// <summary>
     /// Ensures that <see cref="Feed.Normalize"/> correctly updates collection hash codes.
     /// </summary>
     [Fact]

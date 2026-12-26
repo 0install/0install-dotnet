@@ -314,9 +314,11 @@ public closed partial class Element : TargetBase, IBindingContainer, IDependency
 
         // Accumulate list entries
         Commands.Add(parent.Commands);
-        Dependencies.Add(parent.Dependencies);
         Restrictions.Add(parent.Restrictions);
-        Bindings.InsertRange(0, parent.Bindings); // Bindings are applied in order, so more specific ones must come last to take precedence
+
+        // Bindings (including those of dependencies) are applied in order, so more specific ones must come last to take precedence
+        Dependencies.InsertRange(0, parent.Dependencies);
+        Bindings.InsertRange(0, parent.Bindings);
 
         // Inherit unknown XML attributes and elements
         UnknownAttributes = EnumerableExtensions.DistinctBy((UnknownAttributes ?? []).Concat(parent.UnknownAttributes ?? []), x => x.Name).ToArray();

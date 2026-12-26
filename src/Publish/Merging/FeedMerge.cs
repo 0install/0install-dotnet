@@ -172,9 +172,10 @@ public static class FeedMerge
 
             if (node is Group group)
             {
-                context.Restrictions.Add(group.Dependencies);
+                // Same order as Element.InheritFrom()
+                context.Restrictions.InsertRange(0, group.Dependencies);
+                context.Bindings.InsertRange(0, group.Bindings);
                 context.Restrictions.Add(group.Restrictions);
-                context.Bindings.InsertRange(0, group.Bindings); // Same order as Element.InheritFrom()
                 foreach (var command in group.Commands)
                 {
                     var name = new CommandKey(command.Name, command.IfZeroInstallVersionString);
