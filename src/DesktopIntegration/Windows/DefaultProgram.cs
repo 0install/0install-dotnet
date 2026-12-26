@@ -121,7 +121,8 @@ public static class DefaultProgram
 
         var hive = machineWide ? Registry.LocalMachine : Registry.CurrentUser;
 
-        using var serviceKey = hive.OpenSubKeyChecked($@"{RegKeyMachineClients}\{defaultProgram.Service}", writable: true);
+        using var serviceKey = hive.TryOpenSubKey($@"{RegKeyMachineClients}\{defaultProgram.Service}", writable: true);
+        if (serviceKey == null) return;
         if (accessPoint)
         {
             // TODO: Restore previous default
