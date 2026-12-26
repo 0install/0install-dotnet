@@ -7,6 +7,9 @@ using ZeroInstall.DesktopIntegration;
 using ZeroInstall.DesktopIntegration.AccessPoints;
 using ZeroInstall.Services.Executors;
 using ZeroInstall.Services.Feeds;
+using ZeroInstall.Services.Solvers;
+using ZeroInstall.Store.Configuration;
+using ZeroInstall.Store.Feeds;
 
 namespace ZeroInstall.Commands.Basic;
 
@@ -63,6 +66,27 @@ public class RunTest : SelectionTestBase<Run>
 
         selections.Normalize();
         RunAndAssert(null, 0, selections, "--no-wait", tempFile, "--arg1", "--arg2");
+    }
+
+    [Fact] // Ensures outdated cached feeds don't cause a failure if up-to-date feeds can be solved.
+    public void RefreshWhenSolvingFails()
+    {
+        Assert.SkipWhen(Sut.Config.EffectiveNetworkUse != NetworkLevel.Full, "Feeds are only refreshed automatically with an unmetered internet connection");
+
+        var selections = Fake.Selections;
+        GetMock<ISolver>().Setup(x => x.Solve(new Requirements(Fake.Feed1Uri)))
+                          .Returns(() => Sut.FeedManager.Refresh ? selections : throw new SolverException("Outdated feed"));
+        GetMock<IFeedCache>().Setup(x => x.GetFeed(Fake.Feed1Uri)).Returns(Fake.Feed);
+        ExpectListUncached(selections);
+
+        var envBuilderMock = GetMock<IEnvironmentBuilder>();
+        GetMock<IExecutor>().Setup(x => x.Inject(selections, null)).Returns(envBuilderMock.Object);
+        envBuilderMock.SetupFluent(x => x.AddWrapper(null))
+                      .SetupFluent(x => x.AddArguments())
+                      .SetupFluent(x => x.SetEnvironmentVariable(It.IsAny<string>(), It.IsAny<string>()))
+                      .Setup(x => x.Start()).Returns((Process)null);
+
+        RunAndAssert(null, ExitCode.OK, "--no-wait", "http://example.com/test1.xml");
     }
 
     public override void ShouldRejectTooManyArgs()

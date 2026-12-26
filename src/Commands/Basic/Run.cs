@@ -4,6 +4,7 @@
 using System.Diagnostics;
 using NanoByte.Common.Native;
 using ZeroInstall.Services.Executors;
+using ZeroInstall.Services.Solvers;
 using ZeroInstall.Store.Configuration;
 using ZeroInstall.Store.Implementations;
 
@@ -148,9 +149,21 @@ public class Run : Download
     {
         if (Config.NetworkUse > NetworkLevel.Minimal && !FeedManager.Refresh)
         {
-            Log.Info("Minimal-network Solve for faster startup");
-            using (PropertyPointer.For(() => Config.NetworkUse).SetTemp(NetworkLevel.Minimal))
-                base.Solve();
+            // Check this before temporarily reducing the network use
+            bool canRefresh = Config.EffectiveNetworkUse == NetworkLevel.Full;
+
+            try
+            {
+                Log.Info("Minimal-network Solve for faster startup");
+                using (PropertyPointer.For(() => Config.NetworkUse).SetTemp(NetworkLevel.Minimal))
+                    base.Solve();
+            }
+            catch (SolverException ex) when (canRefresh)
+            {
+                Log.Info("Solving failed, possibly because feeds are outdated; trying Refresh Solve", ex);
+                RefreshSolve();
+                Debug.Assert(UncachedImplementations != null);
+            }
         }
         else base.Solve();
     }
