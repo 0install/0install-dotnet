@@ -149,7 +149,12 @@ public abstract class SolverRunBase(Requirements requirements, ISelectionCandida
     /// <param name="command">The name of the command in the implementation to execute. Will default to <see cref="Command.NameRun"/> or <see cref="Command.NameCompile"/> if <c>null</c>. Will not try to find any command if set to <see cref="string.Empty"/>.</param>
     protected Requirements Require(FeedUri interfaceUri, string? command)
     {
-        var requirements = new Requirements(interfaceUri, command ?? Command.NameRun, _requirements.Architecture)
+        // Dependencies of source code (compilers, libraries, etc.) must run on the current system
+        var architecture = _requirements.Architecture;
+        if (architecture.Cpu == Cpu.Source && interfaceUri != _requirements.InterfaceUri)
+            architecture = architecture with {Cpu = Architecture.CurrentSystem.Cpu};
+
+        var requirements = new Requirements(interfaceUri, command ?? Command.NameRun, architecture)
         {
             Languages = {_requirements.Languages},
             NoPackages = _requirements.NoPackages

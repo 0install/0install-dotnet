@@ -186,6 +186,39 @@ public abstract class SolverTest : TestWithRedirect
         });
     }
 
+    [Fact]
+    public void SourceOnlyAppliesToRoot()
+    {
+        FeedUri appUri = new("http://example.com/app.xml"), compilerUri = new("http://example.com/compiler.xml");
+
+        var actual = Solve(
+            feeds:
+            [
+                new Feed
+                {
+                    Uri = appUri,
+                    Name = "app",
+                    Elements =
+                    {
+                        new Implementation {Version = new("1.0"), ID = "app-src", Architecture = new(OS.All, Cpu.Source), Commands = {new() {Name = Command.NameCompile, Runner = new() {InterfaceUri = compilerUri}}}}
+                    }
+                },
+                new Feed
+                {
+                    Uri = compilerUri,
+                    Name = "compiler",
+                    Elements =
+                    {
+                        new Implementation {Version = new("2.0"), ID = "compiler-src", Architecture = new(OS.All, Cpu.Source), Commands = {new() {Name = Command.NameRun, Path = "compiler"}}},
+                        new Implementation {Version = new("1.0"), ID = "compiler-bin", Architecture = Architecture.CurrentSystem, Commands = {new() {Name = Command.NameRun, Path = "compiler"}}}
+                    }
+                }
+            ],
+            requirements: new Requirements(appUri, Command.NameCompile, new(OS.All, Cpu.Source)));
+
+        actual.Implementations.Select(x => x.ID).Should().BeEquivalentTo("app-src", "compiler-bin");
+    }
+
     protected Selections Solve(IEnumerable<Feed> feeds, Requirements requirements)
     {
         var feedLookup = feeds.ToDictionary(
