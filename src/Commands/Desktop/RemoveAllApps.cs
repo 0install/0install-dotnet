@@ -16,6 +16,11 @@ public class RemoveAllApps(ICommandHandler handler) : IntegrationCommand(handler
     public override string Usage => "[OPTIONS]";
     protected override int AdditionalArgsMax => 0;
 
+    /// <summary>
+    /// Do not automatically remove a library mode Zero Install instance after removing all apps.
+    /// </summary>
+    internal bool KeepZeroInstall { get; set; }
+
     /// <inheritdoc/>
     public override ExitCode Execute()
     {
@@ -29,7 +34,8 @@ public class RemoveAllApps(ICommandHandler handler) : IntegrationCommand(handler
         // Purge sync status, otherwise next sync would remove everything from server as well instead of restoring from there
         File.Delete(AppList.GetDefaultPath(MachineWide) + SyncIntegrationManager.AppListLastSyncSuffix);
 
-        if (ZeroInstallInstance.IsLibraryMode
+        if (!KeepZeroInstall
+            && ZeroInstallInstance.IsLibraryMode
             && (!ZeroInstallInstance.IsMachineWide || AppList.IsEmpty(machineWide: true)))
         {
             Log.Info("All apps removed, auto-removing library mode Zero Install instance");

@@ -53,10 +53,11 @@ partial class Self
             if (!Handler.Ask(Resources.AskRemoveZeroInstall, defaultAnswer: true))
                 return ExitCode.UserCanceled;
 
+            // Zero Install itself is removed below, so do not trigger another automatic removal in library mode
             if (!AppList.IsEmpty())
-                new RemoveAllApps(Handler).Execute();
+                new RemoveAllApps(Handler) {KeepZeroInstall = true}.Execute();
             if (MachineWide && !AppList.IsEmpty(machineWide: true))
-                new RemoveAllApps(Handler) {MachineWide = true}.Execute();
+                new RemoveAllApps(Handler) {MachineWide = true, KeepZeroInstall = true}.Execute();
 
             bool autoPurgeStore = ZeroInstallInstance.IsLibraryMode && ZeroInstallInstance.FindOtherDeployment() == null;
             if (Handler.Ask(Resources.ConfirmPurge, defaultAnswer: autoPurgeStore))
