@@ -14,7 +14,7 @@ partial class ImplementationStore
     private sealed record OptimiseRun(string StorePath) : IDisposable
     {
         [SuppressMessage("ReSharper", "NotAccessedPositionalProperty.Local")]
-        private sealed record DedupKey(long Size, long LastModified, ManifestFormat Format, string Digest);
+        private sealed record DedupKey(long Size, long LastModified, bool Executable, ManifestFormat Format, string Digest);
 
         private sealed record StoreFile(string ImplementationPath, string RelativePath)
         {
@@ -45,7 +45,7 @@ partial class ImplementationStore
                 {
                     if (element is ManifestFile(var digest, var modifiedTime, var size) {Size: > 0})
                     {
-                        var key = new DedupKey(size, modifiedTime, manifest.Format, digest);
+                        var key = new DedupKey(size, modifiedTime, Executable: element is ManifestExecutableFile, manifest.Format, digest);
                         var file = new StoreFile(implementationPath, Paths.Combine(currentDirectory, elementName));
 
                         if (_fileHashes.TryGetValue(key, out var existingFile))

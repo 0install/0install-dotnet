@@ -5,6 +5,8 @@ using NanoByte.Common.Streams;
 using NanoByte.Common.Threading;
 using ZeroInstall.FileSystem;
 using ZeroInstall.Services;
+using ZeroInstall.Store.FileSystem;
+using ZeroInstall.Store.Manifests;
 using ZeroInstall.Store.Properties;
 
 namespace ZeroInstall.Store.Implementations;
@@ -220,6 +222,34 @@ public class ImplementationStoreTest : IDisposable
         FileUtils.AreHardlinked(
             Path.Combine(impl1Path, "fileA"),
             Path.Combine(impl1Path, "fileX")).Should().BeFalse();
+    }
+
+    [Fact]
+    public void OptimiseFilesWithDifferentExecutableFlags()
+    {
+        var digest1 = Add(builder => builder.AddFile("file", "abc".ToStream(), 1337));
+        var digest2 = Add(builder => builder.AddFile("file", "abc".ToStream(), 1337, executable: true));
+        string impl1Path = _store.GetPath(digest1)!;
+        string impl2Path = _store.GetPath(digest2)!;
+
+        _store.Optimise().Should().Be(0);
+        FileUtils.AreHardlinked(
+            Path.Combine(impl1Path, "file"),
+            Path.Combine(impl2Path, "file")).Should().BeFalse();
+        ImplementationStoreUtils.Verify(impl1Path, digest1, _handler);
+        ImplementationStoreUtils.Verify(impl2Path, digest2, _handler);
+    }
+
+    /// <summary>
+    /// Adds an implementation to the store using its actual digest.
+    /// </summary>
+    private ManifestDigest Add(Action<IBuilder> build)
+    {
+        var builder = new ManifestBuilder(ManifestFormat.Sha256New);
+        build(builder);
+        var digest = new ManifestDigest(builder.Manifest.CalculateDigest());
+        _store.Add(digest, build);
+        return digest;
     }
 
     [Fact]
