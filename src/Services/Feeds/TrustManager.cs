@@ -142,8 +142,10 @@ public class TrustManager(TrustDB trustDB, Config config, IOpenPgp openPgp, IFee
         {
             var keyInfoUri = new Uri(config.KeyInfoServer, $"key/{fingerprint}");
             Log.Info($"Getting key information for {fingerprint} from: {keyInfoUri}");
-            using var xmlReader = XmlReader.Create(keyInfoUri.AbsoluteUri);
-            handler.CancellationToken.ThrowIfCancellationRequested();
+            ArraySegment<byte> data = default;
+            handler.RunTask(new DownloadFile(keyInfoUri, stream => data = stream.ReadAll()));
+
+            using var xmlReader = XmlReader.Create(data.ToStream());
             if (!xmlReader.ReadToFollowing("item"))
                 return (false, null);
 
@@ -158,7 +160,7 @@ public class TrustManager(TrustDB trustDB, Config config, IOpenPgp openPgp, IFee
             Log.Error(string.Format(Resources.UnableToParseKeyInfo, fingerprint), ex);
             return (false, null);
         }
-        catch (WebException ex)
+        catch (Exception ex) when (ex is WebException or IOException)
         {
             Log.Error(string.Format(Resources.UnableToRetrieveKeyInfo, fingerprint), ex);
             return (false, null);

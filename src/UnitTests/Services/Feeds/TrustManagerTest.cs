@@ -1,6 +1,7 @@
 // Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
+using System.Net.Sockets;
 using System.Text;
 using NanoByte.Common.Net;
 using NanoByte.Common.Streams;
@@ -115,7 +116,7 @@ public class TrustManagerTest : TestWithMocks
 
         using (var keyInfoServer = new MicroServer($"key/{OpenPgpUtilsTest.TestSignature.FormatFingerprint()}", KeyInfoResponse.ToStream()))
         {
-            UseKeyInfoServer(keyInfoServer);
+            UseKeyInfoServer(keyInfoServer.ServerUri);
             Assert.Throws<SignatureException>(() => _trustManager.CheckTrust(_combinedBytes, new("http://localhost/test.xml")));
         }
         IsKeyTrusted().Should().BeFalse(because: "Key should not be trusted");
@@ -129,11 +130,57 @@ public class TrustManagerTest : TestWithMocks
 
         using (var keyInfoServer = new MicroServer($"key/{OpenPgpUtilsTest.TestSignature.FormatFingerprint()}", KeyInfoResponse.ToStream()))
         {
-            UseKeyInfoServer(keyInfoServer);
+            UseKeyInfoServer(keyInfoServer.ServerUri);
             _trustManager.CheckTrust(_combinedBytes, new("http://localhost/test.xml"))
                          .Should().Be(OpenPgpUtilsTest.TestSignature);
         }
         IsKeyTrusted().Should().BeTrue(because: "Key should be trusted");
+    }
+
+    [Fact]
+    public void KeyInfoServerError()
+    {
+        RegisterKey();
+        _handler.AnswerQuestionWith = true;
+
+        using (var keyInfoServer = new MicroServer("unrelated", KeyInfoResponse.ToStream())) // Responds with 404
+        {
+            UseKeyInfoServer(keyInfoServer.ServerUri);
+            _trustManager.CheckTrust(_combinedBytes, new("http://localhost/test.xml"))
+                         .Should().Be(OpenPgpUtilsTest.TestSignature);
+        }
+        _handler.LastQuestion.Should().Contain(Properties.Resources.NoKeyInfoServerData);
+    }
+
+    [Fact]
+    public void KeyInfoServerConnectionLost()
+    {
+        RegisterKey();
+        _handler.AnswerQuestionWith = true;
+
+        var listener = new TcpListener(IPAddress.Loopback, port: 0);
+        listener.Start();
+        try
+        {
+            var response = Task.Run(() =>
+            {
+                using var client = listener.AcceptTcpClient();
+                using var stream = client.GetStream();
+                _ = stream.Read(new byte[4096], 0, 4096);
+                byte[] truncated = Encoding.ASCII.GetBytes("HTTP/1.1 200 OK\r\nContent-Length: 1000\r\n\r\n<?xml version='1.0'?><key-lookup>");
+                stream.Write(truncated, 0, truncated.Length);
+            }, TestContext.Current.CancellationToken);
+
+            UseKeyInfoServer(new($"http://localhost:{((IPEndPoint)listener.LocalEndpoint).Port}/"));
+            _trustManager.CheckTrust(_combinedBytes, new("http://localhost/test.xml"))
+                         .Should().Be(OpenPgpUtilsTest.TestSignature);
+            response.IsCompleted.Should().BeTrue();
+        }
+        finally
+        {
+            listener.Stop();
+        }
+        _handler.LastQuestion.Should().Contain(Properties.Resources.NoKeyInfoServerData);
     }
 
     [Fact]
@@ -213,9 +260,9 @@ public class TrustManagerTest : TestWithMocks
         _openPgpMock.Setup(x => x.ImportKey(It.Is<ArraySegment<byte>>(segment => segment.SequenceEqual(_keyBytes))));
     }
 
-    private void UseKeyInfoServer(MicroServer keyInfoServer)
+    private void UseKeyInfoServer(Uri uri)
     {
         _config.AutoApproveKeys = true;
-        _config.KeyInfoServer = new FeedUri(keyInfoServer.ServerUri);
+        _config.KeyInfoServer = new FeedUri(uri);
     }
 }
