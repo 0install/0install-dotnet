@@ -32,12 +32,24 @@ internal sealed class CabExtractorContext(IBuilder builder, Stream archiveStream
 
         if (normalizePath(path) is not {} relativePath) return null;
 
-        _pipe = new();
+        var pipe = _pipe = new();
 
-        var readStream = _pipe.Reader.AsStream().WithLength(fileSize);
-        _task = Task.Run(() => builder.AddFile(relativePath, readStream, DateTime.SpecifyKind(lastWriteTime, DateTimeKind.Utc)), cancellationToken);
+        // Always complete the reader, otherwise writing to the pipe would block once its buffer is full
+        _task = Task.Run(() =>
+        {
+            try
+            {
+                builder.AddFile(relativePath, pipe.Reader.AsStream().WithLength(fileSize), DateTime.SpecifyKind(lastWriteTime, DateTimeKind.Utc));
+            }
+            catch (Exception ex)
+            {
+                pipe.Reader.Complete(ex); // Makes further writes throw the exception
+                throw;
+            }
+            pipe.Reader.Complete();
+        });
 
-        return _pipe.Writer.AsStream();
+        return pipe.Writer.AsStream();
     }
 
     public void CloseFileWriteStream(string path, Stream stream, FileAttributes attributes, DateTime lastWriteTime)
@@ -45,7 +57,6 @@ internal sealed class CabExtractorContext(IBuilder builder, Stream archiveStream
         _pipe?.Writer.Complete();
         stream.Dispose();
 
-        _task?.Wait(cancellationToken);
-        _pipe?.Reader.Complete();
+        _task?.GetAwaiter().GetResult(); // Throws the original exception
     }
 }

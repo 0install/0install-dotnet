@@ -3,6 +3,7 @@
 
 using System.Security.Cryptography;
 using NanoByte.Common.Streams;
+using ZeroInstall.Store.FileSystem;
 using ZeroInstall.Store.Manifests;
 
 namespace ZeroInstall.Archives.Extractors;
@@ -30,6 +31,23 @@ public abstract class ArchiveExtractorTestBase
                         .Extract(builder, new NonSeekableStream(stream), subDir);
 
         builder.Manifest.Should().BeEquivalentTo(expected);
+    }
+
+    /// <summary>
+    /// Ensures that an exception thrown by <see cref="IForwardOnlyBuilder.AddFile"/> is passed on rather than causing the extraction to hang.
+    /// </summary>
+    protected async Task TestBuilderError(Stream stream)
+    {
+        var exception = new IOException("There is not enough space on the disk.");
+        var builder = new Mock<IBuilder>();
+        builder.Setup(x => x.AddFile(It.IsAny<string>(), It.IsAny<Stream>(), It.IsAny<UnixTime>(), It.IsAny<bool>()))
+               .Throws(exception);
+
+        var extract = Task.Run(() => ArchiveExtractor.For(MimeType, new SilentTaskHandler())
+                                                     .Extract(builder.Object, stream));
+        var completed = await Task.WhenAny(extract, Task.Delay(TimeSpan.FromSeconds(10), TestContext.Current.CancellationToken));
+        completed.Should().BeSameAs(extract, because: "extraction should fail rather than hang");
+        (await Record.ExceptionAsync(() => extract)).Should().BeSameAs(exception);
     }
 
     [Fact]

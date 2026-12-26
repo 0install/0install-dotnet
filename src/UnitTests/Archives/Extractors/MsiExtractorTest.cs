@@ -2,6 +2,7 @@
 // Licensed under the GNU Lesser Public License
 
 using NanoByte.Common.Native;
+using NanoByte.Common.Streams;
 using ZeroInstall.Store.Manifests;
 
 namespace ZeroInstall.Archives.Extractors;
@@ -32,5 +33,12 @@ public class MsiExtractorTest: ArchiveExtractorTestBase
                 }
             },
             subDir: "SourceDir");
+    }
+
+    [Fact]
+    public async Task ExtractBuilderError()
+    {
+        using var stream = typeof(MsiExtractorTest).GetEmbeddedStream("testArchive.msi");
+        await TestBuilderError(stream);
     }
 }

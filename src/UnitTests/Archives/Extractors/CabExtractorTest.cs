@@ -2,6 +2,7 @@
 // Licensed under the GNU Lesser Public License
 
 using NanoByte.Common.Native;
+using WixToolset.Dtf.Compression.Cab;
 using ZeroInstall.Store.Manifests;
 
 namespace ZeroInstall.Archives.Extractors;
@@ -48,5 +49,19 @@ public class CabExtractorTest : ArchiveExtractorTestBase
                 }
             },
             subDir: "folder1");
+    }
+
+    [Theory]
+    [InlineData(10)]
+    [InlineData(1000000)] // Larger than the buffer between decompression and builder
+    public async Task ExtractBuilderError(int fileSize)
+    {
+        using var tempDir = new TemporaryDirectory("0install-test-cab");
+        File.WriteAllBytes(Path.Combine(tempDir, "file"), new byte[fileSize]);
+        string cabPath = Path.Combine(tempDir, "test.cab");
+        new CabInfo(cabPath).PackFiles(tempDir, ["file"], ["file"]);
+
+        using var stream = new MemoryStream(File.ReadAllBytes(cabPath));
+        await TestBuilderError(stream);
     }
 }
