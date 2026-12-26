@@ -221,30 +221,120 @@ public class IntegrationManager : IntegrationManagerBase
         var toReapply = new List<AccessPoint>();
         if (appEntry.AccessPoints != null)
             toReapply.Add(appEntry.AccessPoints.Entries.Where(accessPoint => accessPoint is DefaultAccessPoint or CapabilityRegistration));
-        RemoveAccessPointsInternal(appEntry, toReapply);
 
-        // Update metadata and capabilities
+        CheckForUpdateConflicts(appEntry, feed, toReapply);
+
+        var original = (appEntry.Name, CapabilityLists: appEntry.CapabilityLists.ToList(), AccessPoints: appEntry.AccessPoints?.Entries.ToList(), appEntry.Timestamp);
+        try
+        {
+            RemoveAccessPointsInternal(appEntry, toReapply);
+            UpdateMetadata(appEntry, feed);
+
+            // Reapply removed access points dumping any that have become incompatible
+            foreach (var accessPoint in toReapply)
+            {
+                try
+                {
+                    AddAccessPointsInternal(appEntry, feed, [accessPoint]);
+                }
+                #region Error handling
+                catch (KeyNotFoundException)
+                {
+                    Log.Warn($"Access point '{accessPoint}' no longer compatible with interface '{appEntry.InterfaceUri}'.");
+                }
+                #endregion
+            }
+
+            WriteAppDir(appEntry);
+            appEntry.Timestamp = DateTime.UtcNow;
+        }
+        catch
+        {
+            bool isForCurrentMachine = IsForCurrentMachine(appEntry);
+
+            // Unapply whatever was already reapplied using the new capabilities
+            if (isForCurrentMachine)
+            {
+                foreach (var accessPoint in toReapply.Where(x => appEntry.AccessPoints!.Entries.Contains(x)))
+                    TryRollback(accessPoint, () => accessPoint.Unapply(appEntry, MachineWide));
+            }
+
+            appEntry.Name = original.Name;
+            appEntry.CapabilityLists.Clear();
+            appEntry.CapabilityLists.Add(original.CapabilityLists);
+            if (original.AccessPoints != null)
+            {
+                appEntry.AccessPoints!.Entries.Clear();
+                appEntry.AccessPoints.Entries.Add(original.AccessPoints);
+            }
+            appEntry.Timestamp = original.Timestamp;
+
+            // Reapply using the original capabilities
+            if (isForCurrentMachine)
+            {
+                foreach (var accessPoint in toReapply)
+                    TryRollback(accessPoint, () => accessPoint.Apply(appEntry, feed, IconStores.DesktopIntegration(Config, Handler, MachineWide), MachineWide));
+            }
+
+            throw;
+        }
+    }
+
+    /// <summary>
+    /// Updates the metadata and capabilities stored in an <see cref="AppEntry"/>.
+    /// </summary>
+    private static void UpdateMetadata(AppEntry appEntry, Feed feed)
+    {
         appEntry.Name = feed.Name;
         appEntry.CapabilityLists.Clear();
         appEntry.CapabilityLists.Add(feed.CapabilityLists.CloneElements());
+    }
 
-        // Reapply removed access points dumping any that have become incompatible
+    /// <summary>
+    /// Checks whether updating an <see cref="AppEntry"/> would cause conflicts, without actually changing anything yet.
+    /// </summary>
+    /// <param name="appEntry">The application entry to update.</param>
+    /// <param name="feed">The feed providing the new capabilities for the application.</param>
+    /// <param name="toReapply">The access points that will be removed and then reapplied using the new capabilities.</param>
+    /// <exception cref="ConflictException">One or more of the <paramref name="toReapply"/> would cause a conflict.</exception>
+    private void CheckForUpdateConflicts(AppEntry appEntry, Feed feed, IReadOnlyCollection<AccessPoint> toReapply)
+    {
+        if (toReapply.Count == 0 || !IsForCurrentMachine(appEntry)) return;
+
+        var newAppEntry = appEntry.Clone();
+        UpdateMetadata(newAppEntry, feed);
+        newAppEntry.AccessPoints!.Entries.Remove(toReapply);
+
+        var newAppList = new AppList {Entries = {AppList.Entries.Where(x => !ReferenceEquals(x, appEntry))}};
+        newAppList.Entries.Add(newAppEntry);
+
         foreach (var accessPoint in toReapply)
         {
             try
             {
-                AddAccessPointsInternal(appEntry, feed, [accessPoint]);
+                newAppList.CheckForConflicts([accessPoint], newAppEntry);
+                newAppEntry.AccessPoints.Entries.Add(accessPoint);
             }
-            #region Error handling
             catch (KeyNotFoundException)
             {
-                Log.Warn($"Access point '{accessPoint}' no longer compatible with interface '{appEntry.InterfaceUri}'.");
+                // Access points that have become incompatible will be dropped during the actual update
             }
-            #endregion
         }
+    }
 
-        WriteAppDir(appEntry);
-        appEntry.Timestamp = DateTime.UtcNow;
+    /// <summary>
+    /// Runs an action as part of a rollback. Logs exceptions instead of throwing them.
+    /// </summary>
+    private static void TryRollback(AccessPoint accessPoint, Action action)
+    {
+        try
+        {
+            action();
+        }
+        catch (Exception ex)
+        {
+            Log.Error($"Failed to roll back changes to access point '{accessPoint}'.", ex);
+        }
     }
     #endregion
 

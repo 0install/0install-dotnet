@@ -140,6 +140,63 @@ public sealed class IntegrationManagerTest : TestWithRedirect
     }
 
     [Fact]
+    public void UpdateAppConflict()
+    {
+        using var unapplyFlag = new TemporaryFlagFile("0install-test-flag");
+        var feed = new Feed {Name = "Test 1", CapabilityLists = {new CapabilityList {Entries = {new Model.Capabilities.FileType {ID = "my_ext1"}}}}};
+
+        var otherAppEntry = _integrationManager.AddApp(new FeedTarget(FeedTest.Test1Uri, feed));
+        _integrationManager.AddAccessPoints(otherAppEntry, feed, [new MockAccessPoint {ID = "id1", Capability = "my_ext1"}]);
+
+        // Inject conflicting access point into AppEntry (without running integration)
+        var appEntry = _integrationManager.AddApp(new FeedTarget(FeedTest.Test2Uri, feed));
+        appEntry.AccessPoints = new()
+        {
+            Entries =
+            {
+                new MockAccessPoint {ID = "id2", Capability = "my_ext1", UnapplyFlagPath = unapplyFlag},
+                new MockAccessPoint {ID = "id1", Capability = "my_ext1", UnapplyFlagPath = unapplyFlag},
+                new MockAccessPoint {ID = "id3", Capability = "my_ext1", UnapplyFlagPath = unapplyFlag}
+            }
+        };
+        var originalAppEntry = appEntry.Clone();
+
+        _integrationManager.Invoking(x => x.UpdateApp(appEntry, new Feed {Name = "Test 2", CapabilityLists = {feed.CapabilityLists[0]}}))
+                           .Should().Throw<ConflictException>();
+        appEntry.Should().Be(originalAppEntry, because: "Failed update should not change anything");
+        unapplyFlag.Set.Should().BeFalse(because: "Conflict should be detected before unapplying anything");
+    }
+
+    [Fact]
+    public void UpdateAppRollback()
+    {
+        using var applyFlag1 = new TemporaryFlagFile("0install-test-flag");
+        using var applyFlag2 = new TemporaryFlagFile("0install-test-flag");
+        using var applyFlag3 = new TemporaryFlagFile("0install-test-flag");
+        var feed = new Feed {Name = "Test 1", CapabilityLists = {new CapabilityList {Entries = {new Model.Capabilities.FileType {ID = "my_ext1"}}}}};
+
+        var appEntry = _integrationManager.AddApp(new FeedTarget(FeedTest.Test1Uri, feed));
+        _integrationManager.AddAccessPoints(appEntry, feed,
+        [
+            new MockAccessPoint {ID = "id1", Capability = "my_ext1", ApplyFlagPath = applyFlag1},
+            new MockAccessPoint {ID = "id2", Capability = "my_ext1", ApplyFlagPath = applyFlag2},
+            new MockAccessPoint {ID = "id3", Capability = "my_ext1", ApplyFlagPath = applyFlag3}
+        ]);
+        var originalAppEntry = appEntry.Clone();
+        applyFlag1.Set = applyFlag3.Set = false;
+
+        // Make applying the second access point fail
+        applyFlag2.Set = false;
+        Directory.CreateDirectory(applyFlag2);
+
+        _integrationManager.Invoking(x => x.UpdateApp(appEntry, new Feed {Name = "Test 2", CapabilityLists = {new CapabilityList {Entries = {new Model.Capabilities.FileType {ID = "my_ext1"}, new Model.Capabilities.FileType {ID = "my_ext2"}}}}}))
+                           .Should().Throw<Exception>().Which.Should().Match(x => x is IOException || x is UnauthorizedAccessException);
+        appEntry.Should().Be(originalAppEntry, because: "Failed update should be rolled back");
+        applyFlag1.Set.Should().BeTrue(because: "Access point should be reapplied");
+        applyFlag3.Set.Should().BeTrue(because: "Access point should be reapplied even though the update failed before reaching it");
+    }
+
+    [Fact]
     public void Repair()
     {
         var target = new FeedTarget(FeedTest.Test1Uri, new Feed {Name = "Test"});
