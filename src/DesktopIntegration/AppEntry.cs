@@ -1,6 +1,7 @@
 // Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
+using System.Text.RegularExpressions;
 using NanoByte.Common.Dispatch;
 using ZeroInstall.DesktopIntegration.AccessPoints;
 
@@ -78,6 +79,12 @@ public sealed partial class AppEntry : XmlUnknown, IMergeable<AppEntry>, IClonea
     [Description("A regular expression a computer's hostname must match for this entry to be applied. Enables machine-specific entry filtering.")]
     [XmlAttribute("hostname"), DefaultValue("")]
     public string? Hostname { get; set; }
+
+    /// <summary>
+    /// Determines whether <see cref="Hostname"/> allows this entry to be applied on the current machine.
+    /// </summary>
+    internal bool IsForCurrentMachine()
+        => Hostname == null || Regex.IsMatch(Environment.MachineName, Hostname);
 
     /// <inheritdoc/>
     [Browsable(false), XmlIgnore, IgnoreEquality]

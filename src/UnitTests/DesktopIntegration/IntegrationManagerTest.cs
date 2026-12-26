@@ -197,6 +197,27 @@ public sealed class IntegrationManagerTest : TestWithRedirect
     }
 
     [Fact]
+    public void RemoveForOtherMachine()
+    {
+        using var unapplyFlag = new TemporaryFlagFile("0install-test-flag");
+        var accessPoint1 = new MockAccessPoint {ID = "id1", Capability = "my_ext1", UnapplyFlagPath = unapplyFlag};
+        var accessPoint2 = new MockAccessPoint {ID = "id2", Capability = "my_ext1", UnapplyFlagPath = unapplyFlag};
+        var feed = new Feed {Name = "Test", CapabilityLists = {new CapabilityList {Entries = {new Model.Capabilities.FileType {ID = "my_ext1"}}}}};
+
+        var appEntry = _integrationManager.AddApp(new FeedTarget(FeedTest.Test1Uri, feed));
+        appEntry.Hostname = "^no-such-host$";
+        appEntry.AccessPoints = new() {Entries = {accessPoint1, accessPoint2}};
+
+        _integrationManager.RemoveAccessPoints(appEntry, [accessPoint1]);
+        appEntry.AccessPoints.Entries.Should().Equal(accessPoint2);
+        unapplyFlag.Set.Should().BeFalse(because: "Access point was never applied on this machine");
+
+        _integrationManager.RemoveApp(appEntry);
+        _integrationManager.AppList.Entries.Should().BeEmpty();
+        unapplyFlag.Set.Should().BeFalse(because: "Access point was never applied on this machine");
+    }
+
+    [Fact]
     public void Repair()
     {
         var target = new FeedTarget(FeedTest.Test1Uri, new Feed {Name = "Test"});

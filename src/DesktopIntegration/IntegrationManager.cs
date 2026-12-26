@@ -2,7 +2,6 @@
 // Licensed under the GNU Lesser Public License
 
 using System.Diagnostics;
-using System.Text.RegularExpressions;
 using NanoByte.Common.Native;
 using ZeroInstall.DesktopIntegration.AccessPoints;
 using ZeroInstall.Store.Configuration;
@@ -172,7 +171,7 @@ public class IntegrationManager : IntegrationManagerBase
 
         var appEntry = prototype.Clone();
 
-        if (appEntry.AccessPoints != null && IsForCurrentMachine(appEntry))
+        if (appEntry.AccessPoints != null && appEntry.IsForCurrentMachine())
         {
             // Only list access points as part of the app once they have actually been applied
             var accessPoints = appEntry.AccessPoints.Entries.ToList();
@@ -195,7 +194,7 @@ public class IntegrationManager : IntegrationManagerBase
 
         DeleteAppDir(appEntry);
 
-        if (appEntry.AccessPoints != null)
+        if (appEntry.AccessPoints != null && appEntry.IsForCurrentMachine())
         {
             // Unapply any remaining access points
             foreach (var accessPoint in appEntry.AccessPoints.Entries)
@@ -250,7 +249,7 @@ public class IntegrationManager : IntegrationManagerBase
         }
         catch
         {
-            bool isForCurrentMachine = IsForCurrentMachine(appEntry);
+            bool isForCurrentMachine = appEntry.IsForCurrentMachine();
 
             // Unapply whatever was already reapplied using the new capabilities
             if (isForCurrentMachine)
@@ -299,7 +298,7 @@ public class IntegrationManager : IntegrationManagerBase
     /// <exception cref="ConflictException">One or more of the <paramref name="toReapply"/> would cause a conflict.</exception>
     private void CheckForUpdateConflicts(AppEntry appEntry, Feed feed, IReadOnlyCollection<AccessPoint> toReapply)
     {
-        if (toReapply.Count == 0 || !IsForCurrentMachine(appEntry)) return;
+        if (toReapply.Count == 0 || !appEntry.IsForCurrentMachine()) return;
 
         var newAppEntry = appEntry.Clone();
         UpdateMetadata(newAppEntry, feed);
@@ -339,12 +338,6 @@ public class IntegrationManager : IntegrationManagerBase
     #endregion
 
     #region AccessPoint
-    /// <summary>
-    /// Determines whether <see cref="AccessPoint"/>s of an <see cref="AppEntry"/> should be applied on this machine.
-    /// </summary>
-    private protected static bool IsForCurrentMachine(AppEntry appEntry)
-        => appEntry.Hostname == null || Regex.IsMatch(Environment.MachineName, appEntry.Hostname);
-
     /// <inheritdoc/>
     protected override void AddAccessPointsInternal(AppEntry appEntry, Feed feed, IReadOnlyCollection<AccessPoint> accessPoints)
     {
@@ -355,7 +348,7 @@ public class IntegrationManager : IntegrationManagerBase
         if (appEntry.AccessPoints != null && ReferenceEquals(appEntry.AccessPoints.Entries, accessPoints)) throw new ArgumentException("Must not be equal to appEntry.AccessPoints.Entries", nameof(accessPoints));
         #endregion
 
-        if (!IsForCurrentMachine(appEntry)) return;
+        if (!appEntry.IsForCurrentMachine()) return;
 
         appEntry.AccessPoints ??= new();
 
@@ -441,13 +434,17 @@ public class IntegrationManager : IntegrationManagerBase
         if (appEntry.AccessPoints == null) return;
 
         accessPoints = accessPoints.ToList();
-        foreach (var accessPoint in accessPoints)
+        if (appEntry.IsForCurrentMachine())
         {
-            accessPoint.Unapply(appEntry, MachineWide);
-            _appListChanged = _integrationChanged = true;
+            foreach (var accessPoint in accessPoints)
+            {
+                accessPoint.Unapply(appEntry, MachineWide);
+                _integrationChanged = true;
+            }
         }
 
         // Remove the access points from the AppList
+        if (accessPoints.Any()) _appListChanged = true;
         appEntry.AccessPoints.Entries.Remove(accessPoints);
         appEntry.Timestamp = DateTime.UtcNow;
     }

@@ -1,8 +1,6 @@
 // Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
-using System.Text.RegularExpressions;
-
 namespace ZeroInstall.DesktopIntegration.ViewModel;
 
 /// <summary>
@@ -69,7 +67,7 @@ public partial class IntegrationState
         var (toAdd, toRemove) = CollectChanges();
 
         // Same condition under which IntegrationManager skips applying access points
-        if (AppEntry.Hostname != null && !Regex.IsMatch(Environment.MachineName, AppEntry.Hostname)) return;
+        if (!AppEntry.IsForCurrentMachine()) return;
 
         try
         {

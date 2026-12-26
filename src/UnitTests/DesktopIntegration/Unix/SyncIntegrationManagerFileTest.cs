@@ -53,16 +53,48 @@ public class SyncIntegrationManagerFileTest() : TestWithHome(macOS: false)
         File.ReadAllLines(HomeFile("updated")).Should().Equal(applicationsDir);
     }
 
+    /// <summary>
+    /// Adds an app with an alias.
+    /// </summary>
+    /// <returns>The path of the alias.</returns>
+    private string AddAlias(string aliasName)
+    {
+        using var integrationManager = ExceptionUtils.Retry<UnauthorizedAccessException, IntegrationManager>( // Other processes might be competing for IntegrationManager mutex
+            () => new(new Config(), new SilentTaskHandler()));
+        var appEntry = integrationManager.AppList.GetEntry(FeedTest.Test1Uri) ?? integrationManager.AddApp(new FeedTarget(FeedTest.Test1Uri, _feed));
+        integrationManager.AddAccessPoints(appEntry, _feed, [new AccessPoints.AppAlias {Name = aliasName}]);
+        return HomeFile($".local/bin/{aliasName}");
+    }
+
+    [Fact]
+    public void AppForOtherMachineDoesNotAffectAlias()
+    {
+        string aliasPath = AddAlias("my-alias"), alias = File.ReadAllText(aliasPath);
+        var otherAppEntry = new AppEntry
+        {
+            InterfaceUri = FeedTest.Test2Uri,
+            Name = "Test",
+            Hostname = "^no-such-host$",
+            AccessPoints = new() {Entries = {new AccessPoints.AppAlias {Name = "my-alias"}}}
+        };
+
+        Sync(new() {Entries = {otherAppEntry}});
+        File.ReadAllText(aliasPath).Should().Be(alias, because: "Alias for other machine should not be applied");
+
+        var appList = XmlStorage.LoadXml<AppList>(AppList.GetDefaultPath());
+        appList.Entries.Should().Contain(otherAppEntry);
+
+        // Remove app for other machine again
+        appList.Entries.Remove(otherAppEntry);
+        Sync(appList);
+        XmlStorage.LoadXml<AppList>(AppList.GetDefaultPath()).Entries.Select(x => x.InterfaceUri).Should().Equal(FeedTest.Test1Uri);
+        File.Exists(aliasPath).Should().BeTrue(because: "Alias belongs to a different app");
+    }
+
     [Fact]
     public void ConflictKeepsAliasOfExistingApp()
     {
-        using (var integrationManager = ExceptionUtils.Retry<UnauthorizedAccessException, IntegrationManager>( // Other processes might be competing for IntegrationManager mutex
-            () => new(new Config(), new SilentTaskHandler())))
-        {
-            var appEntry = integrationManager.AddApp(new FeedTarget(FeedTest.Test1Uri, _feed));
-            integrationManager.AddAccessPoints(appEntry, _feed, [new AccessPoints.AppAlias {Name = "my-alias"}]);
-        }
-        string aliasPath = HomeFile(".local/bin/my-alias"), alias = File.ReadAllText(aliasPath);
+        string aliasPath = AddAlias("my-alias"), alias = File.ReadAllText(aliasPath);
 
         Assert.Throws<ConflictException>(() => Sync(new()
         {

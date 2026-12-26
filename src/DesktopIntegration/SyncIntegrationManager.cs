@@ -293,7 +293,7 @@ public class SyncIntegrationManager : IntegrationManager
         var newAppList = new AppList {Entries = {AppList.Entries.Where(x => !toRemove.Contains(x))}};
         foreach (var appEntry in toAdd)
         {
-            if (appEntry.AccessPoints != null && IsForCurrentMachine(appEntry))
+            if (appEntry.AccessPoints != null && appEntry.IsForCurrentMachine())
                 newAppList.CheckForConflicts(appEntry.AccessPoints.Entries, appEntry);
             newAppList.Entries.Add(appEntry);
         }

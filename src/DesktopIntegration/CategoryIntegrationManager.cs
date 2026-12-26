@@ -150,6 +150,8 @@ public class CategoryIntegrationManager(Config config, ITaskHandler handler, boo
         if (appEntry == null) throw new ArgumentNullException(nameof(appEntry));
         #endregion
 
+        if (!appEntry.IsForCurrentMachine()) return;
+
         foreach (var defaultProgram in appEntry.CapabilityLists.CompatibleCapabilities().OfType<Model.Capabilities.DefaultProgram>())
         {
             if (WindowsUtils.IsWindows)
