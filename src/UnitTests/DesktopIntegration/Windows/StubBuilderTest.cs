@@ -33,7 +33,7 @@ public class StubBuilderTest : TestWithRedirect
         using var stream = File.OpenRead(commandLine[0]);
         SHA1.Create().ComputeHash(stream)
              // Ensure deterministic generation
-            .Should().Equal(0xF9, 0xA4, 0x74, 0xE3, 0x8D, 0x71, 0x63, 0x6B, 0xD8, 0x4E, 0x75, 0x07, 0x61, 0x10, 0xED, 0x36, 0xB7, 0x0E, 0x00, 0x53);
+            .Should().Equal(0x7F, 0x01, 0x54, 0x4E, 0x53, 0xAF, 0xAA, 0x4B, 0x36, 0x55, 0x1F, 0x9C, 0x54, 0xA6, 0x49, 0x5B, 0x18, 0xD4, 0x60, 0x22);
     }
 
     [Fact]
@@ -47,6 +47,18 @@ public class StubBuilderTest : TestWithRedirect
         using var stream = File.OpenRead(commandLine[0]);
         SHA1.Create().ComputeHash(stream)
              // Ensure deterministic generation
-            .Should().Equal(0x44, 0xBA, 0x4D, 0x7F, 0xF0, 0xFE, 0x48, 0x16, 0x0B, 0xDE, 0x79, 0xD2, 0x9C, 0xE8, 0x55, 0x48, 0xE0, 0x48, 0x93, 0x75);
+            .Should().Equal(0x39, 0x41, 0xCD, 0x75, 0xE2, 0x09, 0x41, 0xE3, 0xB6, 0x03, 0x86, 0x65, 0xCE, 0x4F, 0x56, 0x9E, 0x39, 0xAD, 0xB9, 0x94);
+    }
+
+    [Theory, MemberData(nameof(LauncherTestUtils.TrickyArguments), MemberType = typeof(LauncherTestUtils))]
+    public void StubPassesArguments(string[] args)
+    {
+        using var tempDir = new TemporaryDirectory("0install-test-stub");
+        string echoPath = Path.Combine(tempDir, "echo.exe"), stubPath = Path.Combine(tempDir, "stub.exe");
+        LauncherTestUtils.CompileEcho(echoPath);
+        LauncherTestUtils.Compile(StubBuilder.GetCode(exe: echoPath, arguments: ["run"], title: "Test"), stubPath); // Absolute path prevents launching a real 0install instance
+
+        LauncherTestUtils.Run(stubPath, args)
+                         .Should().Be(string.Concat(args.Prepend("run").Select(x => $"[{x}]")));
     }
 }

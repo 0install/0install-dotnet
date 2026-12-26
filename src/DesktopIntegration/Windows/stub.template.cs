@@ -6,7 +6,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using System.Text;
+using System.Text.RegularExpressions;
 using Microsoft.Win32;
 
 [assembly: AssemblyTitle("[TITLE]")]
@@ -20,9 +20,9 @@ static class Program
 
     private static string Escape(string value)
     {
-        value = value.Replace("\"", "\\\"");
-        if (value.Any(char.IsWhiteSpace)) value = "\"" + value + "\"";
-        return value;
+        value = Regex.Replace(value, @"(\\*)""", @"$1$1\"""); // Escape quotation marks and backslashes preceding them
+        value = Regex.Replace(value, @"(\\+)\z", "$1$1"); // Escape backslashes preceding the closing quotation mark
+        return "\"" + value + "\"";
     }
 
     private static string GetInstallLocation()

@@ -79,7 +79,7 @@ public class StubBuilder(IIconStore iconStore)
     }
 
     /// <summary>The point in time when the stub template was last changed.</summary>
-    private static readonly DateTime _templateLastChanged = new(2023,5, 3, 12, 0, 0, DateTimeKind.Utc);
+    private static readonly DateTime _templateLastChanged = new(2026, 12, 26, 12, 0, 0, DateTimeKind.Utc);
 
     private void CreateOrUpdateRunStub(string path, FeedTarget target, bool needsTerminal, string? command)
     {
@@ -159,7 +159,7 @@ public class StubBuilder(IIconStore iconStore)
         atomic.Commit();
     }
 
-    private static SyntaxTree GetCode(string exe, IEnumerable<string> arguments, string title)
+    internal static SyntaxTree GetCode(string exe, IEnumerable<string> arguments, string title)
         => CSharpSyntaxTree.ParseText(
             typeof(StubBuilder)
                .GetEmbeddedString("stub.template.cs")
