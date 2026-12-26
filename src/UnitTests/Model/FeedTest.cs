@@ -214,6 +214,43 @@ public class FeedTest
     }
 
     /// <summary>
+    /// Ensures that <see cref="Feed.Normalize"/> places inherited <see cref="Binding"/>s before an element's own ones, so that the most specific one is applied last.
+    /// </summary>
+    [Fact]
+    public void NormalizeGroupBindingOrder()
+    {
+        static EnvironmentBinding Binding(string value) => new() {Name = "VAR", Value = value, Mode = EnvironmentMode.Replace};
+
+        var feed = new Feed
+        {
+            Name = "Mock feed",
+            Elements =
+            {
+                new Group
+                {
+                    Bindings = {Binding("outer1"), Binding("outer2")},
+                    Elements =
+                    {
+                        new Group
+                        {
+                            Bindings = {Binding("inner1"), Binding("inner2")},
+                            Elements =
+                            {
+                                new Implementation {ID = "nested", Version = new("1.0"), Bindings = {Binding("own1"), Binding("own2")}}
+                            }
+                        },
+                        new Implementation {ID = "direct", Version = new("1.0"), Bindings = {Binding("own")}}
+                    }
+                }
+            }
+        };
+        feed.Normalize(Test1Uri);
+
+        feed["nested"].Bindings.Should().Equal(Binding("outer1"), Binding("outer2"), Binding("inner1"), Binding("inner2"), Binding("own1"), Binding("own2"));
+        feed["direct"].Bindings.Should().Equal(Binding("outer1"), Binding("outer2"), Binding("own"));
+    }
+
+    /// <summary>
     /// Ensures that <see cref="Feed.Normalize"/> correctly updates collection hash codes.
     /// </summary>
     [Fact]
