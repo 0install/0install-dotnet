@@ -302,6 +302,45 @@ public sealed class SyncIntegrationManagerTest : TestWithRedirect
         ap4NotApplied.Set.Should().BeFalse(because: "App was never added");
     }
 
+    [Fact]
+    public void FailedRemovalKeepsApp()
+    {
+        using var ap1Applied = new TemporaryFlagFile("ap1-applied");
+        using var ap2Applied = new TemporaryFlagFile("ap2-applied");
+        using var tempDir = new TemporaryDirectory("0install-test-dir");
+        var appListLocal = new AppList
+        {
+            Entries =
+            {
+                new()
+                {
+                    InterfaceUri = FeedTest.Test1Uri,
+                    Name = "Test",
+                    AccessPoints = new() {Entries = {new MockAccessPoint {ApplyFlagPath = ap1Applied}}}
+                },
+                new()
+                {
+                    InterfaceUri = FeedTest.Test2Uri,
+                    Name = "Test",
+                    AccessPoints = new()
+                    {
+                        Entries =
+                        {
+                            new MockAccessPoint {ApplyFlagPath = ap2Applied},
+                            new MockAccessPoint {UnapplyFlagPath = Path.Combine(tempDir, "missing", "flag")} // Fails
+                        }
+                    }
+                }
+            }
+        };
+
+        Assert.ThrowsAny<IOException>(() => TestSync(SyncResetMode.None, appListLocal, appListLocal.Clone(), new AppList()));
+
+        XmlStorage.LoadXml<AppList>(AppList.GetDefaultPath()).Should().Be(appListLocal);
+        ap1Applied.Set.Should().BeTrue(because: "Removed app should be added again");
+        ap2Applied.Set.Should().BeTrue(because: "Access points of partially removed app should be reapplied");
+    }
+
     /// <summary>
     /// Tests the sync logic with custom <see cref="AppList"/>s.
     /// </summary>

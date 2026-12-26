@@ -271,13 +271,20 @@ public class SyncIntegrationManager : IntegrationManager
 
         void AddAppHelper(AppEntry prototype) => AddAppInternal(prototype, _feedRetriever);
 
+        void UndoRemoveAppHelper(AppEntry appEntry)
+        {
+            // An app that could not be removed is still listed, but some of its access points may already be gone
+            if (AppList.Entries.Contains(appEntry)) RepairAppInternal(appEntry, _feedRetriever(appEntry.EffectiveRequirements.InterfaceUri));
+            else AddAppHelper(appEntry);
+        }
+
         void UndoAddAppHelper(AppEntry prototype)
         {
             // An app that could not be added is not listed and its access points may belong to other apps
             if (AppList.Entries.Contains(prototype)) RemoveAppInternal(prototype);
         }
 
-        Handler.RunTask(ForEachTask.Create(Resources.ApplyingChanges, toRemove, RemoveAppInternal, AddAppHelper));
+        Handler.RunTask(ForEachTask.Create(Resources.ApplyingChanges, toRemove, RemoveAppInternal, UndoRemoveAppHelper));
         Handler.RunTask(ForEachTask.Create(Resources.ApplyingChanges, toAdd, AddAppHelper, UndoAddAppHelper));
     }
 
