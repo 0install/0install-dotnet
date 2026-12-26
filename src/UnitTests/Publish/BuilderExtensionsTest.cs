@@ -4,6 +4,7 @@
 using NanoByte.Common.Net;
 using NanoByte.Common.Streams;
 using NanoByte.Common.Undo;
+using ZeroInstall.Archives.Builders;
 using ZeroInstall.Store.Manifests;
 
 namespace ZeroInstall.Publish;
@@ -43,6 +44,24 @@ public class BuilderExtensionsTest
 
         archive.MimeType.Should().Be(Archive.MimeTypeZip);
         _builder.Manifest.Should().NotBeEmpty();
+    }
+
+    [Fact]
+    public void AddArchiveWithStartOffset()
+    {
+        const int startOffset = 1000;
+        var archiveStream = new MemoryStream();
+        using (var builder = new TarGzBuilder(archiveStream))
+            builder.AddFile(SingleFileName, SingleFileData.ToStream(), modifiedTime: 0);
+        byte[] archiveData = archiveStream.ToArray();
+        using var microServer = new MicroServer("archive.tar.gz", new MemoryStream([..new byte[startOffset], ..archiveData]));
+
+        var archive = new Archive {Href = microServer.FileUri, StartOffset = startOffset};
+        _builder.Add(archive, _executor, _handler);
+
+        archive.MimeType.Should().Be(Archive.MimeTypeTarGzip);
+        archive.Size.Should().Be(archiveData.Length);
+        _builder.Manifest[""].Should().ContainKey(SingleFileName);
     }
 
     [Fact]

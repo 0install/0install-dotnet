@@ -4,6 +4,7 @@
 using System.Security.Cryptography;
 using NanoByte.Common.Net;
 using NanoByte.Common.Streams;
+using ZeroInstall.Archives.Builders;
 using ZeroInstall.FileSystem;
 using ZeroInstall.Services.Native;
 using ZeroInstall.Store.Configuration;
@@ -80,6 +81,38 @@ public class FetcherTest : TestWithMocks
                 Href = new(tempFile),
                 MimeType = Archive.MimeTypeZip,
                 Size = _zipArchiveStream.Length
+            });
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void DownloadArchiveWithStartOffset(bool local)
+    {
+        const int startOffset = 1000;
+        var archiveStream = new MemoryStream();
+        using (var builder = new TarGzBuilder(archiveStream))
+            builder.AddFile("regular", TestFile.DefaultContents.ToStream(), TestFile.DefaultLastWrite);
+        byte[] archiveData = archiveStream.ToArray();
+        byte[] data = [..new byte[startOffset], ..archiveData];
+
+        using var tempFile = new TemporaryFile("0install-test-archive");
+        File.WriteAllBytes(tempFile, data);
+        using var server = new MicroServer("archive.tar.gz", data.ToStream());
+        TestDownload(
+            new(ManifestFormat.Sha256New)
+            {
+                [""] =
+                {
+                    ["regular"] = new ManifestNormalFile(TestFile.DefaultContents.HashSha256(), TestFile.DefaultLastWrite, TestFile.DefaultContents.Length)
+                }
+            },
+            new Archive
+            {
+                Href = local ? new(tempFile) : server.FileUri,
+                MimeType = Archive.MimeTypeTarGzip,
+                StartOffset = startOffset,
+                Size = archiveData.Length
             });
     }
 

@@ -1,6 +1,7 @@
 ﻿// Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
+using NanoByte.Common.Streams;
 using ZeroInstall.Archives.Extractors;
 using ZeroInstall.Store.FileSystem;
 
@@ -51,6 +52,14 @@ public static class BuilderExtensions
         {
             var extractor = ArchiveExtractor.For(archive.MimeType ?? throw new ArgumentException($"{nameof(Archive.MimeType)} not set.", nameof(archive)), handler);
             extractor.Tag = tag;
+
+            if (archive.StartOffset != 0)
+            {
+                var offsetStream = new OffsetStream(stream);
+                offsetStream.ApplyOffset(archive.StartOffset);
+                stream = offsetStream;
+            }
+
             extractor.Extract(builder.BuildDirectory(archive.Destination), stream, archive.Extract);
         }
     }
