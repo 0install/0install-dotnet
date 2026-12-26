@@ -119,6 +119,40 @@ public class VersionRangeTest
         IntersectShouldBe(new VersionRange("1..!2|3..!4"), new VersionRange("1.5..!2.5|3.5..!4.5"), expected: new VersionRange("1.5..!2|3.5..!4"));
     }
 
+    /// <summary>
+    /// Ensures <see cref="VersionRange.Intersect"/> keeps all exclusions when combining them.
+    /// </summary>
+    [Fact]
+    public void IntersectExclusions()
+    {
+        var twoExclusions = new VersionRange("!1.0").Intersect(new("!2.0"));
+        ShouldOnlyExclude(twoExclusions, "1.0", "2.0");
+        IntersectShouldBe(new VersionRange("!1.0"), new VersionRange("!2.0"), expected: twoExclusions);
+        IntersectShouldBe(new VersionRange("!1.0"), new VersionRange("!1.0"), expected: new VersionRange("!1.0"));
+        IntersectShouldBe(twoExclusions, new VersionRange("!1.0"), expected: twoExclusions);
+        IntersectShouldBe(twoExclusions, new VersionRange(), expected: twoExclusions);
+
+        var threeExclusions = twoExclusions.Intersect(new("!1.5-pre"));
+        ShouldOnlyExclude(threeExclusions, "1.0", "1.5-pre", "2.0");
+        IntersectShouldBe(twoExclusions, new VersionRange("!1.5-pre"), expected: threeExclusions);
+        IntersectShouldBe(twoExclusions, new VersionRange("!2.0").Intersect(new("!1.5-pre")), expected: threeExclusions);
+
+        IntersectShouldBe(twoExclusions, new VersionRange("1.0"), expected: VersionRange.None);
+        IntersectShouldBe(twoExclusions, new VersionRange("1.0|1.1"), expected: new VersionRange("1.1"));
+        IntersectShouldBe(twoExclusions, new VersionRange("1.1..!2.0"), expected: new VersionRange("1.1..!2.0"));
+        IntersectNotSupported(twoExclusions, new VersionRange("1.1.."));
+    }
+
+    private static void ShouldOnlyExclude(VersionRange range, params string[] excluded)
+    {
+        // The string representation must have the same meaning, using only syntax that other implementations can parse
+        foreach (var x in new[] {range, new VersionRange(range.ToString())})
+        {
+            foreach (string version in new[] {"0.9", "1.0-pre", "1.0-rc1", "1.0", "1.0-0", "1.0-1", "1.0-post", "1.0.0", "1.0.1", "1.5-pre", "1.5-pre1", "1.5-rc", "1.5", "2.0-pre", "2.0", "2.0-post1", "2.0.1", "3"})
+                x.Match(new(version)).Should().Be(!excluded.Contains(version), because: $"{x} should handle {version} correctly");
+        }
+    }
+
     private static void IntersectShouldBe(VersionRange a, VersionRange b, VersionRange expected)
     {
         a.Intersect(b).Should().Be(expected);

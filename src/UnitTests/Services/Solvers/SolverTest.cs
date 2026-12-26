@@ -187,6 +187,46 @@ public abstract class SolverTest : TestWithRedirect
     }
 
     [Fact]
+    public void CombinedVersionExclusions()
+    {
+        FeedUri appUri = new("http://example.com/app.xml"), libUri = new("http://example.com/lib.xml");
+
+        var actual = Solve(
+            feeds:
+            [
+                new Feed
+                {
+                    Uri = appUri,
+                    Name = "app",
+                    Elements =
+                    {
+                        new Implementation
+                        {
+                            Version = new("1.0"),
+                            ID = "app1",
+                            Commands = {new() {Name = Command.NameRun, Path = "app"}},
+                            Dependencies = {new() {InterfaceUri = libUri, Versions = new("!1.0")}}
+                        }
+                    }
+                },
+                new Feed
+                {
+                    Uri = libUri,
+                    Name = "lib",
+                    Elements =
+                    {
+                        new Implementation {Version = new("0.9"), ID = "lib0"},
+                        new Implementation {Version = new("1.0"), ID = "lib1"},
+                        new Implementation {Version = new("2.0"), ID = "lib2"}
+                    }
+                }
+            ],
+            requirements: new Requirements(appUri, Command.NameRun) {ExtraRestrictions = {{libUri, new VersionRange("!2.0")}}});
+
+        actual.Implementations.Select(x => x.ID).Should().BeEquivalentTo("app1", "lib0");
+    }
+
+    [Fact]
     public void SourceOnlyAppliesToRoot()
     {
         FeedUri appUri = new("http://example.com/app.xml"), compilerUri = new("http://example.com/compiler.xml");

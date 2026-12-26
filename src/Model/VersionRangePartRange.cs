@@ -36,7 +36,7 @@ public record VersionRangePartRange(ImplementationVersion? LowerInclusive, Imple
                     break;
 
                 case VersionRangePartExclude exclude:
-                    if (!Match(exclude.Version)) yield return this;
+                    if (!exclude.Versions.Any(Match)) yield return this;
                     else throw new NotSupportedException($"Unable to intersect {this} with {exclude}.");
                     break;
             }
