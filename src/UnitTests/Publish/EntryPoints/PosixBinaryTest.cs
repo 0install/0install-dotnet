@@ -18,6 +18,17 @@ public class PosixBinaryTest : CandidateTest
     public void Elf64() => TestAnalyze(Reference64, executable: true);
 
     [Fact]
+    public void ElfArm64()
+    {
+        var file = Deploy(Reference64, xbit: true);
+        Patch(file, offset: ElfMachineOffset, value: ElfMachineAArch64);
+
+        var candidate = new PosixBinary();
+        candidate.Analyze(baseDirectory: Directory, file).Should().BeTrue();
+        candidate.Architecture.Should().Be(new Architecture(OS.Linux, Cpu.AArch64));
+    }
+
+    [Fact]
     public void PositionIndependentExecutable()
     {
         var file = Deploy(Reference64, xbit: true);
@@ -40,6 +51,8 @@ public class PosixBinaryTest : CandidateTest
 
     private const int ElfTypeOffset = 16;
     private const byte ElfTypeDyn = 3;
+    private const int ElfMachineOffset = 18;
+    private const byte ElfMachineAArch64 = 183;
     private const int InterpreterHeaderOffset = 64 + 56; // Second program header in elf64
 
     private static void Patch(FileInfo file, int offset, byte value)

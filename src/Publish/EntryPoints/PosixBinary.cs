@@ -72,6 +72,7 @@ public sealed class PosixBinary : PosixExecutable
             Machine.Intel386 => Cpu.I386,
             Machine.Intel486 => Cpu.I486,
             Machine.AMD64 => Cpu.X64,
+            Machine.AArch64 => Cpu.AArch64,
             Machine.PPC => Cpu.Ppc,
             Machine.PPC64 => Cpu.Ppc64,
             _ => Cpu.Unknown

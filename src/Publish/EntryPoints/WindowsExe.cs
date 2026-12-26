@@ -65,6 +65,7 @@ public class WindowsExe : NativeExecutable, IIconContainer
         {
             PEMachineType.I386 => Cpu.All,
             PEMachineType.X64 => Cpu.X64,
+            PEMachineType.Arm64 => Cpu.AArch64,
             _ => Cpu.Unknown
         };
 

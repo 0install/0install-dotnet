@@ -50,6 +50,24 @@ public class WindowsExeTest : CandidateTest
     public void X64() => TestAnalyze(Reference64);
 
     [Fact]
+    public void Arm64()
+    {
+        var file = Deploy(Reference64);
+        using (var stream = file.Open(FileMode.Open, FileAccess.ReadWrite))
+        {
+            // Replace machine type in PE header
+            stream.Position = 0x3C;
+            stream.Position = stream.ReadByte() + (stream.ReadByte() << 8) + 4;
+            stream.WriteByte(0x64);
+            stream.WriteByte(0xAA);
+        }
+
+        var candidate = new WindowsExe();
+        candidate.Analyze(baseDirectory: Directory, file).Should().BeTrue();
+        candidate.Architecture.Should().Be(new Architecture(OS.Windows, Cpu.AArch64));
+    }
+
+    [Fact]
     public void X86Terminal() => TestAnalyze(ReferenceTerminal);
 
     [Fact]

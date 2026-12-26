@@ -15,7 +15,8 @@ public enum PEMachineType : ushort
     Native = 0,
     I386 = 0x014c,
     Itanium = 0x0200,
-    X64 = 0x8664
+    X64 = 0x8664,
+    Arm64 = 0xAA64
 }
 
 /// <summary>
