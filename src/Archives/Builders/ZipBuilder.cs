@@ -42,10 +42,11 @@ public class ZipBuilder(Stream stream) : IArchiveBuilder
             Size = stream.Length,
             DateTime = modifiedTime,
             HostSystem = (int)HostSystemID.Unix,
+            ExternalFileAttributes = ZipExtractor.DefaultAttributes,
             ExtraData = GetUnixTimestamp(modifiedTime)
         };
         if (executable)
-            entry.ExternalFileAttributes = ZipExtractor.DefaultAttributes | ZipExtractor.ExecuteAttributes;
+            entry.ExternalFileAttributes |= ZipExtractor.ExecuteAttributes;
         _zipStream.PutNextEntry(entry);
         stream.CopyToEx(_zipStream);
     }

@@ -4,7 +4,6 @@
 using ICSharpCode.SharpZipLib.Zip;
 using NanoByte.Common.Streams;
 using NanoByte.Common.Values;
-using ZeroInstall.Archives.Extractors;
 using ZeroInstall.FileSystem;
 using ZeroInstall.Store.FileSystem;
 
@@ -35,17 +34,17 @@ public class ZipBuilderTest : ArchiveBuilderTestBase
         normal.Name.Should().Be("normal");
         normal.IsFile.Should().BeTrue();
         normal.DateTime.Should().Be(TestFile.DefaultLastWrite);
-        normal.ExternalFileAttributes.HasFlag(ZipExtractor.ExecuteAttributes).Should().BeFalse();
+        GetUnixMode(normal).Should().Be("644");
 
         var executable = archive[1];
         executable.Name.Should().Be("executable");
         executable.IsFile.Should().BeTrue();
         executable.DateTime.Should().Be(TestFile.DefaultLastWrite);
-        executable.ExternalFileAttributes.HasFlag(ZipExtractor.ExecuteAttributes).Should().BeTrue();
+        GetUnixMode(executable).Should().Be("755");
 
         var symlink = archive[2];
         symlink.Name.Should().Be("symlink");
-        symlink.ExternalFileAttributes.HasFlag(ZipExtractor.SymlinkAttributes).Should().BeTrue();
+        GetUnixMode(symlink).Should().Be("120644");
 
         var directory = archive[3];
         directory.Name.Should().Be("dir/");
@@ -55,6 +54,15 @@ public class ZipBuilderTest : ArchiveBuilderTestBase
         sub.Name.Should().Be("dir/sub");
         sub.IsFile.Should().BeTrue();
         sub.DateTime.Should().Be(TestFile.DefaultLastWrite);
-        sub.ExternalFileAttributes.HasFlag(ZipExtractor.ExecuteAttributes).Should().BeFalse();
+        GetUnixMode(sub).Should().Be("644");
+    }
+
+    /// <summary>
+    /// Returns the Unix file type and permissions of a ZIP entry in octal notation.
+    /// </summary>
+    private static string GetUnixMode(ZipEntry entry)
+    {
+        entry.HostSystem.Should().Be((int)HostSystemID.Unix);
+        return Convert.ToString((entry.ExternalFileAttributes >> 16) & 0xFFFF, toBase: 8);
     }
 }

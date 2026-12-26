@@ -110,14 +110,19 @@ public class ZipExtractor(ITaskHandler handler) : ArchiveExtractor(handler)
     /// <summary>
     /// The <see cref="ZipEntry.ExternalFileAttributes"/> that indicate a ZIP entry is a symlink.
     /// </summary>
-    public const int SymlinkAttributes = 4 << 27; // Octal: 40000
+    public const int SymlinkAttributes = 0xA000 << 16; // Octal: 120000
 
     /// <summary>
-    /// Determines whether a <see cref="ZipEntry"/> was created on a Unix-system with the symlink flag set.
+    /// The bits of <see cref="ZipEntry.ExternalFileAttributes"/> that indicate the Unix file type.
+    /// </summary>
+    private const int FileTypeMask = 0xF000 << 16; // Octal: 170000
+
+    /// <summary>
+    /// Determines whether a <see cref="ZipEntry"/> was created on a Unix-system as a symlink.
     /// </summary>
     private static bool IsSymlink(ZipEntry entry)
         => (entry.HostSystem == (int)HostSystemID.Unix)
-        && entry.ExternalFileAttributes.HasFlag(SymlinkAttributes);
+        && (entry.ExternalFileAttributes & FileTypeMask) == SymlinkAttributes;
 
     /// <summary>
     /// The <see cref="ZipEntry.ExternalFileAttributes"/> that indicate a ZIP entry is an executable file.
