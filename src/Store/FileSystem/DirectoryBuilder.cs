@@ -148,7 +148,7 @@ public class DirectoryBuilder(string path, IBuilder? innerBuilder = null) : Mars
         {
             FileUtils.CreateHardlink(sourceAbsolute, target.FullName);
         }
-        catch (NotSupportedException)
+        catch (Exception ex) when (ex is NotSupportedException or IOException or UnauthorizedAccessException)
         {
             return false;
         }
