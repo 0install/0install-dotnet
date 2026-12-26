@@ -43,6 +43,14 @@ public class DotNetDllTest : CandidateTest
         TestAnalyze(ReferenceAspNetCore);
     }
 
+    [Theory]
+    [InlineData("8", "8..!8.1")]
+    [InlineData("8.0", "8.0..!8.1")]
+    [InlineData("8.1.2", "8.1.2..!8.2")]
+    public void RuntimeVersionRange(string runtimeVersion, string expectedRange)
+        => new DotNetDll {RelativePath = "app.dll", NeedsTerminal = true, RuntimeVersion = new(runtimeVersion)}
+          .CreateCommand().Runner!.Versions.Should().Be(new VersionRange(expectedRange));
+
     /// <summary>The configuration of an app that bundles the .NET Runtime.</summary>
     internal const string SelfContainedRuntimeConfig = """
         {

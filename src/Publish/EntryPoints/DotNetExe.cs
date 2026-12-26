@@ -87,11 +87,13 @@ public partial class DotNetExe : WindowsExe
 
     private VersionRange GetRuntimeVersionRange()
     {
-        var decimals = RuntimeVersion.FirstPart.Decimals?.Count > 2 ? RuntimeVersion.FirstPart.Decimals : [5L, 0L];
+        (long major, long minor) = RuntimeVersion.FirstPart.Decimals is {Count: > 0} decimals
+            ? (decimals[0], decimals.ElementAtOrDefault(1))
+            : (5, 0);
         return new Constraint
         {
             NotBefore = RuntimeVersion,
-            Before = new($"{decimals[0]}.{decimals[1] + 1}")
+            Before = new($"{major}.{minor + 1}")
         };
     }
 }
