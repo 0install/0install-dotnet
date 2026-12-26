@@ -104,7 +104,7 @@ partial class StoreMan
             ArchiveBuilder.RunForDirectory(
                 sourcePath: ImplementationStore.GetPath(digest) ?? throw new ImplementationNotFoundException(digest),
                 archivePath: AdditionalArgs[1],
-                mimeType: AdditionalArgs.Count == 3 ? AdditionalArgs[3] : Archive.GuessMimeType(AdditionalArgs[1]),
+                mimeType: AdditionalArgs.Count == 3 ? AdditionalArgs[2] : Archive.GuessMimeType(AdditionalArgs[1]),
                 Handler);
 
             return ExitCode.OK;

@@ -114,6 +114,27 @@ public class StoreManTest
         }
     }
 
+    public class Export : StoreSubCommand<StoreMan.Export>
+    {
+        [Theory]
+        [InlineData("archive.zip", null)]
+        [InlineData("archive.dat", Model.Archive.MimeTypeZip)]
+        public void Test(string fileName, string? mimeType)
+        {
+            using var implDir = new TemporaryDirectory("0install-test-impl");
+            File.WriteAllText(Path.Combine(implDir, "file"), "data");
+            StoreMock.Setup(x => x.GetPath(_dummyDigest)).Returns(implDir);
+
+            using var outputDir = new TemporaryDirectory("0install-test-export");
+            string archivePath = Path.Combine(outputDir, fileName);
+
+            string[] args = [_dummyDigest.Best!, archivePath];
+            RunAndAssert(null, ExitCode.OK, mimeType == null ? args : [..args, mimeType]);
+
+            File.ReadAllBytes(archivePath).Take(2).Should().Equal([(byte)'P', (byte)'K'], because: "Should be a ZIP archive");
+        }
+    }
+
     public class Find : StoreSubCommand<StoreMan.Find>
     {
         [Fact]
