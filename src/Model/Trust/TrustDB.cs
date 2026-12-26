@@ -120,9 +120,10 @@ public sealed partial class TrustDB : ICloneable<TrustDB>
 
     /// <summary>
     /// The path of the file the trust DB was loaded from and/or will be saved to.
+    /// <c>null</c> if there is a file that could not be read and must therefore not be overwritten.
     /// </summary>
     [IgnoreEquality]
-    internal string FilePath = Locations.GetSaveConfigPath(AppName, isFile: true, _resource);
+    internal string? FilePath = Locations.GetSaveConfigPath(AppName, isFile: true, _resource);
 
     /// <summary>
     /// Loads the <see cref="TrustDB"/> from a file.
@@ -153,12 +154,16 @@ public sealed partial class TrustDB : ICloneable<TrustDB>
     /// <exception cref="InvalidDataException">A problem occurred while deserializing an XML file.</exception>
     [RequiresDynamicCode("XML serialization requires runtime code generation.")]
     public static TrustDB Load()
+        => LoadMerged(Load);
+
+    [RequiresDynamicCode("XML serialization requires runtime code generation.")]
+    private static TrustDB LoadMerged(Func<string, TrustDB> load)
     {
         var trustDB = new TrustDB(); // Always save to the user profile, even if there are only machine-wide files
 
         foreach (string path in Locations.GetLoadConfigPaths(AppName, true, _resource))
         {
-            var loaded = Load(path);
+            var loaded = load(path);
             if (path == trustDB.FilePath) trustDB = loaded; // Listed before any machine-wide files
             else trustDB.MergeFrom(loaded);
         }
@@ -178,21 +183,32 @@ public sealed partial class TrustDB : ICloneable<TrustDB>
 
     /// <summary>
     /// Tries to load the <see cref="TrustDB"/> from the default locations, merging multiple files if found.
-    /// Returns an empty <see cref="TrustDB"/> on errors.
+    /// Ignores files that cannot be loaded. Creates a backup if the file in the user profile is damaged.
     /// </summary>
     [RequiresDynamicCode("XML serialization requires runtime code generation.")]
     public static TrustDB LoadSafe()
-    {
-        try
+        => LoadMerged(path =>
         {
-            return Load();
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
-        {
-            Log.Warn(Resources.ErrorLoadingTrustDB, ex);
-            return new(); // Start empty but do not overwrite existing file
-        }
-    }
+            var trustDB = new TrustDB();
+            try
+            {
+                try
+                {
+                    return Load(path);
+                }
+                catch (InvalidDataException ex) when (path == trustDB.FilePath)
+                {
+                    Log.Warn(Resources.ErrorLoadingTrustDB, ex);
+                    File.Copy(path, $"{path}.bak", overwrite: true); // Save() will replace the damaged file
+                }
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
+            {
+                Log.Warn(Resources.ErrorLoadingTrustDB, ex);
+                trustDB.FilePath = null; // The file may be intact, so do not overwrite it
+            }
+            return trustDB;
+        });
 
     /// <summary>
     /// Loads the <see cref="TrustDB"/> from the machine-wide location.
@@ -212,12 +228,12 @@ public sealed partial class TrustDB : ICloneable<TrustDB>
     /// Saves this <see cref="TrustDB"/> to a file.
     /// </summary>
     /// <param name="path">The file to save to. Defaults to the location the file was loaded from or the user profile.</param>
-    /// <exception cref="IOException">A problem occurred while writing the file.</exception>
+    /// <exception cref="IOException">A problem occurred while writing the file or <see cref="LoadSafe"/> was unable to read the existing file.</exception>
     /// <exception cref="UnauthorizedAccessException">Write access to the file is not permitted.</exception>
     [RequiresDynamicCode("XML serialization requires runtime code generation.")]
     public void Save(string? path = null)
     {
-        path ??= FilePath;
+        path ??= FilePath ?? throw new IOException("Not overwriting the existing trust database because it could not be read.");
         Log.Debug($"Saving trust database to: {path}");
         this.SaveXml(path);
     }
