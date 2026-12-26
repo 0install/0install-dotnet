@@ -73,5 +73,7 @@ public abstract class PackageManagerBase : IPackageManager
     {
         to.Commands.Add(from.Commands);
         to.Bindings.Add(from.Bindings);
+        to.Dependencies.Add(from.Dependencies);
+        to.Restrictions.Add(from.Restrictions);
     }
 }
