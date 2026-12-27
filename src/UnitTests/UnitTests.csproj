@@ -6,6 +6,7 @@
     <RootNamespace>ZeroInstall</RootNamespace>
     <TargetFrameworks>net48;net11.0</TargetFrameworks>
     <OutputType>Exe</OutputType>
+    <ApplicationManifest>..\Commands\app.manifest</ApplicationManifest> <!-- Long path support on .NET Framework -->
     <GeneratePackageOnBuild>False</GeneratePackageOnBuild>
     <IsPackable>False</IsPackable>
     <DeterministicSourcePaths>False</DeterministicSourcePaths>
