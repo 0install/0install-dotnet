@@ -3,6 +3,7 @@
 
 using System.Linq.Expressions;
 using NanoByte.Common.Native;
+using NanoByte.Common.Streams;
 using ZeroInstall.FileSystem;
 using ZeroInstall.Store.Manifests;
 
@@ -87,6 +88,53 @@ public class ReadDirectoryTest : IDisposable
         // Ensure the hardlink path and target are not the same file
         mock.Verify(x => x.AddHardlink("a", "a", false), Times.Never);
         mock.Verify(x => x.AddHardlink("b", "b", false), Times.Never);
+    }
+
+    /// <summary>
+    /// Ensures reading back an implementation results in the manifest it was built with, even if Windows stores symlink targets with backslashes.
+    /// </summary>
+    [Fact]
+    public void SymlinkTargetSeparators()
+    {
+        var expected = new ManifestBuilder(ManifestFormat.Sha256New);
+        var builder = new DirectoryBuilder(_tempDir, expected);
+        builder.AddDirectory("dir");
+        builder.AddDirectory(Path.Combine("dir", "subdir"));
+        builder.AddSymlink("dir-link", "dir/subdir");
+        builder.AddFile(Path.Combine("dir", "file"), "data".ToStream(), 0);
+        builder.AddSymlink("file-link", "dir/file");
+
+        var actual = new ManifestBuilder(ManifestFormat.Sha256New);
+        new ReadDirectory(_tempDir, actual).Run(TestContext.Current.CancellationToken);
+
+        actual.Manifest.ToString().Should().Be(expected.Manifest.ToString());
+    }
+
+    /// <summary>
+    /// Ensures targets of NTFS symlinks that were not created by Zero Install are converted to Unix-style paths.
+    /// </summary>
+    [Fact]
+    public void SymlinkTargetWithBackslashes()
+    {
+        Assert.SkipUnless(WindowsUtils.IsWindows, "Backslashes are only directory separators on Windows");
+
+        Directory.CreateDirectory(Path.Combine(_tempDir, "dir", "subdir"));
+        File.WriteAllText(Path.Combine(_tempDir, "dir", "file"), "data");
+        try
+        {
+            FileUtils.CreateSymlink(Path.Combine(_tempDir, "dir-link"), @"dir\subdir");
+            FileUtils.CreateSymlink(Path.Combine(_tempDir, "file-link"), @"dir\file");
+        }
+        catch (NotAdminException)
+        {
+            Assert.Skip("Cannot test NTFS symlinks due to insufficient privileges");
+        }
+
+        var mock = new Mock<IForwardOnlyBuilder>();
+        new ReadDirectory(_tempDir, mock.Object).Run(TestContext.Current.CancellationToken);
+
+        mock.Verify(x => x.AddSymlink("dir-link", "dir/subdir"));
+        mock.Verify(x => x.AddSymlink("file-link", "dir/file"));
     }
 
     [Fact]

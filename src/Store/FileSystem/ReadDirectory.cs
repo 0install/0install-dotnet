@@ -52,10 +52,11 @@ public class ReadDirectory : ReadDirectoryBase
     /// <inheritdoc/>
     protected override void HandleDirectory(DirectoryInfo entry)
     {
+        string path = entry.RelativeTo(Source);
         if (entry.IsSymlink(out string? target))
-            _builder.AddSymlink(entry.RelativeTo(Source), target);
+            _builder.AddSymlink(path, Paths.ToUnix(target));
         else
-            _builder.AddDirectory(entry.RelativeTo(Source));
+            _builder.AddDirectory(path);
     }
 
     /// <inheritdoc/>
