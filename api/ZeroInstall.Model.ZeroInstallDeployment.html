@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ZeroInstallDeployment | Zero Install .NET API </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ZeroInstallDeployment | Zero Install .NET API ">
+      
+      <meta name="description" content="Registers and discovers Zero Install deployments on this system.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="ZeroInstall.Model.ZeroInstallDeployment">
+
+
+
+  <h1 id="ZeroInstall_Model_ZeroInstallDeployment" data-uid="ZeroInstall.Model.ZeroInstallDeployment" class="text-break">
+    <span dir="auto">Class ZeroInstallDeployment</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/0install/0install-dotnet/blob/2.30.2/src/Model/ZeroInstallDeployment.cs"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="ZeroInstall.html">ZeroInstall</a>.<a class="xref" href="ZeroInstall.Model.html">Model</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>ZeroInstall.Model.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Registers and discovers Zero Install deployments on this system.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class ZeroInstallDeployment</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><span class="xref">object</span></div>
+      <div><span class="xref">ZeroInstallDeployment</span></div>
+    </dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="ZeroInstall_Model_ZeroInstallDeployment_Find_" data-uid="ZeroInstall.Model.ZeroInstallDeployment.Find*" data-overload></a>
+
+  <h3 id="ZeroInstall_Model_ZeroInstallDeployment_Find_System_Boolean_" data-uid="ZeroInstall.Model.ZeroInstallDeployment.Find(System.Boolean)">
+    <span dir="auto">Find(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/0install/0install-dotnet/blob/2.30.2/src/Model/ZeroInstallDeployment.cs"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Tries to find a deployment of Zero Install, falling back to well-known locations if no registered deployment is found.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string? Find(bool needsMachineWide = false)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>needsMachineWide</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><code>true</code> if a machine-wide deployment is required; <code>false</code> if a user-specific deployment will also do.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The directory path of a deployment of Zero Install; <code>null</code> if none was found.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="ZeroInstall_Model_ZeroInstallDeployment_Find_System_Boolean__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Prefers registered deployments over unregistered ones and user-specific deployments over machine-wide ones.</p>
+</div>
+
+
+
+
+  <a id="ZeroInstall_Model_ZeroInstallDeployment_FindExecutable_" data-uid="ZeroInstall.Model.ZeroInstallDeployment.FindExecutable*" data-overload></a>
+
+  <h3 id="ZeroInstall_Model_ZeroInstallDeployment_FindExecutable_System_String_System_Boolean_" data-uid="ZeroInstall.Model.ZeroInstallDeployment.FindExecutable(System.String,System.Boolean)">
+    <span dir="auto">FindExecutable(string, bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/0install/0install-dotnet/blob/2.30.2/src/Model/ZeroInstallDeployment.cs"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Tries to find a Zero Install executable within a given deployment directory.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string? FindExecutable(string deploymentPath, bool gui = false)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>deploymentPath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The directory path of a deployment of Zero Install.</p>
+</dd>
+    <dt><code>gui</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>Whether to look for a GUI executable instead of a command-line executable.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The path of the executable; <code>null</code> if none was found.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ZeroInstall_Model_ZeroInstallDeployment_GetBinaryDir_" data-uid="ZeroInstall.Model.ZeroInstallDeployment.GetBinaryDir*" data-overload></a>
+
+  <h3 id="ZeroInstall_Model_ZeroInstallDeployment_GetBinaryDir_System_String_" data-uid="ZeroInstall.Model.ZeroInstallDeployment.GetBinaryDir(System.String)">
+    <span dir="auto">GetBinaryDir(string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/0install/0install-dotnet/blob/2.30.2/src/Model/ZeroInstallDeployment.cs"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the directory containing the binaries of a deployment of Zero Install.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string GetBinaryDir(string deploymentPath)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>deploymentPath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The directory path of a deployment of Zero Install.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ZeroInstall_Model_ZeroInstallDeployment_GetBinaryDir_" data-uid="ZeroInstall.Model.ZeroInstallDeployment.GetBinaryDir*" data-overload></a>
+
+  <h3 id="ZeroInstall_Model_ZeroInstallDeployment_GetBinaryDir_System_String_System_Boolean_" data-uid="ZeroInstall.Model.ZeroInstallDeployment.GetBinaryDir(System.String,System.Boolean)">
+    <span dir="auto">GetBinaryDir(string, bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/0install/0install-dotnet/blob/2.30.2/src/Model/ZeroInstallDeployment.cs"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the directory containing the binaries of a deployment of Zero Install with a known layout.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string GetBinaryDir(string deploymentPath, bool appBundle)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>deploymentPath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The directory path of a deployment of Zero Install.</p>
+</dd>
+    <dt><code>appBundle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>Whether the deployment uses the app bundle layout.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="ZeroInstall_Model_ZeroInstallDeployment_GetBinaryDir_System_String_System_Boolean__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Use this when the layout cannot be detected from the file system, e.g., while files are being staged.</p>
+</div>
+
+
+
+
+  <a id="ZeroInstall_Model_ZeroInstallDeployment_GetDefaultPath_" data-uid="ZeroInstall.Model.ZeroInstallDeployment.GetDefaultPath*" data-overload></a>
+
+  <h3 id="ZeroInstall_Model_ZeroInstallDeployment_GetDefaultPath_System_Boolean_System_Boolean_" data-uid="ZeroInstall.Model.ZeroInstallDeployment.GetDefaultPath(System.Boolean,System.Boolean)">
+    <span dir="auto">GetDefaultPath(bool, bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/0install/0install-dotnet/blob/2.30.2/src/Model/ZeroInstallDeployment.cs"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the default location for deploying Zero Install.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string GetDefaultPath(bool machineWide, bool appBundle = false)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>machineWide</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><code>true</code> to get a machine-wide location; <code>false</code> to get a user-specific location.</p>
+</dd>
+    <dt><code>appBundle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>Whether the deployment is a macOS app bundle. Ignored on other platforms.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.platformnotsupportedexception">PlatformNotSupportedException</a></dt>
+    <dd><p>The current platform is not supported.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="ZeroInstall_Model_ZeroInstallDeployment_GetExecutable_" data-uid="ZeroInstall.Model.ZeroInstallDeployment.GetExecutable*" data-overload></a>
+
+  <h3 id="ZeroInstall_Model_ZeroInstallDeployment_GetExecutable_System_Boolean_System_Boolean_" data-uid="ZeroInstall.Model.ZeroInstallDeployment.GetExecutable(System.Boolean,System.Boolean)">
+    <span dir="auto">GetExecutable(bool, bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/0install/0install-dotnet/blob/2.30.2/src/Model/ZeroInstallDeployment.cs"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Tries to find a deployed Zero Install executable, falling back to well-known locations if no registered deployment is found.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string? GetExecutable(bool gui = false, bool needsMachineWide = false)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>gui</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>Whether to return a GUI executable instead of a command-line executable.</p>
+</dd>
+    <dt><code>needsMachineWide</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><code>true</code> if a machine-wide deployment is required; <code>false</code> if a user-specific deployment will also do.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The path of a deployed Zero Install executable; <code>null</code> if none was found.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="ZeroInstall_Model_ZeroInstallDeployment_GetExecutable_System_Boolean_System_Boolean__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Searches the same locations in the same order as <a class="xref" href="ZeroInstall.Model.ZeroInstallDeployment.html#ZeroInstall_Model_ZeroInstallDeployment_Find_System_Boolean_">Find(bool)</a>.</p>
+</div>
+
+
+
+
+  <a id="ZeroInstall_Model_ZeroInstallDeployment_GetPath_" data-uid="ZeroInstall.Model.ZeroInstallDeployment.GetPath*" data-overload></a>
+
+  <h3 id="ZeroInstall_Model_ZeroInstallDeployment_GetPath_System_Boolean_" data-uid="ZeroInstall.Model.ZeroInstallDeployment.GetPath(System.Boolean)">
+    <span dir="auto">GetPath(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/0install/0install-dotnet/blob/2.30.2/src/Model/ZeroInstallDeployment.cs"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Tries to find a registered deployment of Zero Install.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string? GetPath(bool machineWide)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>machineWide</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><code>true</code> to look for machine-wide deployments; <code>false</code> to look for user-specific deployments.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The directory path of a deployment of Zero Install; <code>null</code> if none was found.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="ZeroInstall_Model_ZeroInstallDeployment_GetPath_System_Boolean__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Use <a class="xref" href="ZeroInstall.Model.ZeroInstallDeployment.html#ZeroInstall_Model_ZeroInstallDeployment_Find_System_Boolean_">Find(bool)</a> to also find unregistered deployments in well-known locations.</p>
+</div>
+
+
+
+
+  <a id="ZeroInstall_Model_ZeroInstallDeployment_IsAppBundle_" data-uid="ZeroInstall.Model.ZeroInstallDeployment.IsAppBundle*" data-overload></a>
+
+  <h3 id="ZeroInstall_Model_ZeroInstallDeployment_IsAppBundle_System_String_" data-uid="ZeroInstall.Model.ZeroInstallDeployment.IsAppBundle(System.String)">
+    <span dir="auto">IsAppBundle(string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/0install/0install-dotnet/blob/2.30.2/src/Model/ZeroInstallDeployment.cs"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Indicates whether a directory is a macOS app bundle, i.e., has a <code>Contents/Info.plist</code> file.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsAppBundle(string path)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The directory to check.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="ZeroInstall_Model_ZeroInstallDeployment_IsAppBundle_System_String__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>This check is platform-independent. Callers decide whether app bundles are relevant on the current platform.</p>
+</div>
+
+
+
+
+  <a id="ZeroInstall_Model_ZeroInstallDeployment_IsLibraryMode_" data-uid="ZeroInstall.Model.ZeroInstallDeployment.IsLibraryMode*" data-overload></a>
+
+  <h3 id="ZeroInstall_Model_ZeroInstallDeployment_IsLibraryMode_System_Boolean_" data-uid="ZeroInstall.Model.ZeroInstallDeployment.IsLibraryMode(System.Boolean)">
+    <span dir="auto">IsLibraryMode(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/0install/0install-dotnet/blob/2.30.2/src/Model/ZeroInstallDeployment.cs"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Indicates whether a deployment of Zero Install was made in library mode.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsLibraryMode(bool machineWide)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>machineWide</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><code>true</code> to look for machine-wide deployments; <code>false</code> to look for user-specific deployments.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ZeroInstall_Model_ZeroInstallDeployment_IsPortable_" data-uid="ZeroInstall.Model.ZeroInstallDeployment.IsPortable*" data-overload></a>
+
+  <h3 id="ZeroInstall_Model_ZeroInstallDeployment_IsPortable_System_String_" data-uid="ZeroInstall.Model.ZeroInstallDeployment.IsPortable(System.String)">
+    <span dir="auto">IsPortable(string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/0install/0install-dotnet/blob/2.30.2/src/Model/ZeroInstallDeployment.cs"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Indicates whether a deployment of Zero Install is marked as portable.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsPortable(string deploymentPath)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>deploymentPath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="ZeroInstall_Model_ZeroInstallDeployment_Register_" data-uid="ZeroInstall.Model.ZeroInstallDeployment.Register*" data-overload></a>
+
+  <h3 id="ZeroInstall_Model_ZeroInstallDeployment_Register_System_String_System_Boolean_System_Boolean_" data-uid="ZeroInstall.Model.ZeroInstallDeployment.Register(System.String,System.Boolean,System.Boolean)">
+    <span dir="auto">Register(string, bool, bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/0install/0install-dotnet/blob/2.30.2/src/Model/ZeroInstallDeployment.cs"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Registers a Zero Install deployment.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void Register(string path, bool machineWide, bool libraryMode)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>path</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The directory path of the deployment of Zero Install.</p>
+</dd>
+    <dt><code>machineWide</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><code>true</code> if <code class="paramref">path</code> is a machine-wide location; <code>false</code> if it is a user-specific location.</p>
+</dd>
+    <dt><code>libraryMode</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>Indicates whether Zero Install was deployed as a library for use by other applications.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+    <dd><p>Failed to write the config files.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.unauthorizedaccessexception">UnauthorizedAccessException</a></dt>
+    <dd><p>Write access to the registry or config files is not permitted.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="ZeroInstall_Model_ZeroInstallDeployment_SetPortable_" data-uid="ZeroInstall.Model.ZeroInstallDeployment.SetPortable*" data-overload></a>
+
+  <h3 id="ZeroInstall_Model_ZeroInstallDeployment_SetPortable_System_String_System_Boolean_" data-uid="ZeroInstall.Model.ZeroInstallDeployment.SetPortable(System.String,System.Boolean)">
+    <span dir="auto">SetPortable(string, bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/0install/0install-dotnet/blob/2.30.2/src/Model/ZeroInstallDeployment.cs"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Changes whether a deployment of Zero Install is marked as portable.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void SetPortable(string deploymentPath, bool portable)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>deploymentPath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The directory path of a deployment of Zero Install.</p>
+</dd>
+    <dt><code>portable</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><code>true</code> to mark it as portable, <code>false</code> to remove the mark.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+    <dd><p>Failed to create or delete the portable marker.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.unauthorizedaccessexception">UnauthorizedAccessException</a></dt>
+    <dd><p>Write access to the portable marker is not permitted.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="ZeroInstall_Model_ZeroInstallDeployment_SetPortable_" data-uid="ZeroInstall.Model.ZeroInstallDeployment.SetPortable*" data-overload></a>
+
+  <h3 id="ZeroInstall_Model_ZeroInstallDeployment_SetPortable_System_String_System_Boolean_System_Boolean_" data-uid="ZeroInstall.Model.ZeroInstallDeployment.SetPortable(System.String,System.Boolean,System.Boolean)">
+    <span dir="auto">SetPortable(string, bool, bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/0install/0install-dotnet/blob/2.30.2/src/Model/ZeroInstallDeployment.cs"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Changes whether a deployment of Zero Install with a known layout is marked as portable.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void SetPortable(string deploymentPath, bool portable, bool appBundle)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>deploymentPath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The directory path of a deployment of Zero Install.</p>
+</dd>
+    <dt><code>portable</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><code>true</code> to mark it as portable, <code>false</code> to remove the mark.</p>
+</dd>
+    <dt><code>appBundle</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>Whether the deployment uses the app bundle layout.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h4 class="section" id="ZeroInstall_Model_ZeroInstallDeployment_SetPortable_System_String_System_Boolean_System_Boolean__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Use this when the layout cannot be detected from the file system, e.g., while files are being staged.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+    <dd><p>Failed to create or delete the portable marker.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.unauthorizedaccessexception">UnauthorizedAccessException</a></dt>
+    <dd><p>Write access to the portable marker is not permitted.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="ZeroInstall_Model_ZeroInstallDeployment_Unregister_" data-uid="ZeroInstall.Model.ZeroInstallDeployment.Unregister*" data-overload></a>
+
+  <h3 id="ZeroInstall_Model_ZeroInstallDeployment_Unregister_System_Boolean_" data-uid="ZeroInstall.Model.ZeroInstallDeployment.Unregister(System.Boolean)">
+    <span dir="auto">Unregister(bool)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/0install/0install-dotnet/blob/2.30.2/src/Model/ZeroInstallDeployment.cs"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Unregisters a Zero Install deployment.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void Unregister(bool machineWide)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>machineWide</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><code>true</code> if a machine-wide registration should be removed; <code>false</code> if a user-specific registration should be removed.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></dt>
+    <dd><p>Failed to delete the config files.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.unauthorizedaccessexception">UnauthorizedAccessException</a></dt>
+    <dd><p>Write access to the registry or config files is not permitted.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="ZeroInstall_Model_ZeroInstallDeployment_UsesAppBundleLayout_" data-uid="ZeroInstall.Model.ZeroInstallDeployment.UsesAppBundleLayout*" data-overload></a>
+
+  <h3 id="ZeroInstall_Model_ZeroInstallDeployment_UsesAppBundleLayout_System_String_" data-uid="ZeroInstall.Model.ZeroInstallDeployment.UsesAppBundleLayout(System.String)">
+    <span dir="auto">UsesAppBundleLayout(string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/0install/0install-dotnet/blob/2.30.2/src/Model/ZeroInstallDeployment.cs"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Indicates whether a deployment of Zero Install uses the app bundle layout on the current platform.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool UsesAppBundleLayout(string deploymentPath)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>deploymentPath</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The directory path of a deployment of Zero Install.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+  <h4 class="section" id="ZeroInstall_Model_ZeroInstallDeployment_UsesAppBundleLayout_System_String__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Unlike <a class="xref" href="ZeroInstall.Model.ZeroInstallDeployment.html#ZeroInstall_Model_ZeroInstallDeployment_IsAppBundle_System_String_">IsAppBundle(string)</a>, this only returns <code>true</code> on macOS.</p>
+</div>
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/0install/0install-dotnet/blob/2.30.2/src/Model/ZeroInstallDeployment.cs" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Copyright Bastian Eicher et al
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
