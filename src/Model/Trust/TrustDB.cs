@@ -122,7 +122,6 @@ public sealed partial class TrustDB : ICloneable<TrustDB>
     /// The path of the file the trust DB was loaded from and/or will be saved to.
     /// <c>null</c> if there is a file that could not be read and must therefore not be overwritten.
     /// </summary>
-    [IgnoreEquality]
     internal string? FilePath = Locations.GetSaveConfigPath(AppName, isFile: true, _resource);
 
     /// <summary>
