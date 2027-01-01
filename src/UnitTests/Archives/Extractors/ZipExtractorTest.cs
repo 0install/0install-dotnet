@@ -103,9 +103,9 @@ public class ZipExtractorTest : ArchiveExtractorTestBase
     [Fact]
     public void ExtractNonUtf8Names()
     {
-        var encoding = Encoding.GetEncoding("iso-8859-1");
-        var manifest = ExtractZip(BuildZip("\u00fc.sh", encoding, unicodeFlag: false));
-        manifest[""].Keys.Should().Equal(Encoding.Default.GetString(encoding.GetBytes("\u00fc.sh")));
+        var rawBytes = Encoding.GetEncoding("iso-8859-1"); // Maps chars 1:1 to bytes
+        var manifest = ExtractZip(BuildZip("\u0081.sh", rawBytes, unicodeFlag: false));
+        manifest[""].Keys.Should().Equal("\u00fc.sh"); // 0x81 is \u00fc in CP437
     }
 
     private static Stream BuildZip(string name, Encoding encoding, bool unicodeFlag)

@@ -1,6 +1,7 @@
 // Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
+using System.Text;
 using ICSharpCode.SharpZipLib;
 using ICSharpCode.SharpZipLib.Zip;
 using NanoByte.Common.Streams;
@@ -16,8 +17,17 @@ public class ZipExtractor(ITaskHandler handler) : ArchiveExtractor(handler)
 {
     /// <summary>
     /// Handles file names without the ZIP Unicode flag. Many tools (e.g., Info-ZIP on Linux) write UTF-8 without setting this flag.
+    /// Falls back to CP437, as defined by the ZIP specification.
     /// </summary>
-    private static readonly StringCodec _stringCodec = StringCodec.FromEncoding(new Utf8OrLegacyEncoding(StringCodec.Default.LegacyEncoding));
+    private static readonly StringCodec _stringCodec;
+
+    static ZipExtractor()
+    {
+#if NET
+        Encoding.RegisterProvider(CodePagesEncodingProvider.Instance); // Required for CP437
+#endif
+        _stringCodec = StringCodec.FromEncoding(new Utf8OrLegacyEncoding(Encoding.GetEncoding(StringCodec.ZipSpecCodePage)));
+    }
 
     /// <inheritdoc/>
     public override void Extract(IBuilder builder, Stream stream, string? subDir = null)
