@@ -1,8 +1,6 @@
 // Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
-using System.Text;
-using NanoByte.Common.Native;
 using ZeroInstall.Store.Trust;
 
 namespace ZeroInstall.Store.Feeds;
@@ -138,28 +136,32 @@ public class FeedCacheTest : TestWithMocks
     }
 
     /// <summary>
-    /// Ensures <see cref="FeedCache"/> can handle feed URIs longer than the OSes maximum supported file path length.
+    /// Ensures <see cref="FeedCache"/> can handle feed URIs that are too long to be used as file names.
     /// </summary>
-    [Fact(Skip = "Slow")]
-    public void TestTooLongFilename()
+    [Theory]
+    [InlineData(235, false)]
+    [InlineData(3000, true)]
+    public void LongUri(int escapedLength, bool hashed)
     {
-        Assert.SkipUnless(WindowsUtils.IsWindows, "Windows systems have a specific upper limit to file path lengths");
-
-        var longHttpUrlBuilder = new StringBuilder(255);
-        for (int i = 0; i < 255; i++)
-            longHttpUrlBuilder.Append("x");
-
+        const string prefix = "http://example.com/";
         var feed = FeedTest.CreateTestFeed();
-        feed.Uri = new("http://example.com/-" + longHttpUrlBuilder);
+        feed.Uri = new(prefix + new string('x', escapedLength - FeedUri.Escape(prefix).Length));
+        string path = Path.Combine(_tempDir, hashed ? feed.Uri.AbsoluteUri.HashSha256() : feed.Uri.Escape());
+
+        _cache.Contains(feed.Uri).Should().BeFalse();
+        _cache.GetPath(feed.Uri).Should().BeNull();
 
         _cache.Add(feed.Uri, ToArray(feed));
-
-        feed.Normalize(feed.Uri);
-        _cache.GetFeed(feed.Uri!).Should().Be(feed);
+        _cache.Add(feed.Uri, ToArray(feed)); // Replace existing
 
         _cache.Contains(feed.Uri).Should().BeTrue();
+        _cache.GetPath(feed.Uri).Should().Be(path);
+        _cache.GetFeed(feed.Uri).Should().Be(feed);
+
         _cache.Remove(feed.Uri);
+
         _cache.Contains(feed.Uri).Should().BeFalse();
+        File.Exists(path).Should().BeFalse();
     }
 
     private static byte[] ToArray(Feed feed)

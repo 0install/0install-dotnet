@@ -145,7 +145,7 @@ public class FeedManager : IFeedManager
     private static string GetLastCheckAttemptPath(FeedUri feedUri)
         => Paths.Combine(
             Locations.GetCacheDirPath("0install.net", false, "injector", "last-check-attempt"),
-            feedUri.PrettyEscape());
+            feedUri.GetPrettyFileName());
 
     /// <summary>
     /// Downloads a <see cref="Feed"/> into the <see cref="_feedCache"/> validating its signatures. Automatically falls back to the mirror server.

@@ -34,6 +34,20 @@ public class FeedPreferencesTest
         preferences2.Should().NotBeSameAs(preferences1, because: "Serialized objects should not return the same reference.");
     }
 
+    [Fact] // Ensures that feed URIs that are too long to be used as file names are handled.
+    public void SaveForLoadForLongUri()
+    {
+        using var tempDir = new TemporaryDirectory("0install-test-prefs");
+        using var redirect = Locations.Redirect(tempDir);
+        var uri = new FeedUri("http://example.com/" + new string('x', 300));
+
+        new FeedPreferences().SaveFor(uri);
+        var preferences = CreateTestFeedPreferences();
+        preferences.SaveFor(uri); // Replace existing
+
+        FeedPreferences.LoadFor(uri).Should().Be(preferences);
+    }
+
     [Fact] // Ensures that the class can be correctly cloned.
     public void TestClone()
     {

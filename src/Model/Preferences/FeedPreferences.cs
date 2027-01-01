@@ -73,7 +73,7 @@ public sealed partial class FeedPreferences : XmlUnknown, ICloneable<FeedPrefere
         if (feedUri == null) throw new ArgumentNullException(nameof(feedUri));
         #endregion
 
-        if (Locations.GetLoadConfigPaths("0install.net", true, "injector", "feeds", feedUri.PrettyEscape()).FirstOrDefault() is {Length: > 0} path)
+        if (Locations.GetLoadConfigPaths("0install.net", true, "injector", "feeds", feedUri.GetPrettyFileName()).FirstOrDefault() is {Length: > 0} path)
         {
             Log.Debug($"Loading feed preferences for {feedUri.ToStringRfc()} from: {path}");
             return XmlStorage.LoadXml<FeedPreferences>(path);
@@ -129,7 +129,7 @@ public sealed partial class FeedPreferences : XmlUnknown, ICloneable<FeedPrefere
         {
             Normalize();
 
-            string path = Locations.GetSaveConfigPath("0install.net", isFile: true, "injector", "feeds", feedUri.PrettyEscape());
+            string path = Locations.GetSaveConfigPath("0install.net", isFile: true, "injector", "feeds", feedUri.GetPrettyFileName());
 
             Log.Debug($"Saving feed preferences for {feedUri.ToStringRfc()} to: {path}");
             this.SaveXml(path);

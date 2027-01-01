@@ -27,10 +27,11 @@ public sealed class FeedCache(string path, IOpenPgp openPgp) : IFeedCache
 
         return feedUri.IsFile
             ? File.Exists(feedUri.LocalPath)
-            : FileUtils.ExistsCaseSensitive(Paths.Combine(Path, feedUri.Escape()));
+            : FileUtils.ExistsCaseSensitive(Paths.Combine(Path, feedUri.GetFileName()));
     }
 
     /// <inheritdoc/>
+    /// <remarks>Does not list feeds with URIs too long to be used as file names, since these are stored using irreversible hashes.</remarks>
     public IEnumerable<FeedUri> ListAll()
     {
         if (!Directory.Exists(Path)) return [];
@@ -81,7 +82,7 @@ public sealed class FeedCache(string path, IOpenPgp openPgp) : IFeedCache
 
         if (feedUri.IsFile) return feedUri.LocalPath;
 
-        string path = Paths.Combine(Path, feedUri.Escape());
+        string path = Paths.Combine(Path, feedUri.GetFileName());
         return FileUtils.ExistsCaseSensitive(path) ? path : null;
     }
 
@@ -95,17 +96,9 @@ public sealed class FeedCache(string path, IOpenPgp openPgp) : IFeedCache
 
         if (!Directory.Exists(Path)) Directory.CreateDirectory(Path);
 
-        try
-        {
-            string path = Paths.Combine(Path, feedUri.Escape());
-            Log.Debug($"Adding feed {feedUri.ToStringRfc()} to disk cache: {path}");
-            WriteToFile(data, path);
-        }
-        catch (PathTooLongException)
-        {
-            Log.Info("File path in feed cache too long. Using hash of feed URI to shorten path.");
-            WriteToFile(data, Paths.Combine(Path, feedUri.AbsoluteUri.HashSha256()));
-        }
+        string path = Paths.Combine(Path, feedUri.GetFileName());
+        Log.Debug($"Adding feed {feedUri.ToStringRfc()} to disk cache: {path}");
+        WriteToFile(data, path);
     }
 
     /// <summary>

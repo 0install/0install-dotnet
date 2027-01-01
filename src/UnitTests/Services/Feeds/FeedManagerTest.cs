@@ -81,6 +81,34 @@ public class FeedManagerTest : TestWithMocksAndRedirect
         _feedManager[feed.Uri].Should().Be(feed);
     }
 
+    [Fact] // Ensures feed URIs that are too long to be used as file names work with a real cache.
+    public void DownloadLongUri()
+    {
+        using var cacheDir = new TemporaryDirectory("0install-test-feeds");
+        var feedManager = new FeedManager(_config, new FeedCache(cacheDir, Mock.Of<IOpenPgp>()), _trustManagerMock.Object, new SilentTaskHandler());
+
+        var feed = FeedTest.CreateTestFeed();
+        var feedStream = new MemoryStream();
+        string longPath = string.Join("/", Enumerable.Repeat(new string('x', 100), 3));
+        using var server = new MicroServer($"{longPath}/feed.xml", feedStream);
+        feed.Uri = new(server.FileUri);
+        feed.SaveXml(feedStream);
+        var data = feedStream.ToArray();
+        _trustManagerMock.Setup(x => x.CheckTrust(data, feed.Uri, It.IsAny<OpenPgpKeyCallback>())).Returns(OpenPgpUtilsTest.TestSignature);
+        feed.Normalize(feed.Uri);
+
+        feedStream.Position = 0;
+        feedManager[feed.Uri].Should().Be(feed);
+
+        feedStream.Position = 0;
+        feedManager.Refresh = true;
+        feedManager.Clear();
+        feedManager[feed.Uri].Should().Be(feed);
+
+        feedManager.IsStale(feed.Uri).Should().BeFalse();
+        FeedPreferences.LoadFor(feed.Uri).LastChecked.Should().NotBe(default(UnixTime));
+    }
+
     [Fact]
     public void DownloadIncorrectUri()
     {

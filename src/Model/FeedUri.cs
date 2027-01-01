@@ -194,6 +194,29 @@ public sealed class FeedUri : Uri, IEquatable<FeedUri>
     public string PrettyEscape() => PrettyEscape(AbsoluteUri);
 
     /// <summary>
+    /// The maximum length of an escaped identifier used as a file name, in UTF-8 bytes.
+    /// File systems usually limit names to 255 and <see cref="AtomicWrite"/> temporarily prepends up to 20 characters ("backup.xxxxxxxx.xxx.").
+    /// </summary>
+    private const int MaxFileNameLength = 255 - 20;
+
+    /// <summary>
+    /// Returns a name for a file storing data about this feed.
+    /// This is the result of <see cref="Escape()"/> or, if that would be too long for the file system, the SHA-256 hash of the URI.
+    /// </summary>
+    public string GetFileName() => LimitFileName(Escape());
+
+    /// <summary>
+    /// Returns a name for a file storing data about this feed.
+    /// This is the result of <see cref="PrettyEscape()"/> or, if that would be too long for the file system, the SHA-256 hash of the URI.
+    /// </summary>
+    public string GetPrettyFileName() => LimitFileName(PrettyEscape());
+
+    private string LimitFileName(string escaped)
+        => EncodingUtils.Utf8.GetByteCount(escaped) <= MaxFileNameLength
+            ? escaped
+            : AbsoluteUri.HashSha256();
+
+    /// <summary>
     /// Unescapes an identifier using URL encoding except for slashes (encoded as #).
     /// </summary>
     [Pure]

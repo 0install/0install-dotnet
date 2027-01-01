@@ -108,6 +108,28 @@ public class FeedUriTest
         => FeedUri.PrettyUnescape(UnixUtils.IsUnix ? "http:##example.com#test1.xml" : "http%3a##example.com#test1.xml").Should().Be(FeedTest.Test1Uri);
 
     [Fact]
+    public void GetFileName()
+    {
+        string prefix = new FeedUri("http://example.com/").Escape();
+        var fits = new FeedUri("http://example.com/" + new string('x', 235 - prefix.Length));
+        var tooLong = new FeedUri(fits.AbsoluteUri + "x");
+
+        fits.GetFileName().Should().Be(fits.Escape());
+        tooLong.GetFileName().Should().Be(tooLong.AbsoluteUri.HashSha256());
+    }
+
+    [Fact]
+    public void GetPrettyFileName()
+    {
+        string prefix = new FeedUri("http://example.com/").PrettyEscape();
+        var fits = new FeedUri("http://example.com/" + new string('x', 235 - prefix.Length));
+        var tooLong = new FeedUri(fits.AbsoluteUri + "x");
+
+        fits.GetPrettyFileName().Should().Be(fits.PrettyEscape());
+        tooLong.GetPrettyFileName().Should().Be(tooLong.AbsoluteUri.HashSha256());
+    }
+
+    [Fact]
     public void EscapeComponent()
     {
         new FeedUri("http://example.com/foo/bar.xml").EscapeComponent().Should().Equal("http", "example.com", "foo__bar.xml");
