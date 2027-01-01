@@ -35,6 +35,21 @@ public class InterfacePreferencesTest
         preferences2.Should().NotBeSameAs(preferences1, because: "Serialized objects should not return the same reference.");
     }
 
+    [Fact] // Ensures that interface URIs that are too long to be used as file names are handled.
+    public void SaveForLoadForLongUri()
+    {
+        using var tempDir = new TemporaryDirectory("0install-test-prefs");
+        using var redirect = Locations.Redirect(tempDir);
+        var uri = new FeedUri("http://example.com/" + new string('x', 300));
+
+        new InterfacePreferences {Uri = uri}.SaveFor(uri);
+        var preferences = CreateTestInterfacePreferences();
+        preferences.Uri = uri;
+        preferences.SaveFor(uri); // Replace existing
+
+        InterfacePreferences.LoadFor(uri).Should().Be(preferences);
+    }
+
     [Fact] // Ensures that the class can be correctly cloned.
     public void TestClone()
     {

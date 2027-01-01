@@ -1,6 +1,7 @@
 // Copyright Bastian Eicher et al.
 // Licensed under the GNU Lesser Public License
 
+using ZeroInstall.Model.Selection;
 using ZeroInstall.Store.Feeds;
 using ZeroInstall.Store.Icons;
 using ZeroInstall.Store.Implementations;
@@ -59,6 +60,30 @@ public class ExporterTest : TestWithMocks
 
         File.ReadAllText(Path.Combine(contentDir, "000000000000007B.gpg")).Should()
             .Be("abc", because: "GPG keys should be exported.");
+    }
+
+    [Fact] // Ensures that feed URIs that are too long to be used as file names are handled.
+    public void ExportFeedsLongUri()
+    {
+        var uri = new FeedUri($"http://example.com/{new string('x', 300)}.xml");
+        var selections = new Selections
+        {
+            InterfaceUri = uri,
+            Command = Command.NameRun,
+            Implementations = {new() {InterfaceUri = uri, ID = "id1", Version = new("1.0")}}
+        };
+
+        using var feedFile = new TemporaryFile("0install-test-feed");
+        File.WriteAllText(feedFile, "feed");
+        var feedCacheMock = GetMock<IFeedCache>();
+        feedCacheMock.Setup(x => x.GetPath(uri)).Returns(feedFile);
+        feedCacheMock.Setup(x => x.GetSignatures(uri)).Returns([]);
+
+        new Exporter(selections, new Architecture(), _destination).ExportFeeds(feedCacheMock.Object, GetMock<IOpenPgp>().Object);
+
+        string contentDir = Path.Combine(_destination, "content");
+        File.ReadAllText(Path.Combine(contentDir, uri.GetFileName() + ".xml")).Should()
+            .Be("feed", because: "Import scripts look for files with the extension .xml.");
     }
 
     [Fact]

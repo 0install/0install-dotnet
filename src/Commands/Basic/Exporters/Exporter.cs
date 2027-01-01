@@ -58,7 +58,7 @@ public class Exporter
 
         foreach (var feedUri in feedUris)
         {
-            string filePath = Paths.Combine(_contentDir, feedUri.Escape());
+            string filePath = Paths.Combine(_contentDir, feedUri.GetFileName());
             if (!filePath.EndsWithIgnoreCase(".xml")) filePath += ".xml";
 
             if (feedCache.GetPath(feedUri) is {} path)
