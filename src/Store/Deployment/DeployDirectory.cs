@@ -52,7 +52,7 @@ public class DeployDirectory(string sourcePath, Manifest sourceManifest, string 
         catch (ArgumentException ex)
         {
             // Wrap exception to add context and since only certain exception types are allowed
-            throw new IOException("Unable to deploy from directory '{Path}' due to invalid manifest.", ex);
+            throw new IOException($"Unable to deploy from directory '{Path}' due to invalid manifest.", ex);
         }
         #endregion
     }
