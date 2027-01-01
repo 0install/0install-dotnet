@@ -119,6 +119,8 @@ public static class FileType
         if (fileType == null) throw new ArgumentNullException(nameof(fileType));
         #endregion
 
+        string progID = RegistryClasses.Prefix + fileType.ID;
+
         using var classesKey = RegistryClasses.OpenHive(machineWide);
         foreach (var extension in fileType.Extensions.Except(extension => string.IsNullOrEmpty(extension.Value)))
         {
@@ -145,14 +147,6 @@ public static class FileType
             //     }
             // }
 
-            // Unregister extensions
-            using var extensionKey = classesKey.TryOpenSubKey(extension.Value, writable: true);
-            if (extensionKey != null)
-            {
-                using var openWithKey = extensionKey.TryOpenSubKey(RegSubKeyOpenWith, writable: true);
-                openWithKey?.DeleteValue(RegistryClasses.Prefix + fileType.ID, throwOnMissingValue: false);
-            }
-
             if (accessPoint)
             {
                 // TODO: Restore previous default
@@ -161,7 +155,7 @@ public static class FileType
 
         // Remove appropriate purpose flag and check if there are others
         bool otherFlags;
-        using (var progIDKey = classesKey.TryOpenSubKey(RegistryClasses.Prefix + fileType.ID, writable: true))
+        using (var progIDKey = classesKey.TryOpenSubKey(progID, writable: true))
         {
             if (progIDKey == null) otherFlags = false;
             else
@@ -171,9 +165,17 @@ public static class FileType
             }
         }
 
-        // Delete ProgID if there are no other references
+        // Delete "open with" references and ProgID if there are no other references
         if (!otherFlags)
-            classesKey.TryDeleteSubKey(RegistryClasses.Prefix + fileType.ID);
+        {
+            foreach (var extension in fileType.Extensions.Except(x => string.IsNullOrEmpty(x.Value)))
+            {
+                using var openWithKey = classesKey.TryOpenSubKey($@"{extension.Value}\{RegSubKeyOpenWith}", writable: true);
+                openWithKey?.DeleteValue(progID, throwOnMissingValue: false);
+            }
+
+            classesKey.TryDeleteSubKey(progID);
+        }
     }
     #endregion
 }
