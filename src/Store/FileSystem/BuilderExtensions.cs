@@ -60,7 +60,7 @@ public static class BuilderExtensions
         /// <exception cref="UnauthorizedAccessException">Access to a resource was denied.</exception>
         /// <exception cref="IOException">An IO operation failed.</exception>
         public void AddFile(SingleFile metadata, Stream stream)
-            => builder.AddFile(metadata.Destination, stream, 0, metadata.Executable);
+            => builder.AddFile(Paths.ToNative(metadata.Destination), stream, 0, metadata.Executable);
     }
 
     /// <param name="builder">The builder.</param>
@@ -73,7 +73,7 @@ public static class BuilderExtensions
         /// <exception cref="UnauthorizedAccessException">Access to a resource was denied.</exception>
         /// <exception cref="IOException">An IO operation failed.</exception>
         public void Remove(RemoveStep metadata)
-            => builder.Remove(metadata.Path);
+            => builder.Remove(Paths.ToNative(metadata.Path));
 
         /// <summary>
         /// Renames a file or directory in the implementation.
@@ -82,7 +82,7 @@ public static class BuilderExtensions
         /// <exception cref="UnauthorizedAccessException">Access to a resource was denied.</exception>
         /// <exception cref="IOException">An IO operation failed.</exception>
         public void Rename(RenameStep metadata)
-            => builder.Rename(metadata.Source, metadata.Destination);
+            => builder.Rename(Paths.ToNative(metadata.Source), Paths.ToNative(metadata.Destination));
 
         /// <summary>
         /// Copies files or directories from another implementation.
@@ -94,11 +94,11 @@ public static class BuilderExtensions
         /// <exception cref="IOException">An IO operation failed.</exception>
         public void CopyFrom(CopyFromStep metadata, string path, ITaskHandler handler)
         {
-            string? source = metadata.Source;
-            string? destination = metadata.Destination;
+            string? source = Paths.ToNative(metadata.Source);
+            string? destination = Paths.ToNative(metadata.Destination);
 
             if (!string.IsNullOrEmpty(source)
-             && new FileInfo(Paths.Combine(path, Paths.ToNative(source))) is {Exists: true} file)
+             && new FileInfo(Paths.Combine(path, source)) is {Exists: true} file)
             {
                 var manifestElement = Manifest.TryLoad(Paths.Combine(path, Manifest.ManifestFile))
                                              ?.TryGetElement(source);
@@ -120,13 +120,14 @@ public static class BuilderExtensions
         /// <summary>
         /// Adds a subdirectory to the implementation and returns a wrapped <see cref="IBuilder"/> to elements inside this subdirectory.
         /// </summary>
-        /// <param name="path">The path of the directory to create relative to the implementation root.</param>
+        /// <param name="path">The path of the directory to create relative to the implementation root. May be a Unix-style path.</param>
         /// <exception cref="UnauthorizedAccessException">Access to a resource was denied.</exception>
         /// <exception cref="IOException">An IO operation failed.</exception>
         /// <returns>An <see cref="IBuilder"/> wrapped around <paramref name="builder"/> that prepends <paramref name="path"/> to paths.</returns>
         public IBuilder BuildDirectory(string? path)
         {
             if (string.IsNullOrEmpty(path)) return builder;
+            path = Paths.ToNative(path);
             builder.AddDirectory(path);
             return new PrefixBuilder(builder, path);
         }

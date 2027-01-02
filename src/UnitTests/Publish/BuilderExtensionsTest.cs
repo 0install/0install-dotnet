@@ -91,4 +91,32 @@ public class BuilderExtensionsTest
         archive.Size.Should().Be(stream.Length);
         _builder.Manifest.Should().NotBeEmpty();
     }
+
+    [Fact]
+    public void AddRecipeWithUnixPaths()
+    {
+        var archiveStream = new MemoryStream();
+        using (var builder = new TarGzBuilder(archiveStream))
+        {
+            foreach (string name in new[] {"keep", "remove", "rename"})
+                builder.AddFile(Path.Combine("resources", name), SingleFileData.ToStream(), modifiedTime: 0);
+        }
+        using var archiveServer = new MicroServer("archive.tar.gz", new MemoryStream(archiveStream.ToArray()));
+        using var fileServer = new MicroServer(SingleFileName, SingleFileData.ToStream());
+
+        _builder.Add(new Recipe
+        {
+            Steps =
+            {
+                new Archive {Href = archiveServer.FileUri, Destination = "app/main"},
+                new RemoveStep {Path = "app/main/resources/remove"},
+                new RenameStep {Source = "app/main/resources/rename", Destination = "app/other/renamed"},
+                new SingleFile {Href = fileServer.FileUri, Destination = "app/other/single"}
+            }
+        }, _executor, _handler);
+
+        _builder.Manifest[""].Should().BeEmpty();
+        _builder.Manifest["app/main/resources"].Keys.Should().Equal("keep");
+        _builder.Manifest["app/other"].Keys.Should().Equal("renamed", "single");
+    }
 }
