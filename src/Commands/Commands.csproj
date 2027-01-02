@@ -41,7 +41,7 @@
   <ItemGroup>
     <PackageReference Include="NanoByte.Common.AnsiCli" Version="3.8.5" />
     <PackageReference Include="NDesk.Options.Patched" Version="0.3.3" />
-    <PackageReference Include="TaskScheduler" Version="2.12.2" />
+    <PackageReference Include="TaskScheduler" Version="2.12.3" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)'=='net48'">
     <Reference Include="System.Web" Pack="False" />
